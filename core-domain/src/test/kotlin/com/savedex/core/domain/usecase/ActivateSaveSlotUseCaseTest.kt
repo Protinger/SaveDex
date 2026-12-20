@@ -3,68 +3,115 @@ package com.savedex.core.domain.usecase
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlinx.coroutines.runBlocking
+
+private const val PATH = "/real/save.sav"
 
 class ActivateSaveSlotUseCaseTest {
 
+    private val f = Fixture()
+
     @Test
-    fun `activating a slot never loses the previously active slot's unbacked state`() = runTest {
-        val repository = FakeSaveRepository()
-        val realSaveAccess = FakeRealSaveAccess()
-        val backupStore = FakeSaveBackupStore()
-        val create = CreateSaveSlotUseCase(repository, realSaveAccess, backupStore, clock = { 0L })
+    fun `switching preserves the outgoing state and writes the target`() = runTest {
+        val game = f.addGame(PATH, toySave(1))
+        val first = f.activeSlot(game)
+        val other = f.addSlot(game, toySave(2))
+        f.real.seed(PATH, toySave(9)) // played since, never backed up
 
-        val slotA = create("game-1", "Slot A")
-        val slotB = create("game-1", "Slot B")
-        repository.setActiveSlot("game-1", slotA.id)
+        f.activate(game.id, other.id, PATH)
 
-        // Slot A is active and the emulator has since written state that was never explicitly backed up.
-        realSaveAccess.seed("/real/save.sav", byteArrayOf(9, 9, 9))
-
-        val activate = ActivateSaveSlotUseCase(repository, realSaveAccess, backupStore, clock = { 5000L })
-        activate("game-1", slotB.id, "/real/save.sav")
-
-        val slotAVersions = repository.snapshotVersions(slotA.id)
-        assertEquals(1, slotAVersions.size)
-        assertArrayEquals(byteArrayOf(9, 9, 9), backupStore.read(slotAVersions.single().backupPath))
+        assertArrayEquals(toySave(2), f.real.peek(PATH))
+        assertArrayEquals(toySave(9), f.latestBytes(first))
+        assertEquals(other.id, f.activeSlot(game).id)
     }
 
     @Test
-    fun `does not create a duplicate backup when the real path already matches the slot's latest version`() = runTest {
-        val repository = FakeSaveRepository()
-        val realSaveAccess = FakeRealSaveAccess().apply { seed("/real/save.sav", byteArrayOf(1, 2, 3)) }
-        val backupStore = FakeSaveBackupStore()
-        val create = CreateSaveSlotUseCase(repository, realSaveAccess, backupStore, clock = { 0L })
+    fun `no duplicate backup when the live file already matches`() = runTest {
+        val game = f.addGame(PATH, toySave(1))
+        val first = f.activeSlot(game)
+        val other = f.addSlot(game, toySave(2))
 
-        val slotA = create("game-1", "Slot A", seedFromRealPath = "/real/save.sav")
-        val slotB = create("game-1", "Slot B")
-        repository.setActiveSlot("game-1", slotA.id)
+        f.activate(game.id, other.id, PATH)
 
-        val activate = ActivateSaveSlotUseCase(repository, realSaveAccess, backupStore, clock = { 9999L })
-        activate("game-1", slotB.id, "/real/save.sav")
-
-        assertEquals(1, repository.snapshotVersions(slotA.id).size)
+        assertEquals(1, f.repository.snapshotVersions(first.id).size)
     }
 
     @Test
-    fun `copies the target slot's latest version to the real path and flips isActive`() = runTest {
-        val repository = FakeSaveRepository()
-        val realSaveAccess = FakeRealSaveAccess().apply { seed("/imports/slotB-seed.sav", byteArrayOf(7, 7, 7)) }
-        val backupStore = FakeSaveBackupStore()
-        val create = CreateSaveSlotUseCase(repository, realSaveAccess, backupStore, clock = { 0L })
+    fun `activating the active slot never rolls back newer progress`() = runTest {
+        val game = f.addGame(PATH, toySave(1))
+        val slot = f.activeSlot(game)
+        f.real.seed(PATH, toySave(9))
 
-        val slotA = create("game-1", "Slot A")
-        repository.setActiveSlot("game-1", slotA.id)
-        val slotB = create("game-1", "Slot B", seedFromRealPath = "/imports/slotB-seed.sav")
+        f.activate(game.id, slot.id, PATH)
 
-        val activate = ActivateSaveSlotUseCase(repository, realSaveAccess, backupStore, clock = { 1234L })
-        activate("game-1", slotB.id, "/real/save.sav")
+        assertArrayEquals(toySave(9), f.real.peek(PATH))
+        assertArrayEquals(toySave(9), f.latestBytes(slot))
+    }
 
-        assertArrayEquals(byteArrayOf(7, 7, 7), realSaveAccess.read("/real/save.sav"))
-        val slots = repository.snapshotSlots("game-1").associateBy { it.id }
-        assertTrue(slots.getValue(slotB.id).isActive)
-        assertFalse(slots.getValue(slotA.id).isActive)
+    @Test
+    fun `an empty slot is refused with a Spanish message`() = runTest {
+        val game = f.addGame(PATH, toySave(1))
+        val empty = f.createSlot(game.id, "Vacío", null)
+
+        val error = assertThrows(IllegalStateException::class.java) {
+            runBlocking { f.activate(game.id, empty.id, PATH) }
+        }
+
+        assertTrue(error.message!!.contains("ninguna versión"))
+        assertTrue(f.real.writes.isEmpty())
+    }
+
+    @Test
+    fun `a corrupted write restores the original and keeps the active slot`() = runTest {
+        val game = f.addGame(PATH, toySave(1))
+        val first = f.activeSlot(game)
+        val other = f.addSlot(game, toySave(2))
+        f.real.failWrites(PATH, WriteFault.CORRUPT)
+
+        val error = assertThrows(SaveVerificationException::class.java) {
+            runBlocking { f.activate(game.id, other.id, PATH) }
+        }
+
+        assertEquals("VERIFY_FAILED", error.code)
+        assertTrue(error.originalRestored)
+        assertArrayEquals(toySave(1), f.real.peek(PATH))
+        assertEquals(first.id, f.activeSlot(game).id)
+    }
+
+    @Test
+    fun `nothing is written when the safety backup fails`() = runTest {
+        val game = f.addGame(PATH, toySave(1))
+        val other = f.addSlot(game, toySave(2))
+        f.real.seed(PATH, toySave(9))
+        f.backups.failWrites = true
+
+        assertThrows(Exception::class.java) { runBlocking { f.activate(game.id, other.id, PATH) } }
+
+        assertArrayEquals(toySave(9), f.real.peek(PATH))
+    }
+
+    @Test
+    fun `nothing is written when the live file cannot be read`() = runTest {
+        val game = f.addGame(PATH, toySave(1))
+        val other = f.addSlot(game, toySave(2))
+        f.real.unreadable += PATH
+
+        assertThrows(Exception::class.java) { runBlocking { f.activate(game.id, other.id, PATH) } }
+
+        assertTrue(f.real.writes.isEmpty())
+    }
+
+    @Test
+    fun `the live file is put back when the active flag cannot be stored`() = runTest {
+        val game = f.addGame(PATH, toySave(1))
+        val other = f.addSlot(game, toySave(2))
+        f.repository.failing += "setActiveSlot"
+
+        assertThrows(Exception::class.java) { runBlocking { f.activate(game.id, other.id, PATH) } }
+
+        assertArrayEquals(toySave(1), f.real.peek(PATH))
     }
 }

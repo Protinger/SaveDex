@@ -12,6 +12,7 @@ interface SaveRepository {
     fun observeSlots(gameId: String): Flow<List<SaveSlot>>
     fun observeVersions(slotId: String): Flow<List<SaveVersion>>
 
+    suspend fun getGame(gameId: String): Game?
     suspend fun getSlot(slotId: String): SaveSlot?
     suspend fun getActiveSlot(gameId: String): SaveSlot?
     suspend fun getVersion(versionId: String): SaveVersion?
@@ -21,6 +22,12 @@ interface SaveRepository {
     suspend fun upsertSlot(slot: SaveSlot)
     suspend fun upsertVersion(version: SaveVersion)
 
+    /** Removes one version record; its backup file is the caller's job. */
+    suspend fun deleteVersion(versionId: String)
+
     /** Activates [slotId] within [gameId] and deactivates every other slot of that game, atomically. */
     suspend fun setActiveSlot(gameId: String, slotId: String)
+
+    /** Removes SaveDex's records for [gameId] (slots and versions cascade). Never touches files on disk. */
+    suspend fun deleteGame(gameId: String)
 }

@@ -1,62 +1,59 @@
 package com.savedex.core.domain.usecase
 
-import com.savedex.core.domain.Hashing
 import com.savedex.core.domain.RealSaveAccess
 import com.savedex.core.domain.SaveBackupStore
 import com.savedex.core.domain.SaveRepository
-import com.savedex.core.domain.SaveVersion
-import java.util.UUID
 
 /**
- * Switches the active `SaveSlot` for a game to [targetSlotId], writing it
- * into the emulator's real save path so the next time the game is launched,
- * that's the state it loads.
+ * Switches the active `SaveSlot` for a game to `targetSlotId`, writing its
+ * latest version into the emulator's real save path.
  *
- * Before overwriting anything, whatever the previously-active slot left at
- * [realPath] is preserved as a new [SaveVersion] of that slot — but only if
- * it isn't already captured by that slot's latest version, so switching back
- * and forth between slots without touching the emulator in between doesn't
- * pile up identical backups.
+ * Refuses a slot with no version yet, so SaveDex never pretends the emulator's
+ * current file belongs to an empty slot.
+ *
+ * Whatever is at the real path is first preserved in the currently active slot.
+ * The write is verified; on failure the original bytes are put back and the
+ * active slot stays unchanged. Activating the slot that is already active only
+ * backs it up: writing its last version would undo progress made since.
  */
 class ActivateSaveSlotUseCase(
     private val repository: SaveRepository,
     private val realSaveAccess: RealSaveAccess,
     private val backupStore: SaveBackupStore,
     private val clock: () -> Long = System::currentTimeMillis,
+    private val writeLock: SaveWriteLock = SaveWriteLock.Shared,
 ) {
     suspend operator fun invoke(gameId: String, targetSlotId: String, realPath: String) {
-        val previousActive = repository.getActiveSlot(gameId)
-        if (previousActive != null && previousActive.id != targetSlotId) {
-            backupIfChanged(previousActive.id, realPath)
-        }
-
-        val targetVersion = repository.latestVersion(targetSlotId)
-        if (targetVersion != null) {
-            val bytes = checkNotNull(backupStore.read(targetVersion.backupPath)) {
-                "Backup file missing for version ${targetVersion.id}"
+        writeLock.withLock {
+            val targetSlot = checkNotNull(repository.getSlot(targetSlotId)) {
+                "No se encontró el slot de guardado."
             }
-            realSaveAccess.write(realPath, bytes)
+            require(targetSlot.gameId == gameId) { "El slot indicado no pertenece a este juego." }
+
+            // Refuse empty slots before touching the real file or active flag.
+            val targetVersion = checkNotNull(repository.latestVersion(targetSlotId)) {
+                "Este slot no tiene ninguna versión guardada todavía. Crea una copia de seguridad " +
+                    "o importa una partida antes de activarlo."
+            }
+
+            val originalBytes = realSaveAccess.read(realPath)
+            val previousActive = repository.getActiveSlot(gameId)
+            if (previousActive?.id == targetSlotId && originalBytes != null && originalBytes.isNotEmpty()) {
+                backupBytesIfChanged(repository, backupStore, targetSlotId, originalBytes, clock)
+            } else {
+                val targetBytes = readVerifiedBackup(backupStore, targetVersion)
+                if (originalBytes != null) {
+                    val backupSlotId = previousActive?.id ?: targetSlotId
+                    backupBytesIfChanged(repository, backupStore, backupSlotId, originalBytes, clock)
+                }
+                writeAndVerify(realSaveAccess, realPath, targetBytes, originalBytes).throwIfFailed()
+                try {
+                    repository.setActiveSlot(gameId, targetSlotId)
+                } catch (e: Exception) {
+                    restoreOriginal(realSaveAccess, realPath, originalBytes)
+                    throw e
+                }
+            }
         }
-
-        repository.setActiveSlot(gameId, targetSlotId)
-    }
-
-    private suspend fun backupIfChanged(slotId: String, realPath: String) {
-        val currentBytes = realSaveAccess.read(realPath) ?: return
-        val currentHash = Hashing.sha256(currentBytes)
-        val latest = repository.latestVersion(slotId)
-        if (latest != null && latest.hash == currentHash) return
-
-        val timestamp = clock()
-        val backupPath = backupStore.write(slotId, currentBytes, timestamp)
-        repository.upsertVersion(
-            SaveVersion(
-                id = UUID.randomUUID().toString(),
-                slotId = slotId,
-                timestampEpochMillis = timestamp,
-                hash = currentHash,
-                backupPath = backupPath,
-            ),
-        )
     }
 }

@@ -75,7 +75,13 @@ class AirplaneModeSaveFlowTest {
         assertFalse("Test setup failed to actually disable networking", isNetworkAvailable())
 
         repository.upsertGame(
-            Game(id = "hash-abc", title = "Pokemon Platinum", generation = 4, sourceEmulator = Emulator.MELONDS),
+            Game(
+                id = "hash-abc",
+                title = "Pokemon Platinum",
+                generation = 4,
+                sourceEmulator = Emulator.MELONDS,
+                realPath = realPath,
+            ),
         )
 
         val create = CreateSaveSlotUseCase(repository, realSaveAccess, backupStore, clock = { 1_000L })
@@ -85,7 +91,7 @@ class AirplaneModeSaveFlowTest {
         val backup = BackupSaveUseCase(repository, realSaveAccess, backupStore, clock = { 2_000L })
         val versionA1 = backup(slotA.id, realPath)
 
-        val slotB = create("hash-abc", "Randomizer")
+        val slotB = create("hash-abc", "Randomizer", seedFromRealPath = realPath)
         repository.setActiveSlot("hash-abc", slotA.id)
 
         // The emulator writes new, never-backed-up state before we switch slots.

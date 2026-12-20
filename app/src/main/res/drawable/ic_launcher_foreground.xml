@@ -4,10 +4,30 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+    <!-- Archive box body -->
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M54,27 L74,44 L74,81 L34,81 L34,44 Z" />
+        android:fillColor="#F7FFF9"
+        android:pathData="M38,47 H70 Q75,47 75,52 V72 Q75,77 70,77 H38 Q33,77 33,72 V52 Q33,47 38,47 Z" />
+    <!-- Handle slot -->
     <path
-        android:fillColor="#1B1B1F"
-        android:pathData="M46,58 h16 v16 h-16 Z" />
+        android:fillColor="#0E7D54"
+        android:pathData="M47,59 H61 Q64,59 64,62 Q64,65 61,65 H47 Q44,65 44,62 Q44,59 47,59 Z" />
+    <!-- Leaf-like hexagon lid; the stroke rounds its corners -->
+    <path
+        android:fillColor="#C8F560"
+        android:pathData="M28,44 L37,36 H71 L80,44 L71,52 H37 Z"
+        android:strokeColor="#C8F560"
+        android:strokeWidth="3"
+        android:strokeLineJoin="round" />
+    <!-- Leaf midrib -->
+    <path
+        android:pathData="M37,44 H71"
+        android:strokeColor="#12A06A"
+        android:strokeAlpha="0.7"
+        android:strokeWidth="1.4"
+        android:strokeLineCap="round" />
+    <!-- Spark -->
+    <path
+        android:fillColor="#FFC83D"
+        android:pathData="M73,26 Q74,30 78,31 Q74,32 73,36 Q72,32 68,31 Q72,30 73,26 Z" />
 </vector>

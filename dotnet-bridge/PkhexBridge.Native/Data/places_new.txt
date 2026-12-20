@@ -1,0 +1,133 @@
+# kind|<lowercase name prefix>|<PlaceKind>  first match wins, applied to PKHeX Spanish place names
+# area|PLA|<map string prefix>|<PlaceKind>|<name, or @n for PKHeX met location n>
+# code|SWSH|<zone code>|<PlaceKind>|@n  met location n; the save holds the hash of "a_<code>", "z_<code>" or "a_<code>_iNNNN" (interiors)
+# zones|USUM|<ParentMap of zone 0,1,2,...>  zone id (Situation.M) -> PKHeX met location id
+# region|<game key>|<name>  last-resort name, kind UNKNOWN
+kind|gimnasio|GYM
+kind|liga pokémon|LEAGUE
+kind|ciudad|CITY
+kind|pueblo|TOWN
+kind|aldea|TOWN
+kind|villa|TOWN
+kind|ruta|ROUTE
+kind|calle victoria|ROUTE
+kind|área cero|UNKNOWN
+kind|área 1|ROUTE
+kind|área 2|ROUTE
+kind|área 3|ROUTE
+kind|área 4|ROUTE
+kind|área 5|ROUTE
+kind|área 6|ROUTE
+kind|grutas del subsuelo|CAVE
+kind|mina|CAVE
+kind|cueva|CAVE
+kind|caverna|CAVE
+kind|gruta|CAVE
+kind|túnel|CAVE
+kind|sima|CAVE
+kind|laberinto|CAVE
+kind|fauces|CAVE
+kind|monte|MOUNTAIN
+kind|sierra|MOUNTAIN
+kind|cima|MOUNTAIN
+kind|desfiladero|MOUNTAIN
+kind|lago|LAKE
+kind|bosque|FOREST
+kind|foresta|FOREST
+kind|soto|FOREST
+kind|arboleda|FOREST
+kind|ruinas|RUINS
+kind|gran pantano|SWAMP
+kind|desierto|DESERT
+kind|mar |SEA
+kind|torre batalla|TOWER
+kind|parque batalla|FACILITY
+kind|zona combate|FACILITY
+kind|base galaxia|FACILITY
+kind|base del escuadrón|FACILITY
+kind|academia|FACILITY
+kind|laboratorio|FACILITY
+kind|biodomo|FACILITY
+kind|columnas lanza|LEGENDARY
+kind|sala del origen|LEGENDARY
+kind|playa|BEACH
+kind|bahía|BEACH
+kind|pico|MOUNTAIN
+kind|jungla|FOREST
+kind|senda|ROUTE
+kind|paraíso|FACILITY
+kind|árbol de combate|FACILITY
+area|PLA|ha_area00|TOWN|@6
+area|PLA|ha_area01|ROUTE|@7
+area|PLA|ha_area02|SWAMP|@8
+area|PLA|ha_area03|BEACH|@9
+area|PLA|ha_area04|MOUNTAIN|@10
+area|PLA|ha_area05|SNOW|@11
+area|PLA|ha_area06|RUINS|@12
+region|XY|Kalos
+region|ORAS|Hoenn
+region|LGPE|Kanto
+region|BDSP|Sinnoh
+region|PLA|Hisui
+region|SV|Paldea
+region|ZA|Luminalia
+zones|USUM|6,6,6,8,8,8,10,12,14,16,16,198,18,20,22,22,24,24,24,26,28,28,30,30,30,30,34,36,38,40,42,44,200,46,48,6,6,6,6,24,24,24,24,24,24,24,6,6,20,12,12,20,20,20,44,230,230,230,230,230,230,230,230,20,20,20,20,20,22,22,20,20,12,12,20,20,20,6,20,12,50,52,54,56,58,60,62,64,202,68,70,72,74,232,92,92,92,76,94,100,82,84,86,86,88,90,90,90,90,90,68,68,68,68,72,72,72,72,72,72,72,72,72,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,58,62,74,58,58,74,72,72,60,104,58,78,78,78,70,72,72,74,70,228,70,74,58,72,68,52,106,108,110,112,114,126,116,118,120,122,132,192,130,124,124,124,124,124,124,124,124,128,134,136,138,140,140,140,142,142,142,142,144,144,144,144,146,146,146,146,146,146,146,146,148,148,148,148,148,148,148,148,148,148,148,148,150,150,150,132,132,132,132,132,132,132,132,132,132,132,116,116,116,112,112,120,118,118,152,152,152,152,138,192,116,112,112,154,154,154,154,154,154,154,132,114,130,118,146,136,158,160,162,164,166,168,170,204,172,156,174,174,174,174,174,174,176,176,178,178,180,180,180,182,182,182,184,226,172,172,172,172,172,160,160,172,186,186,186,186,188,188,188,188,188,188,188,188,188,188,188,188,188,188,6,6,6,190,206,206,208,208,210,212,214,216,218,220,220,222,222,222,222,188,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224
+hash|SWSH|CD6E4FBCE1466F32|ROUTE|@12
+hash|SWSH|DF686EC613544BD1|ROUTE|@18
+hash|SWSH|D602B2A66C268F7C|ROUTE|@122
+hash|SWSH|458C9CA2C0087385|ROUTE|@124
+hash|SWSH|E20E6AE30AAA57D2|ROUTE|@126
+hash|SWSH|EEEEAC06BAC8D0B3|LAKE|@128
+hash|SWSH|F8D1E527F7B21FA0|LAKE|@130
+hash|SWSH|B6CFE90E0378FD79|ROUTE|@132
+hash|SWSH|520D8DD522E9A4C6|LAKE|@134
+hash|SWSH|BC7237A0392D8837|ROUTE|@136
+code|SWSH|c0101|CITY|@20
+code|SWSH|c0201|CITY|@56
+code|SWSH|c0301|CITY|@110
+code|SWSH|d0101|FOREST|@8
+code|SWSH|d0103|FOREST|@8
+code|SWSH|d0201|CAVE|@30
+code|SWSH|d0301|UNKNOWN|@52
+code|SWSH|d0302|CAVE|@54
+code|SWSH|d0401|FOREST|@76
+code|SWSH|r0101|ROUTE|@12
+code|SWSH|r0201|ROUTE|@18
+code|SWSH|r0202|ROUTE|@18
+code|SWSH|r0301|ROUTE|@28
+code|SWSH|r0401|ROUTE|@32
+code|SWSH|r0501|ROUTE|@40
+code|SWSH|r0601|ROUTE|@68
+code|SWSH|r0701|ROUTE|@84
+code|SWSH|r0801|ROUTE|@86
+code|SWSH|r0901|ROUTE|@88
+code|SWSH|r0902|ROUTE|@90
+code|SWSH|r0903|ROUTE|@94
+code|SWSH|r0904|ROUTE|@92
+code|SWSH|r1001|ROUTE|@106
+code|SWSH|r1002|ROUTE|@106
+code|SWSH|t0101|TOWN|@6
+code|SWSH|t0201|TOWN|@14
+code|SWSH|t0301|TOWN|@34
+code|SWSH|t0401|TOWN|@44
+code|SWSH|t0501|TOWN|@70
+code|SWSH|t0601|TOWN|@78
+code|SWSH|wr0102|ROUTE|@122
+code|SWSH|wr0103|ROUTE|@124
+code|SWSH|wr0104|ROUTE|@126
+code|SWSH|wr0105|LAKE|@128
+code|SWSH|wr0106|LAKE|@130
+code|SWSH|wr0107|ROUTE|@132
+code|SWSH|wr0108|LAKE|@134
+code|SWSH|wr0109|ROUTE|@136
+code|SWSH|wr0110|LAKE|@138
+code|SWSH|wr0121|ROUTE|@140
+code|SWSH|wr0122|ROUTE|@142
+code|SWSH|wr0131|ROUTE|@144
+code|SWSH|wr0132|ROUTE|@146
+code|SWSH|wr0133|ROUTE|@148
+code|SWSH|wr0134|ROUTE|@150
+code|SWSH|wr0135|ROUTE|@152
+code|SWSH|wr0136|LAKE|@154
+region|SWSH|Galar
+region|SM|Alola

@@ -9,4 +9,5 @@ data class GameEntity(
     val title: String,
     val generation: Int,
     val sourceEmulator: String,
+    val realPath: String,
 )

@@ -1,53 +1,24 @@
 using System.Runtime.InteropServices;
-using PKHeX.Core;
 
 namespace SaveDex.PkhexBridge.Native;
 
 /// <summary>
-/// Raw JNI export, hand-marshaled (see <see cref="JniEnv"/>) — no Java
-/// Callable Wrapper, no Mono, no Android SDK. Loaded from Kotlin via
-/// <c>System.loadLibrary("PkhexBridgeNative")</c> +
-/// <c>external fun loadSave(data: ByteArray): String?</c>
-/// (com.savedex.core.pkhexbridge.NativeBridge).
+/// Raw JNI exports for <c>com.savedex.core.pkhexbridge.NativeBridge</c>.
+/// None of these methods ever throw across the JNI boundary.
 /// </summary>
-public static unsafe class NativeExports
+public static class NativeExports
 {
-    /// <summary>Kept from the round-trip PoC as a lightweight sanity check
-    /// that doesn't touch PKHeX or any JNIEnv marshaling.</summary>
-    [UnmanagedCallersOnly(EntryPoint = "Java_com_savedex_core_pkhexbridge_NativeBridge_add")]
-    public static int Add(nint env, nint clazz, int a, int b) => a + b;
-
-    /// <summary>
-    /// Detects the save type and summarizes the lead party Pokémon, as a
-    /// minimal hand-built JSON string. Returns null (not a thrown Java
-    /// exception — that would need FindClass+ThrowNew, deliberately not
-    /// added here) on any failure, including an unrecognized save; the
-    /// Kotlin side turns null into an IllegalArgumentException so the
-    /// public contract still matches the original (Mono/JCW spike)
-    /// SaveBridge.LoadSave design.
-    /// </summary>
-    [UnmanagedCallersOnly(EntryPoint = "Java_com_savedex_core_pkhexbridge_NativeBridge_loadSaveNative")]
-    public static nint LoadSave(nint env, nint thiz, nint jByteArray)
+    [UnmanagedCallersOnly(EntryPoint = "Java_com_savedex_core_pkhexbridge_NativeBridge_inspectNative")]
+    public static nint Inspect(nint env, nint thiz, nint jData)
     {
         try
         {
-            byte[] data = JniEnv.ReadByteArray(env, jByteArray);
-
-            if (!SaveUtil.TryGetSaveFile(data, out SaveFile? sav))
+            byte[]? data = JniEnv.ReadByteArray(env, jData);
+            if (data is null)
                 return 0;
 
-            var party = sav.PartyData;
-            PKM? first = party.Count > 0 ? party[0] : null;
-            string species = first is null ? "" : ((Species)first.Species).ToString();
-            int level = first?.CurrentLevel ?? 0;
-
-            string json =
-                "{\"gameName\":\"" + JsonEscape(sav.Version.ToString()) + "\"," +
-                "\"partyCount\":" + sav.PartyCount + "," +
-                "\"firstPartySpecies\":\"" + JsonEscape(species) + "\"," +
-                "\"firstPartyLevel\":" + level + "}";
-
-            return JniEnv.NewString(env, json);
+            string? json = PkhexLogic.Inspect(data);
+            return json is null ? 0 : JniEnv.NewStringAscii(env, json);
         }
         catch
         {
@@ -55,5 +26,75 @@ public static unsafe class NativeExports
         }
     }
 
-    private static string JsonEscape(string s) => s.Replace("\\", "\\\\").Replace("\"", "\\\"");
+    [UnmanagedCallersOnly(EntryPoint = "Java_com_savedex_core_pkhexbridge_NativeBridge_exportPokemonNative")]
+    public static nint ExportPokemon(nint env, nint thiz, nint jData, int box, int slot)
+    {
+        try
+        {
+            byte[]? data = JniEnv.ReadByteArray(env, jData);
+            if (data is null)
+                return 0;
+
+            string? json = PkhexLogic.ExportPokemon(data, box, slot);
+            return json is null ? 0 : JniEnv.NewStringAscii(env, json);
+        }
+        catch
+        {
+            return 0;
+        }
+    }
+
+    [UnmanagedCallersOnly(EntryPoint = "Java_com_savedex_core_pkhexbridge_NativeBridge_editNative")]
+    public static nint Edit(nint env, nint thiz, nint jData, nint jOpsJson)
+    {
+        try
+        {
+            byte[]? data = JniEnv.ReadByteArray(env, jData);
+            if (data is null)
+                return SafeError(env, PkhexLogic.ErrUnrecognised, "Could not read save byte array.");
+
+            string? opsJson = JniEnv.ReadString(env, jOpsJson);
+            if (opsJson is null)
+                return SafeError(env, PkhexLogic.ErrInternal, "Could not read edit operations JSON.");
+
+            string json = PkhexLogic.Edit(data, opsJson);
+            return JniEnv.NewStringAscii(env, json);
+        }
+        catch
+        {
+            return SafeError(env, PkhexLogic.ErrInternal, "Unexpected native error during save edit.");
+        }
+    }
+
+    [UnmanagedCallersOnly(EntryPoint = "Java_com_savedex_core_pkhexbridge_NativeBridge_advancedNative")]
+    public static nint Advanced(nint env, nint thiz, nint jData, nint jRequestJson)
+    {
+        try
+        {
+            byte[]? data = JniEnv.ReadByteArray(env, jData);
+            string? request = JniEnv.ReadString(env, jRequestJson);
+            if (data is null || request is null)
+                return 0;
+
+            string? json = PkhexLogic.Advanced(data, request);
+            return json is null ? 0 : JniEnv.NewStringAscii(env, json);
+        }
+        catch
+        {
+            return 0;
+        }
+    }
+
+    private static nint SafeError(nint env, string code, string message)
+    {
+        try
+        {
+            string json = $"{{\"ok\":false,\"error\":\"{code}\",\"message\":\"{message}\"}}";
+            return JniEnv.NewStringAscii(env, json);
+        }
+        catch
+        {
+            return 0;
+        }
+    }
 }

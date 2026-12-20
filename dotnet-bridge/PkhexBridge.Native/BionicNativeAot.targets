@@ -35,6 +35,8 @@
     <ItemGroup Condition="$(IsAndroid) == 'true'">
         <!--JNI libs needs to be compiled with -z noexecstack-->
         <LinkerArg Include="-z noexecstack"/>
+        <!--16 KB ELF page alignment for modern Android devices-->
+        <LinkerArg Include="-z max-page-size=16384"/>
         <!--Hack for passing a valid target argument on NDK linker invocation-->
         <LinkerArg Condition="$(RuntimeIdentifier.ToLower().EndsWith('-x64'))" Include="--target=x86_64-linux-android21"/>
         <LinkerArg Condition="$(RuntimeIdentifier.ToLower().EndsWith('-arm64'))" Include="--target=aarch64-linux-android21"/>
@@ -57,6 +59,20 @@
             <BatchFiles Condition="$(IsWindowsHost) == 'true'" Include="android_llvm-objcopy.cmd"/>
         </ItemGroup>
         <Delete Files="@(BatchFiles)"/>
+    </Target>
+
+    <!--Android has no OpenSSL: link our small replacement instead of .NET's shim, which aborts without it-->
+    <Target Name="ReplaceOpenSslShim" Condition="$(IsAndroid) == 'true'" AfterTargets="IlcCompile" BeforeTargets="LinkNative" DependsOnTargets="SetupOSSpecificProps">
+        <PropertyGroup>
+            <CryptoTarget Condition="$(RuntimeIdentifier.ToLower().EndsWith('-x64'))">x86_64-linux-android21</CryptoTarget>
+            <CryptoTarget Condition="$(RuntimeIdentifier.ToLower().EndsWith('-arm64'))">aarch64-linux-android21</CryptoTarget>
+            <CryptoObject>$(NativeIntermediateOutputPath)android_crypto.o</CryptoObject>
+        </PropertyGroup>
+        <Exec Command="$(CppCompilerAndLinker) --target=$(CryptoTarget) -c -O2 -fPIC -Wall -Wextra -Werror &quot;$(MSBuildThisFileDirectory)android_crypto.c&quot; -o &quot;$(CryptoObject)&quot;"/>
+        <ItemGroup>
+            <LinkerArg Remove="@(LinkerArg)" Condition="$([System.String]::Copy('%(LinkerArg.Identity)').Contains('Cryptography.Native.OpenSsl.a'))"/>
+            <LinkerArg Include="&quot;$(CryptoObject)&quot;"/>
+        </ItemGroup>
     </Target>
 
     <!--Hack for removing _init and _fini sections into the exports file-->

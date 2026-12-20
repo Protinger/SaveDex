@@ -1,101 +1,68 @@
 package com.savedex.app
 
-import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
-import com.savedex.app.ui.theme.SaveDexTheme
-import com.savedex.core.pkhexbridge.NativeBridge
+import androidx.activity.viewModels
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
+import com.savedex.app.audio.GameSoundPlayer
+import com.savedex.app.sprites.SpriteRepository
+import com.savedex.app.ui.screens.AppRoot
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+
+    private val viewModel: AppViewModel by viewModels()
+
+    @Inject
+    lateinit var soundPlayer: GameSoundPlayer
+
+    @Inject
+    lateinit var spriteRepository: SpriteRepository
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        hideSystemBars()
         setContent {
-            SaveDexTheme {
-                Scaffold { innerPadding ->
-                    PkhexBridgeDebugScreen(modifier = Modifier.padding(innerPadding))
-                }
-            }
+            AppRoot(
+                vm = viewModel,
+                soundPlayer = soundPlayer,
+                sprites = spriteRepository,
+                onExit = ::finish,
+            )
         }
     }
-}
 
-/**
- * Phase-2 debug screen: pick a real save file via the system file picker,
- * pass its bytes to [NativeBridge.loadSave] (PKHeX.Core running behind a
- * NativeAOT/JNI bridge — see `dotnet-bridge/README.md`), and show the
- * result. This is the debug entry point the phase-2 brief asked for, not a
- * permanent app screen.
- */
-@Composable
-private fun PkhexBridgeDebugScreen(modifier: Modifier = Modifier) {
-    val context = LocalContext.current
-    var resultText by remember { mutableStateOf("Pick a save file to test the PKHeX bridge.") }
-
-    val pickFileLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.OpenDocument(),
-    ) { uri: Uri? ->
-        if (uri == null) return@rememberLauncherForActivityResult
-        resultText = runCatching {
-            val bytes = context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
-                ?: throw IllegalStateException("Could not open the selected file.")
-            NativeBridge.loadSave(bytes)
-        }.fold(
-            onSuccess = { summary ->
-                "Game: ${summary.gameName}\n" +
-                    "Party count: ${summary.partyCount}\n" +
-                    "First party species: ${summary.firstPartySpecies}\n" +
-                    "First party level: ${summary.firstPartyLevel}"
-            },
-            onFailure = { error -> "Load failed: ${error.message}" },
-        )
+    override fun onStart() {
+        super.onStart()
+        soundPlayer.onForeground()
     }
 
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(24.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text(text = stringResource(id = R.string.placeholder_title), style = MaterialTheme.typography.headlineMedium)
-        Text(text = stringResource(id = R.string.placeholder_subtitle), style = MaterialTheme.typography.bodyMedium)
-        Button(onClick = { pickFileLauncher.launch(arrayOf("*/*")) }) {
-            Text("Pick save file (PKHeX bridge test)")
+    override fun onResume() {
+        super.onResume()
+        viewModel.onResume()
+    }
+
+    override fun onStop() {
+        soundPlayer.onBackground()
+        super.onStop()
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) hideSystemBars()
+    }
+
+    private fun hideSystemBars() {
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            hide(WindowInsetsCompat.Type.systemBars())
         }
-        Text(text = resultText, style = MaterialTheme.typography.bodySmall)
-    }
-}
-
-@Preview(showBackground = true)
-@Composable
-private fun PkhexBridgeDebugScreenPreview() {
-    SaveDexTheme {
-        PkhexBridgeDebugScreen()
     }
 }

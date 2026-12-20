@@ -12,4 +12,7 @@ interface SaveBackupStore {
 
     /** Null if [backupPath] no longer resolves to a file — e.g. deleted out of band. */
     suspend fun read(backupPath: String): ByteArray?
+
+    /** Removes one backup. Must ignore any path outside the backup area, so it can never reach an emulator's file. */
+    suspend fun delete(backupPath: String)
 }

@@ -1,9 +1,8 @@
 package com.savedex.core.data.db
 
 import androidx.room.Dao
-import androidx.room.Insert
-import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Upsert
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -17,7 +16,7 @@ interface SaveSlotDao {
     @Query("SELECT * FROM save_slots WHERE gameId = :gameId AND isActive = 1 LIMIT 1")
     suspend fun getActive(gameId: String): SaveSlotEntity?
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun upsert(slot: SaveSlotEntity)
 
     /** Single-statement flip so no other slot of [gameId] can observe itself as active mid-switch. */

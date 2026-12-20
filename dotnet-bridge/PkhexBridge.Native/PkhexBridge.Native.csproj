@@ -27,4 +27,8 @@
     <PackageReference Include="PKHeX.Core" Version="26.8.26" />
   </ItemGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Include="Data\*.txt" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+
 </Project>

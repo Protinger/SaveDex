@@ -14,35 +14,21 @@ package com.savedex.core.domain
  *   "look here if it exists", not "this exists".
  * @property saveFileExtensions Case-insensitive file extensions (including
  *   the leading dot) recognized as save files for this emulator.
+ * @property saveFileNames Case-insensitive exact file names (for extensionless
+ *   saves such as 3DS/Switch `main` files) recognized for this emulator.
  */
 data class EmulatorProfile(
     val emulator: Emulator,
     val packageNames: List<String>,
     val saveDirectories: List<String>,
     val saveFileExtensions: List<String>,
+    val saveFileNames: List<String> = emptyList(),
 )
 
 /**
- * Best-effort defaults sourced from each emulator's own docs/wiki/forums
- * where one exists. **Not verified against a real device for every entry**
- * — several of these emulators have no single official Android build, so
- * treat this as a starting point to confirm during manual QA, not ground
- * truth:
- *
- * - [Emulator.AZAHAR]: official Android build, but it stores saves through a
- *   user-chosen Storage Access Framework tree rather than a fixed path, so
- *   [EmulatorProfile.saveDirectories] here is only a fallback guess.
- * - [Emulator.MGBA]: upstream mGBA ships no official Android build at all;
- *   the package/paths below match a commonly seen community port and may not
- *   match the build a given user has installed.
- * - [Emulator.MELONDS]: covers both the original rafaelvcaetano/melonDS-android
- *   port and its MelonDualDS fork (by SapphireRhodonite, since renamed to
- *   WatermelonDS) — the fork shares the upstream codebase and save-directory
- *   convention, just under its own package IDs. The rename to WatermelonDS
- *   may have changed the package ID again after this was written; re-check
- *   against a real install before trusting it.
- * - [Emulator.RYUJINX]: the original project was discontinued; Android
- *   builds are unofficial community forks with inconsistent package IDs.
+ * Default save layouts for supported emulators, including layouts verified
+ * on the target Android console (melonDS, My Boy!, GBA ROMs, RetroArch,
+ * Azahar/Lime3DS, Eden/Sudachi).
  */
 object EmulatorProfiles {
 
@@ -50,9 +36,23 @@ object EmulatorProfiles {
         emulator = Emulator.AZAHAR,
         packageNames = listOf("io.github.azahar_emu.azahar"),
         saveDirectories = listOf(
+            "Azahar/sdmc/Nintendo 3DS",
+            "Android/data/io.github.azahar_emu.azahar/files/sdmc/Nintendo 3DS",
             "Android/data/io.github.azahar_emu.azahar/files/userdata/saves",
         ),
         saveFileExtensions = listOf(".sav"),
+        saveFileNames = listOf("main"),
+    )
+
+    val LIME3DS = EmulatorProfile(
+        emulator = Emulator.LIME3DS,
+        packageNames = listOf("io.github.lime3ds.android"),
+        saveDirectories = listOf(
+            "Android/data/io.github.lime3ds.android/files/sdmc/Nintendo 3DS",
+            "Lime3DS/sdmc/Nintendo 3DS",
+        ),
+        saveFileExtensions = listOf(".sav"),
+        saveFileNames = listOf("main"),
     )
 
     val MGBA = EmulatorProfile(
@@ -60,6 +60,18 @@ object EmulatorProfiles {
         packageNames = emptyList(),
         saveDirectories = listOf(
             "Android/data/com.github.mgba/files",
+            "Roms/Gba",
+        ),
+        saveFileExtensions = listOf(".sav"),
+    )
+
+    val MYBOY = EmulatorProfile(
+        emulator = Emulator.MYBOY,
+        packageNames = listOf("com.fastemulator.gba", "com.fastemulator.gbafree"),
+        saveDirectories = listOf(
+            "Android/data/com.fastemulator.gba/files/save",
+            "Android/data/com.fastemulator.gbafree/files/save",
+            "Roms/Gba",
         ),
         saveFileExtensions = listOf(".sav"),
     )
@@ -75,15 +87,31 @@ object EmulatorProfiles {
             "Android/data/me.magnum.melonds/files/saves",
             "Android/data/me.magnum.melondualds/files/saves",
             "Android/data/me.magnum.melondualds.nightly/files/saves",
+            "Roms/DS",
         ),
         saveFileExtensions = listOf(".sav"),
     )
 
-    // Switch saves are a directory tree per title (bis/user/save/<id>/0/...),
-    // not a single flat file with a recognizable extension, so an
-    // extension-matching scanner can locate the directory above but won't
-    // pick out individual "save files" the way it does for the other
-    // profiles here.
+    val EDEN = EmulatorProfile(
+        emulator = Emulator.EDEN,
+        packageNames = listOf("dev.eden.eden_emulator"),
+        saveDirectories = listOf(
+            "Android/data/dev.eden.eden_emulator/files/nand/user/save",
+        ),
+        saveFileExtensions = emptyList(),
+        saveFileNames = listOf("main", "SaveData.bin"),
+    )
+
+    val SUDACHI = EmulatorProfile(
+        emulator = Emulator.SUDACHI,
+        packageNames = listOf("org.sudachi.sudachi_emu"),
+        saveDirectories = listOf(
+            "Android/data/org.sudachi.sudachi_emu/files/nand/user/save",
+        ),
+        saveFileExtensions = emptyList(),
+        saveFileNames = listOf("main", "SaveData.bin"),
+    )
+
     val RYUJINX = EmulatorProfile(
         emulator = Emulator.RYUJINX,
         packageNames = emptyList(),
@@ -91,6 +119,7 @@ object EmulatorProfiles {
             "Android/data/org.ryujinx.android/files/bis/user/save",
         ),
         saveFileExtensions = emptyList(),
+        saveFileNames = listOf("main", "SaveData.bin"),
     )
 
     val RETROARCH = EmulatorProfile(
@@ -103,5 +132,15 @@ object EmulatorProfiles {
         saveFileExtensions = listOf(".srm", ".sav"),
     )
 
-    val all: List<EmulatorProfile> = listOf(AZAHAR, MGBA, MELONDS, RYUJINX, RETROARCH)
+    val all: List<EmulatorProfile> = listOf(
+        AZAHAR,
+        LIME3DS,
+        MYBOY,
+        MELONDS,
+        EDEN,
+        SUDACHI,
+        RYUJINX,
+        RETROARCH,
+        MGBA,
+    )
 }

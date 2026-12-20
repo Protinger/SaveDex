@@ -23,4 +23,5 @@ data class SaveVersionEntity(
     val timestampEpochMillis: Long,
     val hash: String,
     val backupPath: String,
+    val automatic: Boolean,
 )

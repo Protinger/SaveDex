@@ -9,13 +9,19 @@ plugins {
 android {
     namespace = "com.savedex.app"
     compileSdk = 37
+    buildToolsVersion = "37.0.0"
 
     defaultConfig {
         applicationId = "com.savedex.app"
+        // -Psavedex.idSuffix=.prueba installs a test copy next to the real app, with its own data.
+        providers.gradleProperty("savedex.idSuffix").orNull?.let { applicationIdSuffix = it }
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "1.1.0"
+
+        // The PKHeX bridge only ships for these two.
+        ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -24,6 +30,8 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            // Local sideload builds only: a store release needs its own key.
+            signingConfig = signingConfigs.getByName("debug")
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
         debug {
@@ -72,6 +80,8 @@ dependencies {
 
     implementation(libs.hilt.android)
     implementation(libs.hilt.navigation.compose)
+    implementation(libs.androidx.work.runtime.ktx)
+    implementation(libs.androidx.hilt.work)
     ksp(libs.hilt.android.compiler)
 
     implementation(libs.kotlinx.coroutines.android)

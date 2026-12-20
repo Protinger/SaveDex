@@ -14,4 +14,6 @@ data class SaveFile(
     val fileName: String,
     val sizeBytes: Long,
     val lastModifiedEpochMillis: Long,
+    /** False when the provider only granted read access, so SaveDex can show the save but not change it. */
+    val writable: Boolean = true,
 )

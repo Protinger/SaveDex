@@ -23,6 +23,8 @@ class RoomSaveRepository @Inject constructor(
     override fun observeVersions(slotId: String): Flow<List<SaveVersion>> =
         saveVersionDao.observeForSlot(slotId).map { it.map(SaveVersionEntity::toDomain) }
 
+    override suspend fun getGame(gameId: String): Game? = gameDao.get(gameId)?.toDomain()
+
     override suspend fun getSlot(slotId: String): SaveSlot? = saveSlotDao.get(slotId)?.toDomain()
 
     override suspend fun getActiveSlot(gameId: String): SaveSlot? = saveSlotDao.getActive(gameId)?.toDomain()
@@ -37,14 +39,19 @@ class RoomSaveRepository @Inject constructor(
 
     override suspend fun upsertVersion(version: SaveVersion) = saveVersionDao.upsert(version.toEntity())
 
+    override suspend fun deleteVersion(versionId: String) = saveVersionDao.delete(versionId)
+
     override suspend fun setActiveSlot(gameId: String, slotId: String) = saveSlotDao.setActive(gameId, slotId)
+
+    override suspend fun deleteGame(gameId: String) = gameDao.delete(gameId)
 }
 
-private fun GameEntity.toDomain() = Game(id, title, generation, Emulator.valueOf(sourceEmulator))
-private fun Game.toEntity() = GameEntity(id, title, generation, sourceEmulator.name)
+private fun GameEntity.toDomain() = Game(id, title, generation, Emulator.valueOf(sourceEmulator), realPath)
+private fun Game.toEntity() = GameEntity(id, title, generation, sourceEmulator.name, realPath)
 
 private fun SaveSlotEntity.toDomain() = SaveSlot(id, gameId, name, isActive)
 private fun SaveSlot.toEntity() = SaveSlotEntity(id, gameId, name, isActive)
 
-private fun SaveVersionEntity.toDomain() = SaveVersion(id, slotId, timestampEpochMillis, hash, backupPath)
-private fun SaveVersion.toEntity() = SaveVersionEntity(id, slotId, timestampEpochMillis, hash, backupPath)
+private fun SaveVersionEntity.toDomain() = SaveVersion(id, slotId, timestampEpochMillis, hash, backupPath, automatic)
+private fun SaveVersion.toEntity() =
+    SaveVersionEntity(id, slotId, timestampEpochMillis, hash, backupPath, automatic)

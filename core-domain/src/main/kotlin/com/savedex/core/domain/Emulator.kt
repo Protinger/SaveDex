@@ -11,4 +11,8 @@ enum class Emulator(val displayName: String) {
     MELONDS("melonDS"),
     RYUJINX("Ryujinx"),
     RETROARCH("RetroArch"),
+    MYBOY("My Boy!"),
+    LIME3DS("Lime3DS"),
+    EDEN("Eden"),
+    SUDACHI("Sudachi"),
 }

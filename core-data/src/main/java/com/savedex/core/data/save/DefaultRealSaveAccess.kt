@@ -1,11 +1,18 @@
 package com.savedex.core.data.save
 
 import android.content.Context
+import android.net.Uri
 import androidx.core.net.toUri
+import androidx.documentfile.provider.DocumentFile
 import com.savedex.core.domain.RealSaveAccess
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.File
+import java.io.FileNotFoundException
+import java.io.FileOutputStream
+import java.io.IOException
 import javax.inject.Inject
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /**
  * Reads/writes the emulator's real save path, which is opaque to domain
@@ -17,18 +24,56 @@ class DefaultRealSaveAccess @Inject constructor(
     @ApplicationContext private val context: Context,
 ) : RealSaveAccess {
 
-    override suspend fun read(path: String): ByteArray? =
-        if (path.startsWith("content://")) {
-            runCatching { context.contentResolver.openInputStream(path.toUri())?.use { it.readBytes() } }.getOrNull()
-        } else {
-            File(path).takeIf { it.exists() }?.readBytes()
+    override suspend fun read(path: String): ByteArray? = withContext(Dispatchers.IO) {
+        when {
+            path.isBlank() -> null
+            path.startsWith(CONTENT_PREFIX) -> readDocument(path.toUri())
+            else -> PlainSaveFiles.read(File(path))
         }
+    }
 
     override suspend fun write(path: String, bytes: ByteArray) {
-        if (path.startsWith("content://")) {
-            context.contentResolver.openOutputStream(path.toUri(), "wt")?.use { it.write(bytes) }
-        } else {
-            File(path).apply { parentFile?.mkdirs() }.writeBytes(bytes)
+        withContext(Dispatchers.IO) {
+            when {
+                path.isBlank() -> throw IOException("Este juego no tiene ninguna ruta de guardado.")
+                path.startsWith(CONTENT_PREFIX) -> writeDocument(path.toUri(), bytes)
+                else -> PlainSaveFiles.write(File(path), bytes)
+            }
         }
+    }
+
+    private fun readDocument(uri: Uri): ByteArray? =
+        try {
+            val stream = context.contentResolver.openInputStream(uri)
+                ?: throw IOException("No se pudo abrir el archivo de guardado.")
+            stream.use { PlainSaveFiles.readLimited(it) }
+        } catch (e: FileNotFoundException) {
+            if (DocumentFile.fromSingleUri(context, uri)?.exists() == true) throw e
+            null
+        } catch (e: SecurityException) {
+            throw IOException("No hay permiso para leer este guardado. Vuelve a importarlo.", e)
+        }
+
+    private fun writeDocument(uri: Uri, bytes: ByteArray) {
+        try {
+            val stream = context.contentResolver.openOutputStream(uri, "wt")
+                ?: throw IOException("No se pudo abrir el guardado para escribir.")
+            stream.use {
+                it.write(bytes)
+                it.flush()
+                // Not every provider hands out a syncable descriptor; the caller re-reads anyway.
+                if (it is FileOutputStream) runCatching { it.fd.sync() }
+            }
+        } catch (e: SecurityException) {
+            throw IOException("No hay permiso para escribir este guardado (solo se puede leer).", e)
+        } catch (e: IllegalArgumentException) {
+            throw IOException("Este proveedor de archivos no permite escribir el guardado.", e)
+        } catch (e: UnsupportedOperationException) {
+            throw IOException("Este proveedor de archivos no permite escribir el guardado.", e)
+        }
+    }
+
+    private companion object {
+        const val CONTENT_PREFIX = "content://"
     }
 }

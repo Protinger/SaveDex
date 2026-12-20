@@ -96,6 +96,57 @@ class EmulatorScannerTest {
     }
 
     @Test
+    fun `matches extensionless save names and skips backups`() {
+        val eden = "Android/data/dev.eden.eden_emulator/files/nand/user/save/0000000000000000/user/title"
+        val fileSystem = FakeEmulatorFileSystem().apply {
+            addFile("$eden/main")
+            addFile("$eden/backup")
+            addFile("Azahar/sdmc/Nintendo 3DS/000/000/title/00040000/0011/data/00000001/main")
+        }
+
+        val result = EmulatorScanner(fileSystem).scan()
+
+        assertEquals(listOf("main", "main"), result.map { it.fileName })
+        assertEquals(setOf(Emulator.AZAHAR, Emulator.EDEN), result.map { it.emulator }.toSet())
+    }
+
+    @Test
+    fun `ignores other tools' backup folders`() {
+        val fileSystem = FakeEmulatorFileSystem().apply {
+            addFile("RetroArch/saves/core/game.srm")
+            addFile("RetroArch/saves/PKSM/game.sav")
+            addFile("RetroArch/saves/Backups/game.sav")
+            addFile("RetroArch/saves/ctgp-7/game.sav")
+        }
+
+        val result = EmulatorScanner(fileSystem).scan()
+
+        assertEquals(listOf("RetroArch/saves/core/game.srm"), result.map { it.path })
+    }
+
+    @Test
+    fun `matches directory names case-insensitively`() {
+        val fileSystem = FakeEmulatorFileSystem().apply { addFile("roms/gba/game.sav") }
+
+        val result = EmulatorScanner(fileSystem).scan()
+
+        assertEquals(Emulator.MYBOY, result.single().emulator)
+        assertEquals("roms/gba/game.sav", result.single().path)
+    }
+
+    @Test
+    fun `finds saves inside a picked folder that is above or below the profile directory`() {
+        val above = FakeEmulatorFileSystem().apply { addFile("DS/game.sav") }
+        val below = FakeEmulatorFileSystem().apply { addFile("game.sav") }
+
+        val fromAbove = EmulatorScanner(above, treeRoot = SavePath.parse("Roms")).scan()
+        val fromBelow = EmulatorScanner(below, treeRoot = SavePath.parse("Roms/DS/mine")).scan()
+
+        assertEquals(listOf("DS/game.sav"), fromAbove.map { it.path })
+        assertEquals(listOf("game.sav"), fromBelow.map { it.path })
+    }
+
+    @Test
     fun `scans every default profile without crashing on an empty filesystem`() {
         val result = EmulatorScanner(FakeEmulatorFileSystem(), profiles = EmulatorProfiles.all).scan()
 

@@ -10,8 +10,12 @@ package com.savedex.core.domain
  * emulator) independently of the slot history tracked here.
  */
 interface RealSaveAccess {
-    /** Null if nothing exists at [path] yet. */
+    /**
+     * Null only if nothing exists at [path]. A file that exists but can't be
+     * read throws, so callers never mistake it for "nothing to back up".
+     */
     suspend fun read(path: String): ByteArray?
 
+    /** Throws if the bytes could not be written. */
     suspend fun write(path: String, bytes: ByteArray)
 }

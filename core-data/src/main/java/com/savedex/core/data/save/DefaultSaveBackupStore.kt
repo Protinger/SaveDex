@@ -4,8 +4,9 @@ import android.content.Context
 import com.savedex.core.domain.SaveBackupStore
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.File
-import java.util.UUID
 import javax.inject.Inject
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /**
  * Backups live under the app's private files directory — always writable,
@@ -16,15 +17,15 @@ class DefaultSaveBackupStore @Inject constructor(
     @ApplicationContext private val context: Context,
 ) : SaveBackupStore {
 
-    private val root: File get() = File(context.filesDir, "save_backups")
+    private val directory: BackupDirectory get() = BackupDirectory(File(context.filesDir, "save_backups"))
 
-    override suspend fun write(slotId: String, bytes: ByteArray, timestampEpochMillis: Long): String {
-        val slotDir = File(root, slotId).apply { mkdirs() }
-        val file = File(slotDir, "${timestampEpochMillis}_${UUID.randomUUID()}.sav")
-        file.writeBytes(bytes)
-        return file.absolutePath
-    }
+    override suspend fun write(slotId: String, bytes: ByteArray, timestampEpochMillis: Long): String =
+        withContext(Dispatchers.IO) { directory.write(slotId, bytes, timestampEpochMillis) }
 
     override suspend fun read(backupPath: String): ByteArray? =
-        File(backupPath).takeIf { it.exists() }?.readBytes()
+        withContext(Dispatchers.IO) { directory.read(backupPath) }
+
+    override suspend fun delete(backupPath: String) {
+        withContext(Dispatchers.IO) { directory.delete(backupPath) }
+    }
 }
