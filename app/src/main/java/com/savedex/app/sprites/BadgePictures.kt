@@ -1,6 +1,8 @@
 package com.savedex.app.sprites
 
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.util.LruCache
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.size
@@ -13,6 +15,8 @@ import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
@@ -71,11 +75,38 @@ object BadgePictures {
             val entry = entry(context, group, index) ?: return@withContext null
             val cached = bitmaps.get(entry.file)
             if (cached != null) return@withContext LoadedBadge(entry.name, cached)
-            val bytes = RemoteFiles.get(context).bytes(WikiDex.url(entry.file), online) ?: return@withContext null
-            val bitmap = decodePicture(bytes, MAX_SIDE_PX) ?: return@withContext null
+            val files = RemoteFiles.get(context)
+            val bytes = files.bytes(WikiDex.url(entry.file), online) ?: return@withContext null
+            val decoded = decodePicture(bytes, MAX_SIDE_PX) ?: return@withContext null
+            // Gen 3 badges are grey in the game: colour them from the official art, keeping the game's pixels.
+            val bitmap = if (group in BadgeColouring.GREY_GROUPS) {
+                files.bytes(WikiDex.url(BadgeColouring.artFile(entry.name)), online)
+                    ?.let { colourWithArt(decoded, it) } ?: decoded
+            } else {
+                decoded
+            }
             bitmaps.put(entry.file, bitmap)
             LoadedBadge(entry.name, bitmap)
         }
+
+    private fun colourWithArt(sprite: ImageBitmap, artBytes: ByteArray): ImageBitmap? = runCatching {
+        val base = sprite.asAndroidBitmap().copy(Bitmap.Config.ARGB_8888, false)
+        val w = base.width
+        val h = base.height
+        val pixels = IntArray(w * h).also { base.getPixels(it, 0, w, 0, 0, w, h) }
+        val bounds = BadgeColouring.opaqueBounds(pixels, w, h) ?: return@runCatching null
+        val options = BitmapFactory.Options().apply { inPreferredConfig = Bitmap.Config.ARGB_8888 }
+        val art = BitmapFactory.decodeByteArray(artBytes, 0, artBytes.size, options) ?: return@runCatching null
+        val artPixels = IntArray(art.width * art.height).also { art.getPixels(it, 0, art.width, 0, 0, art.width, art.height) }
+        val artBounds = BadgeColouring.opaqueBounds(artPixels, art.width, art.height) ?: return@runCatching null
+        val cropped = Bitmap.createBitmap(art, artBounds[0], artBounds[1], artBounds[2] - artBounds[0], artBounds[3] - artBounds[1])
+        val tw = bounds[2] - bounds[0]
+        val th = bounds[3] - bounds[1]
+        val scaled = Bitmap.createScaledBitmap(cropped, tw, th, true)
+        val small = IntArray(tw * th).also { scaled.getPixels(it, 0, tw, 0, 0, tw, th) }
+        val coloured = BadgeColouring.colour(pixels, w, h, small, tw, th)
+        Bitmap.createBitmap(coloured, w, h, Bitmap.Config.ARGB_8888).asImageBitmap()
+    }.getOrNull()
 
     private fun table(context: Context): Map<String, BadgeEntry> =
         table ?: context.applicationContext.assets.open(TABLE).bufferedReader(Charsets.UTF_8)

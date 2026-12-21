@@ -1,8 +1,8 @@
 B2W2|@centro|Centro_Pokémon_de_la_Calle_Victoria_(interior)_N2B2.jpg
-B2W2|@gimnasio:Ciudad Loza|Interior_del_Gimnasio_Loza_N2B2.png
+B2W2|@gimnasio:Ciudad Loza|Interior_del_gimnasio_de_Ciudad_Loza_NB.png
 B2W2|@gimnasio:Ciudad Marga|Interior_del_gimnasio_de_Ciudad_Marga_N2B2.png
 B2W2|@gimnasio:Ciudad Mayólica|Gimnasio_de_Ciudad_Mayólica_N2B2.png
-B2W2|@gimnasio:Ciudad Porcelana|Interior_del_Gimnasio_Porcelana_N2B2.png
+B2W2|@gimnasio:Ciudad Porcelana|Interior_del_Gimnasio_Porcelana_NB.png
 B2W2|Acuatúnel|serebii:pokearth/maps/unova/88.png
 B2W2|Alm. Frigoríficos|serebii:pokearth/maps/unova/34.png
 B2W2|Arboleda Promesa|Arboleda_Promesa.png
@@ -11,8 +11,8 @@ B2W2|Boquete Gigante|Boquete_Gigante_Centro_N2B2.png
 B2W2|Bosque Azulejo|Bosque_azulejo.png
 B2W2|Bosque Blanco|serebii:pokearth/maps/unova/56.png
 B2W2|Bosque Nexo|Bosque_Nexo.png
-B2W2|Bosque Perdidos|serebii:pokearth/maps/unova/58.png
-B2W2|Calle Victoria|Calle_Victoria_(Teselia)_mapa_N2B2.png
+B2W2|Bosque Perdidos|Bosque_de_los_Perdidos_N2B2.png
+B2W2|Calle Victoria|Calle_Victoria_Entrada.png
 B2W2|Castillo Ancestral|serebii:pokearth/maps/unova/30.png
 B2W2|Cavernogal Blanco|Cavernogal_Blanco_B2N2.png
 B2W2|Ciudad Caolín|Ciudad_Caolín_B2.png
@@ -36,14 +36,14 @@ B2W2|Estación Radial|serebii:pokearth/maps/unova/62.png
 B2W2|Fragata Plasma|Fragata_Plasma_atracada_N2B2.png
 B2W2|Galería Unión|Galería_Unión_Primer_Interesado_N2B2.png
 B2W2|Gruta Marina|serebii:pokearth/maps/unova/89.png
-B2W2|Gruta Superación|serebii:pokearth/maps/unova/45.png
+B2W2|Gruta Superación|Gruta_Superación_Sótano_2.png
 B2W2|Insigniárium|Insigniárium.png
 B2W2|Isla Libertad|serebii:pokearth/maps/unova/60.png
 B2W2|Laboratorio P+P|Laboratorio_P+P_(Exterior)BN2.jpg
 B2W2|Liga Pokémon|Liga_Pokémon_de_Teselia_NB.png
 B2W2|Montaña Reversia|Montaña_Reversia_B2_PB.png
 B2W2|Monte Tuerca|Monte_Tuerca_NB.png
-B2W2|Palacio de N|serebii:pokearth/maps/unova/63.png
+B2W2|Palacio de N|Palacio-Cénit-Mapa.png
 B2W2|Pantano Teja|serebii:pokearth/maps/unova/42.png
 B2W2|Pasadizo Ancestral|Mapa_del_pasadizo_ancestral_B2N2.png
 B2W2|Pokéwood|Mapa_del_Pokéwood.png
@@ -168,7 +168,7 @@ BDSP|Vieja Mansión|Vieja_Mansión_DBPR.jpg
 BDSP|Vía Manantial|Vía_Manantial_DBPR.jpg
 BDSP|Zona Combate|Zona_Combate_DBPR.jpg
 BW|@centro|Planta_baja_del_Centro_Pokémon_NB.png
-BW|@gimnasio:Ciudad Fayenza|Interior_del_gimnasio_Fayenza_NB.png
+BW|@gimnasio:Ciudad Fayenza|Entrada_al_interior_del_gimnasio_Fayenza_NB.png
 BW|@gimnasio:Ciudad Loza|Interior_del_gimnasio_de_Ciudad_Loza_NB.png
 BW|@gimnasio:Ciudad Porcelana|Interior_del_Gimnasio_Porcelana_NB.png
 BW|@gimnasio:Ciudad Teja|Interior_del_gimnasio_de_Ciudad_Teja_NB.png
@@ -178,8 +178,8 @@ BW|Boquete Gigante|Boquete_Gigante_Centro_NB.png
 BW|Bosque Azulejo|Bosque_azulejo.png
 BW|Bosque Blanco|serebii:pokearth/maps/unova/56.png
 BW|Bosque Nexo|Bosque_Nexo.png
-BW|Bosque Perdidos|serebii:pokearth/maps/unova/58.png
-BW|Calle Victoria|serebii:pokearth/maps/unova/47.png
+BW|Bosque Perdidos|Bosque_de_los_Perdidos_N2B2.png
+BW|Calle Victoria|Calle_Victoria_Entrada.png
 BW|Castillo Ancestral|serebii:pokearth/maps/unova/30.png
 BW|Ciudad Caolín|Ciudad_Caolín_B2.png
 BW|Ciudad Esmalte|Ciudad_Esmalte_N2B2.png
@@ -194,12 +194,12 @@ BW|Cueva Electrorroca|Cueva_Electrorroca_BN.png
 BW|Cueva Loza|Cueva_Loza_NB_P1.png
 BW|Cueva Manantial|serebii:pokearth/maps/unova/24.png
 BW|Estación Radial|serebii:pokearth/maps/unova/62.png
-BW|Gruta Superación|serebii:pokearth/maps/unova/45.png
+BW|Gruta Superación|Gruta_Superación_Sótano_2.png
 BW|Isla Libertad|serebii:pokearth/maps/unova/60.png
 BW|Laboratorio P+P|Laboratorio_P+P_(Exterior)BN2.jpg
 BW|Liga Pokémon|Liga_Pokémon_de_Teselia_NB.png
 BW|Monte Tuerca|Monte_Tuerca_NB.png
-BW|Palacio de N|serebii:pokearth/maps/unova/63.png
+BW|Palacio de N|Palacio-Cénit-Mapa.png
 BW|Pantano Teja|serebii:pokearth/maps/unova/42.png
 BW|Pueblo Arcilla|Pueblo_Arcilla.png
 BW|Pueblo Arenisca|Pueblo_Arenisca_N2B2.png
@@ -232,7 +232,7 @@ BW|Ruta 7|Teselia_Ruta_7.png
 BW|Ruta 8|Teselia_Ruta_8.png
 BW|Ruta 9|Teselia_Ruta_9.png
 BW|Santuario Abundancia|serebii:pokearth/maps/unova/54.png
-BW|Solar de los Sueños|serebii:pokearth/maps/unova/23.png
+BW|Solar de los Sueños|Solar_de_los_Sueños_N2B2.png
 BW|Torre Duodraco|Torre_Duodraco_BN.png
 BW|Torre Unión|serebii:pokearth/maps/unova/66.png
 BW|Torre de los Cielos|Torre_de_los_Cielos_NB.png
@@ -274,7 +274,7 @@ C|Ciudad Plateada|Ciudad_Plateada_OPC.png
 C|Ciudad Trigal|Ciudad_Trigal_OPC.png
 C|Ciudad Verde|Ciudad_Verde_OPC.png
 C|Cueva Diglett|Cueva_Diglett_Interior_OPC.png
-C|Cueva Oscura|Cueva_Oscura_Todo_oscuro_OPC.png
+C|Cueva Oscura|Cueva_oscura_1_OPC.png
 C|Cueva Unión|Cueva_Unión_PB_OP.png
 C|Encinar|Encinar_OPC.png
 C|Faro|Faro_olivo_OPC.png
@@ -346,13 +346,13 @@ C|Torre Quemada|Torre_Quemada_PB_HGSS.png
 C|Torre Radio|Torre_Radio_de_Ciudad_Trigal_OPC.png
 C|Túnel Roca|Túnel_Roca_Planta_Baja.png
 DP|@centro|P-1_Centro_Pokémon_DP.png
-DP|@tienda|Comprando_en_una_tienda_Pokémon_en_DP.png
+DP|@tienda|Interior_Tienda_Pokémon_DPPt.png
 DP|Auditorio|Auditorio_de_concurso.png
 DP|Base Galaxia|Base_Galaxia_P4_DPPt.png
 DP|Biblioteca Canal|Biblioteca_canal_Pt.png
 DP|Bosque Vetusto|Bosque_Vetusto_DP.png
 DP|Cafetería|Cafetería_Avenida_Unión.png
-DP|Calle Victoria|Calle_Victoria_P1_DPPt.png
+DP|Calle Victoria|Calle_Victoria_S1_profundo_entrada_DPPt.png
 DP|Casino|Casino_Ciudad_Rocavelo_DPPt.png
 DP|Caverna Agudeza|Caverna_Agudeza_DPPt.png
 DP|Ciudad Canal|Ciudad_Canal_DP.png
@@ -364,10 +364,10 @@ DP|Ciudad Pradera|Ciudad_Pradera_Pt.png
 DP|Ciudad Puntaneva|Ciudad_Puntaneva_Pt.png
 DP|Ciudad Rocavelo|Ciudad_Rocavelo_Pt.png
 DP|Ciudad Vetusta|Ciudad_Vetusta_Pt.png
-DP|Columna Lanza|Columna_Lanza_Dialga_1.jpg
+DP|Columna Lanza|Columnas_Lanza_DP.png
 DP|Cueva Extravío|Cueva_Extravío.jpg
 DP|Cueva Retorno|Cueva_Retorno_DP.png
-DP|Floristería|Floristería_Arco_Iris.png
+DP|Floristería|Floristería_arco_iris_interior.png
 DP|Forja Fuego|Forja_fuego_Pt.png
 DP|Fuente Despedida|Fuente_Despedida_Pt.png
 DP|GTS|GTS_interior_DP.png
@@ -379,7 +379,7 @@ DP|Jubileo TV|Jubileo_TV_Planta_Baja_DPPt.png
 DP|Lago Agudeza|Lago_Agudeza_Pt.png
 DP|Lago Valor|Lago_Valor_DP.png
 DP|Lago Veraz|Lago_Veraz_DP.png
-DP|Liga Pokémon|Liga_Pokémon_(Sinnoh)_Sala_Gaia_DP.png
+DP|Liga Pokémon|Liga_Pokémon_(Sinnoh)_Sala_Cintia_DP.png
 DP|Mansión Pokémon|Mansión_Pokémon_DP.png
 DP|Mercado Marino|Mercado_Marino.png
 DP|Mina Pirita|Mina_Pirita_Fondo_DP.png
@@ -436,8 +436,8 @@ DP|Ruta 230|Ruta_230_DP.png
 DP|Sala del Origen|Sala_del_origen_DP.png
 DP|Senda Desolada|Senda_Desolada.jpg
 DP|Templo|Templo_Puntaneva_Exterior_DP.png
-DP|Templo Puntaneva|Templo_Puntaneva_Exterior_DP.png
-DP|Tienda de Bicis|Tienda_de_Bicis_en_Trigal.png
+DP|Templo Puntaneva|Templo_Puntaneva_S2.png
+DP|Tienda de Bicis|Interior_de_la_tienda_de_bicis_de_Pepe_Volata.png
 DP|Torre Batalla|Torre_Batalla_DP.png
 DP|Túnel Maníaco|Tunel_Maníaco_26-28.png
 DP|Valle Eólico|Valle_Eólico_DPPt.png
@@ -445,12 +445,12 @@ DP|Vieja Mansión|Vieja_Mansión_DP.png
 DP|Vía Costera|Vía_Costera_DPPt.png
 DP|Vía Manantial|Vía_Manantial_DP.png
 DP|Zona Sobrevivir|Zona_Sobrevivir_DP.png
-DP|Zona de Combate|Zona_de_Combate_en_DP.png
-E|@centro|Centro_Pokémon_en_RZE.png
+DP|Zona de Combate|Zona_Combate_DP.png
+E|@centro|Centro_Pokémon_de_Pueblo_Escaso_(interior)_RZE.png
 E|@gimnasio:Ciudad Arborada|Gimnasio_Arborada_ROZA.png
 E|@gimnasio:Ciudad Férrica|Gimnasio_de_Ciudad_Férrica_ROZA.png
 E|@gimnasio:Pueblo Lavacalda|Gimnasio_Lavacalda_ROZA.png
-E|@tienda|Tienda_Pokémon_en_RZE.png
+E|@tienda|Interior_Tienda_Pokémon_RZE.png
 E|Arrecípolis|Arrecípolis_E.png
 E|Base Secreta|Base_secreta_en_RZ.png
 E|Bosque Petalia|Bosque_Petalia.png
@@ -480,7 +480,7 @@ E|Guarida Aqua|Guarida_Aqua_ROZA.png
 E|Guarida Magma|Guarida_Magma.png
 E|Isla Origen|Isla_Origen_E.png
 E|Isla Suprema|Isla_Suprema_Esmeralda_(bosque).png
-E|Isla del Sur|Isla_del_Sur_ROZA.png
+E|Isla del Sur|Entrada_Isla_del_Sur.png
 E|Malvalanova|Malvalanova.png
 E|Monte Cenizo|Monte_Cenizo.png
 E|Nao Abandonada|Nao_Abandonada.png
@@ -542,7 +542,7 @@ FRLG|@gimnasio:Ciudad Fucsia|Gimnasio_Ciudad_Fucsia_Interior_RFVH.png
 FRLG|@gimnasio:Ciudad Plateada|Gimnasio_Ciudad_Plateada_Interior_RfVh.png
 FRLG|@gimnasio:Ciudad Verde|Gimnasio_Ciudad_Verde_Interior_RFVH.png
 FRLG|@gimnasio:Isla Canela|Gimnasio_Isla_Canela_Interior_RFVH.png
-FRLG|@tienda|Tienda_Pokémon_en_RFVH.png
+FRLG|@tienda|Interior_Tienda_Pokémon_RFVH.png
 FRLG|Almacén Rocket|Almacén_Rocket_RFVH.png
 FRLG|Aquarinto|Aquarinto.png
 FRLG|Balneario Ascuas|Balneario_Ascuas.png
@@ -710,7 +710,7 @@ HGSS|Bosque Verde|Bosque_Verde_HGSS.png
 HGSS|Calle Victoria|Calle_Victoria_P1_HGSS.png
 HGSS|Carpa Pokéathlon|Carpa_Pokéathlon_HGSS.png
 HGSS|Cataratas Tohjo|Cataratas_Tohjo_HGSS.png
-HGSS|Central Energía|Central_Energía_exterior_HGSS.png
+HGSS|Central Energía|Central_Energía_interior_HGSS.png
 HGSS|Ciudad Azafrán|Ciudad_Azafran_HGSS.png
 HGSS|Ciudad Azulona|Ciudad_Azulona_HGSS.png
 HGSS|Ciudad Carmín|Ciudad_Carmín_HGSS.png
@@ -802,7 +802,7 @@ HGSS|Senda Dindón|Senda_Dindón.png
 HGSS|Terminal Global|Terminal_Global_HGSS.png
 HGSS|Torre BELLSPROUT|Torre_Bellsprout_HGSS_P1.png
 HGSS|Torre Campana|Torre_Campana_P1.png
-HGSS|Torre Oculta|Torre_Oculta_HGSS.png
+HGSS|Torre Oculta|Torre_Oculta_Groudon.png
 HGSS|Torre Quemada|Torre_Quemada_PB_HGSS.png
 HGSS|Torre Radio|Torre_Radio_de_Ciudad_Trigal_HGSS.png
 HGSS|Túnel Roca|Túnel_Roca_PB_HGSS.png
@@ -1086,13 +1086,13 @@ PLA|base del pantanal|Base_del_pantanal_LPA.jpg
 PLA|base del páramo|Base_del_páramo_LPA.jpg
 PLA|Ágora de la Plegaria|Ágora_de_la_Plegaria_LPA.jpg
 PT|@centro|Centro_Pokémon_de_Pueblo_Arena_(interior)_Pt.png
-PT|@tienda|Comprando_en_una_tienda_Pokémon_en_DP.png
+PT|@tienda|Interior_Tienda_Pokémon_DPPt.png
 PT|Auditorio|Auditorio_de_concurso.png
 PT|Base Galaxia|Base_Galaxia_Hall_Pt.png
 PT|Biblioteca Canal|Biblioteca_canal_Pt.png
 PT|Bosque Vetusto|Bosque_Vetusto_DP.png
 PT|Cafetería|Cafetería_Avenida_Unión.png
-PT|Calle Victoria|Calle_Victoria_P1_DPPt.png
+PT|Calle Victoria|Calle_Victoria_S1_profundo_entrada_DPPt.png
 PT|Casino|Casino_Ciudad_Rocavelo_DPPt.png
 PT|Castillo Batalla|Castillo_Batalla_Pt.png
 PT|Caverna Agudeza|Caverna_Agudeza_DPPt.png
@@ -1105,10 +1105,10 @@ PT|Ciudad Pradera|Ciudad_Pradera_Pt.png
 PT|Ciudad Puntaneva|Ciudad_Puntaneva_Pt.png
 PT|Ciudad Rocavelo|Ciudad_Rocavelo_Pt.png
 PT|Ciudad Vetusta|Ciudad_Vetusta_Pt.png
-PT|Columna Lanza|Columna_Lanza_Dialga_1.jpg
+PT|Columna Lanza|Columnas_Lanza_Pt.png
 PT|Cueva Extravío|Cueva_Extravío.jpg
 PT|Cueva Retorno|Cueva_Retorno_Pt.png
-PT|Floristería|Floristería_Arco_Iris.png
+PT|Floristería|Floristería_arco_iris_interior.png
 PT|Forja Fuego|Forja_fuego_Pt.png
 PT|Frente Batalla|Frente_Batalla_de_Sinnoh.png
 PT|Fuente Despedida|Fuente_Despedida_Pt.png
@@ -1184,9 +1184,9 @@ PT|Sala Batalla|Sala_Batalla_Pt.png
 PT|Sala del Origen|Sala_del_origen_Pt.png
 PT|Senda Desolada|Senda_Desolada.jpg
 PT|Templo|Templo_Puntaneva_Exterior_DP.png
-PT|Templo Puntaneva|Templo_Puntaneva_Exterior_DP.png
+PT|Templo Puntaneva|Templo_Puntaneva_S2.png
 PT|Terminal Global|Terminal_Global_Pt.png
-PT|Tienda de Bicis|Tienda_de_Bicis_en_Trigal.png
+PT|Tienda de Bicis|Interior_de_la_tienda_de_bicis_de_Pepe_Volata.png
 PT|Torre Batalla|Torre_Batalla_Pt.png
 PT|Túnel Maníaco|Tunel_Maníaco_26-28.png
 PT|Valle Eólico|Valle_Eólico_DPPt.png
@@ -1194,12 +1194,12 @@ PT|Vieja Mansión|Vieja_Mansión_Pt.png
 PT|Vía Costera|Vía_Costera_DPPt.png
 PT|Vía Manantial|Vía_Manantial_DP.png
 PT|Zona Sobrevivir|Zona_Sobrevivir_Pt.png
-PT|Zona de Combate|Zona_de_Combate_en_DP.png
-RS|@centro|Centro_Pokémon_en_RZE.png
+PT|Zona de Combate|Zona_Combate_Pt.png
+RS|@centro|Centro_Pokémon_de_Pueblo_Escaso_(interior)_RZE.png
 RS|@gimnasio:Ciudad Arborada|Gimnasio_Arborada_ROZA.png
 RS|@gimnasio:Ciudad Férrica|Gimnasio_de_Ciudad_Férrica_ROZA.png
 RS|@gimnasio:Pueblo Lavacalda|Gimnasio_Lavacalda_ROZA.png
-RS|@tienda|Tienda_Pokémon_en_RZE.png
+RS|@tienda|Interior_Tienda_Pokémon_RZE.png
 RS|Arrecípolis|Arrecípolis_E.png
 RS|Base Secreta|Base_secreta_en_RZ.png
 RS|Bosque Petalia|Bosque_Petalia.png
@@ -1220,7 +1220,7 @@ RS|Cueva Insular|Cueva_Insular.png
 RS|Desfiladero|Desfiladero.png
 RS|Gruta Solar|Gruta_Solar_RZE.png
 RS|Guarida|Guarida_Aqua.png
-RS|Isla del Sur|Isla_del_Sur_ROZA.png
+RS|Isla del Sur|Entrada_Isla_del_Sur.png
 RS|Malvalanova|Malvalanova.png
 RS|Monte Cenizo|Monte_Cenizo.png
 RS|Nao Abandonada|Nao_Abandonada.png
