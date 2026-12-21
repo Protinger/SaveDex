@@ -50,6 +50,9 @@ class SpriteRepository @Inject constructor(
     @ApplicationContext context: Context,
     private val settingsStore: SettingsStore,
 ) {
+    /** Per-game sprites, badges and place pictures share the settings' cache size and "clear" button. */
+    private val remoteFiles = RemoteFiles.get(context)
+
     private sealed interface Fetch {
         data class Loaded(val image: ImageBitmap) : Fetch
         data object Missing : Fetch
@@ -86,7 +89,7 @@ class SpriteRepository @Inject constructor(
             runCatching { if (missingFile.isFile) missing.addAll(missingFile.readLines()) }
             val files = directory.listFiles().orEmpty()
             files.filter { it.name.endsWith(".tmp") }.forEach { it.delete() }
-            val bytes = files.filter { it.name.endsWith(".webp") }.sumOf { it.length() }
+            val bytes = files.filter { it.name.endsWith(".webp") }.sumOf { it.length() } + remoteFiles.cachedBytes()
             _downloadState.update { it.copy(cachedBytes = bytes) }
         }
     }
@@ -305,6 +308,7 @@ class SpriteRepository @Inject constructor(
                 directory.listFiles().orEmpty().forEach { it.delete() }
                 missing.clear()
                 memory.evictAll()
+                remoteFiles.clear()
                 val left = directory.listFiles().orEmpty().sumOf { it.length() }
                 _downloadState.value = SpriteDownloadState(cachedBytes = left)
             }

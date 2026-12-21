@@ -1,5 +1,6 @@
 package com.savedex.core.domain.usecase
 
+import com.savedex.core.domain.BlankSave
 import com.savedex.core.domain.Hashing
 import com.savedex.core.domain.RealSaveAccess
 import com.savedex.core.domain.SaveBackupStore
@@ -60,7 +61,7 @@ internal suspend fun storeVersion(
 /**
  * Makes sure [bytes] is preserved in [slotId]. Skipped (returns null) when the
  * slot's latest version already holds exactly those bytes and its copy is
- * intact, or when there is nothing to preserve (empty file).
+ * intact, or when there is nothing to preserve (empty or blank file, see [BlankSave]).
  */
 internal suspend fun backupBytesIfChanged(
     repository: SaveRepository,
@@ -69,7 +70,7 @@ internal suspend fun backupBytesIfChanged(
     bytes: ByteArray,
     clock: () -> Long,
 ): SaveVersion? {
-    if (bytes.isEmpty()) return null
+    if (BlankSave.isBlank(bytes)) return null
     val hash = Hashing.sha256(bytes)
     val latest = repository.latestVersion(slotId)
     if (latest != null && latest.hash == hash) {

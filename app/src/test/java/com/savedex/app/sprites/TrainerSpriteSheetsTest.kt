@@ -111,7 +111,7 @@ class TrainerSpriteSheetsTest {
 
     @Test
     fun stillPicturesGetAPaddedBobWithoutLosingPixels() {
-        val sheet = TrainerSheets.find("B", false)!!
+        val sheet = TrainerSheets.find("X", false)!!
         val pixels = IntArray(10 * 10)
         pixels[5 * 10 + 5] = 0xFF123456.toInt()
         val cut = TrainerPixels.cut(sheet, 10, 10, pixels)!!
@@ -121,6 +121,53 @@ class TrainerSpriteSheetsTest {
         for (frame in cut.frames) assertEquals(1, frame.count { it != 0 })
         assertNotEquals(cut.frames[0].toList(), cut.frames[1].toList())
         assertEquals(cut.frames[0].toList(), cut.frames[2].toList())
+    }
+
+    @Test
+    fun gen5PlayersAreWikiDexGifs() {
+        val urls = mapOf(
+            "B|false" to "https://images.wikidexcdn.net/mwuploads/wikidex/b/bf/Lucho_mini.gif",
+            "W|false" to "https://images.wikidexcdn.net/mwuploads/wikidex/b/bf/Lucho_mini.gif",
+            "B|true" to "https://images.wikidexcdn.net/mwuploads/wikidex/0/0f/Liza_mini_NB.gif",
+            "B2|false" to "https://images.wikidexcdn.net/mwuploads/wikidex/6/60/Rizzo_mini.gif",
+            "W2|true" to "https://images.wikidexcdn.net/mwuploads/wikidex/0/08/Nanci_mini.gif",
+        )
+        for ((key, url) in urls) {
+            val (game, female) = key.split('|')
+            val sheet = TrainerSheets.find(game, female.toBoolean())!!
+            assertEquals(key, url, sheet.url)
+            assertEquals(key, SheetDecode.Gif, sheet.decode)
+        }
+        // Hilda walks on GIF frames 0, 2, 4, 6.
+        assertEquals(listOf(0, 2, 4, 6), TrainerSheets.find("B", true)!!.frames.map { it.index })
+    }
+
+    @Test
+    fun gifFramesAreCroppedToTheirSharedVisibleBounds() {
+        val sheet = TrainerSheets.parse("T|a|wikidex:A.gif|gif|4x3|0,2,0,3").sheet
+        val red = 0xFFFF0000.toInt()
+        fun frame(vararg at: Pair<Int, Int>) = IntArray(12).also { for ((x, y) in at) it[y * 4 + x] = red }
+        val gif = GifFrames(
+            4, 3,
+            listOf(frame(1 to 1), frame(0 to 0), frame(1 to 1, 2 to 1), frame(3 to 1, 3 to 2)),
+            IntArray(4) { 100 },
+        )
+        val cut = TrainerPixels.cutGif(sheet, gif)!!
+        assertEquals(4, cut.frames.size)
+        // Frame 2 (x 1..2, y 1) and frame 3 (x 3, y 1..2) together span x 1..3, y 1..2.
+        assertEquals(3, cut.width)
+        assertEquals(2, cut.height)
+        assertEquals(listOf(red, 0, 0, 0, 0, 0), cut.frames[0].toList())
+        assertEquals(listOf(red, red, 0, 0, 0, 0), cut.frames[1].toList())
+        assertEquals(listOf(0, 0, red, 0, 0, red), cut.frames[3].toList())
+    }
+
+    @Test
+    fun gifWithAnotherCanvasSizeOrTooFewFramesIsRejected() {
+        val sheet = TrainerSheets.parse("T|a|wikidex:A.gif|gif|4x3|0,1,2,3").sheet
+        val one = IntArray(12) { 0xFFFF0000.toInt() }
+        assertNull(TrainerPixels.cutGif(sheet, GifFrames(5, 3, List(4) { IntArray(15) { 1 } }, IntArray(4))))
+        assertNull(TrainerPixels.cutGif(sheet, GifFrames(4, 3, List(3) { one }, IntArray(3))))
     }
 
     @Test
@@ -144,5 +191,16 @@ class TrainerSpriteSheetsTest {
             assertTrue(!frames[1].contentEquals(frames[3]))
         }
         assertTrue(!FallbackWalker.frames(false)[0].contentEquals(FallbackWalker.frames(true)[0]))
+    }
+
+    @Test
+    fun groundShadowIsClearedButDarkGreysStay() {
+        val shadow = 0xFFB4B4B4.toInt()
+        val shorts = 0xFF989898.toInt()
+        val cell = IntArray(9) { 0 }.also { it[6] = shadow; it[7] = shorts; it[0] = shadow }
+        val out = TrainerPixels.withoutGroundShadow(cell, 3, 3)
+        assertEquals(0, out[6])
+        assertEquals(shorts, out[7])
+        assertEquals(shadow, out[0])
     }
 }

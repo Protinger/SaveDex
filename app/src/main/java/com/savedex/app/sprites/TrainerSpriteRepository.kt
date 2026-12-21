@@ -93,6 +93,11 @@ internal class TrainerSpriteRepository private constructor(context: Context) {
     }
 
     private fun process(sheet: TrainerSheet, bytes: ByteArray): TrainerWalkFrames? {
+        if (sheet.decode == SheetDecode.Gif) {
+            val gif = GifDecoder.decode(bytes) ?: return null
+            val cut = TrainerPixels.cutGif(sheet, gif) ?: return null
+            return TrainerWalkFrames.of(cut.width, cut.height, cut.frames)
+        }
         val options = BitmapFactory.Options().apply {
             inScaled = false
             inPreferredConfig = Bitmap.Config.ARGB_8888

@@ -8,6 +8,7 @@ var saves = args.Length != 0 ? args : DefaultSaves(root);
 var tests = new Harness();
 
 tests.Junk();
+tests.Dex();
 foreach (var path in saves)
     tests.File(path);
 tests.CrossGeneration(saves);
@@ -121,6 +122,72 @@ internal sealed class Harness
             }
         }
         return (full, empty, doc.RootElement.GetProperty("party").GetArrayLength());
+    }
+
+    /// <summary>The Pokédex flags, on blank saves built in memory (no user data involved).</summary>
+    public void Dex()
+    {
+        Console.WriteLine("\n== pokedex flags");
+        foreach (var version in new[] { GameVersion.RD, GameVersion.C, GameVersion.Pt, GameVersion.B2, GameVersion.US, GameVersion.SW, GameVersion.SL })
+        {
+            try
+            {
+                var blank = BlankSaveFile.Get(version, "SaveDex", LanguageID.English);
+                int max = blank.MaxSpeciesID;
+                string none = PkhexLogic.DexFlags(blank);
+                Check(none.Length == max && none.All(c => c == '0'), $"{version} blank dex is {max} zeros", $"{none.Length}");
+                if (!blank.HasPokeDex)
+                {
+                    Console.WriteLine($"  [--] {version}: no Pokédex");
+                    continue;
+                }
+
+                ushort seenOnly = 4, caught = 7;
+                blank.SetSeen(seenOnly, true);
+                blank.SetCaught(caught, true);
+                if (!blank.GetSeen(seenOnly) || !blank.GetCaught(caught))
+                {
+                    Console.WriteLine($"  [--] {version}: PKHeX cannot set flags on a blank save, skipped");
+                    continue;
+                }
+                var before = blank.Write().ToArray();
+                string dex = PkhexLogic.DexFlags(blank);
+                Check(dex.Length == max, $"{version} dex has one character per species", $"{dex.Length} of {max}");
+                Check(dex[seenOnly - 1] == '1', $"{version} seen-only species is 1");
+                Check(dex[caught - 1] == '2', $"{version} caught species is 2");
+                bool consistent = Enumerable.Range(1, max).All(n => dex[n - 1] == (blank.GetCaught((ushort)n) ? '2' : blank.GetSeen((ushort)n) ? '1' : '0'));
+                Check(consistent, $"{version} every character matches PKHeX's own flags");
+                Check(blank.Write().ToArray().AsSpan().SequenceEqual(before), $"{version} reading the dex leaves the save untouched");
+            }
+            catch (Exception ex)
+            {
+                Check(false, $"{version} dex", ex.ToString());
+            }
+        }
+
+        // End to end through inspect: any blank that reopens must report the field, all zeros.
+        foreach (var version in new[] { GameVersion.RD, GameVersion.B2 })
+        {
+            try
+            {
+                var blank = BlankSaveFile.Get(version, "SaveDex", LanguageID.English);
+                if (blank is SAV1 sav1)
+                    sav1.BoxesInitialized = true;
+                byte[] bytes = blank.Write().ToArray();
+                if (PkhexLogic.Inspect(bytes) is not { } json)
+                {
+                    Console.WriteLine($"  [--] {version}: blank save is not re-detected, skipped");
+                    continue;
+                }
+                using var doc = JsonDocument.Parse(json);
+                string dex = doc.RootElement.GetProperty("dex").GetString()!;
+                Check(dex.Length == blank.MaxSpeciesID, $"{version} inspect reports dex", $"{dex.Length}");
+            }
+            catch (Exception ex)
+            {
+                Check(false, $"{version} inspect dex", ex.Message);
+            }
+        }
     }
 
     public void Junk()

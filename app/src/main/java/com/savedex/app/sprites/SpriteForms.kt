@@ -243,6 +243,9 @@ internal object SpriteForms {
 
     private val femaleIds: Set<String> = FEMALE_IDS.trim().split(Regex("\\s+")).toSet()
 
+    /** True when the HOME set has a separate female picture for this file id (a superset of older games). */
+    fun hasFemaleFile(file: String): Boolean = file in femaleIds
+
     /** File id of a form that has its own image, or null. */
     fun formFile(species: Int, form: Int): String? {
         val entry = forms[species]?.getOrNull(form)?.takeIf { it.isNotEmpty() } ?: return null

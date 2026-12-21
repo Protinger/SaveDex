@@ -23,6 +23,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
@@ -40,9 +41,11 @@ import androidx.compose.ui.unit.dp
 import com.savedex.app.AppRoute
 import com.savedex.app.AppUiState
 import com.savedex.app.AppViewModel
+import com.savedex.app.SelectedPokemon
+import com.savedex.app.slotContents
 import com.savedex.app.display.DisplayLayout
 import com.savedex.app.sprites.TrainerWalker
-import com.savedex.app.ui.background.PlaceScene
+import com.savedex.app.ui.background.PlaceBackdrop
 import com.savedex.app.ui.components.GlassDefaults
 import com.savedex.app.ui.components.GlassRoot
 import com.savedex.app.ui.components.GlassTint
@@ -53,9 +56,9 @@ import com.savedex.app.ui.components.SdPanel
 import com.savedex.app.ui.components.glass
 import com.savedex.app.ui.theme.LocalReduceMotion
 import com.savedex.app.ui.theme.SaveDexColors
+import com.savedex.app.sprites.BattleCreatureSprite
 import com.savedex.app.ui.theme.rememberAmbientSeconds
 import com.savedex.core.domain.Game
-import com.savedex.core.domain.PlaceKind
 import com.savedex.core.domain.PokemonInfo
 import com.savedex.core.domain.SaveContents
 import kotlin.math.PI
@@ -88,7 +91,68 @@ internal fun StagePane(
         contents = contents,
     )
 
-    val showcase: Showcase? = when (route) {
+    // The slot the other screen points at (play picker or Partidas tab) takes over the stage.
+    val picker = state.playPicker
+    val previewSlot = when {
+        picker != null -> picker.focusedSlot
+        route is AppRoute.GameDetail && state.gameScreen.tab == com.savedex.app.GameTab.SLOTS ->
+            state.gameScreen.slots.firstOrNull { it.id == state.gameScreen.focusedSlotId }
+                ?: state.gameScreen.slots.firstOrNull { it.isActive }
+        else -> null
+    }
+    val previewGame = state.games.firstOrNull {
+        it.id == (picker?.gameId ?: (route as? AppRoute.GameDetail)?.gameId)
+    }
+    val previewPreview = previewSlot?.let { state.slotPreviews[it.id] }
+    val previewContents = previewSlot?.let { state.slotContents(it) }
+    val newGameMessage: Pair<String, String>? = when {
+        picker != null && previewSlot == null ->
+            "Nueva partida" to "Elige este perfil para empezar una partida desde cero en ${previewGame?.title.orEmpty()}."
+        previewSlot != null && previewPreview?.isNewGame == true ->
+            "Nueva partida" to "\"${previewSlot.name}\": guarda en el juego para empezar."
+        previewSlot == null && route == AppRoute.Home &&
+            state.highlightedGameId != null && state.highlightedGameId in state.newGameIds ->
+            "Nueva partida" to "Guarda en el juego para empezar."
+        previewSlot != null && previewContents == null ->
+            previewSlot.name to if (previewPreview == null) "Leyendo la partida…" else "No se pudo leer esta copia."
+        else -> null
+    }
+
+    val showcase: Showcase? = when {
+        newGameMessage != null -> null
+        previewSlot != null && previewGame != null && previewContents != null -> Showcase(
+            key = "slot:${previewSlot.id}:${previewPreview?.versionHash}:${previewContents.playTime}",
+            title = previewGame.title,
+            subtitle = listOfNotNull(
+                previewSlot.name,
+                previewPreview?.savedAtMillis?.let { "guardada el ${formatDateTime(it)}" },
+            ).joinToString(" · "),
+            contents = previewContents,
+        )
+        else -> showcaseForRoute(state, route, selected, ::showcaseOf)
+    }
+
+    Box(modifier) {
+        if (showcase != null) {
+            key(showcase.key) { GameShowcase(showcase) }
+        } else if (newGameMessage != null) {
+            Box(
+                Modifier.fillMaxSize().safeDrawingPadding().padding(16.dp),
+                contentAlignment = Alignment.Center,
+            ) { MessageShowcase(newGameMessage.first, newGameMessage.second) }
+        } else {
+            StageFallback(state, vm, layout, route, selected)
+        }
+    }
+}
+
+private fun showcaseForRoute(
+    state: AppUiState,
+    route: AppRoute,
+    selected: SelectedPokemon?,
+    showcaseOf: (Game, SaveContents?) -> Showcase,
+): Showcase? {
+    return when (route) {
         AppRoute.Home -> state.games.firstOrNull { it.id == state.highlightedGameId }
             ?.let { showcaseOf(it, state.gameSummaries[it.id]?.contents) }
         is AppRoute.GameDetail -> if (selected != null) {
@@ -113,42 +177,45 @@ internal fun StagePane(
         }
         else -> null
     }
+}
 
-    Box(modifier) {
-        if (showcase != null) {
-            key(showcase.key) { GameShowcase(showcase) }
-        } else {
-            Box(
-                Modifier.fillMaxSize().safeDrawingPadding().padding(16.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                when (route) {
-                    AppRoute.Home ->
-                        MessageShowcase("SaveDex", "Tus partidas, sus copias y tus criaturas, a salvo en tu consola.")
-                    AppRoute.AddGame -> DetectedShowcase(state)
-                    is AppRoute.GameDetail -> if (selected != null) {
-                        PokemonDetail(selected, state, vm, wide = true, modifier = Modifier.fillMaxSize())
-                    }
-                    AppRoute.Bank -> {
-                        if (selected != null) {
-                            PokemonDetail(selected, state, vm, wide = true, modifier = Modifier.fillMaxSize())
-                        } else {
-                            val count = state.bank.entries.size
-                            MessageShowcase(
-                                "Banco SaveDex",
-                                when (count) {
-                                    0 -> "Aún no hay criaturas guardadas. Envía alguna desde una de tus partidas."
-                                    1 -> "1 criatura guardada a buen recaudo."
-                                    else -> "$count criaturas guardadas a buen recaudo."
-                                },
-                            )
-                        }
-                    }
-                    AppRoute.Transfer -> TransferShowcase(state)
-                    is AppRoute.Create -> Unit
-                    AppRoute.Settings -> DisplaysShowcase(layout)
+@Composable
+private fun StageFallback(
+    state: AppUiState,
+    vm: AppViewModel,
+    layout: DisplayLayout,
+    route: AppRoute,
+    selected: SelectedPokemon?,
+) {
+    Box(
+        Modifier.fillMaxSize().safeDrawingPadding().padding(16.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        when (route) {
+            AppRoute.Home ->
+                MessageShowcase("SaveDex", "Tus partidas, sus copias y tus criaturas, a salvo en tu consola.")
+            AppRoute.AddGame -> DetectedShowcase(state)
+            is AppRoute.GameDetail -> if (selected != null) {
+                PokemonDetail(selected, state, vm, wide = true, modifier = Modifier.fillMaxSize())
+            }
+            AppRoute.Bank -> {
+                if (selected != null) {
+                    PokemonDetail(selected, state, vm, wide = true, modifier = Modifier.fillMaxSize())
+                } else {
+                    val count = state.bank.entries.size
+                    MessageShowcase(
+                        "Banco SaveDex",
+                        when (count) {
+                            0 -> "Aún no hay criaturas guardadas. Envía alguna desde una de tus partidas."
+                            1 -> "1 criatura guardada a buen recaudo."
+                            else -> "$count criaturas guardadas a buen recaudo."
+                        },
+                    )
                 }
             }
+            AppRoute.Transfer -> TransferShowcase(state)
+            is AppRoute.Create -> Unit
+            AppRoute.Settings -> DisplaysShowcase(layout)
         }
     }
 }
@@ -209,7 +276,7 @@ private fun GameShowcase(showcase: Showcase) {
     val place = contents?.place
     GlassRoot(
         background = {
-            PlaceScene(kind = place?.kind ?: PlaceKind.UNKNOWN, seed = place?.name ?: showcase.title)
+            PlaceBackdrop(gameCode = contents?.gameCode, place = place, fallbackSeed = showcase.title)
         },
         modifier = Modifier.fillMaxSize(),
     ) {
@@ -278,6 +345,7 @@ private fun GameShowcase(showcase: Showcase) {
                 if (contents.party.isNotEmpty()) {
                     FloatingParty(
                         party = contents.party,
+                        gameCode = contents.gameCode,
                         modifier = Modifier.align(Alignment.BottomEnd),
                     )
                 }
@@ -295,7 +363,7 @@ private fun TrainerCard(contents: SaveContents, modifier: Modifier = Modifier) {
             PixelStars(stars, contents.maxStars ?: 5, Modifier.padding(top = 10.dp))
         }
         if (contents.badges.isNotEmpty()) {
-            BadgeGrid(contents.badges, gem = 24.dp, modifier = Modifier.padding(top = 12.dp))
+            BadgeGrid(contents.gameCode, contents.badges, gem = 24.dp, modifier = Modifier.padding(top = 12.dp))
         }
     }
 }
@@ -340,7 +408,7 @@ private fun Fact(label: String, value: String, modifier: Modifier = Modifier) {
 
 /** The party on a slim glass strip, each creature gently bobbing. */
 @Composable
-private fun FloatingParty(party: List<PokemonInfo>, modifier: Modifier = Modifier) {
+private fun FloatingParty(party: List<PokemonInfo>, gameCode: String, modifier: Modifier = Modifier) {
     val phase = rememberFloatPhase()
     Row(
         modifier = modifier
@@ -349,21 +417,23 @@ private fun FloatingParty(party: List<PokemonInfo>, modifier: Modifier = Modifie
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         party.forEachIndexed { index, info ->
-            FloatingMember(info, index, phase)
+            FloatingMember(info, index, phase, gameCode)
         }
     }
 }
 
 @Composable
-private fun FloatingMember(info: PokemonInfo, index: Int, phase: State<Float>) {
+private fun FloatingMember(info: PokemonInfo, index: Int, phase: State<Float>, gameCode: String) {
     Column(
-        modifier = Modifier.width(66.dp).staggerIn(index),
+        modifier = Modifier.width(88.dp).staggerIn(index),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        CreatureSprite(
+        // The top screen is the big picture, so it shows the game's battle sprite (HOME from Gen 6 on).
+        BattleCreatureSprite(
             info = info,
+            gameCode = gameCode,
             modifier = Modifier
-                .size(66.dp)
+                .size(88.dp)
                 .graphicsLayer { translationY = sin(phase.value + index * 0.9f) * 4.dp.toPx() },
             contentDescription = info.displayName(),
         )
@@ -398,8 +468,9 @@ private fun TransferShowcase(state: AppUiState) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        CreatureSprite(
+        BattleCreatureSprite(
             info = transfer.info,
+            gameCode = state.gameCodeOf(transfer.fromGameId),
             modifier = Modifier
                 .size(200.dp)
                 .graphicsLayer { translationY = sin(phase.value) * 8.dp.toPx() },

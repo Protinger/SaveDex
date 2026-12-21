@@ -66,7 +66,7 @@ import com.savedex.app.AppUiState
 import com.savedex.app.AppViewModel
 import com.savedex.app.advanced.AdvancedViewModel
 import com.savedex.app.advanced.CreatorState
-import com.savedex.app.sprites.PokemonSprite
+import com.savedex.app.sprites.BoxIcon
 import com.savedex.app.ui.components.GlassTint
 import com.savedex.app.ui.components.SdButton
 import com.savedex.app.ui.components.SdButtonStyle
@@ -81,6 +81,7 @@ import com.savedex.app.ui.components.SdTopBar
 import com.savedex.app.ui.components.glass
 import com.savedex.app.ui.components.glassCell
 import com.savedex.app.ui.components.sdClickable
+import com.savedex.app.ui.screens.gameCodeOf
 import com.savedex.app.ui.screens.LegalityBadge
 import com.savedex.app.ui.screens.StatLabels
 import com.savedex.app.ui.screens.StatShortLabels
@@ -336,7 +337,7 @@ private fun CreatorForm(
                             .verticalScroll(rememberScrollState())
                             .padding(4.dp),
                     ) {
-                        PreviewCard(creator, options)
+                        PreviewCard(creator, options, state.gameCodeOf(creator.gameId))
                     }
                     Column(
                         modifier = Modifier
@@ -359,7 +360,7 @@ private fun CreatorForm(
                         .padding(6.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    PreviewCard(creator, options)
+                    PreviewCard(creator, options, state.gameCodeOf(creator.gameId))
                     Fields()
                 }
             }
@@ -391,7 +392,7 @@ private fun CreatorForm(
 }
 
 @Composable
-private fun PreviewCard(creator: CreatorState, options: DraftOptions) {
+private fun PreviewCard(creator: CreatorState, options: DraftOptions, gameCode: String?) {
     val draft = creator.draft
     val preview = creator.preview
     SdPanel(Modifier.fillMaxWidth()) {
@@ -404,11 +405,14 @@ private fun PreviewCard(creator: CreatorState, options: DraftOptions) {
             return@SdPanel
         }
         val info = preview?.pokemon?.info
-        PokemonSprite(
+        // The portrait is the game's own box icon (HOME art where the game has none).
+        BoxIcon(
             species = draft.species,
             form = draft.form,
             shiny = draft.shiny,
             female = info?.gender == 1,
+            isEgg = false,
+            gameCode = gameCode,
             modifier = Modifier
                 .align(Alignment.CenterHorizontally)
                 .size(96.dp),

@@ -52,16 +52,72 @@ class ActivateSaveSlotUseCaseTest {
     }
 
     @Test
-    fun `an empty slot is refused with a Spanish message`() = runTest {
-        val game = f.addGame(PATH, toySave(1))
-        val empty = f.createSlot(game.id, "Vacío", null)
+    fun `an empty slot gets a blank file of the same length and keeps the previous save`() = runTest {
+        val game = f.addGame(PATH, toySave(1, 2, 3))
+        val first = f.activeSlot(game)
+        f.real.seed(PATH, toySave(9, 9, 9)) // played since, never backed up
+        val empty = f.createSlot(game.id, "Nueva", null)
 
-        val error = assertThrows(IllegalStateException::class.java) {
+        f.activate(game.id, empty.id, PATH)
+
+        val blank = f.real.peek(PATH)!!
+        assertEquals(toySave(9, 9, 9).size, blank.size)
+        assertTrue(blank.all { it == 0xFF.toByte() })
+        assertArrayEquals(toySave(9, 9, 9), f.latestBytes(first))
+        assertEquals(empty.id, f.activeSlot(game).id)
+        assertTrue(f.repository.snapshotVersions(empty.id).isEmpty())
+    }
+
+    @Test
+    fun `a missing file gets the standard size of the generation`() = runTest {
+        val game = f.addGame(PATH, toySave(1)) // generation 1
+        val empty = f.createSlot(game.id, "Nueva", null)
+        f.real.remove(PATH)
+
+        f.activate(game.id, empty.id, PATH)
+
+        assertEquals(32 * 1024, f.real.peek(PATH)!!.size)
+    }
+
+    @Test
+    fun `a blank live file is never stored when leaving a new game`() = runTest {
+        val game = f.addGame(PATH, toySave(1))
+        val empty = f.createSlot(game.id, "Nueva", null)
+        f.activate(game.id, empty.id, PATH)
+        val other = f.createSlot(game.id, "Otra", null)
+
+        f.activate(game.id, other.id, PATH)
+
+        assertTrue(f.repository.snapshotVersions(empty.id).isEmpty())
+        assertEquals(other.id, f.activeSlot(game).id)
+    }
+
+    @Test
+    fun `activating an empty slot that is already active keeps the file`() = runTest {
+        val game = f.addGame(PATH, toySave(1))
+        val empty = f.createSlot(game.id, "Nueva", null)
+        f.activate(game.id, empty.id, PATH)
+        f.real.seed(PATH, toySave(7, 7))
+
+        f.activate(game.id, empty.id, PATH)
+
+        assertArrayEquals(toySave(7, 7), f.real.peek(PATH))
+        assertArrayEquals(toySave(7, 7), f.latestBytes(empty))
+    }
+
+    @Test
+    fun `a failed blank write restores the original and keeps the active slot`() = runTest {
+        val game = f.addGame(PATH, toySave(1))
+        val first = f.activeSlot(game)
+        val empty = f.createSlot(game.id, "Nueva", null)
+        f.real.failWrites(PATH, WriteFault.CORRUPT)
+
+        assertThrows(SaveVerificationException::class.java) {
             runBlocking { f.activate(game.id, empty.id, PATH) }
         }
 
-        assertTrue(error.message!!.contains("ninguna versión"))
-        assertTrue(f.real.writes.isEmpty())
+        assertArrayEquals(toySave(1), f.real.peek(PATH))
+        assertEquals(first.id, f.activeSlot(game).id)
     }
 
     @Test

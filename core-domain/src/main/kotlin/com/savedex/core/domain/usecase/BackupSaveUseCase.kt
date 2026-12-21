@@ -1,5 +1,6 @@
 package com.savedex.core.domain.usecase
 
+import com.savedex.core.domain.BlankSave
 import com.savedex.core.domain.RealSaveAccess
 import com.savedex.core.domain.SaveBackupStore
 import com.savedex.core.domain.SaveRepository
@@ -18,7 +19,9 @@ class BackupSaveUseCase(
             val bytes = checkNotNull(realSaveAccess.read(realPath)) {
                 "No se encontró ningún archivo de guardado en $realPath"
             }
-            check(bytes.isNotEmpty()) { "El archivo de guardado está vacío; no se ha copiado." }
+            check(!BlankSave.isBlank(bytes)) {
+                "El archivo de guardado está vacío (partida nueva sin guardar todavía); no se ha copiado."
+            }
             storeVersion(repository, backupStore, slotId, bytes, clock, automatic = false)
         }
 }

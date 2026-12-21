@@ -1,0 +1,921 @@
+id	name	type	earlier
+1	Destructor	Normal	
+2	Golpe Kárate	Lucha	1:Normal
+3	Doble Bofetón	Normal	
+4	Puño Cometa	Normal	
+5	Megapuño	Normal	
+6	Día de Pago	Normal	
+7	Puño Fuego	Fuego	
+8	Puño Hielo	Hielo	
+9	Puño Trueno	Eléctrico	
+10	Arañazo	Normal	
+11	Agarre	Normal	
+12	Guillotina	Normal	
+13	Viento Cortante	Normal	
+14	Danza Espada	Normal	
+15	Corte	Normal	
+16	Tornado	Volador	1:Normal
+17	Ataque Ala	Volador	
+18	Remolino	Normal	
+19	Vuelo	Volador	
+20	Atadura	Normal	
+21	Atizar	Normal	
+22	Látigo Cepa	Planta	
+23	Pisotón	Normal	
+24	Doble Patada	Lucha	
+25	Megapatada	Normal	
+26	Patada Salto	Lucha	
+27	Patada Giro	Lucha	
+28	Ataque Arena	Tierra	1:Normal
+29	Golpe Cabeza	Normal	
+30	Cornada	Normal	
+31	Ataque Furia	Normal	
+32	Perforador	Normal	
+33	Placaje	Normal	
+34	Golpe Cuerpo	Normal	
+35	Constricción	Normal	
+36	Derribo	Normal	
+37	Saña	Normal	
+38	Doble Filo	Normal	
+39	Agitacola	Normal	
+40	Picotazo Veneno	Veneno	
+41	Doble Ataque	Bicho	
+42	Pin Misil	Bicho	
+43	Malicioso	Normal	
+44	Mordisco	Siniestro	1:Normal
+45	Gruñido	Normal	
+46	Rugido	Normal	
+47	Canto	Normal	
+48	Supersónico	Normal	
+49	Bomba Sónica	Normal	
+50	Anulación	Normal	
+51	Ácido	Veneno	
+52	Ascuas	Fuego	
+53	Lanzallamas	Fuego	
+54	Neblina	Hielo	
+55	Pistola Agua	Agua	
+56	Hidrobomba	Agua	
+57	Surf	Agua	
+58	Rayo Hielo	Hielo	
+59	Ventisca	Hielo	
+60	Psicorrayo	Psíquico	
+61	Rayo Burbuja	Agua	
+62	Rayo Aurora	Hielo	
+63	Hiperrayo	Normal	
+64	Picotazo	Volador	
+65	Pico Taladro	Volador	
+66	Sumisión	Lucha	
+67	Patada Baja	Lucha	
+68	Contraataque	Lucha	
+69	Sísmico	Lucha	
+70	Fuerza	Normal	
+71	Absorber	Planta	
+72	Megaagotar	Planta	
+73	Drenadoras	Planta	
+74	Desarrollo	Normal	
+75	Hoja Afilada	Planta	
+76	Rayo Solar	Planta	
+77	Polvo Veneno	Veneno	
+78	Paralizador	Planta	
+79	Somnífero	Planta	
+80	Danza Pétalo	Planta	
+81	Disparo Demora	Bicho	
+82	Furia Dragón	Dragón	
+83	Giro Fuego	Fuego	
+84	Impactrueno	Eléctrico	
+85	Rayo	Eléctrico	
+86	Onda Trueno	Eléctrico	
+87	Trueno	Eléctrico	
+88	Lanzarrocas	Roca	
+89	Terremoto	Tierra	
+90	Fisura	Tierra	
+91	Excavar	Tierra	
+92	Tóxico	Veneno	
+93	Confusión	Psíquico	
+94	Psíquico	Psíquico	
+95	Hipnosis	Psíquico	
+96	Meditación	Psíquico	
+97	Agilidad	Psíquico	
+98	Ataque Rápido	Normal	
+99	Furia	Normal	
+100	Teletransporte	Psíquico	
+101	Tinieblas	Fantasma	
+102	Mimético	Normal	
+103	Chirrido	Normal	
+104	Doble Equipo	Normal	
+105	Recuperación	Normal	
+106	Fortaleza	Normal	
+107	Reducción	Normal	
+108	Pantalla de Humo	Normal	
+109	Rayo Confuso	Fantasma	
+110	Refugio	Agua	
+111	Rizo Defensa	Normal	
+112	Barrera	Psíquico	
+113	Pantalla de Luz	Psíquico	
+114	Niebla	Hielo	
+115	Reflejo	Psíquico	
+116	Foco Energía	Normal	
+117	Venganza	Normal	
+118	Metrónomo	Normal	
+119	Espejo	Volador	
+120	Autodestrucción	Normal	
+121	Bomba Huevo	Normal	
+122	Lengüetazo	Fantasma	
+123	Polución	Veneno	
+124	Residuos	Veneno	
+125	Hueso Palo	Tierra	
+126	Llamarada	Fuego	
+127	Cascada	Agua	
+128	Tenaza	Agua	
+129	Meteoros	Normal	
+130	Cabezazo	Normal	
+131	Clavo Cañón	Normal	
+132	Restricción	Normal	
+133	Amnesia	Psíquico	
+134	Kinético	Psíquico	
+135	Ovocuración	Normal	
+136	Pat. Salto Alta	Lucha	
+137	Deslumbrar	Normal	
+138	Comesueños	Psíquico	
+139	Gas Venenoso	Veneno	
+140	Bombardeo	Normal	
+141	Chupavidas	Bicho	
+142	Beso Amoroso	Normal	
+143	Ataque Aéreo	Volador	
+144	Transformación	Normal	
+145	Burbuja	Agua	
+146	Puño Mareo	Normal	
+147	Espora	Planta	
+148	Destello	Normal	
+149	Psicoonda	Psíquico	
+150	Salpicadura	Normal	
+151	Armadura Ácida	Veneno	
+152	Martillazo	Agua	
+153	Explosión	Normal	
+154	Golpes Furia	Normal	
+155	Huesomerang	Tierra	
+156	Descanso	Psíquico	
+157	Avalancha	Roca	
+158	Hipercolmillo	Normal	
+159	Afilar	Normal	
+160	Conversión	Normal	
+161	Triataque	Normal	
+162	Superdiente	Normal	
+163	Cuchillada	Normal	
+164	Sustituto	Normal	
+165	Forcejeo	Normal	
+166	Esquema	Normal	
+167	Triple Patada	Lucha	
+168	Ladrón	Siniestro	
+169	Telaraña	Bicho	
+170	Telépata	Normal	
+171	Pesadilla	Fantasma	
+172	Rueda Fuego	Fuego	
+173	Ronquido	Normal	
+174	Maldición	Fantasma	4:???
+175	Azote	Normal	
+176	Conversión 2	Normal	
+177	Aerochorro	Volador	
+178	Esporagodón	Planta	
+179	Inversión	Lucha	
+180	Rencor	Fantasma	
+181	Nieve Polvo	Hielo	
+182	Protección	Normal	
+183	Ultrapuño	Lucha	
+184	Cara Susto	Normal	
+185	Finta	Siniestro	
+186	Beso Dulce	Hada	5:Normal
+187	Tambor	Normal	
+188	Bomba Lodo	Veneno	
+189	Bofetón Lodo	Tierra	
+190	Pulpocañón	Agua	
+191	Púas	Tierra	
+192	Electrocañón	Eléctrico	
+193	Profecía	Normal	
+194	Mismo Destino	Fantasma	
+195	Canto Mortal	Normal	
+196	Viento Hielo	Hielo	
+197	Detección	Lucha	
+198	Ataque Óseo	Tierra	
+199	Fijar Blanco	Normal	
+200	Enfado	Dragón	
+201	Tormenta Arena	Roca	
+202	Gigadrenado	Planta	
+203	Aguante	Normal	
+204	Encanto	Hada	5:Normal
+205	Rodar	Roca	
+206	Falso Tortazo	Normal	
+207	Contoneo	Normal	
+208	Batido	Normal	
+209	Chispa	Eléctrico	
+210	Corte Furia	Bicho	
+211	Ala de Acero	Acero	
+212	Mal de Ojo	Normal	
+213	Atracción	Normal	
+214	Sonámbulo	Normal	
+215	Cascabel Cura	Normal	
+216	Retribución	Normal	
+217	Presente	Normal	
+218	Frustración	Normal	
+219	Velo Sagrado	Normal	
+220	Divide Dolor	Normal	
+221	Fuego Sagrado	Fuego	
+222	Magnitud	Tierra	
+223	Puño Dinámico	Lucha	
+224	Megacuerno	Bicho	
+225	Dragoaliento	Dragón	
+226	Relevo	Normal	
+227	Otra Vez	Normal	
+228	Persecución	Siniestro	
+229	Giro Rápido	Normal	
+230	Dulce Aroma	Normal	
+231	Cola Férrea	Acero	
+232	Garra Metal	Acero	
+233	Llave Vital	Lucha	
+234	Sol Matinal	Normal	
+235	Fotosíntesis	Planta	
+236	Luz Lunar	Hada	5:Normal
+237	Poder Oculto	Normal	
+238	Tajo Cruzado	Lucha	
+239	Ciclón	Dragón	
+240	Danza Lluvia	Agua	
+241	Día Soleado	Fuego	
+242	Triturar	Siniestro	
+243	Manto Espejo	Psíquico	
+244	Autosugestión	Normal	
+245	Veloc. Extrema	Normal	
+246	Poder Pasado	Roca	
+247	Bola Sombra	Fantasma	
+248	Premonición	Psíquico	
+249	Golpe Roca	Lucha	
+250	Torbellino	Agua	
+251	Paliza	Siniestro	
+252	Sorpresa	Normal	
+253	Alboroto	Normal	
+254	Reserva	Normal	
+255	Escupir	Normal	
+256	Tragar	Normal	
+257	Onda Ígnea	Fuego	
+258	Granizo	Hielo	
+259	Tormento	Siniestro	
+260	Camelo	Siniestro	
+261	Fuego Fatuo	Fuego	
+262	Legado	Siniestro	
+263	Imagen	Normal	
+264	Puño Certero	Lucha	
+265	Estímulo	Normal	
+266	Señuelo	Normal	
+267	Adaptación	Normal	
+268	Carga	Eléctrico	
+269	Mofa	Siniestro	
+270	Refuerzo	Normal	
+271	Truco	Psíquico	
+272	Imitación	Psíquico	
+273	Deseo	Normal	
+274	Ayuda	Normal	
+275	Arraigo	Planta	
+276	Fuerza Bruta	Lucha	
+277	Capa Mágica	Psíquico	
+278	Reciclaje	Normal	
+279	Desquite	Lucha	
+280	Demolición	Lucha	
+281	Bostezo	Normal	
+282	Desarme	Siniestro	
+283	Esfuerzo	Normal	
+284	Estallido	Fuego	
+285	Intercambio	Psíquico	
+286	Sellar	Psíquico	
+287	Alivio	Normal	
+288	Rabia	Fantasma	
+289	Robo	Siniestro	
+290	Daño Secreto	Normal	
+291	Buceo	Agua	
+292	Empujón	Lucha	
+293	Camuflaje	Normal	
+294	Luminicola	Bicho	
+295	Resplandor	Psíquico	
+296	Bola Neblina	Psíquico	
+297	Danza Pluma	Volador	
+298	Danza Caos	Normal	
+299	Patada Ígnea	Fuego	
+300	Chapoteo Lodo	Tierra	
+301	Bola Hielo	Hielo	
+302	Brazo Pincho	Planta	
+303	Relajo	Normal	
+304	Vozarrón	Normal	
+305	Colmillo Veneno	Veneno	
+306	Garra Brutal	Normal	
+307	Anillo Ígneo	Fuego	
+308	Hidrocañón	Agua	
+309	Puño Meteoro	Acero	
+310	Impresionar	Fantasma	
+311	Meteorobola	Normal	
+312	Aromaterapia	Planta	
+313	Llanto Falso	Siniestro	
+314	Aire Afilado	Volador	
+315	Sofoco	Fuego	
+316	Rastreo	Normal	
+317	Tumba Rocas	Roca	
+318	Viento Plata	Bicho	
+319	Eco Metálico	Acero	
+320	Silbato	Planta	
+321	Cosquillas	Normal	
+322	Masa Cósmica	Psíquico	
+323	Salpicar	Agua	
+324	Rayo Señal	Bicho	
+325	Puño Sombra	Fantasma	
+326	Paranormal	Psíquico	
+327	Gancho Alto	Lucha	
+328	Bucle Arena	Tierra	
+329	Frío Polar	Hielo	
+330	Agua Lodosa	Agua	
+331	Semilladora	Planta	
+332	Golpe Aéreo	Volador	
+333	Carámbano	Hielo	
+334	Defensa Férrea	Acero	
+335	Bloqueo	Normal	
+336	Aullido	Normal	
+337	Garra Dragón	Dragón	
+338	Planta Feroz	Planta	
+339	Corpulencia	Lucha	
+340	Bote	Volador	
+341	Disparo Lodo	Tierra	
+342	Cola Veneno	Veneno	
+343	Antojo	Normal	
+344	Placaje Eléc	Eléctrico	
+345	Hoja Mágica	Planta	
+346	Hidrochorro	Agua	
+347	Paz Mental	Psíquico	
+348	Hoja Aguda	Planta	
+349	Danza Dragón	Dragón	
+350	Pedrada	Roca	
+351	Onda Voltio	Eléctrico	
+352	Hidropulso	Agua	
+353	Deseo Oculto	Acero	
+354	Psicoataque	Psíquico	
+355	Respiro	Volador	
+356	Gravedad	Psíquico	
+357	Gran Ojo	Psíquico	
+358	Espabila	Lucha	
+359	Machada	Lucha	
+360	Giro Bola	Acero	
+361	Deseo Cura	Psíquico	
+362	Salmuera	Agua	
+363	Don Natural	Normal	
+364	Amago	Normal	
+365	Picoteo	Volador	
+366	Viento Afín	Volador	
+367	Acupresión	Normal	
+368	Represión Metal	Acero	
+369	Ida y Vuelta	Bicho	
+370	A Bocajarro	Lucha	
+371	Vendetta	Siniestro	
+372	Buena Baza	Siniestro	
+373	Embargo	Siniestro	
+374	Lanzamiento	Siniestro	
+375	Psicocambio	Psíquico	
+376	As Oculto	Normal	
+377	Anticura	Psíquico	
+378	Estrujón	Normal	
+379	Truco Fuerza	Psíquico	
+380	Bilis	Veneno	
+381	Conjuro	Normal	
+382	Yo Primero	Normal	
+383	Copión	Normal	
+384	Cambiafuerza	Psíquico	
+385	Cambiadefensa	Psíquico	
+386	Castigo	Siniestro	
+387	Última Baza	Normal	
+388	Abatidoras	Planta	
+389	Golpe Bajo	Siniestro	
+390	Púas Tóxicas	Veneno	
+391	Cambiaalmas	Psíquico	
+392	Acua Aro	Agua	
+393	Levitón	Eléctrico	
+394	Envite Ígneo	Fuego	
+395	Palmeo	Lucha	
+396	Esfera Aural	Lucha	
+397	Pulimento	Roca	
+398	Puya Nociva	Veneno	
+399	Pulso Umbrío	Siniestro	
+400	Tajo Umbrío	Siniestro	
+401	Acua Cola	Agua	
+402	Bomba Germen	Planta	
+403	Tajo Aéreo	Volador	
+404	Tijera X	Bicho	
+405	Zumbido	Bicho	
+406	Pulso Dragón	Dragón	
+407	Carga Dragón	Dragón	
+408	Joya de Luz	Roca	
+409	Puño Drenaje	Lucha	
+410	Onda Vacío	Lucha	
+411	Onda Certera	Lucha	
+412	Energibola	Planta	
+413	Pájaro Osado	Volador	
+414	Tierra Viva	Tierra	
+415	Trapicheo	Siniestro	
+416	Gigaimpacto	Normal	
+417	Maquinación	Siniestro	
+418	Puño Bala	Acero	
+419	Alud	Hielo	
+420	Esquirla Helada	Hielo	
+421	Garra Umbría	Fantasma	
+422	Colmillo Rayo	Eléctrico	
+423	Colmillo Hielo	Hielo	
+424	Colmillo Ígneo	Fuego	
+425	Sombra Vil	Fantasma	
+426	Bomba Fango	Tierra	
+427	Psicocorte	Psíquico	
+428	Cabezazo Zen	Psíquico	
+429	Disparo Espejo	Acero	
+430	Cañón Resplandor	Acero	
+431	Treparrocas	Normal	
+432	Despejar	Volador	
+433	Espacio Raro	Psíquico	
+434	Cometa Draco	Dragón	
+435	Chispazo	Eléctrico	
+436	Humareda	Fuego	
+437	Lluevehojas	Planta	
+438	Latigazo	Planta	
+439	Romperrocas	Roca	
+440	Veneno X	Veneno	
+441	Lanzamugre	Veneno	
+442	Cabeza de Hierro	Acero	
+443	Bomba Imán	Acero	
+444	Roca Afilada	Roca	
+445	Seducción	Normal	
+446	Trampa Rocas	Roca	
+447	Hierba Lazo	Planta	
+448	Cháchara	Volador	
+449	Sentencia	Normal	
+450	Picadura	Bicho	
+451	Rayo Carga	Eléctrico	
+452	Mazazo	Planta	
+453	Acua Jet	Agua	
+454	Al Ataque	Bicho	
+455	A Defender	Bicho	
+456	Auxilio	Bicho	
+457	Testarazo	Roca	
+458	Doble Golpe	Normal	
+459	Distorsión	Dragón	
+460	Corte Vacío	Dragón	
+461	Danza Lunar	Psíquico	
+462	Agarrón	Normal	
+463	Lluvia Ígnea	Fuego	
+464	Brecha Negra	Siniestro	
+465	Fulgor Semilla	Planta	
+466	Viento Aciago	Fantasma	
+467	Golpe Umbrío	Fantasma	
+468	Afilagarras	Siniestro	
+469	Vasta Guardia	Roca	
+470	Isoguardia	Psíquico	
+471	Isofuerza	Psíquico	
+472	Zona Extraña	Psíquico	
+473	Psicocarga	Psíquico	
+474	Carga Tóxica	Veneno	
+475	Aligerar	Acero	
+476	Polvo Ira	Bicho	
+477	Telequinesis	Psíquico	
+478	Zona Mágica	Psíquico	
+479	Antiaéreo	Roca	
+480	Llave Corsé	Lucha	
+481	Pirotecnia	Fuego	
+482	Onda Tóxica	Veneno	
+483	Danza Aleteo	Bicho	
+484	Cuerpo Pesado	Acero	
+485	Sincrorruido	Psíquico	
+486	Bola Voltio	Eléctrico	
+487	Empapar	Agua	
+488	Nitrocarga	Fuego	
+489	Enrosque	Veneno	
+490	Puntapié	Lucha	
+491	Bomba Ácida	Veneno	
+492	Juego Sucio	Siniestro	
+493	Onda Simple	Normal	
+494	Danza Amiga	Normal	
+495	Cede Paso	Normal	
+496	Canon	Normal	
+497	Eco Voz	Normal	
+498	Guardia Baja	Normal	
+499	Niebla Clara	Veneno	
+500	Poder Reserva	Psíquico	
+501	Anticipo	Lucha	
+502	Cambio de Banda	Psíquico	
+503	Escaldar	Agua	
+504	Rompecoraza	Normal	
+505	Pulso Cura	Psíquico	
+506	Infortunio	Fantasma	
+507	Caída Libre	Volador	
+508	Cambio de Marcha	Acero	
+509	Llave Giro	Lucha	
+510	Calcinación	Fuego	
+511	Último Lugar	Siniestro	
+512	Acróbata	Volador	
+513	Clonatipo	Normal	
+514	Represalia	Normal	
+515	Sacrificio	Lucha	
+516	Ofrenda	Normal	
+517	Infierno	Fuego	
+518	Voto Agua	Agua	
+519	Voto Fuego	Fuego	
+520	Voto Planta	Planta	
+521	Voltiocambio	Eléctrico	
+522	Estoicismo	Bicho	
+523	Terratemblor	Tierra	
+524	Vaho Gélido	Hielo	
+525	Cola Dragón	Dragón	
+526	Avivar	Normal	
+527	Electrotela	Eléctrico	
+528	Voltio Cruel	Eléctrico	
+529	Taladradora	Tierra	
+530	Golpe Bis	Dragón	
+531	Arrumaco	Psíquico	
+532	Asta Drenaje	Planta	
+533	Espada Santa	Lucha	
+534	Concha Filo	Agua	
+535	Golpe Calor	Fuego	
+536	Ciclón de Hojas	Planta	
+537	Rodillo de Púas	Bicho	
+538	Rizo Algodón	Planta	
+539	Pulso Noche	Siniestro	
+540	Onda Mental	Psíquico	
+541	Plumerazo	Normal	
+542	Vendaval	Volador	
+543	Ariete	Normal	
+544	Rueda Doble	Acero	
+545	Bomba Ígnea	Fuego	
+546	Tecno Shock	Normal	
+547	Canto Arcaico	Normal	
+548	Sable Místico	Lucha	
+549	Mundo Gélido	Hielo	
+550	Ataque Fulgor	Eléctrico	
+551	Llama Azul	Fuego	
+552	Danza Llama	Fuego	
+553	Rayo Gélido	Hielo	
+554	Llama Gélida	Hielo	
+555	Alarido	Siniestro	
+556	Chuzos	Hielo	
+557	V de Fuego	Fuego	
+558	Llama Fusión	Fuego	
+559	Rayo Fusión	Eléctrico	
+560	Plancha Voladora	Lucha	
+561	Escudo Tatami	Lucha	
+562	Eructo	Veneno	
+563	Fertilizante	Tierra	
+564	Red Viscosa	Bicho	
+565	Aguijón Letal	Bicho	
+566	Golpe Fantasma	Fantasma	
+567	Halloween	Fantasma	
+568	Rugido de Guerra	Normal	
+569	Cortina Plasma	Eléctrico	
+570	Carga Parábola	Eléctrico	
+571	Condena Silvana	Planta	
+572	Tormenta Floral	Planta	
+573	Liofilización	Hielo	
+574	Voz Cautivadora	Hada	
+575	Última Palabra	Siniestro	
+576	Reversión	Siniestro	
+577	Beso Drenaje	Hada	
+578	Truco Defensa	Hada	
+579	Defensa Floral	Hada	
+580	Campo de Hierba	Planta	
+581	Campo de Niebla	Hada	
+582	Electrificación	Eléctrico	
+583	Carantoña	Hada	
+584	Viento Feérico	Hada	
+585	Fuerza Lunar	Hada	
+586	Estruendo	Normal	
+587	Cerrojo Feérico	Hada	
+588	Escudo Real	Acero	
+589	Camaradería	Normal	
+590	Confidencia	Normal	
+591	Torm. Diamantes	Roca	
+592	Chorro de Vapor	Agua	
+593	Paso Dimensional	Psíquico	
+594	Shuriken de Agua	Agua	
+595	Llama Embrujada	Fuego	
+596	Barrera Espinosa	Planta	
+597	Niebla Aromática	Hada	
+598	Onda Anómala	Eléctrico	
+599	Trampa Venenosa	Veneno	
+600	Polvo Explosivo	Bicho	
+601	Geocontrol	Hada	
+602	Aura Magnética	Eléctrico	
+603	Paga Extra	Normal	
+604	Campo Eléctrico	Eléctrico	
+605	Brillo Mágico	Hada	
+606	Celebración	Normal	
+607	Manos Juntas	Normal	
+608	Ojitos Tiernos	Hada	
+609	Moflete Estático	Eléctrico	
+610	Clemencia	Normal	
+611	Acoso	Bicho	
+612	Puño Incremento	Lucha	
+613	Ala Mortífera	Volador	
+614	Mil Flechas	Tierra	
+615	Mil Temblores	Tierra	
+616	Fuerza Telúrica	Tierra	
+617	Luz Aniquiladora	Hada	
+618	Pulso Primigenio	Agua	
+619	Filo del Abismo	Tierra	
+620	Ascenso Draco	Volador	
+621	Cerco Dimensión	Siniestro	
+622	Carrera Arrolladora	Normal	
+623	Carrera Arrolladora	Normal	
+624	Ráfaga Demoledora	Lucha	
+625	Ráfaga Demoledora	Lucha	
+626	Picado Supersónico	Volador	
+627	Picado Supersónico	Volador	
+628	Diluvio Corrosivo	Veneno	
+629	Diluvio Corrosivo	Veneno	
+630	Barrena Telúrica	Tierra	
+631	Barrena Telúrica	Tierra	
+632	Aplastamiento Gigalítico	Roca	
+633	Aplastamiento Gigalítico	Roca	
+634	Guadaña Sedosa	Bicho	
+635	Guadaña Sedosa	Bicho	
+636	Presa Espectral	Fantasma	
+637	Presa Espectral	Fantasma	
+638	Hélice Trepanadora	Acero	
+639	Hélice Trepanadora	Acero	
+640	Hecatombe Pírica	Fuego	
+641	Hecatombe Pírica	Fuego	
+642	Hidrovórtice Abisal	Agua	
+643	Hidrovórtice Abisal	Agua	
+644	Megatón Floral	Planta	
+645	Megatón Floral	Planta	
+646	Gigavoltio Destructor	Eléctrico	
+647	Gigavoltio Destructor	Eléctrico	
+648	Disruptor Psíquico	Psíquico	
+649	Disruptor Psíquico	Psíquico	
+650	Crioaliento Despiadado	Hielo	
+651	Crioaliento Despiadado	Hielo	
+652	Dracoaliento Devastador	Dragón	
+653	Dracoaliento Devastador	Dragón	
+654	Agujero Negro Aniquilador	Siniestro	
+655	Agujero Negro Aniquilador	Siniestro	
+656	Arrumaco Sideral	Hada	
+657	Arrumaco Sideral	Hada	
+658	Pikavoltio Letal	Eléctrico	
+659	Recogearena	Tierra	
+660	Escaramuza	Bicho	
+661	Búnker	Veneno	
+662	Puntada Sombría	Fantasma	
+663	Lariat Oscuro	Siniestro	
+664	Aria Burbuja	Agua	
+665	Martillo Hielo	Hielo	
+666	Cura Floral	Hada	
+667	Fuerza Equina	Tierra	
+668	Absorbefuerza	Planta	
+669	Cuchilla Solar	Planta	
+670	Follaje	Planta	
+671	Foco	Normal	
+672	Hilo Venenoso	Veneno	
+673	Aguzar	Normal	
+674	Piñón Auxiliar	Acero	
+675	Golpe Mordaza	Siniestro	
+676	Bola de Polen	Bicho	
+677	Anclaje	Acero	
+678	Campo Psíquico	Psíquico	
+679	Plancha	Bicho	
+680	Látigo Ígneo	Fuego	
+681	Chulería	Siniestro	
+682	Llama Final	Fuego	
+683	Cambiavelocidad	Psíquico	
+684	Cuerno Certero	Acero	
+685	Purificación	Veneno	
+686	Danza Despertar	Normal	
+687	Núcleo Castigo	Dragón	
+688	Patada Tropical	Planta	
+689	Mandato	Psíquico	
+690	Pico Cañón	Volador	
+691	Fragor Escamas	Dragón	
+692	Martillo Dragón	Dragón	
+693	Giro Vil	Siniestro	
+694	Velo Aurora	Hielo	
+695	Aluvión de Flechas Sombrías	Fantasma	
+696	Hiperplancha Oscura	Siniestro	
+697	Sinfonía de la Diva Marina	Agua	
+698	Cólera del Guardián	Hada	
+699	Constelación Robaalmas	Fantasma	
+700	Surfeo Galvánico	Eléctrico	
+701	Arrojo Intempestivo	Normal	
+702	Novena Potencia	Normal	
+703	Supernova Original	Psíquico	
+704	Coraza Trampa	Fuego	
+705	Cañón Floral	Hada	
+706	Psicocolmillo	Psíquico	
+707	Pataleta	Tierra	
+708	Hueso Sombrío	Fantasma	
+709	Roca Veloz	Roca	
+710	Hidroariete	Agua	
+711	Láser Prisma	Psíquico	
+712	Robasombra	Fantasma	
+713	Meteoimpacto	Acero	
+714	Rayo Umbrío	Fantasma	
+715	Ojos Llorosos	Normal	
+716	Electropunzada	Eléctrico	
+717	Furia Natural	Hada	
+718	Multiataque	Normal	
+719	Gigarrayo Fulminante	Eléctrico	
+720	Cabeza Sorpresa	Fuego	
+721	Puños Plasma	Eléctrico	
+722	Géiser Fotónico	Psíquico	
+723	Fotodestrucción Apocalíptica	Psíquico	
+724	Embestida Solar	Acero	
+725	Deflagración Lunar	Fantasma	
+726	Somanta Amistosa	Hada	
+727	Tempestad Rocosa	Roca	
+728	Estruendo Implacable	Dragón	
+729	Pikaturbo	Eléctrico	
+730	Salpikasurf	Agua	
+731	Pikapicado	Volador	
+732	Pikatormenta	Eléctrico	
+733	Vapodrenaje	Agua	
+734	Joltioparálisis	Eléctrico	
+735	Flarembestida	Fuego	
+736	Espeaura	Psíquico	
+737	Umbreozona	Siniestro	
+738	Leafitobombas	Planta	
+739	Glaceoprisma	Hielo	
+740	Sylveotornado	Hada	
+741	Eevimpacto	Normal	
+742	Ferropuño Doble	Acero	
+743	Maxibarrera	Normal	
+744	Cañón Dinamax	Dragón	
+745	Disparo Certero	Agua	
+746	Presa Maxilar	Siniestro	
+747	Atiborramiento	Normal	
+748	Bastión Final	Lucha	
+749	Alquitranazo	Roca	
+750	Polvo Mágico	Psíquico	
+751	Dracoflechas	Dragón	
+752	Hora del Té	Normal	
+753	Octopresa	Lucha	
+754	Electropico	Eléctrico	
+755	Branquibocado	Agua	
+756	Cambio de Cancha	Normal	
+757	Maxignición	Fuego	
+758	Maxinsecto	Bicho	
+759	Maxitormenta	Eléctrico	
+760	Maxiataque	Normal	
+761	Maxipuño	Lucha	
+762	Maxiespectro	Fantasma	
+763	Maxihelada	Hielo	
+764	Maxiácido	Veneno	
+765	Maxichorro	Agua	
+766	Maxiciclón	Volador	
+767	Maxiestela	Hada	
+768	Maxidraco	Dragón	
+769	Maxionda	Psíquico	
+770	Maxilito	Roca	
+771	Maxitemblor	Tierra	
+772	Maxisombra	Siniestro	
+773	Maxiflora	Planta	
+774	Maximetal	Acero	
+775	Estruendo Escama	Dragón	
+776	Plancha Corporal	Lucha	
+777	Decoración	Hada	
+778	Batería Asalto	Planta	
+779	Cepo	Planta	
+780	Balón Ígneo	Fuego	
+781	Tajo Supremo	Acero	
+782	Embate Supremo	Acero	
+783	Rueda Aural	Eléctrico	
+784	Vasto Impacto	Dragón	
+785	Punzada Rama	Planta	
+786	Amplificador	Eléctrico	
+787	Ácido Málico	Planta	
+788	Fuerza G	Planta	
+789	Choque Anímico	Hada	
+790	Cautivapor	Hada	
+791	Gota Vital	Agua	
+792	Obstrucción	Siniestro	
+793	Irreverencia	Siniestro	
+794	Asalto Estelar	Lucha	
+795	Rayo Infinito	Dragón	
+796	Metaláser	Acero	
+797	Vasta Fuerza	Psíquico	
+798	Allanador Férreo	Acero	
+799	Ráfaga Escamas	Dragón	
+800	Rayo Meteórico	Roca	
+801	Moluscañón	Veneno	
+802	Bruma Explosiva	Hada	
+803	Fitoimpulso	Planta	
+804	Alto Voltaje	Eléctrico	
+805	Pulso de Campo	Normal	
+806	Golpe Rastrero	Bicho	
+807	Envidia Ardiente	Fuego	
+808	Desahogo	Siniestro	
+809	Poltergeist	Fantasma	
+810	Gas Corrosivo	Veneno	
+811	Motivación	Lucha	
+812	Viraje	Agua	
+813	Triple Axel	Hielo	
+814	Ala Bis	Volador	
+815	Arenas Ardientes	Tierra	
+816	Cura Selvática	Planta	
+817	Golpe Oscuro	Siniestro	
+818	Azote Torrencial	Agua	
+819	Electrojaula	Eléctrico	
+820	Dracoenergía	Dragón	
+821	Mirada Heladora	Psíquico	
+822	Furia Candente	Siniestro	
+823	Patada Relámpago	Lucha	
+824	Lanza Glacial	Hielo	
+825	Orbes Espectro	Fantasma	
+826	Conjuro Funesto	Psíquico	
+827	Garra Nociva	Veneno	
+828	Asalto Barrera	Psíquico	
+829	Cambiapoder	Normal	
+830	Hachazo Pétreo	Roca	
+831	Ciclón Primavera	Hada	
+832	Poder Místico	Psíquico	
+833	Erupción de Ira	Fuego	
+834	Envite Acuático	Agua	
+835	Clorofiláser	Planta	
+836	Viento Carámbano	Hielo	
+837	Danza Triunfal	Lucha	
+838	Arremetida	Tierra	
+839	Mil Púas Tóxicas	Veneno	
+840	Ala Aural	Psíquico	
+841	Rencor Reprimido	Fantasma	
+842	Retracción	Acero	
+843	Triple Flecha	Lucha	
+844	Marcha Espectral	Fantasma	
+845	Tajo Metralla	Siniestro	
+846	Vendaval Gélido	Volador	
+847	Electormenta	Eléctrico	
+848	Simún de Arena	Tierra	
+849	Plegaria Lunar	Psíquico	
+850	Bálsamo Osado	Psíquico	
+851	Teraexplosión	Normal	
+852	Telatrampa	Bicho	
+853	Patada Hacha	Lucha	
+854	Homenaje Póstumo	Fantasma	
+855	Fotocolisión	Psíquico	
+856	Oído Cocina	Dragón	
+857	Puño Jet	Agua	
+858	Extracto Picante	Planta	
+859	Quemarrueda	Acero	
+860	Proliferación	Normal	
+861	Pirueta Helada	Hielo	
+862	Asalto Espadón	Dragón	
+863	Plegaria Vital	Normal	
+864	Salazón	Roca	
+865	Triple Inmersión	Agua	
+866	Giro Mortífero	Veneno	
+867	Decalcomanía	Normal	
+868	Deslome	Normal	
+869	Genufendiente	Siniestro	
+870	Truco Floral	Planta	
+871	Canto Ardiente	Fuego	
+872	Danza Acuática	Agua	
+873	Furia Taurina	Normal	
+874	Fiebre Dorada	Acero	
+875	Psicohojas	Psíquico	
+876	Hidrovapor	Agua	
+877	Calamidad	Siniestro	
+878	Nitrochoque	Lucha	
+879	Electroderrape	Eléctrico	
+880	Autotomía	Normal	
+881	Fría Acogida	Hielo	
+882	Limpieza General	Normal	
+883	Paisaje Nevado	Hielo	
+884	Brinco	Bicho	
+885	Abrecaminos	Planta	
+886	Agua Fría	Agua	
+887	Hipertaladro	Normal	
+888	Láser Doble	Psíquico	
+889	Puño Furia	Fantasma	
+890	Cañón Armadura	Fuego	
+891	Espada Lamento	Fuego	
+892	Electropalmas	Eléctrico	
+893	Martillo Colosal	Acero	
+894	Resarcimiento	Siniestro	
+895	Tajo Acuático	Agua	
+896	Pirochoque	Fuego	
+897	Ominochoque	Siniestro	
+898	Ponzochoque	Veneno	
+899	Pugnachoque	Lucha	
+900	Feerichoque	Hada	
+901	Luna Roja	Normal	
+902	Cañón Batidor	Planta	
+903	Bomba Caramelo	Planta	
+904	Garrote Liana	Planta	
+905	Electrorrayo	Eléctrico	
+906	Teraclúster	Normal	
+907	Láser Veleidoso	Dragón	
+908	Llama Protectora	Fuego	
+909	Relámpago Súbito	Eléctrico	
+910	Filo Potente	Roca	
+911	Tajo Taquión	Acero	
+912	Prensa Metálica	Acero	
+913	Bramido Dragón	Dragón	
+914	Canto Encantador	Hada	
+915	Cólera Ardiente	Fuego	
+916	Plancha Voltaica	Eléctrico	
+917	Psicorruido	Psíquico	
+918	Palma Rauda	Lucha	
+919	Cadena Virulenta	Veneno	
+920	Luz Devastadora	Dragón	

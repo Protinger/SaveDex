@@ -35,6 +35,12 @@ class BridgeJsonTest {
     }
 
     @Test
+    fun `reads the dex flags and defaults to none`() {
+        assertEquals("0012", parseContents(contents(""","dex":"0012"""")).dex)
+        assertEquals("", parseContents(contents()).dex)
+    }
+
+    @Test
     fun `null stars and null place stay null`() {
         val parsed = parseContents(contents(""","trainerGender":-1,"badges":[],"stars":null,"maxStars":null,"place":null"""))
 

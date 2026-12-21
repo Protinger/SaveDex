@@ -50,8 +50,11 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.savedex.app.AppUiState
 import com.savedex.app.AppViewModel
 import com.savedex.app.SelectedPokemon
+import com.savedex.app.sprites.BattleCreatureSprite
+import com.savedex.app.sprites.GameGroup
 import com.savedex.app.advanced.AdvancedViewModel
 import com.savedex.app.ui.components.GlassDefaults
+import com.savedex.app.ui.components.MoveChip
 import com.savedex.app.ui.components.SdIcon
 import com.savedex.app.ui.components.SdIconImage
 import com.savedex.app.ui.components.SdPanel
@@ -144,7 +147,7 @@ private fun HeroCard(selected: SelectedPokemon, state: AppUiState, spriteSize: D
             modifier = Modifier.fillMaxWidth(),
         )
         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-            FloatingSprite(info, spriteSize, state.settings.reduceMotion)
+            FloatingSprite(info, spriteSize, state.settings.reduceMotion, battleGameCode(selected, state))
         }
         Row(
             modifier = Modifier.align(Alignment.CenterHorizontally),
@@ -187,7 +190,7 @@ private fun HeroCard(selected: SelectedPokemon, state: AppUiState, spriteSize: D
 }
 
 @Composable
-private fun FloatingSprite(info: PokemonInfo, size: Dp, reduceMotion: Boolean) {
+private fun FloatingSprite(info: PokemonInfo, size: Dp, reduceMotion: Boolean, gameCode: String?) {
     val bob: State<Float> = if (reduceMotion) {
         remember { mutableFloatStateOf(0f) }
     } else {
@@ -216,8 +219,9 @@ private fun FloatingSprite(info: PokemonInfo, size: Dp, reduceMotion: Boolean) {
             },
         contentAlignment = Alignment.Center,
     ) {
-        CreatureSprite(
+        BattleCreatureSprite(
             info = info,
+            gameCode = gameCode,
             modifier = Modifier
                 .fillMaxSize()
                 .graphicsLayer {
@@ -246,6 +250,13 @@ private fun FloatingSprite(info: PokemonInfo, size: Dp, reduceMotion: Boolean) {
     }
 }
 
+/** Version code of the save the selected creature lives in; null for the bank, which keeps the HOME picture. */
+private fun battleGameCode(selected: SelectedPokemon, state: AppUiState): String? {
+    val id = selected.sourceGameId ?: return null
+    val contents = if (id == state.gameScreen.gameId) state.gameScreen.contents else null
+    return (contents ?: state.gameSummaries[id]?.contents)?.gameCode
+}
+
 @Composable
 private fun SelectedLegality(selected: SelectedPokemon, state: AppUiState) {
     val gameId = selected.sourceGameId
@@ -268,23 +279,20 @@ private fun DetailSections(selected: SelectedPokemon, state: AppUiState, moveCol
 
     DetailCard("Movimientos") {
         val moves = info.moves.filter { it.isNotBlank() }
+        val generation = GameGroup.of(battleGameCode(selected, state))?.generation
         if (moves.isEmpty()) {
             Text("Sin movimientos", style = MaterialTheme.typography.bodyMedium, color = SaveDexColors.Ink)
         }
         moves.chunked(moveColumns).forEach { row ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 row.forEach { move ->
-                    Text(
-                        text = move,
-                        style = MaterialTheme.typography.titleSmall,
-                        color = SaveDexColors.Ink,
+                    MoveChip(
+                        name = move,
+                        generation = generation,
                         maxLines = if (moveColumns > 1) 1 else 2,
-                        overflow = TextOverflow.Ellipsis,
                         modifier = Modifier
                             .weight(1f)
-                            .padding(vertical = 2.dp)
-                            .glassCell(concentricRadius(GlassDefaults.PanelCorner, GlassDefaults.PanelPadding))
-                            .padding(horizontal = 12.dp, vertical = 8.dp),
+                            .padding(vertical = 2.dp),
                     )
                 }
                 if (row.size < moveColumns) Spacer(Modifier.weight(1f))

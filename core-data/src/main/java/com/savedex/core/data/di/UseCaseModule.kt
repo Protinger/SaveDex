@@ -13,6 +13,7 @@ import com.savedex.core.domain.usecase.BackupSaveUseCase
 import com.savedex.core.domain.usecase.CreateGameUseCase
 import com.savedex.core.domain.usecase.CreateSaveSlotUseCase
 import com.savedex.core.domain.usecase.DeleteGameUseCase
+import com.savedex.core.domain.usecase.DeleteSaveSlotUseCase
 import com.savedex.core.domain.usecase.DepositPokemonUseCase
 import com.savedex.core.domain.usecase.EditPokemonUseCase
 import com.savedex.core.domain.usecase.EditSaveUseCase
@@ -92,6 +93,12 @@ object UseCaseModule {
         repository: SaveRepository,
         backupStore: SaveBackupStore,
     ): DeleteGameUseCase = DeleteGameUseCase(repository, backupStore)
+
+    @Provides
+    fun provideDeleteSaveSlotUseCase(
+        repository: SaveRepository,
+        backupStore: SaveBackupStore,
+    ): DeleteSaveSlotUseCase = DeleteSaveSlotUseCase(repository, backupStore)
 
     @Provides
     fun provideInspectSaveUseCase(

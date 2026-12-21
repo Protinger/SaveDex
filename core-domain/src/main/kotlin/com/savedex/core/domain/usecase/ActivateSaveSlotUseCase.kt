@@ -1,15 +1,20 @@
 package com.savedex.core.domain.usecase
 
+import com.savedex.core.domain.BlankSave
 import com.savedex.core.domain.RealSaveAccess
 import com.savedex.core.domain.SaveBackupStore
 import com.savedex.core.domain.SaveRepository
+import com.savedex.core.domain.SaveSlot
+import java.util.UUID
 
 /**
  * Switches the active `SaveSlot` for a game to `targetSlotId`, writing its
  * latest version into the emulator's real save path.
  *
- * Refuses a slot with no version yet, so SaveDex never pretends the emulator's
- * current file belongs to an empty slot.
+ * A slot with no version yet is a "Nueva partida": the real file is replaced by a
+ * blank one (see [BlankSave]) so the game offers to start from scratch, and the
+ * first real in-game save becomes the slot's first version through the next
+ * backup. A blank file is never stored as a version.
  *
  * Whatever is at the real path is first preserved in the currently active slot.
  * The write is verified; on failure the original bytes are put back and the
@@ -30,14 +35,13 @@ class ActivateSaveSlotUseCase(
             }
             require(targetSlot.gameId == gameId) { "El slot indicado no pertenece a este juego." }
 
-            // Refuse empty slots before touching the real file or active flag.
-            val targetVersion = checkNotNull(repository.latestVersion(targetSlotId)) {
-                "Este slot no tiene ninguna versión guardada todavía. Crea una copia de seguridad " +
-                    "o importa una partida antes de activarlo."
-            }
-
+            val targetVersion = repository.latestVersion(targetSlotId)
             val originalBytes = realSaveAccess.read(realPath)
             val previousActive = repository.getActiveSlot(gameId)
+            if (targetVersion == null) {
+                startNewGame(gameId, targetSlotId, realPath, originalBytes, previousActive)
+                return@withLock
+            }
             if (previousActive?.id == targetSlotId && originalBytes != null && originalBytes.isNotEmpty()) {
                 backupBytesIfChanged(repository, backupStore, targetSlotId, originalBytes, clock)
             } else {
@@ -54,6 +58,41 @@ class ActivateSaveSlotUseCase(
                     throw e
                 }
             }
+        }
+    }
+
+    /** Gives an empty slot a blank real file, after preserving whatever is there in the slot that was active. */
+    private suspend fun startNewGame(
+        gameId: String,
+        targetSlotId: String,
+        realPath: String,
+        originalBytes: ByteArray?,
+        previousActive: SaveSlot?,
+    ) {
+        if (previousActive?.id == targetSlotId) {
+            // Already active: keep whatever the game wrote, never wipe it.
+            if (originalBytes != null) {
+                backupBytesIfChanged(repository, backupStore, targetSlotId, originalBytes, clock)
+            }
+            return
+        }
+        val generation = repository.getGame(gameId)?.generation ?: 0
+        if (originalBytes != null && !BlankSave.isBlank(originalBytes)) {
+            val keeper = previousActive ?: SaveSlot(
+                id = UUID.randomUUID().toString(),
+                gameId = gameId,
+                name = "Partida anterior",
+                isActive = false,
+            ).also { repository.upsertSlot(it) }
+            backupBytesIfChanged(repository, backupStore, keeper.id, originalBytes, clock)
+        }
+        val blank = BlankSave.create(originalBytes, generation)
+        writeAndVerify(realSaveAccess, realPath, blank, originalBytes).throwIfFailed()
+        try {
+            repository.setActiveSlot(gameId, targetSlotId)
+        } catch (e: Exception) {
+            restoreOriginal(realSaveAccess, realPath, originalBytes)
+            throw e
         }
     }
 }

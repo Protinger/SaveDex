@@ -43,7 +43,7 @@ object SaveDexColors {
 
 private val DiacriticsRegex = Regex("\\p{InCombiningDiacriticalMarks}+")
 
-private fun normalizeTypeName(raw: String): String {
+internal fun normalizeTypeName(raw: String): String {
     val trimmed = raw.trim().lowercase(Locale.ROOT)
     val decomposed = Normalizer.normalize(trimmed, Normalizer.Form.NFD)
     return DiacriticsRegex.replace(decomposed, "")

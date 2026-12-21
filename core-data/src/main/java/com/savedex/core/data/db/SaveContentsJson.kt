@@ -21,6 +21,7 @@ internal object SaveContentsJson {
         put("money", contents.money)
         put("seenCount", contents.seenCount)
         put("caughtCount", contents.caughtCount)
+        put("dex", contents.dex)
         put("party", JSONArray().apply { contents.party.forEach { put(PokemonInfoJson.toJson(it)) } })
         put("trainerGender", contents.trainerGender)
         put("badges", JSONArray().apply { contents.badges.forEach { put(it) } })
@@ -46,6 +47,7 @@ internal object SaveContentsJson {
             money = obj.optLong("money", 0L),
             seenCount = obj.optInt("seenCount", 0),
             caughtCount = obj.optInt("caughtCount", 0),
+            dex = obj.optString("dex", ""),
             party = if (party == null) {
                 emptyList<PokemonInfo>()
             } else {

@@ -12,6 +12,9 @@ internal enum class SheetDecode {
 
     /** One standing picture, animated with a small bob. */
     Still,
+
+    /** Animated GIF: the frame numbers are GIF frame indexes and the frame size is the GIF canvas. */
+    Gif,
 }
 
 internal class WalkFrame(val index: Int, val mirror: Boolean)
@@ -76,14 +79,14 @@ internal object TrainerSheets {
         "HG|f|pret:pokeheartgold/da82c9d3c31ead534cc587721d8ab383fc608006/files/fielddata/field_sprites/player/player_f.png|key|32x32|4,5,6,7",
         "SS|m|pret:pokeheartgold/da82c9d3c31ead534cc587721d8ab383fc608006/files/fielddata/field_sprites/player/player_m.png|key|32x32|4,5,6,7",
         "SS|f|pret:pokeheartgold/da82c9d3c31ead534cc587721d8ab383fc608006/files/fielddata/field_sprites/player/player_f.png|key|32x32|4,5,6,7",
-        "B|m|ps:hilbert|still|0x0|-",
-        "B|f|ps:hilda|still|0x0|-",
-        "W|m|ps:hilbert|still|0x0|-",
-        "W|f|ps:hilda|still|0x0|-",
-        "B2|m|ps:nate|still|0x0|-",
-        "B2|f|ps:rosa|still|0x0|-",
-        "W2|m|ps:nate|still|0x0|-",
-        "W2|f|ps:rosa|still|0x0|-",
+        "B|m|wikidex:Lucho_mini.gif|gif|50x50|0,1,2,3",
+        "B|f|wikidex:Liza_mini_NB.gif|gif|20x35|0,2,4,6",
+        "W|m|wikidex:Lucho_mini.gif|gif|50x50|0,1,2,3",
+        "W|f|wikidex:Liza_mini_NB.gif|gif|20x35|0,2,4,6",
+        "B2|m|wikidex:Rizzo_mini.gif|gif|22x29|0,1,2,3",
+        "B2|f|wikidex:Nanci_mini.gif|gif|32x32|0,1,2,3",
+        "W2|m|wikidex:Rizzo_mini.gif|gif|22x29|0,1,2,3",
+        "W2|f|wikidex:Nanci_mini.gif|gif|32x32|0,1,2,3",
         "X|m|ps:calem|still|0x0|-",
         "X|f|ps:serena|still|0x0|-",
         "Y|m|ps:calem|still|0x0|-",
@@ -136,6 +139,7 @@ internal object TrainerSheets {
         require(part.size == 6) { "Bad row: $row" }
         val url = when {
             part[2].startsWith("pret:") -> PRET + part[2].removePrefix("pret:")
+            part[2].startsWith("wikidex:") -> WikiDex.url(part[2].removePrefix("wikidex:"))
             part[2].startsWith("ps:") -> SHOWDOWN + part[2].removePrefix("ps:") + ".png"
             else -> error("Bad source: $row")
         }
@@ -143,6 +147,7 @@ internal object TrainerSheets {
         val decode = when {
             part[3] == "key" -> SheetDecode.Key
             part[3] == "still" -> SheetDecode.Still
+            part[3] == "gif" -> SheetDecode.Gif
             part[3].startsWith("gray:") -> {
                 palette = palettes.getValue(part[3].removePrefix("gray:")).split(',')
                     .map { (0xFF000000 or it.toLong(16)).toInt() }.toIntArray()
@@ -170,6 +175,7 @@ internal object TrainerPixels {
     fun cut(sheet: TrainerSheet, width: Int, height: Int, source: IntArray): Cut? {
         if (width <= 0 || height <= 0 || source.size < width * height) return null
         val pixels = source.copyOf(width * height)
+        if (sheet.decode == SheetDecode.Gif) return null // decoded through cutGif
         recolour(sheet, pixels)
         return if (sheet.decode == SheetDecode.Still) still(width, height, pixels) else walk(sheet, width, height, pixels)
     }
@@ -194,8 +200,37 @@ internal object TrainerPixels {
                     }
                 }
             }
-            SheetDecode.Still -> Unit
+            SheetDecode.Still, SheetDecode.Gif -> Unit
         }
+    }
+
+    /** Walk frames taken from whole GIF canvases, cropped to the visible bounds shared by all of them. */
+    fun cutGif(sheet: TrainerSheet, gif: GifFrames): Cut? {
+        if (sheet.decode != SheetDecode.Gif || sheet.frames.isEmpty()) return null
+        if (gif.width != sheet.frameWidth || gif.height != sheet.frameHeight) return null
+        val cells = sheet.frames.map { frame ->
+            val cell = gif.frames.getOrNull(frame.index)?.let { withoutGroundShadow(it, gif.width, gif.height) } ?: return null
+            if (frame.mirror) mirrored(cell, gif.width) else cell
+        }
+        return crop(cells, gif.width, gif.height)
+    }
+
+    /**
+     * Some ripped overworld GIFs carry the game's grey ground shadow under the feet; the walker draws its own, so
+     * light neutral greys (r = g = b, 170-235; darker greys such as Nate's shorts are kept) are cleared from the lowest
+     * third of the frame.
+     */
+    internal fun withoutGroundShadow(cell: IntArray, width: Int, height: Int): IntArray {
+        val out = cell.copyOf()
+        for (i in (height * 2 / 3) * width until minOf(out.size, width * height)) {
+            val c = out[i]
+            if (c ushr 24 == 0) continue
+            val r = c shr 16 and 0xFF
+            val g = c shr 8 and 0xFF
+            val b = c and 0xFF
+            if (r == g && g == b && r in 170..235) out[i] = 0
+        }
+        return out
     }
 
     private fun walk(sheet: TrainerSheet, width: Int, height: Int, pixels: IntArray): Cut? {
@@ -209,8 +244,12 @@ internal object TrainerPixels {
             val cell = crop(pixels, width, left, top, sheet.frameWidth, sheet.frameHeight)
             if (frame.mirror) mirrored(cell, sheet.frameWidth) else cell
         }
-        val box = bounds(cells, sheet.frameWidth, sheet.frameHeight) ?: return null
-        return Cut(box[2] - box[0], box[3] - box[1], cells.map { crop(it, sheet.frameWidth, box[0], box[1], box[2] - box[0], box[3] - box[1]) })
+        return crop(cells, sheet.frameWidth, sheet.frameHeight)
+    }
+
+    private fun crop(cells: List<IntArray>, w: Int, h: Int): Cut? {
+        val box = bounds(cells, w, h) ?: return null
+        return Cut(box[2] - box[0], box[3] - box[1], cells.map { crop(it, w, box[0], box[1], box[2] - box[0], box[3] - box[1]) })
     }
 
     private fun still(width: Int, height: Int, pixels: IntArray): Cut? {

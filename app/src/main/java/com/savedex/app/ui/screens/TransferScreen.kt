@@ -76,7 +76,14 @@ import kotlinx.coroutines.delay
  * while the write runs and played by whichever screen is showing when the success sound is requested.
  */
 internal object TransferCelebration {
-    data class Done(val info: PokemonInfo, val destination: String, val sfxSeq: Long, val copy: Boolean = false)
+    data class Done(
+        val info: PokemonInfo,
+        val destination: String,
+        val sfxSeq: Long,
+        val copy: Boolean = false,
+        /** Version code of the destination save, whose box icon the arriving creature wears. */
+        val gameCode: String? = null,
+    )
 
     var pending: Done? = null
 }
@@ -154,6 +161,7 @@ private fun SuccessOverlay(done: TransferCelebration.Done, reduceMotion: Boolean
             ) {
                 CreatureSprite(
                     info = done.info,
+                    gameCode = done.gameCode,
                     modifier = Modifier
                         .size(112.dp)
                         .graphicsLayer {
@@ -224,7 +232,9 @@ private fun TransferForm(state: AppUiState, vm: AppViewModel, transfer: Transfer
     SideEffect {
         if (transfer.busy && destination != null) {
             TransferCelebration.pending =
-                TransferCelebration.Done(info, destination.title, state.sfxEvent?.first ?: 0L, transfer.copy)
+                TransferCelebration.Done(
+                    info, destination.title, state.sfxEvent?.first ?: 0L, transfer.copy, state.gameCodeOf(destination.id),
+                )
         }
     }
 
@@ -276,6 +286,7 @@ private fun TransferForm(state: AppUiState, vm: AppViewModel, transfer: Transfer
                 )
                 CreatureSprite(
                     info = info,
+                    gameCode = state.gameCodeOf(transfer.fromGameId),
                     modifier = Modifier
                         .align(Alignment.CenterHorizontally)
                         .size(if (roomy) 100.dp else 88.dp),

@@ -67,6 +67,12 @@ data class SaveContents(
     val maxStars: Int? = null,
     /** Null when the map can't be named. */
     val place: SavePlace? = null,
+    /**
+     * National Pokédex flags, one character per species from 1 up to the game's last species:
+     * '0' unknown, '1' seen, '2' caught (see [DexFlags]). Empty until the save has been read by a version
+     * that knew about it; a game without a Pokédex reports only zeros.
+     */
+    val dex: String = "",
 ) {
     val storedCount: Int get() = boxes.sumOf { box -> box.slots.count { it != null } }
 }

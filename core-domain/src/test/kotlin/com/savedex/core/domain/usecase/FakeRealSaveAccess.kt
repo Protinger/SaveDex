@@ -30,6 +30,10 @@ class FakeRealSaveAccess : RealSaveAccess {
         files[path] = bytes
     }
 
+    fun remove(path: String) {
+        files.remove(path)
+    }
+
     fun peek(path: String): ByteArray? = files[path]
 
     fun failWrites(path: String, vararg next: WriteFault) {

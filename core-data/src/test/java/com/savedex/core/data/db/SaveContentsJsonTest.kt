@@ -31,6 +31,15 @@ class SaveContentsJsonTest {
     }
 
     @Test
+    fun `the dex flags round-trip and an old row has none`() {
+        val withDex = base.copy(dex = "0120")
+        assertEquals("0120", SaveContentsJson.decode(SaveContentsJson.encode(withDex)).dex)
+
+        val legacy = JSONObject(SaveContentsJson.encode(withDex)).apply { remove("dex") }.toString()
+        assertEquals("", SaveContentsJson.decode(legacy).dex)
+    }
+
+    @Test
     fun `absent values round-trip as absent`() {
         val decoded = SaveContentsJson.decode(SaveContentsJson.encode(base))
 

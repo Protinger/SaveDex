@@ -89,6 +89,7 @@ public static partial class PkhexLogic
             w.WriteNumber("money", sav.Money);
             w.WriteNumber("seenCount", sav.HasPokeDex ? sav.SeenCount : 0);
             w.WriteNumber("caughtCount", sav.HasPokeDex ? sav.CaughtCount : 0);
+            w.WriteString("dex", DexFlags(sav));
 
             var card = TrainerCard.Read(sav);
             w.WriteNumber("trainerGender", card.Gender);
@@ -166,6 +167,37 @@ public static partial class PkhexLogic
         }
 
         return Encoding.ASCII.GetString(buffer.WrittenSpan);
+    }
+
+    /// <summary>
+    /// The Pokédex of a save as one character per national species, 1..MaxSpeciesID:
+    /// '0' unknown, '1' seen, '2' caught. Games without a Pokédex give all zeros.
+    /// Read only: nothing here changes the save.
+    /// </summary>
+    public static string DexFlags(SaveFile sav)
+    {
+        int max = Math.Max(0, (int)sav.MaxSpeciesID);
+        var flags = new char[max];
+        for (int i = 0; i < max; i++)
+            flags[i] = '0';
+        if (!sav.HasPokeDex)
+            return new string(flags);
+
+        for (ushort species = 1; species <= max; species++)
+        {
+            try
+            {
+                if (sav.GetCaught(species))
+                    flags[species - 1] = '2';
+                else if (sav.GetSeen(species))
+                    flags[species - 1] = '1';
+            }
+            catch (Exception)
+            {
+                // A species this game cannot index stays unknown.
+            }
+        }
+        return new string(flags);
     }
 
     /// <summary>

@@ -41,6 +41,8 @@ class RoomSaveRepository @Inject constructor(
 
     override suspend fun deleteVersion(versionId: String) = saveVersionDao.delete(versionId)
 
+    override suspend fun deleteSlot(slotId: String) = saveSlotDao.delete(slotId)
+
     override suspend fun setActiveSlot(gameId: String, slotId: String) = saveSlotDao.setActive(gameId, slotId)
 
     override suspend fun deleteGame(gameId: String) = gameDao.delete(gameId)

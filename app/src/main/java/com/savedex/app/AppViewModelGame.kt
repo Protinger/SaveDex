@@ -30,6 +30,9 @@ abstract class GameViewModelLayer(
     private var loadJob: Job? = null
     private val versionJobs = mutableMapOf<String, Job>()
 
+    /** The open game's slots changed (also fired once when the screen opens). */
+    protected open fun onSlotsLoaded(slots: List<SaveSlot>) {}
+
     protected fun openGameScreen(gameId: String, tab: GameTab) {
         closeGameScreen()
         lastSparkledKey = null
@@ -40,6 +43,7 @@ abstract class GameViewModelLayer(
                     if (it.gameScreen.gameId != gameId) return@update it
                     it.copy(gameScreen = it.gameScreen.copy(slots = slots))
                 }
+                onSlotsLoaded(slots)
             }
         }
         if (tab != GameTab.SLOTS) {
@@ -455,7 +459,12 @@ abstract class GameViewModelLayer(
             it.copy(
                 dialog = AppDialog.Confirm(
                     title = "Activar \"${slot.name}\"",
-                    message = "Antes de cambiar, el estado actual del emulador se guarda en la partida activa.",
+                    message = if (current.slotPreviews[slot.id]?.isNewGame == true) {
+                        "Esta partida está vacía: el juego empezará desde cero (Nueva partida). Antes de cambiar, " +
+                            "el estado actual del emulador se guarda en la partida activa."
+                    } else {
+                        "Antes de cambiar, el estado actual del emulador se guarda en la partida activa."
+                    },
                     confirmLabel = "Activar",
                     onConfirm = {
                         dismissDialog()

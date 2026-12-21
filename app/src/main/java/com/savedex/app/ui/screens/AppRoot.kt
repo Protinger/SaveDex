@@ -91,6 +91,8 @@ import com.savedex.app.ui.components.SdPanel
 import com.savedex.app.ui.components.sdClickable
 import com.savedex.app.ui.components.usingGamepad
 import com.savedex.app.ui.screens.advanced.AdvancedScreen
+import com.savedex.app.ui.screens.pokedex.PokedexScreen
+import com.savedex.app.ui.screens.pokedex.PokedexStage
 import com.savedex.app.ui.theme.LocalReduceMotion
 import com.savedex.app.ui.theme.SaveDexColors
 import com.savedex.app.ui.theme.SaveDexTheme
@@ -101,6 +103,7 @@ internal class StoragePickers(
     val allFiles: () -> Unit,
     val folder: () -> Unit,
     val saveFile: () -> Unit,
+    val romFile: () -> Unit = {},
 )
 
 internal val LocalStoragePickers = staticCompositionLocalOf { StoragePickers({}, {}, {}) }
@@ -121,7 +124,7 @@ fun AppRoot(
     BackHandler {
         when {
             state.currentRoute == AppRoute.Home && state.dialog == null && badgePanel.openGameId != null -> badgePanel.close()
-            !vm.onActionB() -> onExit()
+            !vm.onActionB() -> vm.requestExit(onExit)
         }
     }
 
@@ -144,6 +147,7 @@ fun AppRoot(
                     val latest = holder.value
                     when {
                         !latest.bootDone -> BootScreen(onFinished = vm::finishBoot)
+                        layout.dual && latest.pokedex != null -> PokedexStage(latest, Modifier.fillMaxSize().touchOnly())
                         layout.dual -> StagePane(latest, vm, layout, Modifier.fillMaxSize().touchOnly())
                         else -> Deck(latest, vm, layout)
                     }
@@ -253,6 +257,17 @@ private fun rememberStoragePickers(vm: AppViewModel): StoragePickers {
     val saveFile = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         result.pickedUri()?.let(vm::importManualFile)
     }
+    val romFile = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        vm.onRomPicked(result.pickedUri())
+    }
+    // The ROM of a game was not found next to its save: ask for it once.
+    val romRequest = vm.uiState.collectAsState().value.romPick
+    LaunchedEffect(romRequest?.seq) {
+        if (romRequest != null) {
+            vm.takeRomPick()
+            runCatching { romFile.launch(vm.createRomPickIntent()) }
+        }
+    }
     return remember(vm, allFiles, folder, saveFile) {
         StoragePickers(
             allFiles = {
@@ -301,6 +316,7 @@ private fun Deck(state: AppUiState, vm: AppViewModel, layout: DisplayLayout) {
         if (state.detailSheetOpen && state.selectedPokemon != null) {
             DetailSheet(state, vm, wide = maxWidth >= SheetWideWidth)
         }
+        PlayPickerOverlay(state, vm)
         // Clear of the hint line at the bottom of the library.
         Toast(state.toast, Modifier.align(Alignment.BottomCenter).padding(bottom = 36.dp))
         state.busyMessage?.let { BusyOverlay(it) }
@@ -325,7 +341,8 @@ private fun RouteContent(state: AppUiState, vm: AppViewModel, layout: DisplayLay
         ) {
             val fill = Modifier.fillMaxSize()
             when (route) {
-                AppRoute.Home -> HomeScreen(state, vm, fill)
+                AppRoute.Home ->
+                    if (state.pokedex != null) PokedexScreen(state, vm, layout, fill) else HomeScreen(state, vm, fill)
                 AppRoute.AddGame -> AddGameScreen(state, vm, fill)
                 is AppRoute.GameDetail -> GameScreen(state, vm, fill)
                 AppRoute.Bank -> BankScreen(state, vm, fill)
@@ -371,7 +388,7 @@ private fun SelectedBar(state: AppUiState, vm: AppViewModel, modifier: Modifier)
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        CreatureSprite(info, Modifier.size(48.dp))
+        CreatureSprite(info, Modifier.size(48.dp), gameCode = state.gameCodeOf(selected.sourceGameId))
         Column(Modifier.weight(1f)) {
             Text(
                 text = info.displayName(),
@@ -495,6 +512,8 @@ private class KeyRouter(private val vm: AppViewModel, private val badgePanel: Ba
         val handled = when {
             !state.bootDone -> (code in GameKeys).also { if (it) vm.finishBoot() }
             state.busyMessage != null -> code in GameKeys
+            // The play picker drives itself from its state, so it never depends on where focus happens to be.
+            state.playPicker != null && state.dialog == null -> handlePicker(code, state.playPicker.focusedIndex)
             else -> when (code) {
                 KeyEvent.KEYCODE_BUTTON_X -> vm.onActionX()
                 KeyEvent.KEYCODE_BUTTON_Y -> vm.onActionY()
@@ -508,9 +527,21 @@ private class KeyRouter(private val vm: AppViewModel, private val badgePanel: Ba
         return handled
     }
 
+    private fun handlePicker(code: Int, focused: Int): Boolean = when (code) {
+        KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> {
+            vm.choosePlayPickerIndex(focused)
+            true
+        }
+        KeyEvent.KEYCODE_DPAD_LEFT -> true.also { vm.focusPlayPicker(focused - 1) }
+        KeyEvent.KEYCODE_DPAD_RIGHT -> true.also { vm.focusPlayPicker(focused + 1) }
+        KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN -> true
+        KeyEvent.KEYCODE_BUTTON_B, KeyEvent.KEYCODE_BACK -> vm.onActionB()
+        else -> code in GameKeys
+    }
+
     /** Select opens or closes the badge panel of the highlighted library card. */
     private fun toggleBadges(state: AppUiState): Boolean {
-        if (state.currentRoute != AppRoute.Home || state.dialog != null) return false
+        if (state.currentRoute != AppRoute.Home || state.dialog != null || state.pokedex != null) return false
         val id = state.highlightedGameId ?: return false
         if (state.gameSummaries[id]?.contents?.badges.isNullOrEmpty()) return false
         badgePanel.toggle(id)

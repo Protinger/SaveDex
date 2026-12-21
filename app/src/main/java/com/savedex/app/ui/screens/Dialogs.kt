@@ -72,6 +72,13 @@ internal fun AppDialogs(state: AppUiState, vm: AppViewModel) {
                 )
             }
             is AppDialog.CreateSlot -> CreateSlotDialog(dialog.gameId, vm)
+            is AppDialog.NewPlaySlot -> RenameDialog(
+                "Nueva partida",
+                "Nombre de la partida",
+                dialog.suggestedName,
+                vm,
+                confirmLabel = "Jugar",
+            ) { vm.confirmNewPlaySlot(dialog.gameId, it) }
             is AppDialog.RenameSlot -> RenameDialog("Cambiar nombre", "Nombre de la partida", dialog.slot.name, vm) {
                 vm.confirmRenameSlot(dialog.slot, it)
             }
@@ -223,7 +230,7 @@ private fun CreateSlotDialog(gameId: String, vm: AppViewModel) {
                 checked = copyCurrent,
                 onCheckedChange = { copyCurrent = it },
                 label = "Empezar con la partida actual",
-                description = "Sin copia quedará vacía y no se podrá activar.",
+                description = "Sin copia es una partida nueva: al activarla, el juego empieza desde cero.",
             )
             Buttons(
                 confirm = "Crear",
@@ -241,6 +248,7 @@ private fun RenameDialog(
     label: String,
     current: String,
     vm: AppViewModel,
+    confirmLabel: String = "Guardar",
     onSave: (String) -> Unit,
 ) {
     var name by rememberSaveable { mutableStateOf(current) }
@@ -248,7 +256,7 @@ private fun RenameDialog(
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             SdTextField(value = name, onValueChange = { name = it.take(MAX_NAME_LENGTH) }, label = label)
             Buttons(
-                confirm = "Guardar",
+                confirm = confirmLabel,
                 enabled = name.isNotBlank(),
                 onCancel = vm::dismissDialog,
                 onConfirm = { onSave(name) },

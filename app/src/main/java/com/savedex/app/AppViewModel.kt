@@ -28,9 +28,9 @@ private const val SUMMARY_PREFS_NAME = "savedex_summary_refresh"
 
 private var bootShownInProcess = false
 
-/** Summaries cached before place, badges, stars and gender existed carry none of them. */
+/** Summaries cached before place, badges, stars, gender and the Pokédex flags existed carry none of them. */
 internal fun SaveContents.lacksNewFields(): Boolean =
-    place == null && badges.isEmpty() && stars == null && trainerGender < 0
+    (place == null && badges.isEmpty() && stars == null && trainerGender < 0) || dex.isEmpty()
 
 /**
  * One activity-scoped model so both screens render the same state. The library never reads a save: it shows
@@ -39,7 +39,7 @@ internal fun SaveContents.lacksNewFields(): Boolean =
 @HiltViewModel
 class AppViewModel @Inject constructor(
     dependencies: AppDependencies,
-) : TransferViewModelLayer(
+) : PlayViewModelLayer(
     dependencies,
     AppUiState(
         bootDone = bootShownInProcess,
@@ -117,7 +117,8 @@ class AppViewModel @Inject constructor(
 
     fun onResume() {
         refreshStorageAccess()
-        refreshStaleSummaries()
+        // The game may have written its first save: store it before anything re-reads the file.
+        backUpAfterPlay(then = ::refreshStaleSummaries)
         if (!hasCompletedInitialResume) {
             hasCompletedInitialResume = true
             return
@@ -134,9 +135,11 @@ class AppViewModel @Inject constructor(
         if (summaryRefreshJob?.isActive == true) return
         if (games.isEmpty()) return
         summaryRefreshJob = viewModelScope.launch {
+            // Read once: each game only rewrites its own row, and decoding every row per game was quadratic.
+            val stored = deps.summaryStore.observeAll().first()
             for (game in games) {
                 if (current.gameScreen.busy || current.gameScreen.loading || current.transfer?.busy == true || current.creating) break
-                val summary = deps.summaryStore.observeAll().first()[game.id]
+                val summary = stored[game.id]
                 runCatching {
                     withContext(Dispatchers.IO) {
                         val bytes = deps.realSaveAccess.read(game.realPath) ?: return@withContext
@@ -225,6 +228,12 @@ class AppViewModel @Inject constructor(
             return true
         }
         if (current.busyMessage != null) return true
+        if (current.playPicker != null) {
+            closePlayPicker()
+            emitSfx(Sfx.Back)
+            return true
+        }
+        if (current.pokedex != null) return pokedexBack()
         if (current.navStack.size <= 1) return false
 
         val leaving = current.currentRoute
@@ -331,8 +340,15 @@ class AppViewModel @Inject constructor(
         return navigateBack()
     }
 
+    /** Back on the library root: ask before leaving instead of exiting at once. */
+    fun requestExit(onExit: () -> Unit) {
+        mutableState.update { it.copy(dialog = exitConfirmDialog { dismissDialog(); onExit() }) }
+        emitSfx(Sfx.Open)
+    }
+
     private val acceptsGridInput: Boolean
-        get() = current.bootDone && current.dialog == null && !current.detailSheetOpen && current.busyMessage == null
+        get() = current.bootDone && current.dialog == null && !current.detailSheetOpen && current.busyMessage == null &&
+            current.playPicker == null
 
     private fun focusedGameSlot(): SlotRef? {
         val screen = current.gameScreen
@@ -346,12 +362,19 @@ class AppViewModel @Inject constructor(
 
     fun onActionX(): Boolean {
         if (!acceptsGridInput) return false
+        if (current.pokedex != null) return togglePokedexTab()
         return when (current.currentRoute) {
             is AppRoute.GameDetail -> {
                 val ref = focusedGameSlot() ?: return false
                 val screen = current.gameScreen
                 if (screen.heldFrom == null && pokemonAt(screen.contents, ref) == null) return false
                 toggleGamePickup(ref)
+                true
+            }
+            AppRoute.Home -> {
+                // X plays the highlighted game.
+                val gameId = current.highlightedGameId ?: return false
+                openPlayPicker(gameId)
                 true
             }
             AppRoute.Bank -> {
@@ -403,6 +426,8 @@ class AppViewModel @Inject constructor(
 
     fun onActionY(): Boolean {
         if (!current.bootDone || current.dialog != null || current.busyMessage != null) return false
+        if (current.playPicker != null) return false
+        if (current.pokedex != null) return cyclePokedexFilter()
         return when (val route = current.currentRoute) {
             AppRoute.Home -> {
                 val game = current.games.firstOrNull { it.id == current.highlightedGameId } ?: return false
@@ -428,6 +453,7 @@ class AppViewModel @Inject constructor(
 
     private fun stepBox(delta: Int): Boolean {
         if (!acceptsGridInput) return false
+        if (current.pokedex != null) return pokedexPage(delta)
         return when (current.currentRoute) {
             is AppRoute.GameDetail -> {
                 if (current.gameScreen.tab != GameTab.BOXES) return false
@@ -442,10 +468,103 @@ class AppViewModel @Inject constructor(
         }
     }
 
+    // ---- Pokédex ----
+
+    fun openPokedex() {
+        if (current.pokedex != null) return
+        mutableState.update { it.copy(pokedex = PokedexUiState(), selectedPokemon = null, detailSheetOpen = false) }
+        emitSfx(Sfx.Open)
+    }
+
+    fun closePokedex() {
+        mutableState.update { it.copy(pokedex = null) }
+    }
+
+    /** Back inside the Pokédex: the detail sheet first, then a game's Pokédex, then the Pokédex itself. */
+    private fun pokedexBack(): Boolean {
+        val dex = current.pokedex ?: return false
+        when {
+            dex.detailOpen -> updatePokedex { it.copy(detailOpen = false) }
+            dex.gameId != null -> updatePokedex { it.copy(gameId = null, regionalIndex = 0, filter = DexFilter.ALL) }
+            else -> closePokedex()
+        }
+        emitSfx(Sfx.Back)
+        return true
+    }
+
+    private fun updatePokedex(block: (PokedexUiState) -> PokedexUiState) {
+        mutableState.update { state -> state.pokedex?.let { state.copy(pokedex = block(it)) } ?: state }
+    }
+
+    fun setPokedexTab(tab: PokedexTab) {
+        updatePokedex { it.copy(tab = tab, gameId = null, regionalIndex = 0, filter = DexFilter.ALL, detailOpen = false) }
+    }
+
+    private fun togglePokedexTab(): Boolean {
+        val dex = current.pokedex ?: return false
+        if (dex.gameId != null) return false
+        emitSfx(Sfx.Page)
+        setPokedexTab(if (dex.tab == PokedexTab.GENERAL) PokedexTab.GAMES else PokedexTab.GENERAL)
+        return true
+    }
+
+    fun openGameDex(gameId: String) {
+        emitSfx(Sfx.Open)
+        updatePokedex {
+            it.copy(tab = PokedexTab.GAMES, gameId = gameId, regionalIndex = 0, filter = DexFilter.ALL, focusedSpecies = 1)
+        }
+    }
+
+    fun setRegionalDex(index: Int) {
+        updatePokedex {
+            it.copy(regionalIndex = index, filter = DexFilter.ALL, moveSeq = it.moveSeq + 1, jumpPages = 0, refocus = false)
+        }
+    }
+
+    /** From the filter tabs the focus stays where it is; with Y ([refocus]) it follows the cursor into the grid. */
+    fun setPokedexFilter(filter: DexFilter, refocus: Boolean = false) {
+        updatePokedex { it.copy(filter = filter, moveSeq = it.moveSeq + 1, jumpPages = 0, refocus = refocus) }
+    }
+
+    private fun cyclePokedexFilter(): Boolean {
+        val dex = current.pokedex ?: return false
+        if (dex.tab == PokedexTab.GAMES && dex.gameId == null) return false
+        emitSfx(Sfx.Page)
+        setPokedexFilter(DexFilter.entries[(dex.filter.ordinal + 1) % DexFilter.entries.size], refocus = true)
+        return true
+    }
+
+    fun pokedexFocus(species: Int) {
+        if (current.pokedex?.focusedSpecies == species) return
+        updatePokedex { it.copy(focusedSpecies = species) }
+    }
+
+    /** A or a tap on a species. [openSheet] is set when the detail has no screen of its own to live on. */
+    fun pokedexSelect(species: Int, openSheet: Boolean) {
+        updatePokedex { it.copy(focusedSpecies = species, detailOpen = openSheet) }
+        if (openSheet) emitSfx(Sfx.Open)
+    }
+
+    fun closePokedexDetail() {
+        updatePokedex { it.copy(detailOpen = false) }
+    }
+
+    private fun pokedexPage(delta: Int): Boolean {
+        val dex = current.pokedex ?: return false
+        if (dex.tab == PokedexTab.GAMES && dex.gameId == null) return false
+        if (dex.detailOpen) return true
+        updatePokedex { it.copy(moveSeq = it.moveSeq + 1, jumpPages = delta, refocus = true) }
+        return true
+    }
+
     // ---- Library ----
 
     fun showGameQuickActions(game: Game) {
         val actions = buildList {
+            add(QuickActionItem("Jugar") {
+                dismissDialog()
+                openPlayPicker(game.id)
+            })
             add(QuickActionItem("Abrir") {
                 dismissDialog()
                 openGame(game.id)

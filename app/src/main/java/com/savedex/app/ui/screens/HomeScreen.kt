@@ -16,7 +16,7 @@ import androidx.compose.ui.semantics.semantics
 import com.savedex.app.audio.LocalSoundPlayer
 import com.savedex.app.audio.Sfx
 import com.savedex.app.sprites.TrainerWalker
-import com.savedex.app.ui.background.PlaceScene
+import com.savedex.app.ui.background.PlaceBackdrop
 import com.savedex.app.ui.components.GlassCapsule
 import com.savedex.app.ui.components.GlassDefaults
 import com.savedex.app.ui.components.GlassRoot
@@ -26,7 +26,6 @@ import com.savedex.app.ui.components.glass
 import com.savedex.app.ui.components.glassFrame
 import com.savedex.app.ui.theme.LocalReduceMotion
 import com.savedex.app.ui.theme.concentricRadius
-import com.savedex.core.domain.PlaceKind
 import com.savedex.core.domain.PokemonInfo
 import com.savedex.core.domain.SavePlace
 import androidx.compose.foundation.Canvas
@@ -67,6 +66,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
@@ -109,9 +109,16 @@ internal fun HomeScreen(state: AppUiState, vm: AppViewModel, modifier: Modifier 
         Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             SdTopBar(title = "SaveDex") {
                 if (compact) {
+                    SdIconButton(SdIcon.Star, "Pokédex", vm::openPokedex)
                     SdIconButton(SdIcon.Bank, "Banco", { vm.navigateTo(AppRoute.Bank) })
                     SdIconButton(SdIcon.Add, "Añadir partidas", { vm.navigateTo(AppRoute.AddGame) })
                 } else {
+                    SdButton(
+                        text = "Pokédex",
+                        onClick = vm::openPokedex,
+                        style = SdButtonStyle.Secondary,
+                        icon = SdIcon.Star,
+                    )
                     SdButton(
                         text = "Banco",
                         onClick = { vm.navigateTo(AppRoute.Bank) },
@@ -160,9 +167,11 @@ private fun Library(state: AppUiState, vm: AppViewModel, modifier: Modifier) {
             modifier = Modifier.fillMaxSize(),
         ) {
             itemsIndexed(state.games, key = { _, game -> game.id }) { index, game ->
+                val isNew = game.id in state.newGameIds
                 GameCard(
                     game = game,
-                    contents = state.gameSummaries[game.id]?.contents,
+                    contents = if (isNew) null else state.gameSummaries[game.id]?.contents,
+                    isNew = isNew,
                     vm = vm,
                     modifier = Modifier
                         .staggerIn(index)
@@ -171,7 +180,7 @@ private fun Library(state: AppUiState, vm: AppViewModel, modifier: Modifier) {
             }
         }
         Text(
-            text = "Mantén pulsado o Y: opciones · Select: medallas",
+            text = "X: jugar · Mantén pulsado o Y: opciones · Select: medallas",
             style = MaterialTheme.typography.labelMedium,
             color = SaveDexColors.Ink,
             textAlign = TextAlign.Center,
@@ -191,6 +200,7 @@ private fun Library(state: AppUiState, vm: AppViewModel, modifier: Modifier) {
 private fun GameCard(
     game: Game,
     contents: SaveContents?,
+    isNew: Boolean,
     vm: AppViewModel,
     modifier: Modifier,
 ) {
@@ -201,9 +211,10 @@ private fun GameCard(
 
     GlassRoot(
         background = {
-            PlaceScene(
-                kind = place?.kind ?: PlaceKind.UNKNOWN,
-                seed = place?.name ?: game.title,
+            PlaceBackdrop(
+                gameCode = contents?.gameCode,
+                place = place,
+                fallbackSeed = game.title,
             )
         },
         modifier = modifier
@@ -225,7 +236,7 @@ private fun GameCard(
                 CardHeader(game, contents)
                 if (contents == null) {
                     Text(
-                        text = "Ábrela para leer su equipo",
+                        text = if (isNew) "Nueva partida · guarda en el juego para empezar" else "Ábrela para leer su equipo",
                         style = MaterialTheme.typography.labelMedium,
                         color = SaveDexColors.Ink,
                         modifier = Modifier
@@ -250,14 +261,22 @@ private fun GameCard(
                 if (contents.party.isNotEmpty()) {
                     PartyStrip(
                         party = contents.party,
+                        gameCode = contents.gameCode,
                         modifier = Modifier.align(Alignment.BottomEnd).padding(10.dp),
                     )
                 }
             }
 
+            SdIconButton(
+                icon = SdIcon.Play,
+                contentDescription = "Jugar",
+                onClick = { vm.highlightGame(game.id); vm.openPlayPicker(game.id) },
+                modifier = Modifier.align(Alignment.TopEnd).padding(6.dp).focusProperties { canFocus = false },
+            )
+
             if (badges.isNotEmpty()) {
                 BadgeTab(game.id, badges, open, vm, Modifier.align(Alignment.BottomStart))
-                BadgePanel(game.id, badges, open, panel, Modifier.align(Alignment.BottomCenter))
+                BadgePanel(game.id, contents?.gameCode, badges, open, panel, Modifier.align(Alignment.BottomCenter))
             }
         }
     }
@@ -328,7 +347,7 @@ private fun CardPlace(place: SavePlace?, contents: SaveContents) {
 
 /** The party as six small sprites on a slim strip, no boxes. */
 @Composable
-private fun PartyStrip(party: List<PokemonInfo>, modifier: Modifier) {
+private fun PartyStrip(party: List<PokemonInfo>, gameCode: String, modifier: Modifier) {
     Column(
         modifier = modifier
             .glass(cornerRadius = 18.dp, tint = GlassTint.Regular)
@@ -341,7 +360,7 @@ private fun PartyStrip(party: List<PokemonInfo>, modifier: Modifier) {
                     val info = party.getOrNull(row * 3 + column)
                     Box(Modifier.size(PartySprite)) {
                         if (info != null) {
-                            CreatureSprite(info, Modifier.fillMaxSize(), contentDescription = info.displayName())
+                            CreatureSprite(info, Modifier.fillMaxSize(), contentDescription = info.displayName(), gameCode = gameCode)
                         }
                     }
                 }
@@ -393,7 +412,14 @@ private fun BadgeTab(gameId: String, badges: List<Boolean>, open: Boolean, vm: A
 
 /** The badges, unfolding from the tab with a spring. Earned ones are gems, missing ones dark silhouettes. */
 @Composable
-private fun BadgePanel(gameId: String, badges: List<Boolean>, open: Boolean, panel: BadgePanelState, modifier: Modifier) {
+private fun BadgePanel(
+    gameId: String,
+    gameCode: String?,
+    badges: List<Boolean>,
+    open: Boolean,
+    panel: BadgePanelState,
+    modifier: Modifier,
+) {
     val reduceMotion = LocalReduceMotion.current
     val progress = remember { Animatable(if (open) 1f else 0f) }
     LaunchedEffect(open) {
@@ -443,7 +469,7 @@ private fun BadgePanel(gameId: String, badges: List<Boolean>, open: Boolean, pan
                     color = SaveDexColors.Ink,
                 )
             }
-            BadgeGrid(badges, gem, gap = gap)
+            BadgeGrid(gameCode, badges, gem, gap = gap)
         }
     }
 }

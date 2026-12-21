@@ -48,6 +48,7 @@ enum class SdIcon {
     Pin,
     Medal,
     Move,
+    Play,
 }
 
 @Composable
@@ -434,6 +435,15 @@ private fun DrawScope.drawSdIcon(
             path.lineTo(ox + 8.6f * u, oy + 12f * u)
             path.lineTo(ox + 14.6f * u, oy + 18.0f * u)
             drawPath(path, tint, style = stroke)
+        }
+
+        SdIcon.Play -> {
+            path.moveTo(ox + 7.5f * u, oy + 4.8f * u)
+            path.lineTo(ox + 19f * u, oy + 12f * u)
+            path.lineTo(ox + 7.5f * u, oy + 19.2f * u)
+            path.close()
+            drawPath(path, tint, style = Fill)
+            drawPath(path, tint, style = thinStroke)
         }
 
         SdIcon.Right -> {

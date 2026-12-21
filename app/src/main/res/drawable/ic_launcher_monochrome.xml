@@ -1,23 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Single-colour silhouette: outline, band, button ring and SV strokes. Android tints it. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Archive box body with the handle cut out (even-odd fill) -->
     <path
-        android:fillColor="#FF000000"
-        android:fillType="evenOdd"
-        android:pathData="M38,47 H70 Q75,47 75,52 V72 Q75,77 70,77 H38 Q33,77 33,72 V52 Q33,47 38,47 Z M47,59 H61 Q64,59 64,62 Q64,65 61,65 H47 Q44,65 44,62 Q44,59 47,59 Z" />
-    <!-- Lid -->
+        android:pathData="M24.2,50.5 H83.8 A30,30 0 0 1 83.8,57.5 H24.2 A30,30 0 0 1 24.2,50.5 Z"
+        android:fillColor="#FF000000" />
     <path
-        android:fillColor="#FF000000"
-        android:pathData="M28,44 L37,36 H71 L80,44 L71,52 H37 Z"
+        android:pathData="M24,54 A30,30 0 1 1 84,54 A30,30 0 1 1 24,54 Z"
         android:strokeColor="#FF000000"
-        android:strokeWidth="3"
-        android:strokeLineJoin="round" />
-    <!-- Spark -->
+        android:strokeWidth="2.4" />
     <path
-        android:fillColor="#FF000000"
-        android:pathData="M73,26 Q74,30 78,31 Q74,32 73,36 Q72,32 68,31 Q72,30 73,26 Z" />
+        android:pathData="M47.6,54 A6.4,6.4 0 1 1 60.4,54 A6.4,6.4 0 1 1 47.6,54 Z"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="2.4" />
+    <path
+        android:pathData="M49,35.2 Q49,33 46.2,33 H42.8 Q40,33 40,36 Q40,39 42.8,39 H46.2 Q49,39 49,42 Q49,45 46.2,45 H42.8 Q40,45 40,42.8 M56,33 V39 L62,45 L68,39 V33"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="3.4"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
 </vector>

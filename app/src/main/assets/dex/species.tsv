@@ -1,0 +1,1025 @@
+1	Bulbasaur	Planta	Veneno
+2	Ivysaur	Planta	Veneno
+3	Venusaur	Planta	Veneno
+4	Charmander	Fuego
+5	Charmeleon	Fuego
+6	Charizard	Fuego	Volador
+7	Squirtle	Agua
+8	Wartortle	Agua
+9	Blastoise	Agua
+10	Caterpie	Bicho
+11	Metapod	Bicho
+12	Butterfree	Bicho	Volador
+13	Weedle	Bicho	Veneno
+14	Kakuna	Bicho	Veneno
+15	Beedrill	Bicho	Veneno
+16	Pidgey	Normal	Volador
+17	Pidgeotto	Normal	Volador
+18	Pidgeot	Normal	Volador
+19	Rattata	Normal
+20	Raticate	Normal
+21	Spearow	Normal	Volador
+22	Fearow	Normal	Volador
+23	Ekans	Veneno
+24	Arbok	Veneno
+25	Pikachu	Eléctrico
+26	Raichu	Eléctrico
+27	Sandshrew	Tierra
+28	Sandslash	Tierra
+29	Nidoran♀	Veneno
+30	Nidorina	Veneno
+31	Nidoqueen	Veneno	Tierra
+32	Nidoran♂	Veneno
+33	Nidorino	Veneno
+34	Nidoking	Veneno	Tierra
+35	Clefairy	Hada
+36	Clefable	Hada
+37	Vulpix	Fuego
+38	Ninetales	Fuego
+39	Jigglypuff	Normal	Hada
+40	Wigglytuff	Normal	Hada
+41	Zubat	Veneno	Volador
+42	Golbat	Veneno	Volador
+43	Oddish	Planta	Veneno
+44	Gloom	Planta	Veneno
+45	Vileplume	Planta	Veneno
+46	Paras	Bicho	Planta
+47	Parasect	Bicho	Planta
+48	Venonat	Bicho	Veneno
+49	Venomoth	Bicho	Veneno
+50	Diglett	Tierra
+51	Dugtrio	Tierra
+52	Meowth	Normal
+53	Persian	Normal
+54	Psyduck	Agua
+55	Golduck	Agua
+56	Mankey	Lucha
+57	Primeape	Lucha
+58	Growlithe	Fuego
+59	Arcanine	Fuego
+60	Poliwag	Agua
+61	Poliwhirl	Agua
+62	Poliwrath	Agua	Lucha
+63	Abra	Psíquico
+64	Kadabra	Psíquico
+65	Alakazam	Psíquico
+66	Machop	Lucha
+67	Machoke	Lucha
+68	Machamp	Lucha
+69	Bellsprout	Planta	Veneno
+70	Weepinbell	Planta	Veneno
+71	Victreebel	Planta	Veneno
+72	Tentacool	Agua	Veneno
+73	Tentacruel	Agua	Veneno
+74	Geodude	Roca	Tierra
+75	Graveler	Roca	Tierra
+76	Golem	Roca	Tierra
+77	Ponyta	Fuego
+78	Rapidash	Fuego
+79	Slowpoke	Agua	Psíquico
+80	Slowbro	Agua	Psíquico
+81	Magnemite	Eléctrico	Acero
+82	Magneton	Eléctrico	Acero
+83	Farfetch’d	Normal	Volador
+84	Doduo	Normal	Volador
+85	Dodrio	Normal	Volador
+86	Seel	Agua
+87	Dewgong	Agua	Hielo
+88	Grimer	Veneno
+89	Muk	Veneno
+90	Shellder	Agua
+91	Cloyster	Agua	Hielo
+92	Gastly	Fantasma	Veneno
+93	Haunter	Fantasma	Veneno
+94	Gengar	Fantasma	Veneno
+95	Onix	Roca	Tierra
+96	Drowzee	Psíquico
+97	Hypno	Psíquico
+98	Krabby	Agua
+99	Kingler	Agua
+100	Voltorb	Eléctrico
+101	Electrode	Eléctrico
+102	Exeggcute	Planta	Psíquico
+103	Exeggutor	Planta	Psíquico
+104	Cubone	Tierra
+105	Marowak	Tierra
+106	Hitmonlee	Lucha
+107	Hitmonchan	Lucha
+108	Lickitung	Normal
+109	Koffing	Veneno
+110	Weezing	Veneno
+111	Rhyhorn	Tierra	Roca
+112	Rhydon	Tierra	Roca
+113	Chansey	Normal
+114	Tangela	Planta
+115	Kangaskhan	Normal
+116	Horsea	Agua
+117	Seadra	Agua
+118	Goldeen	Agua
+119	Seaking	Agua
+120	Staryu	Agua
+121	Starmie	Agua	Psíquico
+122	Mr. Mime	Psíquico	Hada
+123	Scyther	Bicho	Volador
+124	Jynx	Hielo	Psíquico
+125	Electabuzz	Eléctrico
+126	Magmar	Fuego
+127	Pinsir	Bicho
+128	Tauros	Normal
+129	Magikarp	Agua
+130	Gyarados	Agua	Volador
+131	Lapras	Agua	Hielo
+132	Ditto	Normal
+133	Eevee	Normal
+134	Vaporeon	Agua
+135	Jolteon	Eléctrico
+136	Flareon	Fuego
+137	Porygon	Normal
+138	Omanyte	Roca	Agua
+139	Omastar	Roca	Agua
+140	Kabuto	Roca	Agua
+141	Kabutops	Roca	Agua
+142	Aerodactyl	Roca	Volador
+143	Snorlax	Normal
+144	Articuno	Hielo	Volador
+145	Zapdos	Eléctrico	Volador
+146	Moltres	Fuego	Volador
+147	Dratini	Dragón
+148	Dragonair	Dragón
+149	Dragonite	Dragón	Volador
+150	Mewtwo	Psíquico
+151	Mew	Psíquico
+152	Chikorita	Planta
+153	Bayleef	Planta
+154	Meganium	Planta
+155	Cyndaquil	Fuego
+156	Quilava	Fuego
+157	Typhlosion	Fuego
+158	Totodile	Agua
+159	Croconaw	Agua
+160	Feraligatr	Agua
+161	Sentret	Normal
+162	Furret	Normal
+163	Hoothoot	Normal	Volador
+164	Noctowl	Normal	Volador
+165	Ledyba	Bicho	Volador
+166	Ledian	Bicho	Volador
+167	Spinarak	Bicho	Veneno
+168	Ariados	Bicho	Veneno
+169	Crobat	Veneno	Volador
+170	Chinchou	Agua	Eléctrico
+171	Lanturn	Agua	Eléctrico
+172	Pichu	Eléctrico
+173	Cleffa	Hada
+174	Igglybuff	Normal	Hada
+175	Togepi	Hada
+176	Togetic	Hada	Volador
+177	Natu	Psíquico	Volador
+178	Xatu	Psíquico	Volador
+179	Mareep	Eléctrico
+180	Flaaffy	Eléctrico
+181	Ampharos	Eléctrico
+182	Bellossom	Planta
+183	Marill	Agua	Hada
+184	Azumarill	Agua	Hada
+185	Sudowoodo	Roca
+186	Politoed	Agua
+187	Hoppip	Planta	Volador
+188	Skiploom	Planta	Volador
+189	Jumpluff	Planta	Volador
+190	Aipom	Normal
+191	Sunkern	Planta
+192	Sunflora	Planta
+193	Yanma	Bicho	Volador
+194	Wooper	Agua	Tierra
+195	Quagsire	Agua	Tierra
+196	Espeon	Psíquico
+197	Umbreon	Siniestro
+198	Murkrow	Siniestro	Volador
+199	Slowking	Agua	Psíquico
+200	Misdreavus	Fantasma
+201	Unown	Psíquico
+202	Wobbuffet	Psíquico
+203	Girafarig	Normal	Psíquico
+204	Pineco	Bicho
+205	Forretress	Bicho	Acero
+206	Dunsparce	Normal
+207	Gligar	Tierra	Volador
+208	Steelix	Acero	Tierra
+209	Snubbull	Hada
+210	Granbull	Hada
+211	Qwilfish	Agua	Veneno
+212	Scizor	Bicho	Acero
+213	Shuckle	Bicho	Roca
+214	Heracross	Bicho	Lucha
+215	Sneasel	Siniestro	Hielo
+216	Teddiursa	Normal
+217	Ursaring	Normal
+218	Slugma	Fuego
+219	Magcargo	Fuego	Roca
+220	Swinub	Hielo	Tierra
+221	Piloswine	Hielo	Tierra
+222	Corsola	Agua	Roca
+223	Remoraid	Agua
+224	Octillery	Agua
+225	Delibird	Hielo	Volador
+226	Mantine	Agua	Volador
+227	Skarmory	Acero	Volador
+228	Houndour	Siniestro	Fuego
+229	Houndoom	Siniestro	Fuego
+230	Kingdra	Agua	Dragón
+231	Phanpy	Tierra
+232	Donphan	Tierra
+233	Porygon2	Normal
+234	Stantler	Normal
+235	Smeargle	Normal
+236	Tyrogue	Lucha
+237	Hitmontop	Lucha
+238	Smoochum	Hielo	Psíquico
+239	Elekid	Eléctrico
+240	Magby	Fuego
+241	Miltank	Normal
+242	Blissey	Normal
+243	Raikou	Eléctrico
+244	Entei	Fuego
+245	Suicune	Agua
+246	Larvitar	Roca	Tierra
+247	Pupitar	Roca	Tierra
+248	Tyranitar	Roca	Siniestro
+249	Lugia	Psíquico	Volador
+250	Ho-Oh	Fuego	Volador
+251	Celebi	Psíquico	Planta
+252	Treecko	Planta
+253	Grovyle	Planta
+254	Sceptile	Planta
+255	Torchic	Fuego
+256	Combusken	Fuego	Lucha
+257	Blaziken	Fuego	Lucha
+258	Mudkip	Agua
+259	Marshtomp	Agua	Tierra
+260	Swampert	Agua	Tierra
+261	Poochyena	Siniestro
+262	Mightyena	Siniestro
+263	Zigzagoon	Normal
+264	Linoone	Normal
+265	Wurmple	Bicho
+266	Silcoon	Bicho
+267	Beautifly	Bicho	Volador
+268	Cascoon	Bicho
+269	Dustox	Bicho	Veneno
+270	Lotad	Agua	Planta
+271	Lombre	Agua	Planta
+272	Ludicolo	Agua	Planta
+273	Seedot	Planta
+274	Nuzleaf	Planta	Siniestro
+275	Shiftry	Planta	Siniestro
+276	Taillow	Normal	Volador
+277	Swellow	Normal	Volador
+278	Wingull	Agua	Volador
+279	Pelipper	Agua	Volador
+280	Ralts	Psíquico	Hada
+281	Kirlia	Psíquico	Hada
+282	Gardevoir	Psíquico	Hada
+283	Surskit	Bicho	Agua
+284	Masquerain	Bicho	Volador
+285	Shroomish	Planta
+286	Breloom	Planta	Lucha
+287	Slakoth	Normal
+288	Vigoroth	Normal
+289	Slaking	Normal
+290	Nincada	Bicho	Tierra
+291	Ninjask	Bicho	Volador
+292	Shedinja	Bicho	Fantasma
+293	Whismur	Normal
+294	Loudred	Normal
+295	Exploud	Normal
+296	Makuhita	Lucha
+297	Hariyama	Lucha
+298	Azurill	Normal	Hada
+299	Nosepass	Roca
+300	Skitty	Normal
+301	Delcatty	Normal
+302	Sableye	Siniestro	Fantasma
+303	Mawile	Acero	Hada
+304	Aron	Acero	Roca
+305	Lairon	Acero	Roca
+306	Aggron	Acero	Roca
+307	Meditite	Lucha	Psíquico
+308	Medicham	Lucha	Psíquico
+309	Electrike	Eléctrico
+310	Manectric	Eléctrico
+311	Plusle	Eléctrico
+312	Minun	Eléctrico
+313	Volbeat	Bicho
+314	Illumise	Bicho
+315	Roselia	Planta	Veneno
+316	Gulpin	Veneno
+317	Swalot	Veneno
+318	Carvanha	Agua	Siniestro
+319	Sharpedo	Agua	Siniestro
+320	Wailmer	Agua
+321	Wailord	Agua
+322	Numel	Fuego	Tierra
+323	Camerupt	Fuego	Tierra
+324	Torkoal	Fuego
+325	Spoink	Psíquico
+326	Grumpig	Psíquico
+327	Spinda	Normal
+328	Trapinch	Tierra
+329	Vibrava	Tierra	Dragón
+330	Flygon	Tierra	Dragón
+331	Cacnea	Planta
+332	Cacturne	Planta	Siniestro
+333	Swablu	Normal	Volador
+334	Altaria	Dragón	Volador
+335	Zangoose	Normal
+336	Seviper	Veneno
+337	Lunatone	Roca	Psíquico
+338	Solrock	Roca	Psíquico
+339	Barboach	Agua	Tierra
+340	Whiscash	Agua	Tierra
+341	Corphish	Agua
+342	Crawdaunt	Agua	Siniestro
+343	Baltoy	Tierra	Psíquico
+344	Claydol	Tierra	Psíquico
+345	Lileep	Roca	Planta
+346	Cradily	Roca	Planta
+347	Anorith	Roca	Bicho
+348	Armaldo	Roca	Bicho
+349	Feebas	Agua
+350	Milotic	Agua
+351	Castform	Normal
+352	Kecleon	Normal
+353	Shuppet	Fantasma
+354	Banette	Fantasma
+355	Duskull	Fantasma
+356	Dusclops	Fantasma
+357	Tropius	Planta	Volador
+358	Chimecho	Psíquico
+359	Absol	Siniestro
+360	Wynaut	Psíquico
+361	Snorunt	Hielo
+362	Glalie	Hielo
+363	Spheal	Hielo	Agua
+364	Sealeo	Hielo	Agua
+365	Walrein	Hielo	Agua
+366	Clamperl	Agua
+367	Huntail	Agua
+368	Gorebyss	Agua
+369	Relicanth	Agua	Roca
+370	Luvdisc	Agua
+371	Bagon	Dragón
+372	Shelgon	Dragón
+373	Salamence	Dragón	Volador
+374	Beldum	Acero	Psíquico
+375	Metang	Acero	Psíquico
+376	Metagross	Acero	Psíquico
+377	Regirock	Roca
+378	Regice	Hielo
+379	Registeel	Acero
+380	Latias	Dragón	Psíquico
+381	Latios	Dragón	Psíquico
+382	Kyogre	Agua
+383	Groudon	Tierra
+384	Rayquaza	Dragón	Volador
+385	Jirachi	Acero	Psíquico
+386	Deoxys	Psíquico
+387	Turtwig	Planta
+388	Grotle	Planta
+389	Torterra	Planta	Tierra
+390	Chimchar	Fuego
+391	Monferno	Fuego	Lucha
+392	Infernape	Fuego	Lucha
+393	Piplup	Agua
+394	Prinplup	Agua
+395	Empoleon	Agua	Acero
+396	Starly	Normal	Volador
+397	Staravia	Normal	Volador
+398	Staraptor	Normal	Volador
+399	Bidoof	Normal
+400	Bibarel	Normal	Agua
+401	Kricketot	Bicho
+402	Kricketune	Bicho
+403	Shinx	Eléctrico
+404	Luxio	Eléctrico
+405	Luxray	Eléctrico
+406	Budew	Planta	Veneno
+407	Roserade	Planta	Veneno
+408	Cranidos	Roca
+409	Rampardos	Roca
+410	Shieldon	Roca	Acero
+411	Bastiodon	Roca	Acero
+412	Burmy	Bicho
+413	Wormadam	Bicho	Planta
+414	Mothim	Bicho	Volador
+415	Combee	Bicho	Volador
+416	Vespiquen	Bicho	Volador
+417	Pachirisu	Eléctrico
+418	Buizel	Agua
+419	Floatzel	Agua
+420	Cherubi	Planta
+421	Cherrim	Planta
+422	Shellos	Agua
+423	Gastrodon	Agua	Tierra
+424	Ambipom	Normal
+425	Drifloon	Fantasma	Volador
+426	Drifblim	Fantasma	Volador
+427	Buneary	Normal
+428	Lopunny	Normal
+429	Mismagius	Fantasma
+430	Honchkrow	Siniestro	Volador
+431	Glameow	Normal
+432	Purugly	Normal
+433	Chingling	Psíquico
+434	Stunky	Veneno	Siniestro
+435	Skuntank	Veneno	Siniestro
+436	Bronzor	Acero	Psíquico
+437	Bronzong	Acero	Psíquico
+438	Bonsly	Roca
+439	Mime Jr.	Psíquico	Hada
+440	Happiny	Normal
+441	Chatot	Normal	Volador
+442	Spiritomb	Fantasma	Siniestro
+443	Gible	Dragón	Tierra
+444	Gabite	Dragón	Tierra
+445	Garchomp	Dragón	Tierra
+446	Munchlax	Normal
+447	Riolu	Lucha
+448	Lucario	Lucha	Acero
+449	Hippopotas	Tierra
+450	Hippowdon	Tierra
+451	Skorupi	Veneno	Bicho
+452	Drapion	Veneno	Siniestro
+453	Croagunk	Veneno	Lucha
+454	Toxicroak	Veneno	Lucha
+455	Carnivine	Planta
+456	Finneon	Agua
+457	Lumineon	Agua
+458	Mantyke	Agua	Volador
+459	Snover	Planta	Hielo
+460	Abomasnow	Planta	Hielo
+461	Weavile	Siniestro	Hielo
+462	Magnezone	Eléctrico	Acero
+463	Lickilicky	Normal
+464	Rhyperior	Tierra	Roca
+465	Tangrowth	Planta
+466	Electivire	Eléctrico
+467	Magmortar	Fuego
+468	Togekiss	Hada	Volador
+469	Yanmega	Bicho	Volador
+470	Leafeon	Planta
+471	Glaceon	Hielo
+472	Gliscor	Tierra	Volador
+473	Mamoswine	Hielo	Tierra
+474	Porygon-Z	Normal
+475	Gallade	Psíquico	Lucha
+476	Probopass	Roca	Acero
+477	Dusknoir	Fantasma
+478	Froslass	Hielo	Fantasma
+479	Rotom	Eléctrico	Fantasma
+480	Uxie	Psíquico
+481	Mesprit	Psíquico
+482	Azelf	Psíquico
+483	Dialga	Acero	Dragón
+484	Palkia	Agua	Dragón
+485	Heatran	Fuego	Acero
+486	Regigigas	Normal
+487	Giratina	Fantasma	Dragón
+488	Cresselia	Psíquico
+489	Phione	Agua
+490	Manaphy	Agua
+491	Darkrai	Siniestro
+492	Shaymin	Planta
+493	Arceus	Normal
+494	Victini	Psíquico	Fuego
+495	Snivy	Planta
+496	Servine	Planta
+497	Serperior	Planta
+498	Tepig	Fuego
+499	Pignite	Fuego	Lucha
+500	Emboar	Fuego	Lucha
+501	Oshawott	Agua
+502	Dewott	Agua
+503	Samurott	Agua
+504	Patrat	Normal
+505	Watchog	Normal
+506	Lillipup	Normal
+507	Herdier	Normal
+508	Stoutland	Normal
+509	Purrloin	Siniestro
+510	Liepard	Siniestro
+511	Pansage	Planta
+512	Simisage	Planta
+513	Pansear	Fuego
+514	Simisear	Fuego
+515	Panpour	Agua
+516	Simipour	Agua
+517	Munna	Psíquico
+518	Musharna	Psíquico
+519	Pidove	Normal	Volador
+520	Tranquill	Normal	Volador
+521	Unfezant	Normal	Volador
+522	Blitzle	Eléctrico
+523	Zebstrika	Eléctrico
+524	Roggenrola	Roca
+525	Boldore	Roca
+526	Gigalith	Roca
+527	Woobat	Psíquico	Volador
+528	Swoobat	Psíquico	Volador
+529	Drilbur	Tierra
+530	Excadrill	Tierra	Acero
+531	Audino	Normal
+532	Timburr	Lucha
+533	Gurdurr	Lucha
+534	Conkeldurr	Lucha
+535	Tympole	Agua
+536	Palpitoad	Agua	Tierra
+537	Seismitoad	Agua	Tierra
+538	Throh	Lucha
+539	Sawk	Lucha
+540	Sewaddle	Bicho	Planta
+541	Swadloon	Bicho	Planta
+542	Leavanny	Bicho	Planta
+543	Venipede	Bicho	Veneno
+544	Whirlipede	Bicho	Veneno
+545	Scolipede	Bicho	Veneno
+546	Cottonee	Planta	Hada
+547	Whimsicott	Planta	Hada
+548	Petilil	Planta
+549	Lilligant	Planta
+550	Basculin	Agua
+551	Sandile	Tierra	Siniestro
+552	Krokorok	Tierra	Siniestro
+553	Krookodile	Tierra	Siniestro
+554	Darumaka	Fuego
+555	Darmanitan	Fuego
+556	Maractus	Planta
+557	Dwebble	Bicho	Roca
+558	Crustle	Bicho	Roca
+559	Scraggy	Siniestro	Lucha
+560	Scrafty	Siniestro	Lucha
+561	Sigilyph	Psíquico	Volador
+562	Yamask	Fantasma
+563	Cofagrigus	Fantasma
+564	Tirtouga	Agua	Roca
+565	Carracosta	Agua	Roca
+566	Archen	Roca	Volador
+567	Archeops	Roca	Volador
+568	Trubbish	Veneno
+569	Garbodor	Veneno
+570	Zorua	Siniestro
+571	Zoroark	Siniestro
+572	Minccino	Normal
+573	Cinccino	Normal
+574	Gothita	Psíquico
+575	Gothorita	Psíquico
+576	Gothitelle	Psíquico
+577	Solosis	Psíquico
+578	Duosion	Psíquico
+579	Reuniclus	Psíquico
+580	Ducklett	Agua	Volador
+581	Swanna	Agua	Volador
+582	Vanillite	Hielo
+583	Vanillish	Hielo
+584	Vanilluxe	Hielo
+585	Deerling	Normal	Planta
+586	Sawsbuck	Normal	Planta
+587	Emolga	Eléctrico	Volador
+588	Karrablast	Bicho
+589	Escavalier	Bicho	Acero
+590	Foongus	Planta	Veneno
+591	Amoonguss	Planta	Veneno
+592	Frillish	Agua	Fantasma
+593	Jellicent	Agua	Fantasma
+594	Alomomola	Agua
+595	Joltik	Bicho	Eléctrico
+596	Galvantula	Bicho	Eléctrico
+597	Ferroseed	Planta	Acero
+598	Ferrothorn	Planta	Acero
+599	Klink	Acero
+600	Klang	Acero
+601	Klinklang	Acero
+602	Tynamo	Eléctrico
+603	Eelektrik	Eléctrico
+604	Eelektross	Eléctrico
+605	Elgyem	Psíquico
+606	Beheeyem	Psíquico
+607	Litwick	Fantasma	Fuego
+608	Lampent	Fantasma	Fuego
+609	Chandelure	Fantasma	Fuego
+610	Axew	Dragón
+611	Fraxure	Dragón
+612	Haxorus	Dragón
+613	Cubchoo	Hielo
+614	Beartic	Hielo
+615	Cryogonal	Hielo
+616	Shelmet	Bicho
+617	Accelgor	Bicho
+618	Stunfisk	Tierra	Eléctrico
+619	Mienfoo	Lucha
+620	Mienshao	Lucha
+621	Druddigon	Dragón
+622	Golett	Tierra	Fantasma
+623	Golurk	Tierra	Fantasma
+624	Pawniard	Siniestro	Acero
+625	Bisharp	Siniestro	Acero
+626	Bouffalant	Normal
+627	Rufflet	Normal	Volador
+628	Braviary	Normal	Volador
+629	Vullaby	Siniestro	Volador
+630	Mandibuzz	Siniestro	Volador
+631	Heatmor	Fuego
+632	Durant	Bicho	Acero
+633	Deino	Siniestro	Dragón
+634	Zweilous	Siniestro	Dragón
+635	Hydreigon	Siniestro	Dragón
+636	Larvesta	Bicho	Fuego
+637	Volcarona	Bicho	Fuego
+638	Cobalion	Acero	Lucha
+639	Terrakion	Roca	Lucha
+640	Virizion	Planta	Lucha
+641	Tornadus	Volador
+642	Thundurus	Eléctrico	Volador
+643	Reshiram	Dragón	Fuego
+644	Zekrom	Dragón	Eléctrico
+645	Landorus	Tierra	Volador
+646	Kyurem	Dragón	Hielo
+647	Keldeo	Agua	Lucha
+648	Meloetta	Normal	Psíquico
+649	Genesect	Bicho	Acero
+650	Chespin	Planta
+651	Quilladin	Planta
+652	Chesnaught	Planta	Lucha
+653	Fennekin	Fuego
+654	Braixen	Fuego
+655	Delphox	Fuego	Psíquico
+656	Froakie	Agua
+657	Frogadier	Agua
+658	Greninja	Agua	Siniestro
+659	Bunnelby	Normal
+660	Diggersby	Normal	Tierra
+661	Fletchling	Normal	Volador
+662	Fletchinder	Fuego	Volador
+663	Talonflame	Fuego	Volador
+664	Scatterbug	Bicho
+665	Spewpa	Bicho
+666	Vivillon	Bicho	Volador
+667	Litleo	Fuego	Normal
+668	Pyroar	Fuego	Normal
+669	Flabébé	Hada
+670	Floette	Hada
+671	Florges	Hada
+672	Skiddo	Planta
+673	Gogoat	Planta
+674	Pancham	Lucha
+675	Pangoro	Lucha	Siniestro
+676	Furfrou	Normal
+677	Espurr	Psíquico
+678	Meowstic	Psíquico
+679	Honedge	Acero	Fantasma
+680	Doublade	Acero	Fantasma
+681	Aegislash	Acero	Fantasma
+682	Spritzee	Hada
+683	Aromatisse	Hada
+684	Swirlix	Hada
+685	Slurpuff	Hada
+686	Inkay	Siniestro	Psíquico
+687	Malamar	Siniestro	Psíquico
+688	Binacle	Roca	Agua
+689	Barbaracle	Roca	Agua
+690	Skrelp	Veneno	Agua
+691	Dragalge	Veneno	Dragón
+692	Clauncher	Agua
+693	Clawitzer	Agua
+694	Helioptile	Eléctrico	Normal
+695	Heliolisk	Eléctrico	Normal
+696	Tyrunt	Roca	Dragón
+697	Tyrantrum	Roca	Dragón
+698	Amaura	Roca	Hielo
+699	Aurorus	Roca	Hielo
+700	Sylveon	Hada
+701	Hawlucha	Lucha	Volador
+702	Dedenne	Eléctrico	Hada
+703	Carbink	Roca	Hada
+704	Goomy	Dragón
+705	Sliggoo	Dragón
+706	Goodra	Dragón
+707	Klefki	Acero	Hada
+708	Phantump	Fantasma	Planta
+709	Trevenant	Fantasma	Planta
+710	Pumpkaboo	Fantasma	Planta
+711	Gourgeist	Fantasma	Planta
+712	Bergmite	Hielo
+713	Avalugg	Hielo
+714	Noibat	Volador	Dragón
+715	Noivern	Volador	Dragón
+716	Xerneas	Hada
+717	Yveltal	Siniestro	Volador
+718	Zygarde	Dragón	Tierra
+719	Diancie	Roca	Hada
+720	Hoopa	Psíquico	Fantasma
+721	Volcanion	Fuego	Agua
+722	Rowlet	Planta	Volador
+723	Dartrix	Planta	Volador
+724	Decidueye	Planta	Fantasma
+725	Litten	Fuego
+726	Torracat	Fuego
+727	Incineroar	Fuego	Siniestro
+728	Popplio	Agua
+729	Brionne	Agua
+730	Primarina	Agua	Hada
+731	Pikipek	Normal	Volador
+732	Trumbeak	Normal	Volador
+733	Toucannon	Normal	Volador
+734	Yungoos	Normal
+735	Gumshoos	Normal
+736	Grubbin	Bicho
+737	Charjabug	Bicho	Eléctrico
+738	Vikavolt	Bicho	Eléctrico
+739	Crabrawler	Lucha
+740	Crabominable	Lucha	Hielo
+741	Oricorio	Fuego	Volador
+742	Cutiefly	Bicho	Hada
+743	Ribombee	Bicho	Hada
+744	Rockruff	Roca
+745	Lycanroc	Roca
+746	Wishiwashi	Agua
+747	Mareanie	Veneno	Agua
+748	Toxapex	Veneno	Agua
+749	Mudbray	Tierra
+750	Mudsdale	Tierra
+751	Dewpider	Agua	Bicho
+752	Araquanid	Agua	Bicho
+753	Fomantis	Planta
+754	Lurantis	Planta
+755	Morelull	Planta	Hada
+756	Shiinotic	Planta	Hada
+757	Salandit	Veneno	Fuego
+758	Salazzle	Veneno	Fuego
+759	Stufful	Normal	Lucha
+760	Bewear	Normal	Lucha
+761	Bounsweet	Planta
+762	Steenee	Planta
+763	Tsareena	Planta
+764	Comfey	Hada
+765	Oranguru	Normal	Psíquico
+766	Passimian	Lucha
+767	Wimpod	Bicho	Agua
+768	Golisopod	Bicho	Agua
+769	Sandygast	Fantasma	Tierra
+770	Palossand	Fantasma	Tierra
+771	Pyukumuku	Agua
+772	Código Cero	Normal
+773	Silvally	Normal
+774	Minior	Roca	Volador
+775	Komala	Normal
+776	Turtonator	Fuego	Dragón
+777	Togedemaru	Eléctrico	Acero
+778	Mimikyu	Fantasma	Hada
+779	Bruxish	Agua	Psíquico
+780	Drampa	Normal	Dragón
+781	Dhelmise	Fantasma	Planta
+782	Jangmo-o	Dragón
+783	Hakamo-o	Dragón	Lucha
+784	Kommo-o	Dragón	Lucha
+785	Tapu Koko	Eléctrico	Hada
+786	Tapu Lele	Psíquico	Hada
+787	Tapu Bulu	Planta	Hada
+788	Tapu Fini	Agua	Hada
+789	Cosmog	Psíquico
+790	Cosmoem	Psíquico
+791	Solgaleo	Psíquico	Acero
+792	Lunala	Psíquico	Fantasma
+793	Nihilego	Roca	Veneno
+794	Buzzwole	Bicho	Lucha
+795	Pheromosa	Bicho	Lucha
+796	Xurkitree	Eléctrico
+797	Celesteela	Acero	Volador
+798	Kartana	Planta	Acero
+799	Guzzlord	Siniestro	Dragón
+800	Necrozma	Psíquico
+801	Magearna	Acero	Hada
+802	Marshadow	Lucha	Fantasma
+803	Poipole	Veneno
+804	Naganadel	Veneno	Dragón
+805	Stakataka	Roca	Acero
+806	Blacephalon	Fuego	Fantasma
+807	Zeraora	Eléctrico
+808	Meltan	Acero
+809	Melmetal	Acero
+810	Grookey	Planta
+811	Thwackey	Planta
+812	Rillaboom	Planta
+813	Scorbunny	Fuego
+814	Raboot	Fuego
+815	Cinderace	Fuego
+816	Sobble	Agua
+817	Drizzile	Agua
+818	Inteleon	Agua
+819	Skwovet	Normal
+820	Greedent	Normal
+821	Rookidee	Volador
+822	Corvisquire	Volador
+823	Corviknight	Volador	Acero
+824	Blipbug	Bicho
+825	Dottler	Bicho	Psíquico
+826	Orbeetle	Bicho	Psíquico
+827	Nickit	Siniestro
+828	Thievul	Siniestro
+829	Gossifleur	Planta
+830	Eldegoss	Planta
+831	Wooloo	Normal
+832	Dubwool	Normal
+833	Chewtle	Agua
+834	Drednaw	Agua	Roca
+835	Yamper	Eléctrico
+836	Boltund	Eléctrico
+837	Rolycoly	Roca
+838	Carkol	Roca	Fuego
+839	Coalossal	Roca	Fuego
+840	Applin	Planta	Dragón
+841	Flapple	Planta	Dragón
+842	Appletun	Planta	Dragón
+843	Silicobra	Tierra
+844	Sandaconda	Tierra
+845	Cramorant	Volador	Agua
+846	Arrokuda	Agua
+847	Barraskewda	Agua
+848	Toxel	Eléctrico	Veneno
+849	Toxtricity	Eléctrico	Veneno
+850	Sizzlipede	Fuego	Bicho
+851	Centiskorch	Fuego	Bicho
+852	Clobbopus	Lucha
+853	Grapploct	Lucha
+854	Sinistea	Fantasma
+855	Polteageist	Fantasma
+856	Hatenna	Psíquico
+857	Hattrem	Psíquico
+858	Hatterene	Psíquico	Hada
+859	Impidimp	Siniestro	Hada
+860	Morgrem	Siniestro	Hada
+861	Grimmsnarl	Siniestro	Hada
+862	Obstagoon	Siniestro	Normal
+863	Perrserker	Acero
+864	Cursola	Fantasma
+865	Sirfetch’d	Lucha
+866	Mr. Rime	Hielo	Psíquico
+867	Runerigus	Tierra	Fantasma
+868	Milcery	Hada
+869	Alcremie	Hada
+870	Falinks	Lucha
+871	Pincurchin	Eléctrico
+872	Snom	Hielo	Bicho
+873	Frosmoth	Hielo	Bicho
+874	Stonjourner	Roca
+875	Eiscue	Hielo
+876	Indeedee	Psíquico	Normal
+877	Morpeko	Eléctrico	Siniestro
+878	Cufant	Acero
+879	Copperajah	Acero
+880	Dracozolt	Eléctrico	Dragón
+881	Arctozolt	Eléctrico	Hielo
+882	Dracovish	Agua	Dragón
+883	Arctovish	Agua	Hielo
+884	Duraludon	Acero	Dragón
+885	Dreepy	Dragón	Fantasma
+886	Drakloak	Dragón	Fantasma
+887	Dragapult	Dragón	Fantasma
+888	Zacian	Hada
+889	Zamazenta	Lucha
+890	Eternatus	Veneno	Dragón
+891	Kubfu	Lucha
+892	Urshifu	Lucha	Siniestro
+893	Zarude	Siniestro	Planta
+894	Regieleki	Eléctrico
+895	Regidrago	Dragón
+896	Glastrier	Hielo
+897	Spectrier	Fantasma
+898	Calyrex	Psíquico	Planta
+899	Wyrdeer	Normal	Psíquico
+900	Kleavor	Bicho	Roca
+901	Ursaluna	Tierra	Normal
+902	Basculegion	Agua	Fantasma
+903	Sneasler	Lucha	Veneno
+904	Overqwil	Siniestro	Veneno
+905	Enamorus	Hada	Volador
+906	Sprigatito	Planta
+907	Floragato	Planta
+908	Meowscarada	Planta	Siniestro
+909	Fuecoco	Fuego
+910	Crocalor	Fuego
+911	Skeledirge	Fuego	Fantasma
+912	Quaxly	Agua
+913	Quaxwell	Agua
+914	Quaquaval	Agua	Lucha
+915	Lechonk	Normal
+916	Oinkologne	Normal
+917	Tarountula	Bicho
+918	Spidops	Bicho
+919	Nymble	Bicho
+920	Lokix	Bicho	Siniestro
+921	Pawmi	Eléctrico
+922	Pawmo	Eléctrico	Lucha
+923	Pawmot	Eléctrico	Lucha
+924	Tandemaus	Normal
+925	Maushold	Normal
+926	Fidough	Hada
+927	Dachsbun	Hada
+928	Smoliv	Planta	Normal
+929	Dolliv	Planta	Normal
+930	Arboliva	Planta	Normal
+931	Squawkabilly	Normal	Volador
+932	Nacli	Roca
+933	Naclstack	Roca
+934	Garganacl	Roca
+935	Charcadet	Fuego
+936	Armarouge	Fuego	Psíquico
+937	Ceruledge	Fuego	Fantasma
+938	Tadbulb	Eléctrico
+939	Bellibolt	Eléctrico
+940	Wattrel	Eléctrico	Volador
+941	Kilowattrel	Eléctrico	Volador
+942	Maschiff	Siniestro
+943	Mabosstiff	Siniestro
+944	Shroodle	Veneno	Normal
+945	Grafaiai	Veneno	Normal
+946	Bramblin	Planta	Fantasma
+947	Brambleghast	Planta	Fantasma
+948	Toedscool	Tierra	Planta
+949	Toedscruel	Tierra	Planta
+950	Klawf	Roca
+951	Capsakid	Planta
+952	Scovillain	Planta	Fuego
+953	Rellor	Bicho
+954	Rabsca	Bicho	Psíquico
+955	Flittle	Psíquico
+956	Espathra	Psíquico
+957	Tinkatink	Hada	Acero
+958	Tinkatuff	Hada	Acero
+959	Tinkaton	Hada	Acero
+960	Wiglett	Agua
+961	Wugtrio	Agua
+962	Bombirdier	Volador	Siniestro
+963	Finizen	Agua
+964	Palafin	Agua
+965	Varoom	Acero	Veneno
+966	Revavroom	Acero	Veneno
+967	Cyclizar	Dragón	Normal
+968	Orthworm	Acero
+969	Glimmet	Roca	Veneno
+970	Glimmora	Roca	Veneno
+971	Greavard	Fantasma
+972	Houndstone	Fantasma
+973	Flamigo	Volador	Lucha
+974	Cetoddle	Hielo
+975	Cetitan	Hielo
+976	Veluza	Agua	Psíquico
+977	Dondozo	Agua
+978	Tatsugiri	Dragón	Agua
+979	Annihilape	Lucha	Fantasma
+980	Clodsire	Veneno	Tierra
+981	Farigiraf	Normal	Psíquico
+982	Dudunsparce	Normal
+983	Kingambit	Siniestro	Acero
+984	Colmilargo	Tierra	Lucha
+985	Colagrito	Hada	Psíquico
+986	Furioseta	Planta	Siniestro
+987	Melenaleteo	Fantasma	Hada
+988	Reptalada	Bicho	Lucha
+989	Pelarena	Eléctrico	Tierra
+990	Ferrodada	Tierra	Acero
+991	Ferrosaco	Hielo	Agua
+992	Ferropalmas	Lucha	Eléctrico
+993	Ferrocuello	Siniestro	Volador
+994	Ferropolilla	Fuego	Veneno
+995	Ferropúas	Roca	Eléctrico
+996	Frigibax	Dragón	Hielo
+997	Arctibax	Dragón	Hielo
+998	Baxcalibur	Dragón	Hielo
+999	Gimmighoul	Fantasma
+1000	Gholdengo	Acero	Fantasma
+1001	Wo-Chien	Siniestro	Planta
+1002	Chien-Pao	Siniestro	Hielo
+1003	Ting-Lu	Siniestro	Tierra
+1004	Chi-Yu	Siniestro	Fuego
+1005	Bramaluna	Dragón	Siniestro
+1006	Ferropaladín	Hada	Lucha
+1007	Koraidon	Lucha	Dragón
+1008	Miraidon	Eléctrico	Dragón
+1009	Ondulagua	Agua	Dragón
+1010	Ferroverdor	Planta	Psíquico
+1011	Dipplin	Planta	Dragón
+1012	Poltchageist	Planta	Fantasma
+1013	Sinistcha	Planta	Fantasma
+1014	Okidogi	Veneno	Lucha
+1015	Munkidori	Veneno	Psíquico
+1016	Fezandipiti	Veneno	Hada
+1017	Ogerpon	Planta
+1018	Archaludon	Acero	Dragón
+1019	Hydrapple	Planta	Dragón
+1020	Flamariete	Fuego	Dragón
+1021	Electrofuria	Eléctrico	Dragón
+1022	Ferromole	Roca	Psíquico
+1023	Ferrotesta	Acero	Psíquico
+1024	Terapagos	Normal
+1025	Pecharunt	Veneno	Fantasma

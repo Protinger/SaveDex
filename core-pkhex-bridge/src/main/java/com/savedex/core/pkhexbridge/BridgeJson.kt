@@ -97,6 +97,7 @@ internal fun parseContents(json: String): SaveContents {
         stars = root.intOrNull("stars"),
         maxStars = root.intOrNull("maxStars"),
         place = place(root.optJSONObject("place")),
+        dex = root.optString("dex", ""),
     )
 }
 

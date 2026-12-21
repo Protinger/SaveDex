@@ -1,5 +1,6 @@
 package com.savedex.core.domain.usecase
 
+import com.savedex.core.domain.BlankSave
 import com.savedex.core.domain.RealSaveAccess
 import com.savedex.core.domain.SaveBackupStore
 import com.savedex.core.domain.SaveRepository
@@ -28,7 +29,7 @@ class CreateSaveSlotUseCase(
         val slot = SaveSlot(id = UUID.randomUUID().toString(), gameId = gameId, name = name, isActive = false)
         repository.upsertSlot(slot)
 
-        if (seedBytes != null && seedBytes.isNotEmpty()) {
+        if (seedBytes != null && !BlankSave.isBlank(seedBytes)) {
             storeVersion(repository, backupStore, slot.id, seedBytes, clock, automatic = false)
         }
 

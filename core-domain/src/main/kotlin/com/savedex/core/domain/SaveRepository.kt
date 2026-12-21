@@ -25,6 +25,9 @@ interface SaveRepository {
     /** Removes one version record; its backup file is the caller's job. */
     suspend fun deleteVersion(versionId: String)
 
+    /** Removes one slot record; its versions cascade. Backup files are the caller's job. */
+    suspend fun deleteSlot(slotId: String)
+
     /** Activates [slotId] within [gameId] and deactivates every other slot of that game, atomically. */
     suspend fun setActiveSlot(gameId: String, slotId: String)
 

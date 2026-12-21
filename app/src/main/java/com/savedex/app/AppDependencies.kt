@@ -5,6 +5,9 @@ import com.savedex.app.settings.SettingsStore
 import com.savedex.app.sprites.SpriteRepository
 import com.savedex.core.data.access.StorageAccessManager
 import com.savedex.core.data.backup.BackupScheduler
+import com.savedex.app.launch.EmulatorLauncher
+import com.savedex.app.launch.RomLocator
+import com.savedex.core.data.preview.SlotPreviewStore
 import com.savedex.core.data.scan.EmulatorSaveRepository
 import com.savedex.core.data.scan.SaveScanner
 import com.savedex.core.domain.BankRepository
@@ -12,7 +15,9 @@ import com.savedex.core.domain.RealSaveAccess
 import com.savedex.core.domain.SaveRepository
 import com.savedex.core.domain.SaveSummaryStore
 import com.savedex.core.domain.usecase.ActivateSaveSlotUseCase
+import com.savedex.core.domain.usecase.AutoBackupUseCase
 import com.savedex.core.domain.usecase.BackupSaveUseCase
+import com.savedex.core.domain.usecase.DeleteSaveSlotUseCase
 import com.savedex.core.domain.usecase.CreateGameUseCase
 import com.savedex.core.domain.usecase.CreateSaveSlotUseCase
 import com.savedex.core.domain.usecase.DeleteGameUseCase
@@ -55,4 +60,9 @@ class AppDependencies @Inject constructor(
     val realSaveAccess: RealSaveAccess,
     val settings: SettingsStore,
     val sprites: SpriteRepository,
+    val deleteSlot: DeleteSaveSlotUseCase,
+    val autoBackup: AutoBackupUseCase,
+    val slotPreviews: SlotPreviewStore,
+    val launcher: EmulatorLauncher,
+    val roms: RomLocator,
 )

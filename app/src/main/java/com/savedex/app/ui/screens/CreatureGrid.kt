@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.FloatState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
@@ -58,13 +59,16 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalInputModeManager
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.savedex.app.AppUiState
 import com.savedex.app.audio.LocalSoundPlayer
 import com.savedex.app.audio.Sfx
-import com.savedex.app.sprites.PokemonSprite
+import com.savedex.app.sprites.BoxIcon
 import com.savedex.app.ui.components.glassCell
 import com.savedex.app.ui.components.usingGamepad
 import com.savedex.app.ui.theme.SaveDexColors
@@ -74,23 +78,56 @@ import com.savedex.core.domain.LegalityVerdict
 import com.savedex.core.domain.PokemonInfo
 import kotlin.math.abs
 
+/** Version code of the save [gameId] (the open one first), or null for the bank and unknown games (HOME art). */
+internal fun AppUiState.gameCodeOf(gameId: String?): String? {
+    gameId ?: return null
+    val contents = if (gameId == gameScreen.gameId) gameScreen.contents else null
+    return (contents ?: gameSummaries[gameId]?.contents)?.gameCode
+}
+
 internal fun PokemonInfo.displayName(): String =
     if (egg) "Huevo" else nickname.ifBlank { speciesName }
 
+/**
+ * A small creature picture. Tied to a save ([gameCode] given) it is that game's box icon or egg; without a game
+ * (the bank, the Pokedex) or where the game has no icons it is the HOME picture.
+ */
 @Composable
 internal fun CreatureSprite(
     info: PokemonInfo,
     modifier: Modifier = Modifier,
     contentDescription: String? = null,
+    gameCode: String? = null,
+    clock: FloatState? = null,
 ) {
-    PokemonSprite(
+    val described = if (contentDescription == null) {
+        modifier
+    } else {
+        modifier.semantics {
+            this.contentDescription = contentDescription
+            role = Role.Image
+        }
+    }
+    BoxCreature(info, gameCode, described, clock)
+}
+
+/** A creature as its game drew it in the boxes; HOME art when [gameCode] is null (the bank) or has no box icons. */
+@Composable
+private fun BoxCreature(
+    info: PokemonInfo,
+    gameCode: String?,
+    modifier: Modifier = Modifier,
+    clock: FloatState? = null,
+) {
+    BoxIcon(
         species = info.species,
         form = info.form,
         shiny = info.shiny,
         female = info.gender == 1,
-        modifier = modifier,
         isEgg = info.egg,
-        contentDescription = contentDescription,
+        gameCode = gameCode,
+        modifier = modifier,
+        clock = clock,
     )
 }
 
@@ -157,6 +194,7 @@ internal fun CreatureGrid(
     onSwipe: (Int) -> Unit,
     modifier: Modifier = Modifier,
     verdicts: Map<Int, LegalityVerdict> = emptyMap(),
+    gameCode: String? = null,
 ) {
     val count = slots.size
     if (count == 0) return
@@ -193,11 +231,12 @@ internal fun CreatureGrid(
         }
     }
 
-    val pulse: State<Float> = if (reduceMotion) {
+    // One shared clock drives the cursor pulse and the focused icon's frames.
+    val ambient: FloatState? = if (reduceMotion) null else rememberAmbientSeconds()
+    val pulse: State<Float> = if (ambient == null) {
         remember { mutableFloatStateOf(0.5f) }
     } else {
-        val seconds = rememberAmbientSeconds()
-        remember { derivedStateOf { pingPong(seconds.floatValue, halfPeriod = 0.9f) } }
+        remember(ambient) { derivedStateOf { pingPong(ambient.floatValue, halfPeriod = 0.9f) } }
     }
 
     // A new page starts off to one side and glides in.
@@ -333,6 +372,8 @@ internal fun CreatureGrid(
                             verdict = verdicts[index],
                             lifted = held != null && heldIndex == index,
                             requester = requesters[index],
+                            gameCode = gameCode,
+                            clock = if (index == safeCursor) ambient else null,
                             onFocus = onFocus,
                             onConfirm = { if (currentActive) onConfirm(index) },
                             onTap = { if (currentActive) onTap(index) },
@@ -405,7 +446,7 @@ internal fun CreatureGrid(
                             )
                         },
                 ) {
-                    CreatureSprite(info = held, modifier = Modifier.fillMaxSize())
+                    BoxCreature(info = held, gameCode = gameCode, modifier = Modifier.fillMaxSize(), clock = ambient)
                 }
             }
         }
@@ -419,6 +460,8 @@ private fun GridCell(
     verdict: LegalityVerdict?,
     lifted: Boolean,
     requester: FocusRequester,
+    gameCode: String?,
+    clock: FloatState?,
     onFocus: (Int) -> Unit,
     onConfirm: () -> Unit,
     onTap: () -> Unit,
@@ -482,8 +525,10 @@ private fun GridCell(
         contentAlignment = Alignment.Center,
     ) {
         if (info != null) {
-            CreatureSprite(
+            BoxCreature(
                 info = info,
+                gameCode = gameCode,
+                clock = clock,
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(2.dp)

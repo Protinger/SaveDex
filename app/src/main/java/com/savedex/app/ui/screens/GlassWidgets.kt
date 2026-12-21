@@ -34,6 +34,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.savedex.app.sprites.BadgePicture
 import com.savedex.app.ui.components.GlassCapsule
 import com.savedex.app.ui.components.GlassTint
 import com.savedex.app.ui.components.SdIcon
@@ -227,9 +228,19 @@ private fun gemPath(index: Int, w: Float, h: Float): Path = when (index % 8) {
 
 internal fun gemColor(index: Int): Color = GemColors[(index * 3 + index / 8) % GemColors.size]
 
-/** An earned badge is a coloured gem; a missing one is a dark empty silhouette of the same shape. */
+/**
+ * The game's own badge for this slot (see [BadgePicture]); while it is not available, the procedural gem: an earned
+ * badge is a coloured gem, a missing one a dark empty silhouette of the same shape.
+ */
 @Composable
-internal fun BadgeGem(index: Int, earned: Boolean, size: Dp, modifier: Modifier = Modifier) {
+internal fun BadgeGem(gameCode: String?, index: Int, earned: Boolean, size: Dp, modifier: Modifier = Modifier) {
+    BadgePicture(gameCode, index, earned, size, modifier) {
+        ProceduralBadgeGem(index, earned, size, modifier)
+    }
+}
+
+@Composable
+private fun ProceduralBadgeGem(index: Int, earned: Boolean, size: Dp, modifier: Modifier = Modifier) {
     Spacer(
         modifier
             .size(size)
@@ -260,6 +271,7 @@ internal fun BadgeGem(index: Int, earned: Boolean, size: Dp, modifier: Modifier 
 /** Badges in rows of [perRow]; the first row is the first eight. */
 @Composable
 internal fun BadgeGrid(
+    gameCode: String?,
     badges: List<Boolean>,
     gem: Dp,
     modifier: Modifier = Modifier,
@@ -274,7 +286,7 @@ internal fun BadgeGrid(
     ) {
         badges.chunked(perRow).forEachIndexed { rowIndex, row ->
             Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
-                row.forEachIndexed { column, has -> BadgeGem(rowIndex * perRow + column, has, gem) }
+                row.forEachIndexed { column, has -> BadgeGem(gameCode, rowIndex * perRow + column, has, gem) }
             }
         }
     }

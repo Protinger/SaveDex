@@ -19,6 +19,9 @@ interface SaveSlotDao {
     @Upsert
     suspend fun upsert(slot: SaveSlotEntity)
 
+    @Query("DELETE FROM save_slots WHERE id = :slotId")
+    suspend fun delete(slotId: String)
+
     /** Single-statement flip so no other slot of [gameId] can observe itself as active mid-switch. */
     @Query("UPDATE save_slots SET isActive = (id = :slotId) WHERE gameId = :gameId")
     suspend fun setActive(gameId: String, slotId: String)

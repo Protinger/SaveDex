@@ -3,6 +3,7 @@ package com.savedex.app
 import com.savedex.app.settings.AppSettings
 import com.savedex.app.sprites.SpriteDownloadState
 import com.savedex.core.data.access.StorageAccess
+import com.savedex.core.data.preview.SlotPreview
 import com.savedex.core.data.scan.DetectedSave
 import com.savedex.core.domain.BankEntry
 import com.savedex.core.domain.Emulator
@@ -29,6 +30,39 @@ enum class GameTab(val label: String) {
     PARTY("Equipo"),
     SLOTS("Partidas"),
 }
+
+enum class DexFilter(val label: String) {
+    ALL("Todos"),
+    CAUGHT("Capturados"),
+    /** Seen but not caught. */
+    SEEN("Vistos"),
+    MISSING("Faltan"),
+}
+
+enum class PokedexTab(val label: String) {
+    GENERAL("General"),
+    GAMES("Por juego"),
+}
+
+/**
+ * The Pokédex, open over the library while non-null. With [gameId] set it shows that game's regional Pokédex
+ * ([regionalIndex] picks one when the game has several), otherwise the national one or the game picker.
+ */
+data class PokedexUiState(
+    val tab: PokedexTab = PokedexTab.GENERAL,
+    val gameId: String? = null,
+    val regionalIndex: Int = 0,
+    val filter: DexFilter = DexFilter.ALL,
+    /** National number of the species under the cursor; its detail is what the other screen shows. */
+    val focusedSpecies: Int = 1,
+    /** Detail sheet over the grid, used on a single narrow screen only. */
+    val detailOpen: Boolean = false,
+    /** Changes whenever the grid must move the cursor itself (page jump, new filter): [jumpPages] says how far. */
+    val moveSeq: Long = 0L,
+    val jumpPages: Int = 0,
+    /** The move was made with the gamepad, so focus must follow the cursor into the grid. */
+    val refocus: Boolean = true,
+)
 
 data class GameSummary(
     val loading: Boolean = false,
@@ -66,6 +100,8 @@ data class GameScreenUiState(
     val slots: List<SaveSlot> = emptyList(),
     val expandedSlotId: String? = null,
     val versionsBySlot: Map<String, List<SaveVersion>> = emptyMap(),
+    /** The slot under the cursor in the Partidas tab; the top screen previews it. */
+    val focusedSlotId: String? = null,
     val boxIndex: Int = 0,
     val boxSlideDirection: Int = 1,
     val focusedBoxSlot: Int = 0,
@@ -75,6 +111,21 @@ data class GameScreenUiState(
     /** Bumps every time [contents] is replaced by a fresh read; keys caches that depend on the save. */
     val contentsRevision: Long = 0L,
 )
+
+/**
+ * The "who is playing" selector over the library. [focusedIndex] equal to `slots.size` is the final
+ * "+ Nueva partida" tile.
+ */
+data class PlayPickerUiState(
+    val gameId: String,
+    val slots: List<SaveSlot> = emptyList(),
+    val focusedIndex: Int = 0,
+) {
+    val focusedSlot: SaveSlot? get() = slots.getOrNull(focusedIndex)
+}
+
+/** The ROM of [gameId] could not be found: the activity asks the user for it once. */
+data class RomPickRequest(val gameId: String, val slotId: String?, val seq: Long)
 
 data class BankUiState(
     val entries: List<BankEntry> = emptyList(),
@@ -115,6 +166,8 @@ sealed interface AppDialog {
 
     data class EmulatorCloseWarning(val onContinue: () -> Unit) : AppDialog
     data class CreateSlot(val gameId: String) : AppDialog
+    /** Name for a slot created from the play picker, which is then played as a new game. */
+    data class NewPlaySlot(val gameId: String, val suggestedName: String) : AppDialog
     data class RenameSlot(val slot: SaveSlot) : AppDialog
     data class RenameBox(val gameId: String, val boxIndex: Int, val currentName: String) : AppDialog
     data class DeleteGame(val game: Game) : AppDialog
@@ -151,6 +204,15 @@ data class AppUiState(
     val storageAccess: StorageAccess = StorageAccess.Unavailable,
     val spriteDownload: SpriteDownloadState = SpriteDownloadState(),
     val dialog: AppDialog? = null,
+    val playPicker: PlayPickerUiState? = null,
+    /** Set while a slot is being activated and the emulator opened. */
+    val playBusy: Boolean = false,
+    /** Previews of slots by slot id, for the picker and the Partidas tab. */
+    val slotPreviews: Map<String, SlotPreview> = emptyMap(),
+    /** Games whose active slot has no version yet: a "Nueva partida" waiting for its first in-game save. */
+    val newGameIds: Set<String> = emptySet(),
+    val romPick: RomPickRequest? = null,
+    val pokedex: PokedexUiState? = null,
     val toast: String? = null,
     val sparkleEventId: Long = 0L,
     val sfxEvent: Pair<Long, com.savedex.app.audio.Sfx>? = null,
@@ -170,6 +232,17 @@ data class AppUiState(
             gameScreen.busy -> gameScreen.busyMessage ?: "Trabajando…"
             bank.busy -> bank.busyMessage ?: "Trabajando…"
             addGame.adding -> "Añadiendo partidas…"
+            playBusy -> "Preparando la partida…"
             else -> null
         }
+}
+
+/** The summary the top screen shows for [slot]: the live one for the active slot, the latest backup's otherwise. */
+internal fun AppUiState.slotContents(slot: SaveSlot): SaveContents? {
+    val preview = slotPreviews[slot.id]
+    return if (slot.isActive && preview?.isNewGame != true) {
+        gameSummaries[slot.gameId]?.contents ?: preview?.contents
+    } else {
+        preview?.contents
+    }
 }

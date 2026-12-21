@@ -76,8 +76,15 @@ class QuickActionMenusTest {
     fun summariesFromEarlierVersionsAreStale() {
         val old = contents()
         assertTrue(old.lacksNewFields())
-        assertFalse(old.copy(badges = listOf(true, false)).lacksNewFields())
-        assertFalse(old.copy(trainerGender = 1).lacksNewFields())
+        assertFalse(old.copy(badges = listOf(true, false), dex = "0").lacksNewFields())
+        assertFalse(old.copy(trainerGender = 1, dex = "0").lacksNewFields())
+    }
+
+    @Test
+    fun summariesWithoutPokedexFlagsAreStale() {
+        val current = contents().copy(trainerGender = 1)
+        assertTrue(current.lacksNewFields())
+        assertFalse(current.copy(dex = "0120").lacksNewFields())
     }
 
     private fun contents() = SaveContents(

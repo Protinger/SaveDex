@@ -59,6 +59,11 @@ class FakeSaveRepository : SaveRepository {
         versions.value = versions.value.filter { it.id != versionId }
     }
 
+    override suspend fun deleteSlot(slotId: String) {
+        slots.value = slots.value - slotId
+        versions.value = versions.value.filter { it.slotId != slotId }
+    }
+
     override suspend fun setActiveSlot(gameId: String, slotId: String) {
         guard("setActiveSlot")
         slots.value = slots.value.mapValues { (_, slot) ->

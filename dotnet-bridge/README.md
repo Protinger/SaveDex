@@ -21,6 +21,9 @@ across JNI. Text is Spanish (`GameInfo.GetStrings("es")`). Box `-1` is the party
 
 - `inspect(data)`: `SaveContents`, or null if unrecognised. Includes `trainerGender`, `badges`, `stars`/`maxStars`
   (generations 3 and 4 only, otherwise null) and `place` (`name`, `kind`; null when unknown).
+  `dex` is the Pokédex of the save as one character per national species, 1..`MaxSpeciesID`: `0` unknown, `1` seen,
+  `2` caught (caught wins). Games without a Pokédex give all zeros, so an empty string only means "not read yet".
+  It is read with `GetSeen`/`GetCaught` and never changes the save.
 - `exportPokemon(data, box, slot)`: `{"pkm","format","info"}`, or null. `pkm` is the decrypted stored body; Game Boy
   formats travel as a single-entry list so names are kept.
 - `edit(data, ops)`: `move`, `clear`, `put`, `replace`, `renameBox`, all or nothing. `{"ok":true,"save"}` or

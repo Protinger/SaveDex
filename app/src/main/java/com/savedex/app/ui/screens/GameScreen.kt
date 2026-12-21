@@ -42,7 +42,9 @@ import com.savedex.app.GameTab
 import com.savedex.app.SelectedPokemon
 import com.savedex.app.advanced.AdvancedLegalityEffects
 import com.savedex.app.advanced.AdvancedViewModel
-import com.savedex.app.ui.background.PlaceScene
+import com.savedex.app.ui.background.PlaceBackdrop
+import com.savedex.app.sprites.PrefetchBattleSprites
+import com.savedex.app.sprites.PrefetchBoxIcons
 import com.savedex.app.ui.components.GlassCapsule
 import com.savedex.app.ui.components.GlassDefaults
 import com.savedex.app.ui.components.GlassRoot
@@ -112,6 +114,11 @@ fun GameScreen(state: AppUiState, vm: AppViewModel, modifier: Modifier = Modifie
             ) {
                 val place = screen.contents?.place
                 val create: @Composable () -> Unit = {
+                    SdIconButton(
+                        icon = SdIcon.Play,
+                        contentDescription = "Jugar",
+                        onClick = { vm.openPlayPicker(game.id) },
+                    )
                     if (state.settings.advancedMode) {
                         SdIconButton(
                             icon = SdIcon.Add,
@@ -123,6 +130,7 @@ fun GameScreen(state: AppUiState, vm: AppViewModel, modifier: Modifier = Modifie
                 if (sceneHeader && place != null) {
                     SceneHeader(
                         title = game.title,
+                        gameCode = screen.contents.gameCode,
                         place = place,
                         onBack = { vm.navigateBack() },
                     ) {
@@ -188,12 +196,13 @@ fun GameScreen(state: AppUiState, vm: AppViewModel, modifier: Modifier = Modifie
 @Composable
 private fun SceneHeader(
     title: String,
+    gameCode: String?,
     place: com.savedex.core.domain.SavePlace,
     onBack: () -> Unit,
     actions: @Composable () -> Unit,
 ) {
     GlassRoot(
-        background = { PlaceScene(place.kind, place.name, animate = false) },
+        background = { PlaceBackdrop(gameCode, place, animate = false) },
         modifier = Modifier
             .fillMaxWidth()
             .height(64.dp)
@@ -285,6 +294,15 @@ private fun BoxesTab(
         return
     }
     val held = screen.heldInfo
+    // The shown box and its neighbours are decoded in the background, and the focused creature's battle picture
+    // (with the party's) is the likely next thing to be asked for.
+    val nearBoxes = remember(contents, box.index) {
+        (box.index - 1..box.index + 1).mapNotNull { contents.boxes.getOrNull(it)?.slots }
+    }
+    PrefetchBoxIcons(contents.gameCode, nearBoxes + listOf(contents.party))
+    val focusedCreature = box.slots.getOrNull(screen.focusedBoxSlot)
+    val likelyNext = remember(contents, focusedCreature) { listOfNotNull(focusedCreature) + contents.party }
+    PrefetchBattleSprites(contents.gameCode, likelyNext)
     val selected = state.selectedPokemon?.takeIf {
         it.sourceGameId == gameId && it.slotRef != null && it.slotRef.box != SlotRef.PARTY
     }
@@ -387,6 +405,7 @@ private fun BoxesTab(
                 onSwipe = { vm.changeGameBox(it) },
                 modifier = Modifier.fillMaxSize(),
                 verdicts = boxVerdicts,
+                gameCode = contents.gameCode,
             )
         }
 
@@ -478,6 +497,7 @@ private fun PartyTab(
 ) {
     val screen = state.gameScreen
     val party = contents.party
+    PrefetchBattleSprites(contents.gameCode, party)
     val selected = state.selectedPokemon?.takeIf {
         it.sourceGameId == gameId && it.slotRef?.box == SlotRef.PARTY
     }
@@ -566,6 +586,7 @@ private fun PartyTab(
                             selected = index == screen.focusedPartyIndex,
                             lifted = screen.heldFrom == SlotRef(SlotRef.PARTY, index),
                             requester = requesters[index],
+                            gameCode = contents.gameCode,
                             vm = vm,
                             modifier = Modifier.weight(1f),
                         )
@@ -588,6 +609,7 @@ private fun PartyCard(
     selected: Boolean,
     lifted: Boolean,
     requester: FocusRequester,
+    gameCode: String,
     vm: AppViewModel,
     modifier: Modifier = Modifier,
 ) {
@@ -607,7 +629,7 @@ private fun PartyCard(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Box(Modifier.size(64.dp)) {
-            CreatureSprite(info = info, modifier = Modifier.size(64.dp))
+            CreatureSprite(info = info, modifier = Modifier.size(64.dp), gameCode = gameCode)
             if (verdict != null) {
                 LegalityMark(
                     verdict = verdict,

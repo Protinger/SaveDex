@@ -34,6 +34,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.savedex.app.sprites.TypeSymbol
 import com.savedex.app.ui.theme.LocalReduceMotion
 import com.savedex.app.ui.theme.SaveDexColors
 import com.savedex.app.ui.theme.typeColor
@@ -61,12 +62,15 @@ fun TypeChip(
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         if (!compact) {
-            Box(
-                modifier = Modifier
-                    .size(6.dp)
-                    .clip(CircleShape)
-                    .background(content.copy(alpha = 0.85f)),
-            )
+            // The coloured dot stays until the official symbol is loaded (or when it is offline).
+            TypeSymbol(typeName, size = 22.dp) {
+                Box(
+                    modifier = Modifier
+                        .size(6.dp)
+                        .clip(CircleShape)
+                        .background(content.copy(alpha = 0.85f)),
+                )
+            }
         }
         Text(
             text = typeName,

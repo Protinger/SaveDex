@@ -41,6 +41,7 @@ class Fixture {
     val withdraw = WithdrawPokemonUseCase(repository, real, backups, editor, bank, clock, lock, summaries)
     val transfer = TransferPokemonUseCase(repository, real, backups, editor, clock, lock, summaries)
     val delete = DeleteGameUseCase(repository, backups, lock)
+    val deleteSlot = DeleteSaveSlotUseCase(repository, backups, lock)
     val autoBackup = AutoBackupUseCase(repository, real, backups, clock, lock)
 
     suspend fun addGame(path: String, save: ByteArray): Game {
