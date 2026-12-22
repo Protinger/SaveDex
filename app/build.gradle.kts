@@ -8,7 +8,7 @@ plugins {
     alias(libs.plugins.hilt.android)
 }
 
-// Release key, kept out of the repository. See "Publicar" in the README; without it, releases use the debug key.
+// Release key, kept out of the repository. See docs/DESARROLLO.md; without it, releases use the debug key.
 val releaseKey = Properties().apply {
     rootProject.file("keystore.properties").takeIf { it.isFile }?.inputStream()?.use(::load)
 }
