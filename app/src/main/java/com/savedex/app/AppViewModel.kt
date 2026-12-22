@@ -67,6 +67,8 @@ class AppViewModel @Inject constructor(
 
     private fun fingerprintKey(gameId: String) = "fp_$gameId"
 
+    private fun stampKey(gameId: String) = "st_$gameId"
+
     init {
         viewModelScope.launch {
             // The tour teaches the creator, so its example games always have it.
@@ -191,13 +193,23 @@ class AppViewModel @Inject constructor(
                 val summary = stored[game.id]
                 runCatching {
                     withContext(Dispatchers.IO) {
+                        val fresh = summary != null && !summary.lacksNewFields()
+                        // Untouched since the last time: not even opened.
+                        val stamp = deps.realSaveAccess.stamp(game.realPath)?.let { "${game.realPath}:$it" }
+                        if (fresh && stamp != null && stamp == summaryPrefs.getString(stampKey(game.id), null)) return@withContext
                         val bytes = deps.realSaveAccess.read(game.realPath) ?: return@withContext
                         val fingerprint = "${bytes.size}:${Hashing.sha256(bytes)}"
                         val known = summaryPrefs.getString(fingerprintKey(game.id), null)
-                        if (summary != null && !summary.lacksNewFields() && known == fingerprint) return@withContext
+                        if (fresh && known == fingerprint) {
+                            if (stamp != null) summaryPrefs.edit().putString(stampKey(game.id), stamp).apply()
+                            return@withContext
+                        }
                         val contents = deps.inspectSave(game.realPath) ?: return@withContext
                         rememberContents(game.id, contents)
-                        summaryPrefs.edit().putString(fingerprintKey(game.id), fingerprint).apply()
+                        summaryPrefs.edit()
+                            .putString(fingerprintKey(game.id), fingerprint)
+                            .putString(stampKey(game.id), stamp)
+                            .apply()
                     }
                 }
             }

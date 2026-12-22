@@ -1,29 +1,28 @@
 package com.savedex.app.sprites
 
-import android.os.SystemClock
 import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import com.savedex.app.ui.theme.LocalReduceMotion
+import com.savedex.app.ui.theme.rememberAmbientSeconds
 import kotlin.math.floor
 import kotlin.math.min
 import kotlin.math.roundToInt
-import kotlinx.coroutines.delay
 
 private const val BEAT_MS = 132L
 private const val BEATS = 4
@@ -65,18 +64,12 @@ fun TrainerWalker(
     val shown = frames ?: standIn
 
     val moving = animate && !LocalReduceMotion.current
-    val beat = remember { mutableIntStateOf(0) }
-    LaunchedEffect(moving) {
-        beat.intValue = 0
-        while (moving) {
-            delay(BEAT_MS - SystemClock.uptimeMillis() % BEAT_MS)
-            withFrameNanos { beat.intValue = (SystemClock.uptimeMillis() / BEAT_MS % BEATS).toInt() }
-        }
-    }
+    val seconds = rememberAmbientSeconds(running = moving)
+    val beat = remember(seconds) { derivedStateOf { ((seconds.floatValue * 1000f).toLong() / BEAT_MS % BEATS).toInt() } }
 
-    Canvas(modifier) {
-        // The beat is read here, so a new frame only redraws this canvas.
-        val index = beat.intValue
+    // Its own layer, and the beat is read inside: a step draws the walker and nothing else.
+    Canvas(modifier.graphicsLayer()) {
+        val index = beat.value
         val walker = shown ?: return@Canvas
         val w = walker.width
         val h = walker.height

@@ -210,6 +210,8 @@ private fun FloatingSprite(info: PokemonInfo, size: Dp, reduceMotion: Boolean, g
     Box(
         modifier = Modifier
             .size(size)
+            // The shadow moves all the time: apart from the rest of the sheet.
+            .graphicsLayer()
             .drawBehind {
                 val spread = 1f - 0.08f * (1f - bob.value)
                 val width = this.size.width * 0.6f * spread

@@ -24,11 +24,13 @@ android {
         providers.gradleProperty("savedex.idSuffix").orNull?.let { applicationIdSuffix = it }
         minSdk = 26
         targetSdk = 37
-        versionCode = 3
-        versionName = "1.2.0"
+        versionCode = 4
+        versionName = "1.3.0-beta.1"
 
-        // The PKHeX bridge only ships for these two.
-        ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
+        // The PKHeX bridge only ships for these two. -Psavedex.abi=arm64-v8a leaves out the other one: half the
+        // download for phones and consoles; x86_64 is for emulators and Chromebooks.
+        val abi = providers.gradleProperty("savedex.abi").orNull
+        ndk { abiFilters += if (abi != null) listOf(abi) else listOf("arm64-v8a", "x86_64") }
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

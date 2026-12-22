@@ -19,11 +19,11 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -80,17 +80,22 @@ import com.savedex.app.i18n.Languages
 import com.savedex.app.settings.AppSettings
 import com.savedex.app.sprites.LocalSpriteRepository
 import com.savedex.app.sprites.SpriteRepository
+import com.savedex.app.tutorial.LocalTutorialTarget
+import com.savedex.app.tutorial.TutorialBar
+import com.savedex.app.tutorial.TutorialCard
+import com.savedex.app.ui.background.BackdropCover
 import com.savedex.app.ui.background.LivingBackground
+import com.savedex.app.ui.background.LocalBackdropCover
 import com.savedex.app.ui.components.GlassDefaults
 import com.savedex.app.ui.components.GlassRoot
 import com.savedex.app.ui.components.GlassTint
 import com.savedex.app.ui.components.SdIcon
-import com.savedex.app.ui.components.SdIconImage
-import com.savedex.app.ui.components.glass
-import com.savedex.app.ui.components.glassContentColor
 import com.savedex.app.ui.components.SdIconButton
+import com.savedex.app.ui.components.SdIconImage
 import com.savedex.app.ui.components.SdLoading
 import com.savedex.app.ui.components.SdPanel
+import com.savedex.app.ui.components.glass
+import com.savedex.app.ui.components.glassContentColor
 import com.savedex.app.ui.components.keyboardOpen
 import com.savedex.app.ui.components.scrim
 import com.savedex.app.ui.components.sdClickable
@@ -99,11 +104,9 @@ import com.savedex.app.ui.screens.advanced.AdvancedScreen
 import com.savedex.app.ui.screens.pokedex.PokedexScreen
 import com.savedex.app.ui.screens.pokedex.PokedexStage
 import com.savedex.app.ui.theme.LocalReduceMotion
+import com.savedex.app.ui.theme.ProvideAmbientClock
 import com.savedex.app.ui.theme.SaveDexColors
 import com.savedex.app.ui.theme.SaveDexTheme
-import com.savedex.app.tutorial.LocalTutorialTarget
-import com.savedex.app.tutorial.TutorialBar
-import com.savedex.app.tutorial.TutorialCard
 import com.savedex.core.domain.tr
 import kotlinx.coroutines.delay
 
@@ -181,20 +184,24 @@ fun AppRoot(
 @Composable
 private fun WindowFrame(settings: AppSettings, activityContext: Context, content: @Composable () -> Unit) {
     val language by Languages.current.collectAsState()
+    val cover = remember { BackdropCover() }
     SaveDexTheme(if (language == AppLanguage.CHINESE) "zh-Hans" else language.tag) {
         CompositionLocalProvider(
+            LocalBackdropCover provides cover,
             LocalReduceMotion provides settings.reduceMotion,
             // hiltViewModel() needs a context that leads to the activity; the second screen's window has none.
             // Density and configuration stay those of the window.
             LocalContext provides activityContext,
         ) {
             WithCompactKeyboard {
-                GlassRoot(
-                    background = { LivingBackground(Modifier.fillMaxSize(), reduceMotion = settings.reduceMotion) },
-                    modifier = Modifier.fillMaxSize(),
-                    // Texts are plain strings: a new language means composing the screens again.
-                    content = { key(language) { content() } },
-                )
+                ProvideAmbientClock {
+                    GlassRoot(
+                        background = { LivingBackground(Modifier.fillMaxSize(), reduceMotion = settings.reduceMotion) },
+                        modifier = Modifier.fillMaxSize(),
+                        // Texts are plain strings: a new language means composing the screens again.
+                        content = { key(language) { content() } },
+                    )
+                }
             }
         }
     }

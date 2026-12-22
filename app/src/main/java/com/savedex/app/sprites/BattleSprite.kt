@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -19,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -27,10 +29,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import com.savedex.app.ui.theme.LocalReduceMotion
+import com.savedex.app.ui.theme.RenderBudget
 import com.savedex.app.ui.theme.rememberAmbientSeconds
 import com.savedex.core.domain.PokemonInfo
-import kotlin.math.roundToInt
 import java.util.concurrent.ConcurrentHashMap
+import kotlin.math.roundToInt
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Deferred
@@ -74,7 +77,7 @@ internal class BattleImage(
  */
 internal object BattleImages {
     private const val CACHE_BYTES = 24 * 1024 * 1024
-    private val cache = object : LruCache<String, BattleImage>(CACHE_BYTES) {
+    private val cache = object : LruCache<String, BattleImage>(RenderBudget.cacheBytes(CACHE_BYTES)) {
         override fun sizeOf(key: String, value: BattleImage): Int = value.bytes
     }
     private val absent: MutableSet<String> = ConcurrentHashMap.newKeySet()
@@ -85,6 +88,8 @@ internal object BattleImages {
     fun keyOf(urls: List<String>): String = urls.joinToString("|")
 
     fun peek(key: String): BattleImage? = cache.get(key)
+
+    fun trim() = cache.evictAll()
 
     fun isAbsent(key: String): Boolean = key in absent
 
@@ -245,11 +250,12 @@ internal fun BattleCreatureSprite(
     }
     val running = shown.animated && !LocalReduceMotion.current
     val seconds = rememberAmbientSeconds(running)
+    val current = remember(shown, seconds) { derivedStateOf { shown.frameAt((seconds.floatValue * 1000f).toLong()) } }
     val smooth = shown.smooth
     Box(described, contentAlignment = Alignment.Center) {
-        Canvas(Modifier.fillMaxSize()) {
-            // The clock is read here, so a new frame only redraws this canvas.
-            val frame = if (running) shown.frameAt((seconds.floatValue * 1000f).toLong()) else 0
+        // Its own layer, and the frame is read inside: a new one draws the creature and nothing else.
+        Canvas(Modifier.fillMaxSize().graphicsLayer()) {
+            val frame = if (running) current.value else 0
             val scale = BattlePixels.scaleFor(shown.width, shown.height, shown.canvasSide, size.width, size.height) *
                 if (info.egg) EGG_SHARE else 1f
             if (scale <= 0f) return@Canvas

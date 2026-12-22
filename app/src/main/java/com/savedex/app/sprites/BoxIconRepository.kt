@@ -41,6 +41,8 @@ internal class BoxIconRepository private constructor(context: Context) {
     /** Memory only, safe to call while composing. */
     fun peek(source: BoxIconSource): BoxIconFrames? = synchronized(cache) { cache.get(source.key) }
 
+    private fun trim() = cache.evictAll()
+
     fun isAbsent(source: BoxIconSource): Boolean = source.key in absent
 
     /** Null when nothing could be loaded (offline, missing or undecodable): the caller then shows HOME. */
@@ -135,6 +137,10 @@ internal class BoxIconRepository private constructor(context: Context) {
 
         @Volatile
         private var instance: BoxIconRepository? = null
+
+        fun trimIfCreated() {
+            instance?.trim()
+        }
 
         fun get(context: Context): BoxIconRepository = instance ?: synchronized(this) {
             instance ?: BoxIconRepository(context.applicationContext).also { instance = it }

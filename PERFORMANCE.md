@@ -1,8 +1,56 @@
 # Performance
 
-Measured on 2026-12-20 on an AYN Thor (Android 13, 1920x1080 at 120 Hz + 1240x1080, both screens in use), release
+Unless a section says otherwise, measured on 2026-12-20 on an AYN Thor (Android 13, 1920x1080 at 120 Hz + 1240x1080, both screens in use), release
 build (R8), two games in the library. Figures come from `am start -W`, `dumpsys gfxinfo`, `dumpsys meminfo` and `top`.
 One device, short runs: treat them as a reference to compare against, not as guarantees.
+
+## Low-end pass (1.3.0)
+
+Measured on 2026-12-22. "Before" is commit c073bc0, "after" is this version; same device, same library, same script.
+
+AYN Thor, both screens, release build:
+
+| | Before | After |
+|---|---|---|
+| Library idle: CPU / GPU (100 % CPU = one core) | 28 % / 11 % | 19-24 % / 6-7 % |
+| Scrolling the library: CPU / GPU | 77 % / 35 % | 62-65 % / 25-26 % |
+| Scrolling, 95th / 99th percentile frame | 17 / 21 ms | 12-13 / 15-17 ms |
+| Boxes idle: CPU / GPU | 20 % / 12 % | 22-23 % / 11 % (no real change) |
+| Memory (PSS), library / after browsing boxes | 191 / 247 MB | 117-140 / 156-158 MB |
+| Cold start | 134-142 ms | 132-143 ms (no real change) |
+| Hidden | - | 0 CPU ticks in 5 s |
+
+Emulators limited to 2 cores, with the GPU drawn by the PC's processor:
+
+| | Before | After |
+|---|---|---|
+| Android 16, 2 GB: idle, median frame | 300 ms | 61 ms |
+| Android 16, 2 GB: scrolling, median frame | 400 ms | 105 ms |
+| Android 16, 2 GB: idle CPU / PSS | 90 % / 121 MB | 53 % / 98 MB |
+| Android 9, 1.5 GB: idle / scrolling, median frame | not measured | 11 / 20 ms |
+
+The Android 9 image must be told to use the renderer real devices ship with (`setprop debug.hwui.renderer skiagl`).
+With the emulator's old default, `opengl`, both versions take 150-200 ms a frame. Android 8 still uses that renderer
+on real devices and has not been tested on one.
+
+What changed:
+
+- **The app adapts to the device.** `RenderBudget` measures real frame times. If a device cannot keep up, the living
+  background drops to half resolution and half rate, and then to a still picture. Devices with little memory start one
+  step down. On a device that keeps up nothing changes.
+- **Cheaper glass.** The shader takes one background sample inside a panel and three on its rim. Screenshots before and
+  after look the same.
+- **Nothing is drawn twice.** The background stops while a place picture covers the window, animations are read while
+  drawing instead of recomposing, and one clock per window drives every ambient animation.
+- **Bounded picture caches.** They are limited by bytes, live in graphics memory when possible, and are released when
+  Android asks for memory.
+- **Music decoded once** to a cache file and then read from it, instead of keeping the whole song in memory.
+- **Less work on data.** Unchanged saves are not read again for automatic backups or summaries, and only changed rows of
+  the bank are decoded.
+- **Baseline profile**, so Android can compile the app's own code ahead of time instead of after several uses.
+
+`-Psavedex.abi=arm64-v8a` builds an APK for ARM devices only: 29 MB instead of 52 MB. The PKHeX bridge has no 32-bit
+version, so devices with a 32-bit-only system cannot run SaveDex.
 
 ## Start-up and frames
 
@@ -58,12 +106,13 @@ decorative loops (background, floating creatures, focus glow). They were moved t
 
 With the app hidden, CPU use is 0.2 %.
 
-Nothing else was changed for speed: no other measurement justified it. Use `rememberAmbientSeconds` for any new endless
+Use `rememberAmbientSeconds` for any new endless
 loop rather than `rememberInfiniteTransition`.
 
 ## Not measured
 
-Battery drain over a long session, sustained temperature, libraries with dozens of games, and slower devices.
+Battery drain over a long session, sustained temperature, libraries with dozens of games, and real low-end phones
+(only emulators).
 
 ## Repeating the measurements
 

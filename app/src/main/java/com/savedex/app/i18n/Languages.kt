@@ -7,6 +7,7 @@ import com.savedex.core.domain.Term
 import com.savedex.core.domain.Texts
 import com.savedex.core.domain.tr
 import java.util.Locale
+import kotlin.concurrent.thread
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -65,7 +66,13 @@ object Languages {
             return
         }
         val texts = read(context, "i18n/${language.tag}.tsv") { parseCatalogue(it) }
-        read(context, "i18n/terms-${language.termsTag}.tsv") { Term.install(it) }
+        // Thousands of names nobody sees until the library is up: read meanwhile, waited for only if needed before.
+        val app = context.applicationContext ?: context
+        Term.installLater { install ->
+            runCatching { read(app, "i18n/terms-${language.termsTag}.tsv", install) }
+                .onFailure { Log.w("SaveDexLanguages", "Could not load the terms of ${language.tag}", it) }
+        }
+        thread(name = "savedex-terms", isDaemon = true) { Term.prepare() }
         Texts.install(language.tag, texts)
     }
 

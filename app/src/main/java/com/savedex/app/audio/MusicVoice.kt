@@ -4,17 +4,14 @@ import android.content.Context
 import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioTrack
-import android.media.MediaCodec
-import android.media.MediaExtractor
-import android.media.MediaFormat
+import android.os.SystemClock
 import android.util.Log
-import java.io.ByteArrayOutputStream
 import kotlin.concurrent.thread
 import kotlin.math.abs
 
 /**
- * One looping piece of music on its own thread. The file is decoded to PCM once and the loop point is
- * crossed inside a single buffer write, so there is no gap (MediaPlayer's looping can leave one).
+ * One looping piece of music on its own thread. It is read a moment ahead of what is heard, so the whole song never sits
+ * in memory, and the loop is crossed sample by sample, so there is no gap (MediaPlayer's looping can leave one).
  */
 internal class MusicVoice(
     private val context: Context,
@@ -49,28 +46,47 @@ internal class MusicVoice(
         lock.notifyAll()
     }
 
-    private class Pcm(val data: ByteArray, val sampleRate: Int, val channels: Int)
-
     private fun run() {
-        val pcm = decode() ?: return
-        val mask = if (pcm.channels == 2) AudioFormat.CHANNEL_OUT_STEREO else AudioFormat.CHANNEL_OUT_MONO
-        val minimum = AudioTrack.getMinBufferSize(pcm.sampleRate, mask, AudioFormat.ENCODING_PCM_16BIT)
+        var started = 0L
+        while (true) {
+            val song = PcmFile.open(context, resource) { synchronized(lock) { stopping } } ?: return
+            try {
+                return play(song)
+            } catch (e: IllegalStateException) {
+                // The system may take the decoder back during a long pause. One that fails at once is really broken.
+                if (SystemClock.elapsedRealtime() - started < RESTART_MILLIS) throw e
+                started = SystemClock.elapsedRealtime()
+            } finally {
+                song.release()
+            }
+        }
+    }
+
+    private fun play(song: LoopingPcm) {
+        // The first samples come before the track is built: only then is the format certain.
+        val pcm = ByteArray(song.sampleRate / 2 * song.channels * 2)
+        var filled = song.fill(pcm)
+        var position = 0
+        if (filled <= 0) return
+        val rate = song.sampleRate
+        val mask = if (song.channels == 2) AudioFormat.CHANNEL_OUT_STEREO else AudioFormat.CHANNEL_OUT_MONO
+        val minimum = AudioTrack.getMinBufferSize(rate, mask, AudioFormat.ENCODING_PCM_16BIT)
         val track = AudioTrack.Builder()
             .setAudioAttributes(attributes)
             .setAudioFormat(
                 AudioFormat.Builder()
-                    .setSampleRate(pcm.sampleRate)
+                    .setSampleRate(rate)
                     .setChannelMask(mask)
                     .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
                     .build(),
             )
-            .setBufferSizeInBytes(maxOf(minimum, pcm.sampleRate * pcm.channels * 2 / 5))
+            // Long enough to decode the next half second, or start the song again, on a slow device.
+            .setBufferSizeInBytes(maxOf(minimum, rate * song.channels * 2 * 2 / 5))
             .setTransferMode(AudioTrack.MODE_STREAM)
             .build()
         try {
-            val chunk = pcm.sampleRate / 50 * pcm.channels * 2
+            val chunk = rate / 50 * song.channels * 2
             val step = 1f / (FADE_MS / 20f)
-            var position = 0
             var gain = 0f
             track.setVolume(0f)
             track.play()
@@ -89,10 +105,14 @@ internal class MusicVoice(
                     }
                     if (finished) return
                 }
-                val count = minOf(chunk, pcm.data.size - position)
-                val written = track.write(pcm.data, position, count)
+                if (position == filled) {
+                    filled = song.fill(pcm)
+                    position = 0
+                    if (filled <= 0) return
+                }
+                val written = track.write(pcm, position, minOf(chunk, filled - position))
                 if (written <= 0) return
-                position = (position + written) % pcm.data.size
+                position += written
             }
         } finally {
             runCatching { track.pause() }
@@ -100,64 +120,8 @@ internal class MusicVoice(
         }
     }
 
-    private fun decode(): Pcm? {
-        val extractor = MediaExtractor()
-        var codec: MediaCodec? = null
-        try {
-            context.resources.openRawResourceFd(resource).use {
-                extractor.setDataSource(it.fileDescriptor, it.startOffset, it.length)
-            }
-            val format = extractor.getTrackFormat(0)
-            extractor.selectTrack(0)
-            codec = MediaCodec.createDecoderByType(format.getString(MediaFormat.KEY_MIME)!!)
-            codec.configure(format, null, null, 0)
-            codec.start()
-            var rate = format.getInteger(MediaFormat.KEY_SAMPLE_RATE)
-            var channels = format.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
-            val durationUs = format.getLong(MediaFormat.KEY_DURATION)
-            val out = ByteArrayOutputStream((durationUs / 1_000_000.0 * rate * channels * 2).toInt() + 8192)
-            val info = MediaCodec.BufferInfo()
-            var inputDone = false
-            while (true) {
-                if (synchronized(lock) { stopping }) return null
-                if (!inputDone) {
-                    val index = codec.dequeueInputBuffer(5_000)
-                    if (index >= 0) {
-                        val size = extractor.readSampleData(codec.getInputBuffer(index)!!, 0)
-                        if (size < 0) {
-                            codec.queueInputBuffer(index, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM)
-                            inputDone = true
-                        } else {
-                            codec.queueInputBuffer(index, 0, size, extractor.sampleTime, 0)
-                            extractor.advance()
-                        }
-                    }
-                }
-                val index = codec.dequeueOutputBuffer(info, 5_000)
-                if (index == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
-                    rate = codec.outputFormat.getInteger(MediaFormat.KEY_SAMPLE_RATE)
-                    channels = codec.outputFormat.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
-                } else if (index >= 0) {
-                    val bytes = ByteArray(info.size)
-                    codec.getOutputBuffer(index)!!.apply { position(info.offset) }.get(bytes)
-                    out.write(bytes)
-                    codec.releaseOutputBuffer(index, false)
-                    if (info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0) break
-                }
-            }
-            val frame = channels * 2
-            val exact = Math.round(durationUs / 1_000_000.0 * rate).toInt() * frame
-            val data = out.toByteArray()
-            val length = minOf(exact, data.size / frame * frame)
-            return if (length <= 0) null else Pcm(data.copyOf(length), rate, channels)
-        } finally {
-            runCatching { codec?.stop() }
-            codec?.release()
-            extractor.release()
-        }
-    }
-
     private companion object {
         const val FADE_MS = 600f
+        const val RESTART_MILLIS = 5_000L
     }
 }

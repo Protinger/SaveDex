@@ -139,7 +139,7 @@ internal fun StagePane(
 
     Box(modifier) {
         if (showcase != null) {
-            key(showcase.key) { GameShowcase(showcase) }
+            key(showcase.key) { GameShowcase(showcase, guided = state.tutorial != null) }
         } else if (newGameMessage != null) {
             Box(
                 Modifier.fillMaxSize().safeDrawingPadding().padding(16.dp),
@@ -276,12 +276,12 @@ internal fun MessageShowcase(title: String, body: String, modifier: Modifier = M
  * title, the trainer card, the badges and the party.
  */
 @Composable
-private fun GameShowcase(showcase: Showcase) {
+private fun GameShowcase(showcase: Showcase, guided: Boolean) {
     val contents = showcase.contents
     val place = contents?.place
     GlassRoot(
         background = {
-            PlaceBackdrop(gameCode = contents?.gameCode, place = place, fallbackSeed = showcase.title)
+            PlaceBackdrop(gameCode = contents?.gameCode, place = place, fallbackSeed = showcase.title, coversWindow = !guided)
         },
         modifier = Modifier.fillMaxSize(),
     ) {

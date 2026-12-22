@@ -16,6 +16,9 @@ SaveDex is not affiliated with Nintendo, Game Freak or The Pokémon Company.
 The interface is in English, Spanish, French, German, Italian, Portuguese, Japanese, Korean and Simplified Chinese. It
 follows the device; Settings can pick another. The screenshots are in Spanish.
 
+**Download (beta):** get the APK from [Releases](https://github.com/Protinger/SaveDex/releases): `arm64-v8a` for phones
+and handhelds, `universal` also for Chromebooks and Android emulators.
+
 ## What it does
 
 - **Tutorial**: on first launch, a tour of a few minutes over two example games, deleted when it ends. It can be
@@ -104,6 +107,8 @@ Kotlin plugin needs the classic ones. `release` is shrunk with R8.
 
 To sign `release` with your own key, create `keystore.properties` in the root folder (ignored by git) with `storeFile`,
 `storePassword`, `keyAlias` and `keyPassword`. Without it the debug key is used, which is only good for testing.
+`-Psavedex.abi=arm64-v8a` builds a 29 MB APK for ARM devices only, instead of 52 MB. A 64-bit system is required: there
+is no 32-bit PKHeX bridge.
 
 On Windows, if the user folder has an accent, start the Android emulator with `ANDROID_SDK_ROOT` set to the 8.3
 short path; QEMU cannot load its BIOS files otherwise.

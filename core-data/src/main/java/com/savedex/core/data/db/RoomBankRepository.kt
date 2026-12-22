@@ -5,8 +5,10 @@ import com.savedex.core.domain.BankRepository
 import com.savedex.core.domain.PokemonInfo
 import com.savedex.core.domain.tr
 import javax.inject.Inject
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
 
 class RoomBankRepository internal constructor(
     private val bankEntryDao: BankEntryDao,
@@ -21,14 +23,27 @@ class RoomBankRepository internal constructor(
         decodeInfo = PokemonInfoJson::decode,
     )
 
-    override fun observeEntries(): Flow<List<BankEntry>> =
-        bankEntryDao.observeAll().map { entities ->
+    override fun observeEntries(): Flow<List<BankEntry>> = flow {
+        // Every change emits the whole bank: only the creatures that changed are decoded again.
+        var known = emptyMap<String, Pair<String, PokemonInfo>>()
+        bankEntryDao.observeAll().collect { entities ->
+            val next = HashMap<String, Pair<String, PokemonInfo>>()
             // One unreadable row must not hide the rest of the bank; its position stays taken.
-            entities.mapNotNull { runCatching { toDomain(it) }.getOrNull() }
+            val entries = entities.mapNotNull { entity ->
+                runCatching {
+                    val decoded = known[entity.id]?.takeIf { it.first == entity.infoJson }
+                        ?: (entity.infoJson to decodeInfo(entity.infoJson))
+                    next[entity.id] = decoded
+                    toDomain(entity, decoded.second)
+                }.getOrNull()
+            }
+            known = next
+            emit(entries)
         }
+    }.flowOn(Dispatchers.Default)
 
     override suspend fun get(id: String): BankEntry? =
-        bankEntryDao.get(id)?.let(::toDomain)
+        bankEntryDao.get(id)?.let { toDomain(it, decodeInfo(it.infoJson)) }
 
     override suspend fun firstFreePosition(): Pair<Int, Int> {
         val occupied = bankEntryDao.getOccupiedPositions().asSequence().map { it.box to it.slot }.toHashSet()
@@ -59,13 +74,13 @@ class RoomBankRepository internal constructor(
         require(slot in 0 until BankRepository.SLOTS_PER_BOX) { tr("Hueco del banco fuera de rango: {0}", slot) }
     }
 
-    private fun toDomain(entity: BankEntryEntity): BankEntry = BankEntry(
+    private fun toDomain(entity: BankEntryEntity, info: PokemonInfo): BankEntry = BankEntry(
         id = entity.id,
         box = entity.box,
         slot = entity.slot,
         pkm = entity.pkm,
         format = entity.format,
-        info = decodeInfo(entity.infoJson),
+        info = info,
         originGame = entity.originGame,
         depositedAtEpochMillis = entity.depositedAtEpochMillis,
     )

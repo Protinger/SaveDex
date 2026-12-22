@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.Uri
 import androidx.core.net.toUri
 import androidx.documentfile.provider.DocumentFile
+import com.savedex.core.domain.RealPaths
 import com.savedex.core.domain.RealSaveAccess
 import com.savedex.core.domain.tr
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -31,6 +32,13 @@ class DefaultRealSaveAccess @Inject constructor(
             path.startsWith(CONTENT_PREFIX) -> readDocument(path.toUri())
             else -> PlainSaveFiles.read(File(path))
         }
+    }
+
+    override suspend fun stamp(path: String): String? = withContext(Dispatchers.IO) {
+        val file = File(RealPaths.plainPath(path) ?: path)
+        val modified = file.lastModified()
+        // Memory cards keep times two seconds at a time, so a fresh one proves nothing yet.
+        if (modified <= 0L || System.currentTimeMillis() - modified < SETTLED_MILLIS) null else "$modified:${file.length()}"
     }
 
     override suspend fun write(path: String, bytes: ByteArray) {
@@ -75,6 +83,7 @@ class DefaultRealSaveAccess @Inject constructor(
     }
 
     private companion object {
+        const val SETTLED_MILLIS = 5_000L
         const val CONTENT_PREFIX = "content://"
     }
 }

@@ -7,8 +7,7 @@ package com.savedex.core.domain
 enum class Term(val code: Char) {
     SPECIES('s'), MOVE('m'), ABILITY('a'), NATURE('n'), TYPE('t'), ITEM('i'), FORM('f'), GAME('g'), PLACE('l');
 
-    @Volatile
-    private var names: Map<String, String> = emptyMap()
+    private val names: Map<String, String> get() = tables.value[this].orEmpty()
 
     /** [name] in the language in use, or as it is when there is no translation. */
     fun of(name: String): String = names[name] ?: if (this == PLACE) placeByParts(name) else name
@@ -28,14 +27,35 @@ enum class Term(val code: Char) {
         /** The buildings the save reader puts before a town's name. */
         val Buildings = listOf(msg("Centro Pokémon"), msg("Tienda"), msg("Gimnasio"))
 
+        @Volatile
+        private var tables: Lazy<Map<Term, Map<String, String>>> = lazyOf(emptyMap())
+
         /** Replaces every table with the `letter, Spanish, translation` rows of a term file. */
         fun install(lines: Sequence<String>) {
+            tables = lazyOf(parse(lines))
+        }
+
+        /** The same with rows that are read when the first name is needed, or by [prepare] if it comes first. */
+        fun installLater(read: ((Sequence<String>) -> Unit) -> Unit) {
+            tables = lazy {
+                var parsed: Map<Term, Map<String, String>> = emptyMap()
+                read { lines -> parsed = parse(lines) }
+                parsed
+            }
+        }
+
+        /** Does the pending reading now, on the calling thread. */
+        fun prepare() {
+            tables.value
+        }
+
+        private fun parse(lines: Sequence<String>): Map<Term, Map<String, String>> {
             val byCode = entries.associate { it.code to HashMap<String, String>() }
             lines.forEach { line ->
                 val second = line.indexOf('\t', 2)
                 if (second > 0) byCode[line[0]]?.put(line.substring(2, second), line.substring(second + 1))
             }
-            entries.forEach { it.names = byCode.getValue(it.code) }
+            return entries.associateWith { byCode.getValue(it.code) }
         }
     }
 }

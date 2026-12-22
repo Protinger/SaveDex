@@ -4,7 +4,6 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.util.LruCache
-import java.util.concurrent.ConcurrentHashMap
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -14,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -37,18 +37,24 @@ import com.savedex.app.sprites.LocalSpriteRepository
 import com.savedex.app.sprites.RemoteFiles
 import com.savedex.app.sprites.WikiDex
 import com.savedex.app.ui.theme.LocalReduceMotion
+import com.savedex.app.ui.theme.RenderBudget
 import com.savedex.app.ui.theme.pingPong
 import com.savedex.app.ui.theme.rememberAmbientSeconds
+import com.savedex.app.ui.theme.toGraphicsMemory
 import com.savedex.core.domain.SavePlace
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.withContext
+import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.max
 import kotlin.math.roundToInt
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 
 private const val TABLE = "places/wikidex.tsv"
-private const val CACHE_ENTRIES = 8
+private const val CACHE_BYTES = 40 * 1024 * 1024
 private const val MAX_SIDE_PX = 1536
+private const val MAX_SIDE_SAVING_PX = 1024
 private const val FADE_MS = 360
 private const val FIRST_RETRY_MS = 3_000L
 private const val LAST_RETRY_MS = 100_000L
@@ -123,7 +129,19 @@ object PlaceNames {
 
 /** Picture lookup and decoding. The index is read once from assets; files come through [RemoteFiles]. */
 object PlacePictures {
-    private val bitmaps = LruCache<String, LoadedPlace>(CACHE_ENTRIES)
+    private val bitmaps = object : LruCache<String, LoadedPlace>(RenderBudget.cacheBytes(CACHE_BYTES)) {
+        override fun sizeOf(key: String, value: LoadedPlace): Int = value.image.width * value.image.height * 4
+    }
+    /** One at a time: several cards appear at once, and each full-size decode needs twice its size for a moment. */
+    private val decoding = Mutex()
+
+    fun trim() = bitmaps.evictAll()
+
+    /** Memory only, so a picture seen before is there on the first frame. */
+    internal fun peek(group: String, place: String): LoadedPlace? {
+        val file = fileFor(group, place, index ?: return null) ?: return null
+        return bitmaps.get(file)
+    }
     @Volatile
     private var index: Map<String, String>? = null
 
@@ -137,10 +155,12 @@ object PlacePictures {
             val file = fileFor(group, place, table) ?: return@withContext null
             bitmaps.get(file)?.let { return@withContext it }
             val bytes = RemoteFiles.get(context).bytes(PlaceNames.urlFor(file), online) ?: return@withContext null
-            val image = decodePicture(bytes, MAX_SIDE_PX, dsTopScreen = true) ?: return@withContext null
-            val loaded = LoadedPlace.of(file, image) ?: return@withContext null
-            bitmaps.put(file, loaded)
-            loaded
+            decoding.withLock {
+                bitmaps.get(file)?.let { return@withLock it }
+                val side = if (RenderBudget.littleMemory) MAX_SIDE_SAVING_PX else MAX_SIDE_PX
+                val image = decodePicture(bytes, side, dsTopScreen = true) ?: return@withLock null
+                LoadedPlace.of(file, image)?.also { bitmaps.put(file, it) }
+            }
         }
 
     private fun loadIndex(context: Context): Map<String, String> =
@@ -168,21 +188,44 @@ internal class LoadedPlace private constructor(
         /** Null when every pixel is transparent. Reads the pixels, so call it off the main thread. */
         fun of(file: String, image: ImageBitmap): LoadedPlace? {
             val bitmap = image.asAndroidBitmap()
-            if (!bitmap.hasAlpha()) return LoadedPlace(image, null, null)
+            if (!bitmap.hasAlpha()) return LoadedPlace(image.toGraphicsMemory(), null, null)
             val w = bitmap.width
             val h = bitmap.height
             val pixels = IntArray(w * h)
             bitmap.getPixels(pixels, 0, w, 0, 0, w, h)
             val mask = PlaceOpacity.buildMask(pixels, w, h)
             if (mask.totalOpaque == 0) return null
-            if (mask.fullyOpaque) return LoadedPlace(image, null, null)
-            return LoadedPlace(image, mask, PlaceOpacity.dominantEdgeColor(pixels, w, h))
+            if (mask.fullyOpaque) return LoadedPlace(image.toGraphicsMemory(), null, null)
+            return LoadedPlace(image.toGraphicsMemory(), mask, PlaceOpacity.dominantEdgeColor(pixels, w, h))
         }
     }
 }
 
 /** A picture together with the crop chosen for the current area, so a stale plan is never drawn with a new picture. */
 private class PlannedPicture(val picture: LoadedPlace, val plan: CropPlan)
+
+/** Which part of the picture goes where, in whole pixels. */
+private data class Crop(val srcOffset: IntOffset, val srcSize: IntSize, val dstOffset: IntOffset, val dstSize: IntSize)
+
+private fun cropFor(planned: PlannedPicture, area: IntSize, phase: Float): Crop {
+    val image = planned.picture.image
+    val plan = planned.plan
+    if (plan is CropPlan.Window) {
+        val src = PlaceOpacity.panWindow(plan.region, phase)
+        return Crop(IntOffset(src.x, src.y), IntSize(src.width, src.height), IntOffset.Zero, area)
+    }
+    val scale = max(area.width.toFloat() / image.width, area.height.toFloat() / image.height)
+    val drawnWidth = image.width * scale
+    val drawnHeight = image.height * scale
+    val freeX = (drawnWidth - area.width).coerceAtLeast(0f)
+    val freeY = (drawnHeight - area.height).coerceAtLeast(0f)
+    return Crop(
+        srcOffset = IntOffset.Zero,
+        srcSize = IntSize(image.width, image.height),
+        dstOffset = IntOffset((-freeX * phase).roundToInt(), (-freeY * phase).roundToInt()),
+        dstSize = IntSize(drawnWidth.roundToInt(), drawnHeight.roundToInt()),
+    )
+}
 
 /**
  * Decodes a picture, subsampling by powers of two only when its longest side is above [maxSide].
@@ -216,6 +259,8 @@ fun PlaceBackdrop(
     modifier: Modifier = Modifier,
     animate: Boolean = true,
     fallbackSeed: String = "",
+    /** The picture fills the whole window: once it is there, the background under it stops. */
+    coversWindow: Boolean = false,
 ) {
     val context = LocalContext.current
     val online = LocalSpriteRepository.current?.settings?.collectAsState()?.value?.onlineSprites ?: true
@@ -224,9 +269,10 @@ fun PlaceBackdrop(
     val time = rememberAmbientSeconds(running = running)
     val group = GameGroup.of(gameCode)?.name
     val placeName = place?.name
-    val picture by produceState<LoadedPlace?>(null, group, placeName, online) {
-        value = null
-        if (group == null) return@produceState
+    val known = remember(group, placeName) { group?.let { PlacePictures.peek(it, placeName.orEmpty()) } }
+    val picture by produceState(known, group, placeName, online) {
+        value = known
+        if (group == null || known != null) return@produceState
         value = PlacePictures.load(context, group, placeName.orEmpty(), online)
         // A download can fail with the connection asleep or busy: without this the card stayed bare until reopened.
         var wait = FIRST_RETRY_MS
@@ -264,41 +310,29 @@ fun PlaceBackdrop(
         }
     }
 
+    val opaque = drawable != null && (drawable.plan !is CropPlan.Backfill || drawable.picture.edgeColor != null)
+    if (coversWindow && opaque) CoverWindow { fade.value >= 1f }
+
     Box(modifier.fillMaxSize().clipToBounds().onSizeChanged { areaSize = it }) {
         if (drawable != null) {
+            val image = drawable.picture.image
+            // The pan moves by whole pixels and takes a minute to cross: most ticks leave the picture where it was,
+            // and those draw nothing.
+            val crop = remember(drawable, areaSize, running) {
+                derivedStateOf { cropFor(drawable, areaSize, if (running) pingPong(time.floatValue, PAN_HALF_PERIOD_SECONDS) else 0.5f) }
+            }
             Canvas(Modifier.fillMaxSize().graphicsLayer { alpha = fade.value }) {
-                val phase = if (running) pingPong(time.floatValue, PAN_HALF_PERIOD_SECONDS) else 0.5f
-                val image = drawable.picture.image
-                val plan = drawable.plan
-                if (plan is CropPlan.Window) {
-                    val src = PlaceOpacity.panWindow(plan.region, phase)
-                    drawImage(
-                        image = image,
-                        srcOffset = IntOffset(src.x, src.y),
-                        srcSize = IntSize(src.width, src.height),
-                        dstOffset = IntOffset.Zero,
-                        dstSize = IntSize(size.width.roundToInt(), size.height.roundToInt()),
-                        filterQuality = FilterQuality.None,
-                    )
-                } else {
-                    // Holes that are too big to crop around are filled with the picture's own edge colour.
-                    if (plan is CropPlan.Backfill) drawable.picture.edgeColor?.let { drawRect(Color(it)) }
-                    val w = size.width
-                    val h = size.height
-                    val scale = max(w / image.width, h / image.height)
-                    val drawnWidth = image.width * scale
-                    val drawnHeight = image.height * scale
-                    val freeX = (drawnWidth - w).coerceAtLeast(0f)
-                    val freeY = (drawnHeight - h).coerceAtLeast(0f)
-                    drawImage(
-                        image = image,
-                        srcOffset = IntOffset.Zero,
-                        srcSize = IntSize(image.width, image.height),
-                        dstOffset = IntOffset((-freeX * phase).roundToInt(), (-freeY * phase).roundToInt()),
-                        dstSize = IntSize(drawnWidth.roundToInt(), drawnHeight.roundToInt()),
-                        filterQuality = FilterQuality.None,
-                    )
-                }
+                // Holes that are too big to crop around are filled with the picture's own edge colour.
+                if (drawable.plan is CropPlan.Backfill) drawable.picture.edgeColor?.let { drawRect(Color(it)) }
+                val now = crop.value
+                drawImage(
+                    image = image,
+                    srcOffset = now.srcOffset,
+                    srcSize = now.srcSize,
+                    dstOffset = now.dstOffset,
+                    dstSize = now.dstSize,
+                    filterQuality = FilterQuality.None,
+                )
             }
         }
         // Keeps text on top of the picture readable at the bottom edge.

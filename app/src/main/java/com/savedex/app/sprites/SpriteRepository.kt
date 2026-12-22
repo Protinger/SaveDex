@@ -9,6 +9,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import com.savedex.app.settings.AppSettings
 import com.savedex.app.settings.SettingsStore
+import com.savedex.app.ui.theme.RenderBudget
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -66,7 +67,7 @@ class SpriteRepository @Inject constructor(
     private val inFlight = ConcurrentHashMap<String, Deferred<Fetch>>()
 
     private val memory = object : LruCache<String, ImageBitmap>(
-        (Runtime.getRuntime().maxMemory() / 8).coerceAtMost(MAX_MEMORY_BYTES).toInt(),
+        RenderBudget.cacheBytes((Runtime.getRuntime().maxMemory() / 8).coerceAtMost(MAX_MEMORY_BYTES).toInt()),
     ) {
         override fun sizeOf(key: String, value: ImageBitmap): Int = value.width * value.height * 4
     }
@@ -93,6 +94,9 @@ class SpriteRepository @Inject constructor(
             _downloadState.update { it.copy(cachedBytes = bytes) }
         }
     }
+
+    /** Lets go of every decoded picture; the files stay. */
+    fun trim() = memory.evictAll()
 
     /** Memory-only lookup so an already loaded sprite is drawn on the first frame. */
     internal fun peek(key: SpriteKey): ImageBitmap? {

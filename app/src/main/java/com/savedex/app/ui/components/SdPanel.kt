@@ -25,6 +25,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.savedex.app.ui.theme.SaveDexColors
@@ -120,6 +121,7 @@ fun SdLoading(
             Spacer(
                 modifier = Modifier
                     .size(48.dp)
+                    .graphicsLayer()
                     .drawWithCache {
                         val hexPath = Path()
                         val cx = size.width * 0.5f

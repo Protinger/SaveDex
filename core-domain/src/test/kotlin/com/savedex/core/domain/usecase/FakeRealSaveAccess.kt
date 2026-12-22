@@ -23,6 +23,9 @@ class FakeRealSaveAccess : RealSaveAccess {
     val writes = mutableListOf<String>()
     val unreadable = mutableSetOf<String>()
 
+    /** What [stamp] answers for a path; null, as for a provider that says nothing, when there is none. */
+    val stamps = mutableMapOf<String, String>()
+
     /** Runs before each read, to simulate the emulator saving in the middle of an operation. */
     var beforeRead: (String) -> Unit = {}
 
@@ -45,6 +48,8 @@ class FakeRealSaveAccess : RealSaveAccess {
         if (path in unreadable) throw IOException("unreadable")
         return files[path]?.copyOf()
     }
+
+    override suspend fun stamp(path: String): String? = stamps[path]
 
     override suspend fun write(path: String, bytes: ByteArray) {
         writes += path

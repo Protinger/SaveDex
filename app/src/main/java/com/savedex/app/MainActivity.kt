@@ -11,6 +11,7 @@ import androidx.core.view.WindowInsetsControllerCompat
 import com.savedex.app.audio.GameSoundPlayer
 import com.savedex.app.sprites.SpriteRepository
 import com.savedex.app.ui.screens.AppRoot
+import com.savedex.app.ui.theme.RenderBudget
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -29,6 +30,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         hideSystemBars()
+        RenderBudget.watch(window)
         setContent {
             AppRoot(
                 vm = viewModel,

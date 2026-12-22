@@ -11,6 +11,7 @@ package com.savedex.app.ui.background
 internal const val XMB_AGSL = """
 uniform float2 uResolution;
 uniform float uTime;
+uniform float uFine;
 
 float hash21(float2 p) {
     p = fract(p * float2(123.34, 456.21));
@@ -19,8 +20,9 @@ float hash21(float2 p) {
 }
 
 float orb(float2 p, float2 c, float r) {
-    float d = length(p - c) / r;
-    return exp(-d * d * 2.2);
+    float2 v = (p - c) / r;
+    float d2 = dot(v, v);
+    return d2 < 4.0 ? exp(-d2 * 2.2) : 0.0;
 }
 
 // x: 0..1 across the screen, y: 0..1 bottom to top. A silk sheet: a crisp crest line, a soft glow around it and a
@@ -29,14 +31,21 @@ float3 ribbon(float x, float y, float t, float px, float base, float amp, float 
               float phase, float thick, float tfreq, float tspeed) {
     float yc = base + amp * sin(x * freq + t * speed + phase)
         + 0.40 * amp * sin(x * freq * 2.3 - t * speed * 0.7 + phase * 1.7);
-    float th = thick * (0.65 + 0.35 * sin(x * tfreq + t * tspeed + phase * 2.1));
     float dy = y - yc;
+    // Past here everything below rounds to nothing, and that is most of the screen.
+    if (dy > px * 50.0 || dy < -4.6 * thick) return float3(0.0);
 
-    float body = dy < 0.0 ? exp(dy / th) * (1.0 - exp(dy / (px * 3.0))) : 0.0;
-    float crest = exp(-pow(dy / (px * 1.3), 2.0));
-    float s1 = yc - th * (0.55 + 0.25 * sin(x * 5.3 + t * speed * 1.3 + phase));
-    float s2 = yc - th * (1.25 + 0.35 * sin(x * 3.7 - t * speed * 0.9 + phase * 0.6));
-    float strands = 0.45 * exp(-pow((y - s1) / (px * 0.9), 2.0)) + 0.30 * exp(-pow((y - s2) / (px * 0.9), 2.0));
+    float body = 0.0;
+    float strands = 0.0;
+    if (dy < 0.0) {
+        float th = thick * (0.65 + 0.35 * sin(x * tfreq + t * tspeed + phase * 2.1));
+        body = exp(dy / th) * (1.0 - exp(dy / (px * 3.0)));
+        float s1 = (dy + th * (0.55 + 0.25 * sin(x * 5.3 + t * speed * 1.3 + phase))) / (px * 0.9);
+        float s2 = (dy + th * (1.25 + 0.35 * sin(x * 3.7 - t * speed * 0.9 + phase * 0.6))) / (px * 0.9);
+        strands = 0.45 * exp(-s1 * s1) + 0.30 * exp(-s2 * s2);
+    }
+    float e = dy / (px * 1.3);
+    float crest = exp(-e * e);
     float glow = exp(-abs(dy) / (px * 14.0));
 
     float vis = 0.35 + 0.65 * smoothstep(-0.5, 0.9, sin(x * 1.25 + phase + t * 0.045));
@@ -55,13 +64,13 @@ float sparkle(float2 p, float t, float scale, float density, float speed) {
     float d = length(f - pos);
     float tw = 0.5 + 0.5 * sin(t * (0.45 + h3 * 0.7) + h2 * 6.2831);
     float r = 0.025 + 0.025 * h3;
-    return exp(-pow(d / r, 2.0)) * tw * tw;
+    return exp(-(d / r) * (d / r)) * tw * tw;
 }
 
 half4 main(float2 fragCoord) {
     float2 res = max(uResolution, float2(1.0, 1.0));
     float aspect = res.x / res.y;
-    float px = 1.0 / res.y;
+    float px = uFine / res.y;
     float2 uv = float2(fragCoord.x / res.x, 1.0 - fragCoord.y / res.y);
     float2 p = float2(uv.x * aspect, uv.y);
     float t = uTime;

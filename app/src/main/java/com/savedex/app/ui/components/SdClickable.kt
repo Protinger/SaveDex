@@ -41,11 +41,7 @@ internal val TactileSpring = spring<Float>(
     stiffness = Spring.StiffnessMedium,
 )
 
-@Composable
-internal fun rememberFocusPulse(focused: Boolean): Float {
-    if (!focused) return 0f
-    return pingPong(rememberAmbientSeconds().floatValue, halfPeriod = 0.82f)
-}
+private const val PULSE_HALF_SECONDS = 0.82f
 
 internal fun DrawScope.drawSdFocusRing(
     pulse: Float,
@@ -110,14 +106,15 @@ internal fun Modifier.sdFocusRing(
     cornerRadius: Dp = 16.dp,
     outset: Dp = 2.dp,
 ): Modifier = composed {
-    val pulse = rememberFocusPulse(focused)
     if (!focused) {
         this
     } else {
+        val seconds = rememberAmbientSeconds()
+        // The control keeps its own layer, so the breathing ring does not draw it again.
         drawWithContent {
             drawContent()
-            drawSdFocusRing(pulse = pulse, cornerRadius = cornerRadius, outset = outset)
-        }
+            drawSdFocusRing(pingPong(seconds.floatValue, PULSE_HALF_SECONDS), cornerRadius = cornerRadius, outset = outset)
+        }.graphicsLayer()
     }
 }
 
@@ -172,24 +169,27 @@ fun Modifier.sdClickable(
         isFocused -> 1.028f
         else -> 1f
     }
-    val scale by animateFloatAsState(
+    val scale = animateFloatAsState(
         targetValue = targetScale,
         animationSpec = TactileSpring,
         label = "sd_clickable_scale",
     )
-    val pulse = rememberFocusPulse(focused = isFocused && enabled)
+    val ringed = isFocused && enabled
+    val seconds = rememberAmbientSeconds(running = ringed)
 
     this
         .graphicsLayer {
-            scaleX = scale
-            scaleY = scale
+            scaleX = scale.value
+            scaleY = scale.value
         }
         .drawWithContent {
             drawContent()
-            if (isFocused && enabled) {
-                drawSdFocusRing(pulse = pulse, cornerRadius = focusCorner, outset = 2.dp)
+            if (ringed) {
+                drawSdFocusRing(pingPong(seconds.floatValue, PULSE_HALF_SECONDS), cornerRadius = focusCorner, outset = 2.dp)
             }
         }
+        // Its own layer, so the breathing ring does not draw the control again.
+        .graphicsLayer()
         .onFocusChanged { focusState ->
             val nowFocused = focusState.isFocused
             if (nowFocused && !isFocused && enabled && inputModeManager.inputMode == InputMode.Keyboard) {

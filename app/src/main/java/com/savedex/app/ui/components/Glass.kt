@@ -16,6 +16,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -135,18 +136,17 @@ internal class GlassSpec(
     /** Backdrop luminance is capped to this before the veil (dark glass only). */
     val lumCap: Float,
     val saturation: Float,
-    val blurDp: Float,
     val specular: Float,
     val shade: Float,
     val rimDp: Float,
 )
 
-private val SpecClear = GlassSpec(SaveDexColors.GlassMintClear, 0.52f, 0.06f, 0.52f, 1.00f, 1.40f, 2.0f, 0.55f, 0.05f, 13f)
-private val SpecRegular = GlassSpec(SaveDexColors.GlassMint, 0.70f, 0.16f, 0.70f, 1.00f, 1.30f, 3.0f, 0.60f, 0.08f, 13f)
-private val SpecThick = GlassSpec(SaveDexColors.GlassMintThick, 0.84f, 0.40f, 0.84f, 1.00f, 1.20f, 4.0f, 0.55f, 0.07f, 14f)
-private val SpecAccent = GlassSpec(SaveDexColors.GlassAccent, 0.88f, 0.60f, 0.90f, 0.80f, 1.30f, 3.0f, 0.65f, 0.10f, 13f)
-private val SpecDanger = GlassSpec(SaveDexColors.GlassDanger, 0.86f, 0.60f, 0.88f, 0.80f, 1.30f, 3.0f, 0.65f, 0.10f, 13f)
-private val SpecDark = GlassSpec(SaveDexColors.GlassDark, 0.76f, 0.55f, 0.76f, 0.45f, 1.20f, 3.0f, 0.50f, 0.12f, 13f)
+private val SpecClear = GlassSpec(SaveDexColors.GlassMintClear, 0.52f, 0.06f, 0.52f, 1.00f, 1.40f, 0.55f, 0.05f, 13f)
+private val SpecRegular = GlassSpec(SaveDexColors.GlassMint, 0.70f, 0.16f, 0.70f, 1.00f, 1.30f, 0.60f, 0.08f, 13f)
+private val SpecThick = GlassSpec(SaveDexColors.GlassMintThick, 0.84f, 0.40f, 0.84f, 1.00f, 1.20f, 0.55f, 0.07f, 14f)
+private val SpecAccent = GlassSpec(SaveDexColors.GlassAccent, 0.88f, 0.60f, 0.90f, 0.80f, 1.30f, 0.65f, 0.10f, 13f)
+private val SpecDanger = GlassSpec(SaveDexColors.GlassDanger, 0.86f, 0.60f, 0.88f, 0.80f, 1.30f, 0.65f, 0.10f, 13f)
+private val SpecDark = GlassSpec(SaveDexColors.GlassDark, 0.76f, 0.55f, 0.76f, 0.45f, 1.20f, 0.50f, 0.12f, 13f)
 
 internal fun glassSpec(tint: GlassTint): GlassSpec = when (tint) {
     GlassTint.Clear -> SpecClear
@@ -161,6 +161,10 @@ private const val SCENE_DOWN = 4
 private const val SCENE_BLUR_SIGMA = 4f
 private const val DISPERSION_DP = 2.2f
 
+/**
+ * Only the rim bends light. Deeper than four rims every rim term is under half a colour step, so the inside of a pane,
+ * which is most of its pixels, takes one sample and leaves early. The scene copy is already blurred.
+ */
 private const val GLASS_AGSL = """
 uniform shader uInput;
 uniform float2 uSize;
@@ -168,7 +172,6 @@ uniform float uMargin;
 uniform float uRadius;
 uniform float uRim;
 uniform float uDisp;
-uniform float uBlur;
 uniform float uSat;
 uniform float uCap;
 uniform float4 uVeil;
@@ -177,63 +180,60 @@ uniform float uSpec;
 uniform float uShade;
 uniform float uLine;
 
-float sdRound(float2 p, float2 hs, float r) {
-    float2 q = abs(p) - hs + r;
-    return min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - r;
+half3 src(float2 q) {
+    half4 s = uInput.eval(q);
+    return s.rgb + half3(uVeil.rgb) * (1.0 - s.a);
 }
 
-float3 src(float2 q) {
-    half4 s = uInput.eval(q);
-    float a = clamp(float(s.a), 0.0, 1.0);
-    float3 c = a > 0.001 ? float3(s.rgb) / a : uVeil.rgb;
-    return mix(uVeil.rgb, c, a);
+half3 veiled(half3 col, half va) {
+    const half3 lw = half3(0.2126, 0.7152, 0.0722);
+    half l = dot(col, lw);
+    col = half3(l) + (col - half3(l)) * half(uSat);
+    l = dot(col, lw);
+    col = clamp(col * min(half(1.0), half(uCap) / max(l, half(0.001))), 0.0, 1.0);
+    return mix(col, half3(uVeil.rgb), va);
 }
 
 half4 main(float2 fc) {
-    float3 lw = float3(0.2126, 0.7152, 0.0722);
-    float2 p = fc - (uSize * 0.5 + uMargin);
     float2 hs = uSize * 0.5;
-    float d = sdRound(p, hs, uRadius);
-    float mask = clamp(0.5 - d, 0.0, 1.0);
-    if (mask <= 0.0) {
+    float2 p = fc - (hs + uMargin);
+    float2 q = abs(p) - hs + uRadius;
+    float2 c = max(q, 0.0);
+    float cl = length(c);
+    float d = min(max(q.x, q.y), 0.0) + cl - uRadius;
+    if (d >= 0.5) {
         return half4(0.0);
     }
-    float2 g = float2(
-        sdRound(p + float2(1.0, 0.0), hs, uRadius) - sdRound(p - float2(1.0, 0.0), hs, uRadius),
-        sdRound(p + float2(0.0, 1.0), hs, uRadius) - sdRound(p - float2(0.0, 1.0), hs, uRadius));
-    float2 n = g / max(length(g), 0.0001);
     float inside = max(-d, 0.0);
-    float depth = clamp(inside / uRim, 0.0, 1.0);
-    float lens = (1.0 - depth) * (1.0 - depth);
+    if (inside > uRim * 4.0) {
+        return half4(veiled(src(fc), half(uVeil.a)), 1.0);
+    }
+    float2 s = float2(p.x < 0.0 ? -1.0 : 1.0, p.y < 0.0 ? -1.0 : 1.0);
+    float2 n = cl > 0.0001 ? s * c / cl : (q.x > q.y ? float2(s.x, 0.0) : float2(0.0, s.y));
+    float depth = min(inside / uRim, 1.0);
 
-    float2 q = fc + n * (lens * uRim * 0.95);
-    float3 col = src(q) * 0.2
-        + src(q + float2(uBlur, uBlur)) * 0.2
-        + src(q + float2(-uBlur, uBlur)) * 0.2
-        + src(q + float2(uBlur, -uBlur)) * 0.2
-        + src(q + float2(-uBlur, -uBlur)) * 0.2;
-    float2 dv = n * (lens * uDisp);
-    col.r = src(q + dv).r;
-    col.b = src(q - dv).b;
-
-    float l = dot(col, lw);
-    col = float3(l) + (col - float3(l)) * uSat;
-    col = clamp(col, -1.0, 2.0);
-    l = dot(col, lw);
-    col = clamp(col * min(1.0, uCap / max(l, 0.0001)), 0.0, 1.0);
-
-    float va = mix(uVeilEdge, uVeil.a, smoothstep(0.0, 1.0, clamp(inside / (uRim * 0.9), 0.0, 1.0)));
-    col = mix(col, uVeil.rgb, va);
+    half3 col;
+    if (depth < 1.0) {
+        float lens = (1.0 - depth) * (1.0 - depth);
+        float2 at = fc + n * (lens * uRim * 0.95);
+        float2 dv = n * (lens * uDisp);
+        col = half3(src(at + dv).r, src(at).g, src(at - dv).b);
+    } else {
+        col = src(fc);
+    }
+    col = veiled(col, half(mix(uVeilEdge, uVeil.a, smoothstep(0.0, 1.0, min(inside / (uRim * 0.9), 1.0)))));
 
     float ndl = -n.x * 0.55 - n.y * 0.83;
-    float line = exp(-inside / uLine);
-    float sp = line * (0.30 + 0.70 * pow(max(ndl, 0.0), 2.0)) + line * 0.35 * pow(max(-ndl, 0.0), 3.0);
-    float glow = exp(-inside / (uRim * 0.55)) * (0.5 + 0.5 * ndl) * 0.12;
-    col += (sp + glow) * uSpec;
-    float sh = exp(-inside / (uRim * 0.9)) * max(-ndl, 0.0) * uShade;
-    col *= (1.0 - sh);
-    col = clamp(col, 0.0, 1.0);
-    return half4(half3(col * mask), half(mask));
+    float lit = max(ndl, 0.0);
+    float dark = max(-ndl, 0.0);
+    float light = exp(-inside / (uRim * 0.55)) * (0.5 + 0.5 * ndl) * 0.12;
+    if (inside < uLine * 8.0) {
+        light += exp(-inside / uLine) * (0.30 + 0.70 * lit * lit + 0.35 * dark * dark * dark);
+    }
+    col += half3(light * uSpec);
+    col *= half(1.0 - exp(-inside / (uRim * 0.9)) * dark * uShade);
+    half mask = half(clamp(0.5 - d, 0.0, 1.0));
+    return half4(clamp(col, 0.0, 1.0) * mask, mask);
 }
 """
 
@@ -248,7 +248,6 @@ private class GlassShaderHolder {
         radius: Float,
         rim: Float,
         disp: Float,
-        blur: Float,
         line: Float,
         spec: GlassSpec,
     ): RenderEffect {
@@ -257,7 +256,6 @@ private class GlassShaderHolder {
         shader.setFloatUniform("uRadius", radius)
         shader.setFloatUniform("uRim", rim)
         shader.setFloatUniform("uDisp", disp)
-        shader.setFloatUniform("uBlur", blur)
         shader.setFloatUniform("uSat", spec.saturation)
         shader.setFloatUniform("uCap", spec.lumCap)
         shader.setFloatUniform("uVeil", spec.veil.red, spec.veil.green, spec.veil.blue, spec.alpha)
@@ -407,6 +405,8 @@ fun GlassRoot(
             Box(
                 modifier = Modifier
                     .matchParentSize()
+                    // Its own layer: a moving background records again without touching what is above it.
+                    .graphicsLayer()
                     .drawWithContent { scene.drawBackground(this) },
             ) {
                 background()
@@ -448,8 +448,25 @@ private class GlassElement {
     var offY = 0f
     var down = 1f
     var source: GraphicsLayer? = null
+    private var recorded: GraphicsLayer? = null
+    private var recordedX = 0f
+    private var recordedY = 0f
+    private var recordedSize = IntSize.Zero
     private var holder: GlassShaderHolder? = null
     private var shaderFailed = false
+
+    /**
+     * True when the crop has to be recorded again. The recording only refers to the shared copy, so a scene that
+     * changes behind a pane that stays put needs no work here.
+     */
+    fun needsRecording(size: IntSize): Boolean {
+        if (recorded === source && recordedX == offX && recordedY == offY && recordedSize == size) return false
+        recorded = source
+        recordedX = offX
+        recordedY = offY
+        recordedSize = size
+        return true
+    }
 
     /** Copies the sampled crop into the element layer. Built once, so recording allocates nothing. */
     val recordBlock: DrawScope.() -> Unit = {
@@ -485,14 +502,13 @@ private class GlassElement {
         radius: Float,
         rim: Float,
         disp: Float,
-        blur: Float,
         line: Float,
         spec: GlassSpec,
     ): RenderEffect? {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || shaderFailed) return null
         return try {
             val h0 = holder ?: GlassShaderHolder().also { holder = it }
-            h0.create(w, h, margin, radius, rim, disp, blur, line, spec)
+            h0.create(w, h, margin, radius, rim, disp, line, spec)
         } catch (_: Throwable) {
             shaderFailed = true
             null
@@ -517,6 +533,8 @@ private suspend fun PointerInputScope.trackPress(element: GlassElement) {
         }
     }
 }
+
+private val Still: State<Float> = mutableFloatStateOf(0f)
 
 private val PressSpec: FiniteAnimationSpec<Float> = TactileSpring
 
@@ -547,16 +565,17 @@ fun Modifier.glass(
     val elementLayer = rememberGraphicsLayer()
     val live = enabled && interactive
     val animSpec: FiniteAnimationSpec<Float> = if (reduceMotion) snap() else PressSpec
-    val pressAnim = animateFloatAsState(
-        targetValue = if (live && element.pressed.value) 1f else 0f,
-        animationSpec = animSpec,
-        label = "glass_press",
-    )
-    val focusAnim = animateFloatAsState(
-        targetValue = if (focused && enabled) 1f else 0f,
-        animationSpec = animSpec,
-        label = "glass_focus",
-    )
+    // Most panes are neither pressed nor focused in their whole life.
+    val pressAnim: State<Float> = if (live) {
+        animateFloatAsState(if (element.pressed.value) 1f else 0f, animSpec, label = "glass_press")
+    } else {
+        Still
+    }
+    val focusAnim: State<Float> = if (interactive || focused) {
+        animateFloatAsState(if (focused && enabled) 1f else 0f, animSpec, label = "glass_focus")
+    } else {
+        Still
+    }
 
     this
         .then(if (live) Modifier.pointerInput(Unit) { trackPress(element) } else Modifier)
@@ -576,8 +595,13 @@ fun Modifier.glass(
             val w = size.width
             val h = size.height
             val radiusPx = min(cornerRadius.toPx(), min(w, h) * 0.5f).coerceAtLeast(0f)
-            val outline = Path().apply {
-                if (w > 0f && h > 0f) addRoundRect(RoundRect(0f, 0f, w, h, CornerRadius(radiusPx, radiusPx)))
+            // Shapes and not paths: the renderer of old versions turns a path into a picture and uploads it every time.
+            val pane = Size(w, h)
+            val corner = CornerRadius(radiusPx, radiusPx)
+            val outline = if (scene != null && scene.quality != GlassQuality.Flat && w > 0f && h > 0f) {
+                Path().apply { addRoundRect(RoundRect(0f, 0f, w, h, corner)) }
+            } else {
+                Path()
             }
 
             var margin = 0f
@@ -587,9 +611,8 @@ fun Modifier.glass(
                 if (scene != null && scene.quality == GlassQuality.Full && w >= 2f && h >= 2f) {
                     val rim = min(spec.rimDp.dp.toPx(), min(w, h) * 0.34f).coerceAtLeast(2f)
                     val disp = DISPERSION_DP.dp.toPx()
-                    val blur = spec.blurDp.dp.toPx()
-                    margin = ceil(rim * 0.95f + disp + blur + 4f)
-                    effect = element.createEffect(w, h, margin, radiusPx, rim, disp, blur, 1.1.dp.toPx(), spec)
+                    margin = ceil(rim * 0.95f + disp + 2f)
+                    effect = element.createEffect(w, h, margin, radiusPx, rim, disp, 1.1.dp.toPx(), spec)
                     effectOk = effect != null
                 }
                 elementLayer.renderEffect = effect
@@ -613,6 +636,10 @@ fun Modifier.glass(
             val strokePx = 1.dp.toPx()
             val half = strokePx * 0.5f
             val shadowE = 8.dp.toPx()
+            val near = SaveDexColors.ShadowTint.copy(alpha = if (tint == GlassTint.Clear) 0.06f else 0.12f)
+            val far = SaveDexColors.ShadowTint.copy(alpha = if (tint == GlassTint.Clear) 0.04f else 0.07f)
+            val borderStroke = Stroke(width = strokePx)
+            val layerSize = IntSize(ceil(w + 2f * margin).toInt(), ceil(h + 2f * margin).toInt())
 
             onDrawWithContent {
                 val s = scene
@@ -624,13 +651,13 @@ fun Modifier.glass(
 
                 // Soft grounded shadow under the pane.
                 drawRoundRect(
-                    color = SaveDexColors.ShadowTint.copy(alpha = if (tint == GlassTint.Clear) 0.06f else 0.12f),
+                    color = near,
                     topLeft = Offset(shadowE * 0.05f, shadowE * 0.42f),
                     size = Size(w, h),
                     cornerRadius = CornerRadius(radiusPx + shadowE * 0.12f),
                 )
                 drawRoundRect(
-                    color = SaveDexColors.ShadowTint.copy(alpha = if (tint == GlassTint.Clear) 0.04f else 0.07f),
+                    color = far,
                     topLeft = Offset(-shadowE * 0.2f, shadowE * 0.12f),
                     size = Size(w + shadowE * 0.4f, h + shadowE * 0.6f),
                     cornerRadius = CornerRadius(radiusPx + shadowE * 0.4f),
@@ -642,11 +669,8 @@ fun Modifier.glass(
                     element.offX = margin - pos.x
                     element.offY = margin - pos.y
                     element.down = SCENE_DOWN.toFloat()
-                    if (s?.capturing != true) {
-                        elementLayer.record(
-                            IntSize(ceil(w + 2f * margin).toInt(), ceil(h + 2f * margin).toInt()),
-                            element.recordBlock,
-                        )
+                    if (s?.capturing != true && element.needsRecording(layerSize)) {
+                        elementLayer.record(layerSize, element.recordBlock)
                     }
                     translate(-margin, -margin) { drawLayer(elementLayer) }
                 } else if (canDraw && srcLayer != null) {
@@ -655,14 +679,14 @@ fun Modifier.glass(
                             scale(SCENE_DOWN.toFloat(), SCENE_DOWN.toFloat(), Offset.Zero) { drawLayer(srcLayer) }
                         }
                     }
-                    drawPath(outline, brush = flatBrush)
+                    drawRoundRect(flatBrush, size = pane, cornerRadius = corner)
                 } else {
-                    drawPath(outline, brush = flatBrush)
+                    drawRoundRect(flatBrush, size = pane, cornerRadius = corner)
                 }
 
                 val focus = focusAnim.value
                 if (focus > 0.01f) {
-                    drawPath(outline, color = Color.White.copy(alpha = 0.14f * focus))
+                    drawRoundRect(Color.White.copy(alpha = 0.14f * focus), size = pane, cornerRadius = corner)
                 }
                 val press = pressAnim.value
                 if (press > 0.01f) {
@@ -682,7 +706,7 @@ fun Modifier.glass(
                     topLeft = Offset(half, half),
                     size = Size((w - strokePx).coerceAtLeast(0f), (h - strokePx).coerceAtLeast(0f)),
                     cornerRadius = CornerRadius((radiusPx - half).coerceAtLeast(0f)),
-                    style = Stroke(width = strokePx),
+                    style = borderStroke,
                     alpha = 0.78f + 0.22f * focus,
                 )
                 drawContent()
@@ -719,35 +743,31 @@ fun Modifier.glassFrame(cornerRadius: Dp = GlassDefaults.CardCorner): Modifier {
     val shape = RoundedCornerShape(cornerRadius)
     return this
         .drawBehind {
-            val r = cornerRadius.toPx()
-            val e = 8.dp.toPx()
             drawRoundRect(
-                color = SaveDexColors.ShadowTint.copy(alpha = 0.14f),
-                topLeft = Offset(0f, e * 0.4f),
+                color = FrameShadow,
+                topLeft = Offset(0f, 8.dp.toPx() * 0.4f),
                 size = size,
-                cornerRadius = CornerRadius(r),
+                cornerRadius = CornerRadius(cornerRadius.toPx()),
             )
         }
         .clip(shape)
-        .drawWithContent {
-            drawContent()
+        .drawWithCache {
             val stroke = 1.dp.toPx()
             val half = stroke * 0.5f
-            val r = (cornerRadius.toPx() - half).coerceAtLeast(0f)
-            drawRoundRect(
-                brush = Brush.linearGradient(
-                    colors = listOf(
-                        Color.White.copy(alpha = 0.9f),
-                        Color.White.copy(alpha = 0.22f),
-                        Color.White.copy(alpha = 0.5f),
-                    ),
-                    start = Offset.Zero,
-                    end = Offset(size.width, size.height),
-                ),
-                topLeft = Offset(half, half),
-                size = Size((size.width - stroke).coerceAtLeast(0f), (size.height - stroke).coerceAtLeast(0f)),
-                cornerRadius = CornerRadius(r),
-                style = Stroke(width = stroke),
-            )
+            val corner = CornerRadius((cornerRadius.toPx() - half).coerceAtLeast(0f))
+            val border = Brush.linearGradient(FrameBorder, start = Offset.Zero, end = Offset(size.width, size.height))
+            val inner = Size((size.width - stroke).coerceAtLeast(0f), (size.height - stroke).coerceAtLeast(0f))
+            val style = Stroke(width = stroke)
+            onDrawWithContent {
+                drawContent()
+                drawRoundRect(border, Offset(half, half), inner, corner, style = style)
+            }
         }
 }
+
+private val FrameShadow = SaveDexColors.ShadowTint.copy(alpha = 0.14f)
+private val FrameBorder = listOf(
+    Color.White.copy(alpha = 0.9f),
+    Color.White.copy(alpha = 0.22f),
+    Color.White.copy(alpha = 0.5f),
+)

@@ -1,0 +1,4 @@
+# Compiled ahead of time instead of interpreted on the first runs, which is where a slow device feels it most.
+# The libraries bring their own rules; the app's own code is small enough to go whole.
+HSPLcom/savedex/**->**(**)**
+Lcom/savedex/**;

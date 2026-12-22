@@ -157,7 +157,11 @@ en toda la carpeta que elijas tú. Si aun así falta alguna, añade el archivo a
 
 ## Instalación
 
-Todavía no hay un APK publicado: hay que [compilar la app](#compilar) e instalarla.
+Descarga el APK de la última versión en [Releases](https://github.com/Protinger/SaveDex/releases) y ábrelo en el
+dispositivo. Para móviles y consolas, el que acaba en `arm64-v8a`; el que acaba en `universal` sirve también para
+Chromebooks y emuladores de Android. Por ahora es una **beta**.
+
+También puedes [compilar la app](#compilar) e instalarla:
 
 ```bash
 ./gradlew :app:assembleRelease
@@ -237,6 +241,9 @@ keyPassword=...
 Sin ese archivo se firma con la clave de depuración, que solo sirve para probar. Guarda bien la clave: sin ella no se
 pueden publicar actualizaciones de la misma app. Android tampoco deja pasar de una versión firmada con una clave a otra
 firmada con otra distinta sin desinstalar: guarda antes un ZIP desde Ajustes.
+
+Con `-Psavedex.abi=arm64-v8a` sale un APK solo para ARM de 29 MB en vez de 52 MB, el adecuado para consolas y móviles.
+Hace falta un sistema de 64 bits: el puente con PKHeX no existe en 32.
 
 Más documentación: [rendimiento](PERFORMANCE.md) (en inglés), [qué se puede leer de una partida](docs/DATOS_DE_PARTIDA.md)
 y [el puente con PKHeX](dotnet-bridge/README.md) (en inglés).

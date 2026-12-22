@@ -16,6 +16,12 @@ interface RealSaveAccess {
      */
     suspend fun read(path: String): ByteArray?
 
+    /**
+     * Changes whenever the file at [path] does, without opening it. Null when that cannot be told: it is missing, its
+     * provider says nothing, or it was written so recently that another write could leave the same mark.
+     */
+    suspend fun stamp(path: String): String? = null
+
     /** Throws if the bytes could not be written. */
     suspend fun write(path: String, bytes: ByteArray)
 }

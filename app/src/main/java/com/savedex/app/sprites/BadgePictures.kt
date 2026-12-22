@@ -23,12 +23,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.savedex.app.ui.background.decodePicture
+import com.savedex.app.ui.theme.RenderBudget
+import com.savedex.app.ui.theme.SaveDexColors
 import com.savedex.core.domain.tr
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
-import com.savedex.app.ui.background.decodePicture
-import com.savedex.app.ui.theme.SaveDexColors
 
 private const val TABLE = "badges/wikidex.tsv"
 private const val CACHE_BYTES = 32 * 1024 * 1024
@@ -72,7 +73,9 @@ object BadgeNames {
 
 /** Badge pictures: index from assets, files through [RemoteFiles], decoded images kept in a byte-bounded LRU. */
 object BadgePictures {
-    private val bitmaps = object : LruCache<String, ImageBitmap>(CACHE_BYTES) {
+    fun trim() = bitmaps.evictAll()
+
+    private val bitmaps = object : LruCache<String, ImageBitmap>(RenderBudget.cacheBytes(CACHE_BYTES)) {
         override fun sizeOf(key: String, value: ImageBitmap): Int = value.width * value.height * 4
     }
 

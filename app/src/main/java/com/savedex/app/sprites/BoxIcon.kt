@@ -5,12 +5,14 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.FloatState
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
@@ -72,8 +74,11 @@ internal fun BoxIcon(
     }
     val ticking = clock.takeIf { source.animated && loaded.frames.size > 1 && !LocalReduceMotion.current }
     val smooth = source.smooth
-    Canvas(modifier) {
-        val frame = ticking?.let { (it.floatValue / FRAME_SECONDS).toInt().mod(loaded.frames.size) } ?: 0
+    val current = remember(ticking, loaded) {
+        ticking?.let { derivedStateOf { (it.floatValue / FRAME_SECONDS).toInt().mod(loaded.frames.size) } }
+    }
+    Canvas(if (ticking != null) modifier.graphicsLayer() else modifier) {
+        val frame = current?.value ?: 0
         val scale = if (smooth) {
             minOf(size.width / loaded.width, size.height / loaded.height) * if (isEgg) EGG_SHARE else 1f
         } else {
