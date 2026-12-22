@@ -4,13 +4,17 @@ import android.content.Intent
 import android.net.Uri
 import androidx.lifecycle.viewModelScope
 import com.savedex.app.audio.Sfx
+import com.savedex.app.tutorial.TutorialEvent
 import com.savedex.app.launch.PreparedLaunch
 import com.savedex.app.ui.screens.friendlyStorageError
 import com.savedex.core.data.preview.SlotPreview
 import com.savedex.core.domain.Game
 import com.savedex.core.domain.SaveSlot
+import com.savedex.core.domain.slotLabel
+import com.savedex.core.domain.tr
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -51,7 +55,10 @@ abstract class PlayViewModelLayer(
     fun backUpAfterPlay(then: () -> Unit = {}) {
         viewModelScope.launch {
             val busy = current.gameScreen.busy || current.transfer?.busy == true || current.creating
-            if (!busy) withContext(Dispatchers.IO) { runCatching { deps.autoBackup() } }
+            if (!busy) {
+                withContext(Dispatchers.IO) { runCatching { deps.autoBackup() } }
+                runCatching { deps.cloud.request() }
+            }
             refreshNewGameFlags()
             then()
             current.gameScreen.slots.forEach { loadPreview(it) }
@@ -86,21 +93,26 @@ abstract class PlayViewModelLayer(
     // ---- Deleting slots ----
 
     fun requestDeleteSlot(slot: SaveSlot) {
+        val alone = current.gameScreen.slots.count { it.gameId == slot.gameId } == 1
+        if (slot.isActive && alone && (current.familyOf(slot.gameId)?.members?.size ?: 1) > 1) {
+            requestForgetSave(slot)
+            return
+        }
         if (slot.isActive) {
             showError(
-                "No se puede borrar la partida activa",
-                "\"${slot.name}\" es la partida que usa el emulador ahora. Activa otra partida primero y " +
-                    "después podrás borrarla.",
+                tr("No se puede borrar la partida activa"),
+                tr("\"{0}\" es la partida que usa el emulador ahora. Activa otra partida primero y " +
+                    "después podrás borrarla.", slotLabel(slot.name)),
             )
             return
         }
         mutableState.update {
             it.copy(
                 dialog = AppDialog.Confirm(
-                    title = "¿Borrar \"${slot.name}\"?",
-                    message = "Se borran la partida y todas sus copias guardadas en SaveDex. No se puede deshacer. " +
-                        "El archivo del emulador no se toca.",
-                    confirmLabel = "Borrar",
+                    title = tr("¿Borrar \"{0}\"?", slotLabel(slot.name)),
+                    message = tr("Se borran la partida y todas sus copias guardadas en SaveDex. No se puede deshacer. " +
+                        "El archivo del emulador no se toca."),
+                    confirmLabel = tr("Borrar"),
                     destructive = true,
                     onConfirm = {
                         dismissDialog()
@@ -110,6 +122,43 @@ abstract class PlayViewModelLayer(
             )
         }
         emitSfx(Sfx.Open)
+    }
+
+    /** The only slot of one of several saves of a title: what goes is that save, and the title stays. */
+    private fun requestForgetSave(slot: SaveSlot) {
+        val game = current.games.firstOrNull { it.id == slot.gameId } ?: return
+        mutableState.update {
+            it.copy(
+                dialog = AppDialog.Confirm(
+                    title = tr("¿Quitar {0}?", game.whereLabel()),
+                    message = tr("SaveDex olvidará esta partida y sus copias guardadas. El archivo del emulador no se toca."),
+                    confirmLabel = tr("Quitar"),
+                    destructive = true,
+                    onConfirm = {
+                        dismissDialog()
+                        forgetSave(game)
+                    },
+                ),
+            )
+        }
+        emitSfx(Sfx.Open)
+    }
+
+    private fun forgetSave(game: Game) {
+        val next = current.familyOf(game.id)?.members?.firstOrNull { it.id != game.id }
+        viewModelScope.launch {
+            // Off the screen before it goes, and staying on the same tab.
+            if (current.gameScreen.gameId == game.id && next != null) {
+                openSibling(next.id)
+                selectGameTab(GameTab.SLOTS)
+            }
+            runCatching { withContext(Dispatchers.IO) { deps.deleteGame(game.id) } }
+                .onSuccess {
+                    emitSfx(Sfx.Success)
+                    showToast(tr("Quitado de SaveDex. El archivo del emulador sigue en su sitio."))
+                }
+                .onFailure { showError(tr("No se pudo quitar el juego"), friendlyStorageError(it)) }
+        }
     }
 
     private fun performDeleteSlot(slot: SaveSlot) {
@@ -126,9 +175,9 @@ abstract class PlayViewModelLayer(
                         )
                     }
                     emitSfx(Sfx.Success)
-                    showToast("Partida borrada")
+                    showToast(tr("Partida borrada"))
                 }
-                .onFailure { showError("No se pudo borrar la partida", friendlyStorageError(it)) }
+                .onFailure { showError(tr("No se pudo borrar la partida"), friendlyStorageError(it)) }
         }
     }
 
@@ -139,11 +188,16 @@ abstract class PlayViewModelLayer(
         if (current.playPicker != null || current.busyMessage != null) return
         mutableState.update { it.copy(playPicker = PlayPickerUiState(game.id)) }
         emitSfx(Sfx.Open)
+        onTutorialEvent(TutorialEvent.PLAY_OPENED)
         pickerSlotsJob?.cancel()
         pickerSlotsJob = viewModelScope.launch {
             var first = true
-            deps.saveRepository.observeSlots(game.id).collect { raw ->
-                val slots = raw.sortedWith(compareByDescending<SaveSlot> { it.isActive }.thenBy { it.name.lowercase() })
+            // Every save of the title plays from here, the one on the card first.
+            val members = listOf(game.id) + current.familyOf(game.id)?.members.orEmpty().map { it.id }.filter { it != game.id }
+            combine(members.map { deps.saveRepository.observeSlots(it) }) { it.toList().flatten() }.collect { raw ->
+                val slots = raw.sortedWith(
+                    compareBy<SaveSlot> { members.indexOf(it.gameId) }.thenByDescending { it.isActive }.thenBy { it.name.lowercase() },
+                )
                 mutableState.update { state ->
                     val picker = state.playPicker?.takeIf { it.gameId == game.id } ?: return@update state
                     val index = if (first) 0 else picker.focusedIndex.coerceIn(0, slots.size)
@@ -172,13 +226,14 @@ abstract class PlayViewModelLayer(
     /** A or a tap on tile [index]: play that slot, or ask a name for a new one. */
     fun choosePlayPickerIndex(index: Int) {
         val picker = current.playPicker ?: return
+        if (inTutorial) return explainNoPlaying()
         val slot = picker.slots.getOrNull(index)
         if (slot != null) {
-            playSlot(picker.gameId, slot.id)
+            playSlot(slot.gameId, slot.id)
         } else {
             val taken = picker.slots.map { it.name.lowercase() }.toSet()
             val suggestion = generateSequence(picker.slots.size + 1) { it + 1 }
-                .map { "Partida $it" }.first { it.lowercase() !in taken }
+                .map { tr("Partida {0}", it) }.first { it.lowercase() !in taken }
             mutableState.update { it.copy(dialog = AppDialog.NewPlaySlot(picker.gameId, suggestion)) }
             emitSfx(Sfx.Open)
         }
@@ -191,8 +246,15 @@ abstract class PlayViewModelLayer(
         viewModelScope.launch {
             runCatching { withContext(Dispatchers.IO) { deps.createSlot(gameId = gameId, name = trimmed) } }
                 .onSuccess { playSlot(gameId, it.id) }
-                .onFailure { showError("No se pudo crear la partida", friendlyStorageError(it)) }
+                .onFailure { showError(tr("No se pudo crear la partida"), friendlyStorageError(it)) }
         }
+    }
+
+    /** The example games have no ROM, so the tour never gets as far as the emulator. */
+    private fun explainNoPlaying() {
+        closePlayPicker()
+        emitSfx(Sfx.Confirm)
+        showToast(tr("Con tus partidas, aquí se abriría el juego."))
     }
 
     private fun setPlayBusy(busy: Boolean) {
@@ -206,6 +268,8 @@ abstract class PlayViewModelLayer(
     fun playSlot(gameId: String, slotId: String) {
         val game = current.games.firstOrNull { it.id == gameId } ?: return
         if (current.busyMessage != null) return
+        if (inTutorial) return explainNoPlaying()
+        if (!game.readByItsEmulator) return offerToBring(game, slotId)
         setPlayBusy(true)
         viewModelScope.launch {
             val outcome = withContext(Dispatchers.IO) { prepareAndSwitch(game, slotId) }
@@ -216,10 +280,52 @@ abstract class PlayViewModelLayer(
                 PlayOutcome.Launched -> {
                     closePlayPicker()
                     emitSfx(Sfx.Success)
+                    prefer(game.id)
                     refreshNewGameFlags()
                     current.currentGame?.takeIf { it.id == game.id }?.let { invalidateGameContents(it) }
                 }
             }
+        }
+    }
+
+    /**
+     * No emulator reads the folder of [game], so opening the ROM would show another save. Its content can be played
+     * as one more slot of the save the emulator does read; what is there now is kept in its own slot.
+     */
+    private fun offerToBring(game: Game, slotId: String) {
+        val target = current.familyOf(game.id)?.members?.firstOrNull { it.readByItsEmulator }
+        val slot = (current.playPicker?.slots.orEmpty() + current.gameScreen.slots).firstOrNull { it.id == slotId }
+        if (target == null || slot == null || !slot.isActive) {
+            showError(
+                tr("No se puede abrir el juego"),
+                tr("Ningún emulador de la consola lee la carpeta de esta partida. Copia el guardado a la carpeta de tu emulador y añádelo desde allí."),
+            )
+            return
+        }
+        mutableState.update {
+            it.copy(
+                dialog = AppDialog.Confirm(
+                    title = tr("¿Llevar la partida a {0}?", target.sourceEmulator.displayName),
+                    message = tr("Está en una carpeta que {0} no lee. SaveDex puede copiarla como una partida más y jugarla. " +
+                        "La que hay ahora se guarda antes y no se pierde.", target.sourceEmulator.displayName),
+                    confirmLabel = tr("Copiar y jugar"),
+                    onConfirm = {
+                        dismissDialog()
+                        bringAndPlay(game, target)
+                    },
+                ),
+            )
+        }
+        emitSfx(Sfx.Open)
+    }
+
+    private fun bringAndPlay(game: Game, target: Game) {
+        viewModelScope.launch {
+            val trainer = current.gameSummaries[game.id]?.contents?.trainerName.orEmpty()
+            val name = listOf(trainer, game.whereLabel()).filter { it.isNotBlank() }.joinToString(" · ")
+            runCatching { withContext(Dispatchers.IO) { deps.createSlot(target.id, name, seedFromRealPath = game.realPath) } }
+                .onSuccess { playSlot(target.id, it.id) }
+                .onFailure { showError(tr("No se pudo crear la partida"), friendlyStorageError(it)) }
         }
     }
 
@@ -230,10 +336,10 @@ abstract class PlayViewModelLayer(
     }
 
     private suspend fun prepareAndSwitch(game: Game, slotId: String): PlayOutcome {
-        val prepared = deps.launcher.prepare(game)
+        val prepared = deps.launcher.prepare(game, current.gameSummaries[game.id]?.contents?.gameCode)
         val ready = when (prepared) {
             is PreparedLaunch.NeedsRom -> return PlayOutcome.NeedsRom
-            is PreparedLaunch.Failed -> return PlayOutcome.Error("No se puede abrir el juego", prepared.message)
+            is PreparedLaunch.Failed -> return PlayOutcome.Error(tr("No se puede abrir el juego"), prepared.message)
             is PreparedLaunch.Ready -> prepared
         }
         val switched = runCatching {
@@ -245,14 +351,14 @@ abstract class PlayViewModelLayer(
             }
         }
         switched.exceptionOrNull()?.let {
-            return PlayOutcome.Error("No se pudo activar la partida", friendlyStorageError(it))
+            return PlayOutcome.Error(tr("No se pudo activar la partida"), friendlyStorageError(it))
         }
         return deps.launcher.launch(ready.plan).fold(
             onSuccess = { PlayOutcome.Launched },
             onFailure = {
                 PlayOutcome.Error(
-                    "No se pudo abrir el emulador",
-                    "La partida está lista, pero el emulador no se abrió: ${it.message ?: "error desconocido"}.",
+                    tr("No se pudo abrir el emulador"),
+                    tr("La partida está lista, pero el emulador no respondió. Comprueba que sigue instalado o ábrelo a mano."),
                 )
             },
         )
@@ -260,9 +366,9 @@ abstract class PlayViewModelLayer(
 
     // ---- ROM picking ----
 
-    private fun requestRom(game: Game, slotId: String?) {
+    protected fun requestRom(game: Game, slotId: String?, missing: Boolean = true) {
         romSeq++
-        showToast("No encuentro la ROM de ${game.title}. Elígela una vez y SaveDex la recordará.")
+        if (missing) showToast(tr("No encuentro la ROM de {0}. Elígela una vez y SaveDex la recordará.", game.title))
         mutableState.update { it.copy(romPick = RomPickRequest(game.id, slotId, romSeq)) }
     }
 
@@ -283,6 +389,6 @@ abstract class PlayViewModelLayer(
         pendingRom = null
         if (uri == null) return
         deps.roms.remember(request.gameId, uri)
-        request.slotId?.let { playSlot(request.gameId, it) }
+        if (request.slotId != null) playSlot(request.gameId, request.slotId) else showToast(tr("ROM guardada"))
     }
 }

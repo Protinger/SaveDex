@@ -3,6 +3,7 @@ package com.savedex.core.domain.usecase
 import com.savedex.core.domain.RealSaveAccess
 import com.savedex.core.domain.SaveBackupStore
 import com.savedex.core.domain.SaveRepository
+import com.savedex.core.domain.tr
 
 /**
  * Overwrites `realPath` with the exact bytes backed up for `versionId`.
@@ -22,7 +23,7 @@ class RestoreSaveVersionUseCase(
     suspend operator fun invoke(versionId: String, realPath: String) {
         writeLock.withLock {
             val version = checkNotNull(repository.getVersion(versionId)) {
-                "No se encontró la versión de guardado."
+                tr("No se encontró la versión de guardado.")
             }
             val targetBytes = readVerifiedBackup(backupStore, version)
 

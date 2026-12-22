@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import com.savedex.app.ui.theme.SaveDexColors
 import com.savedex.app.ui.theme.pingPong
 import com.savedex.app.ui.theme.rememberAmbientSeconds
+import com.savedex.core.domain.tr
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -61,6 +62,7 @@ fun SdTopBar(
     title: String,
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null,
+    titleOptional: Boolean = false,
     actions: @Composable RowScope.() -> Unit = {},
 ) {
     Row(
@@ -75,21 +77,14 @@ fun SdTopBar(
         if (onBack != null) {
             SdIconButton(
                 icon = SdIcon.Back,
-                contentDescription = "Volver",
+                contentDescription = tr("Volver"),
                 onClick = onBack,
             )
         } else {
             Spacer(modifier = Modifier.size(12.dp))
         }
 
-        Text(
-            text = title,
-            style = MaterialTheme.typography.headlineSmall,
-            color = glassContentColor(GlassTint.Regular),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f),
-        )
+        FitText(title, titleStyles(), glassContentColor(GlassTint.Regular), Modifier.weight(1f), optional = titleOptional)
 
         Row(
             verticalAlignment = Alignment.CenterVertically,

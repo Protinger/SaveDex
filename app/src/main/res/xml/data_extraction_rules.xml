@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <data-extraction-rules>
     <cloud-backup>
+        <!-- Downloaded pictures: they come back on their own and would eat the backup quota. -->
+        <exclude domain="file" path="remote/" />
+        <exclude domain="file" path="sprites/" />
+        <!-- The tutorial's example games. -->
+        <exclude domain="file" path="tutorial/" />
     </cloud-backup>
+    <device-transfer>
+        <!-- Downloaded pictures: they come back on their own and would eat the backup quota. -->
+        <exclude domain="file" path="remote/" />
+        <exclude domain="file" path="sprites/" />
+        <!-- The tutorial's example games. -->
+        <exclude domain="file" path="tutorial/" />
+    </device-transfer>
 </data-extraction-rules>

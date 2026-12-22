@@ -1,5 +1,6 @@
 package com.savedex.core.data.save
 
+import com.savedex.core.domain.tr
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.FileOutputStream
@@ -16,7 +17,7 @@ internal object PlainSaveFiles {
 
     fun read(file: File): ByteArray? {
         if (!file.exists()) return null
-        if (!file.isFile) throw IOException("La ruta del guardado no es un archivo.")
+        if (!file.isFile) throw IOException(tr("La ruta del guardado no es un archivo."))
         return file.inputStream().use { readLimited(it) }
     }
 
@@ -27,7 +28,7 @@ internal object PlainSaveFiles {
             val count = stream.read(buffer)
             if (count < 0) break
             if (output.size() + count > limit) {
-                throw IOException("El archivo es demasiado grande para ser un guardado.")
+                throw IOException(tr("El archivo es demasiado grande para ser un guardado."))
             }
             output.write(buffer, 0, count)
         }
@@ -45,9 +46,9 @@ internal object PlainSaveFiles {
         replace: (File, File) -> Unit = { source, target -> atomicReplace(source, target) },
     ) {
         val target = file.canonicalFile
-        val parent = target.parentFile ?: throw IOException("Ruta de guardado no válida.")
+        val parent = target.parentFile ?: throw IOException(tr("Ruta de guardado no válida."))
         if (!parent.isDirectory && !parent.mkdirs()) {
-            throw IOException("No se pudo acceder a la carpeta del guardado.")
+            throw IOException(tr("No se pudo acceder a la carpeta del guardado."))
         }
         if (!writeThroughTemporary(target, parent, bytes, replace)) writeInPlace(target, bytes)
     }

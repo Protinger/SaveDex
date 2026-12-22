@@ -22,12 +22,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.savedex.app.R
 import com.savedex.app.ui.components.SdLogo
 import com.savedex.app.ui.theme.LocalReduceMotion
 import com.savedex.app.ui.theme.SaveDexColors
+import com.savedex.core.domain.tr
 import kotlinx.coroutines.delay
 
 private const val OPENING_MILLIS = 2_000
@@ -80,7 +79,7 @@ internal fun BootScreen(onFinished: () -> Unit, modifier: Modifier = Modifier) {
             },
         )
         Text(
-            text = stringResource(R.string.boot_tagline),
+            text = tr("Tus partidas, siempre a salvo"),
             style = MaterialTheme.typography.titleMedium,
             color = Color.White,
             modifier = Modifier.graphicsLayer { alpha = phase(progress.value, 0.68f, 0.9f) },

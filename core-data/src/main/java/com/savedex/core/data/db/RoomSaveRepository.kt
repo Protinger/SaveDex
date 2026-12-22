@@ -20,6 +20,9 @@ class RoomSaveRepository @Inject constructor(
     override fun observeSlots(gameId: String): Flow<List<SaveSlot>> =
         saveSlotDao.observeForGame(gameId).map { it.map(SaveSlotEntity::toDomain) }
 
+    override fun observeSlotCounts(): Flow<Map<String, Int>> =
+        saveSlotDao.observeCounts().map { rows -> rows.associate { it.gameId to it.slots } }
+
     override fun observeVersions(slotId: String): Flow<List<SaveVersion>> =
         saveVersionDao.observeForSlot(slotId).map { it.map(SaveVersionEntity::toDomain) }
 

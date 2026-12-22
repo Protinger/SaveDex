@@ -1,0 +1,816 @@
+Cajas	盒子
+Equipo	队伍
+Partidas	存档
+Todos	全部
+Tengo	已捕捉
+Vistos	见过
+Faltan	缺少
+General	综合
+Por juego	按游戏
+Confirmar	确认
+Copiando…	复制中…
+Transfiriendo…	传送中…
+Guardando el Pokémon…	正在保存宝可梦…
+Trabajando…	处理中…
+Añadiendo partidas…	正在添加存档…
+Preparando la partida…	正在准备存档…
+Preparando el ejemplo…	正在准备示例…
+Recogiendo el ejemplo…	正在收起示例…
+Automático	自动
+Idioma	语言
+Al terminar el tutorial te enseño a añadir las tuyas.	教程结束后我会教你添加自己的存档。
+¿Descartar los cambios?	要放弃更改吗？
+Has modificado este Pokémon y todavía no has guardado. Si sales, los cambios se pierden.	你修改了这只宝可梦但还没保存。现在退出，更改会丢失。
+Descartar	放弃
+Jugar	开始游戏
+Abrir	打开
+Partidas y copias	存档与备份
+Crear Pokémon	创建宝可梦
+Quitar de SaveDex	从SaveDex移除
+Las partidas de ejemplo se borran solas al terminar.	示例存档会在结束时自动删除。
+Quitado de SaveDex. El archivo del emulador sigue en su sitio.	已从SaveDex移除。模拟器里的文件仍在原处。
+No se pudo quitar el juego	无法移除游戏
+Carpeta añadida	已添加文件夹
+Error de permisos	权限错误
+Buscando partidas de tus emuladores…	正在查找模拟器存档…
+Error al buscar	查找出错
+1 partida añadida	已添加1个存档
+{0} partidas añadidas	已添加{0}个存档
+No se pudieron añadir todas	部分存档添加失败
+No se pudo abrir el archivo elegido.	无法打开所选文件。
+SaveDex no reconoce este archivo como una partida.	SaveDex无法识别此文件是存档。
+Partida ya añadida	该存档已添加过
+Ese archivo ya está en tu biblioteca.	这个文件已经在你的游戏库里了。
+{0} añadida	已添加{0}
+Solo lectura	只读
+Este origen no deja escribir en el archivo: podrás ver la partida y copiarla, pero no modificarla. Para editarla, cópiala a la memoria del dispositivo y añádela desde allí.	这个来源不允许写入文件：你可以查看和复制存档，但不能修改。要编辑它，请先复制到设备存储，再从那里添加。
+No se pudo añadir el archivo	无法添加文件
+Iconos borrados	图标已删除
+No se encontró el juego.	找不到该游戏。
+SaveDex no reconoció este archivo como una partida válida.	SaveDex无法识别此文件是有效存档。
+Equipo · Posición {0}	队伍 · 第{0}位
+Moviendo Pokémon…	正在移动宝可梦…
+No se pudo mover	无法移动
+Movimiento guardado	移动已保存
+Copiando al banco…	正在复制到银行…
+No se pudo copiar al banco	无法复制到银行
+{0} copiado al banco	已将{0}复制到银行
+Enviando al banco…	正在送往银行…
+No se pudo enviar al banco	无法送往银行
+{0} enviado al banco	已将{0}送往银行
+Renombrando caja…	正在重命名盒子…
+No se pudo renombrar	无法重命名
+Caja renombrada	盒子已重命名
+Partida creada	已创建存档
+No se pudo crear la partida	无法创建存档
+Nombre cambiado	名称已修改
+No se pudo cambiar el nombre	无法修改名称
+Activar "{0}"	启用“{0}”
+Esta partida está vacía: el juego empezará desde cero (Nueva partida). Antes de cambiar, el estado actual del emulador se guarda en la partida activa.	这个存档是空的：游戏将从头开始（新游戏）。切换前，模拟器的当前进度会保存到使用中的存档。
+Antes de cambiar, el estado actual del emulador se guarda en la partida activa.	切换前，模拟器的当前进度会保存到使用中的存档。
+Activar	启用
+Activando partida…	正在启用存档…
+Partida activada	存档已启用
+No se pudo activar la partida	无法启用存档
+Creando copia…	正在备份…
+Copia de seguridad al día	备份已是最新
+No se pudo hacer la copia	无法备份
+Restaurar versión	还原版本
+Se restaurará la copia del {0}. El estado actual se guarda antes de sobrescribirlo.	将还原{0}的备份。覆盖前会先保存当前进度。
+Restaurar	还原
+Restaurando versión…	正在还原版本…
+Versión restaurada en el emulador	版本已还原到模拟器
+No se pudo restaurar	无法还原
+Ver detalles	查看详情
+Mover	移动
+Transferir a otra partida	传送到其他存档
+Copiar a otra partida	复制到其他存档
+Enviar al banco	送往银行
+Copiar al banco	复制到银行
+Editar Pokémon	编辑宝可梦
+Crear Pokémon aquí	在此创建宝可梦
+Recargar partida	重新载入存档
+Ir al banco	前往银行
+No se puede borrar la partida activa	无法删除使用中的存档
+"{0}" es la partida que usa el emulador ahora. Activa otra partida primero y después podrás borrarla.	模拟器正在使用“{0}”。请先启用其他存档，之后才能删除它。
+¿Borrar "{0}"?	删除“{0}”？
+Se borran la partida y todas sus copias guardadas en SaveDex. No se puede deshacer. El archivo del emulador no se toca.	该存档及其在SaveDex中的所有备份都会删除，无法撤销。模拟器里的文件不受影响。
+Borrar	删除
+Partida borrada	存档已删除
+No se pudo borrar la partida	无法删除存档
+Partida {0}	存档{0}
+Con tus partidas, aquí se abriría el juego.	如果是你自己的存档，这里会打开游戏。
+No se puede abrir el juego	无法打开游戏
+No se pudo abrir el emulador	无法打开模拟器
+La partida está lista, pero el emulador no respondió. Comprueba que sigue instalado o ábrelo a mano.	存档已就绪，但模拟器没有响应。请确认它仍已安装，或手动打开。
+No encuentro la ROM de {0}. Elígela una vez y SaveDex la recordará.	找不到{0}的ROM。选一次，SaveDex就会记住。
+Banco · Caja {0} · {1}	银行 · 盒子{0} · {1}
+Ese hueco está ocupado. Prueba con otro.	这个位置有宝可梦了，换一个吧。
+Error en el banco	银行出错
+Sin partidas	没有存档
+Añade primero una partida para enviar Pokémon desde el banco.	请先添加一个存档，才能从银行送出宝可梦。
+No se pudo leer	无法读取
+SaveDex no pudo leer la partida {0}.	SaveDex无法读取存档{0}。
+Cajas llenas	盒子已满
+No quedan huecos libres en las cajas de {0}.	{0}的盒子里没有空位了。
+Buscando hueco libre…	正在寻找空位…
+Enviando a {0}…	正在送往{0}…
+{0} enviado a {1}	已将{0}送往{1}
+No se pudo enviar	无法送出
+Enviar a una partida	送往存档
+Liberar	放生
+Caja anterior	上一个盒子
+Caja siguiente	下一个盒子
+Banco SaveDex	SaveDex银行
+¿Liberar a {0}?	要放生{0}吗？
+Se borrará del banco para siempre. No hay forma de recuperarlo.	它将从银行中永久删除，无法找回。
+Adiós, {0}	再见了，{0}
+No se pudo liberar	无法放生
+Falta otra partida	还缺一个存档
+Añade una segunda partida para transferir entre juegos. Mientras tanto puedes usar el banco.	添加第二个存档即可在游戏间传送。在那之前可以先用银行。
+Activar y copiar	启用并复制
+Activar y transferir	启用并传送
+"{0}" no es la partida activa de {1}. SaveDex guardará la activa, activará "{0}" y colocará allí una copia de {2}.	“{0}”不是{1}使用中的存档。SaveDex会保存当前存档，启用“{0}”，并把{2}的复制品放进去。
+"{0}" no es la partida activa de {1}. SaveDex guardará la activa, activará "{0}" y colocará allí a {2}.	“{0}”不是{1}使用中的存档。SaveDex会保存当前存档，启用“{0}”，并把{2}放进去。
+{0} copiado a {1}. El original sigue en {2}.	已将{0}复制到{1}。原来的仍在{2}。
+{0} ya está en {1}	{0}已在{1}
+No se pudo copiar	无法复制
+No se pudo transferir	无法传送
+{0} guardado con los cambios	已保存{0}的更改
+No se pudo guardar	无法保存
+ (caja {0})	 （盒子{0}）
+{0} ya está en {1}{2}	{0}已在{1}{2}
+Cuando quieras, lo tienes en Ajustes.	想看的话，随时可在设置中找到。
+No se pudo preparar el tutorial	无法准备教程
+Puedes volver a intentarlo desde Ajustes.	可以在设置中重试。
+Seguir con el tutorial	继续教程
+Saltar este paso	跳过此步
+Terminar el tutorial	结束教程
+Tutorial	教程
+¿Salir de SaveDex?	要退出SaveDex吗？
+Cierra la aplicación. Tus partidas y copias guardadas no se modifican.	应用将关闭。你的存档和备份不会改动。
+Salir	退出
+No se pudo leer la partida. Comprueba que el archivo sigue en su sitio.	无法读取存档。请确认文件仍在原处。
+Este juego todavía no permite crear Pokémon.	这款游戏还不支持创建宝可梦。
+No se puede editar este Pokémon.	无法编辑这只宝可梦。
+Ajustado para que sea legal. Revisa los cambios antes de guardar.	已调整为合法。保存前请检查改动。
+No hay ninguna forma legal de conseguir este Pokémon en este juego.	这款游戏里没有任何合法途径能得到这只宝可梦。
+Esa combinación no se puede crear en este juego.	这个组合在此游戏中无法创建。
+No hay ningún emulador de {0} instalado ({1}).	未安装任何{0}模拟器（{1}）。
+{0} necesita la ruta del archivo de la ROM y la que hay es de otro tipo. Coloca la ROM junto al guardado o elígela de nuevo.	{0}需要ROM文件路径，现有的类型不对。请把ROM放在存档旁，或重新选择。
+Terminar	结束
+Opciones	选项
+Siguiente	下一步
+Platino (ejemplo)	白金（示例）
+HeartGold (ejemplo)	心金（示例）
+Tu biblioteca	你的游戏库
+Cada tarjeta es un juego: dónde guardaste, tu personaje, tus medallas y tu equipo. Estas dos son de ejemplo, así que toca lo que quieras.	每张卡片是一款游戏：存档地点、主角、徽章和队伍。这两张是示例，随便点吧。
+Muévete entre las dos tarjetas.	在两张卡片间移动。
+Echa un vistazo y toca Siguiente.	看一看，然后点“下一步”。
+Medallas	徽章
+La ficha con el número abre todas las medallas del juego. Las que te faltan salen en silueta.	带数字的标签可打开该游戏的全部徽章。未获得的显示为剪影。
+Pulsa Select o toca la ficha de medallas.	按Select或点徽章标签。
+Toca la ficha de medallas.	点一下徽章标签。
+Entra en una partida	进入存档
+Dentro verás las cajas, el equipo y las copias guardadas de ese juego.	里面能看到盒子、队伍和这款游戏的备份。
+Elige Platino y pulsa A, o tócalo.	选白金并按A，或直接点它。
+Toca la tarjeta de Platino.	点白金的卡片。
+Mueve un Pokémon	移动宝可梦
+X coge al Pokémon y X otra vez lo suelta; si hay otro, se cambian el sitio. L y R pasan de caja. Con el dedo, mantén pulsado y arrastra.	按X抓起宝可梦，再按X放下；目标位置有宝可梦就交换。L和R切换盒子。触屏可长按拖动。
+Coge un Pokémon con X y suéltalo en otro hueco.	按X抓起一只宝可梦，放到另一个位置。
+Mantén pulsado un Pokémon y arrástralo a otro hueco.	长按一只宝可梦，拖到另一个位置。
+Mantén pulsado y arrastra; si en el hueco hay otro, se cambian el sitio. Con las flechas, o deslizando el dedo, pasas de caja.	长按拖动；目标位置有宝可梦就交换。点箭头或滑动可切换盒子。
+Crea un Pokémon	创建宝可梦
+Puedes fabricar uno desde cero: especie, nivel, movimientos, naturaleza… SaveDex te dice si es legal.	可以从零打造：种类、等级、招式、性格……SaveDex会告诉你是否合法。
+Toca el botón +, o ponte en un hueco vacío, pulsa Y y elige «Crear Pokémon aquí».	点+按钮，或停在空位上按Y并选“在此创建宝可梦”。
+Toca el botón +, o toca dos veces un hueco vacío y elige «Crear Pokémon aquí».	点+按钮，或双击空位并选“在此创建宝可梦”。
+Dale forma	塑造它
+Empieza por la especie. «Legalizar» ajusta lo que no podría existir en el juego. Al guardar aparece en la caja.	先选种类。“合法化”会调整游戏里不可能存在的内容。保存后它会出现在盒子里。
+Elige una especie, pulsa Legalizar (X) y después Guardar (Y).	选一个种类，按合法化（X），再按保存（Y）。
+Elige una especie, toca Legalizar y después Guardar.	选一个种类，点合法化，再点保存。
+Mándalo al banco	送它去银行
+El banco es de SaveDex, no de un juego: guarda Pokémon de todas tus partidas en un mismo sitio.	银行属于SaveDex，不属于某款游戏：所有存档的宝可梦可以放在一处。
+Pulsa A sobre un Pokémon y elige «Enviar al banco».	在宝可梦上按A，选“送往银行”。
+Toca dos veces un Pokémon y elige «Enviar al banco».	双击一只宝可梦，选“送往银行”。
+Abre el banco	打开银行
+Con B vuelves atrás en cualquier pantalla.	在任何画面按B都能返回。
+Vuelve a la biblioteca con B y entra en Banco.	按B回到游戏库，进入银行。
+Vuelve a la biblioteca y entra en Banco.	回到游戏库，进入银行。
+Con la flecha de arriba a la izquierda vuelves atrás en cualquier pantalla.	点左上角的箭头可在任何画面返回。
+Del banco a otra partida	从银行到存档
+Lo que está en el banco puede ir a cualquier juego que lo admita. SaveDex lo adapta al formato de cada uno.	银行里的宝可梦可以去任何支持它的游戏。SaveDex会适配各游戏的格式。
+Pulsa A sobre el Pokémon, «Enviar a una partida» y elige HeartGold.	在宝可梦上按A，选“送往存档”，再选心金。
+Toca dos veces el Pokémon, «Enviar a una partida» y elige HeartGold.	双击宝可梦，选“送往存档”，再选心金。
+De partida a partida	存档之间
+También puedes saltarte el banco. «Copiar a otra partida» hace lo mismo, pero dejando el original en su sitio.	也可以跳过银行。“复制到其他存档”效果相同，但原来的会留在原处。
+Vuelve con B, entra en un juego y, con A sobre un Pokémon, elige «Transferir a otra partida».	按B返回，进入一款游戏，在宝可梦上按A，选“传送到其他存档”。
+Vuelve atrás, entra en un juego, toca dos veces un Pokémon y elige «Transferir a otra partida».	返回，进入一款游戏，双击宝可梦，选“传送到其他存档”。
+Varias partidas de un juego	一款游戏多个存档
+Un mismo juego puede tener varias partidas: la principal, un reto, la de otra persona… El emulador usa la activa.	同一款游戏可以有多个存档：主线、挑战、别人的……模拟器使用启用中的那个。
+Dentro de un juego, abre la pestaña Partidas.	在游戏内打开“存档”标签。
+Copias de seguridad	备份
+Antes de cada cambio SaveDex guarda una copia, y también lo hace solo cada cierto tiempo. En «Historial» puedes volver a cualquiera de ellas.	每次改动前SaveDex都会备份，也会定时自动备份。在“历史”里可以回到任意一个。
+Mira el historial si quieres y sigue.	想看就看看历史，然后继续。
+A jugar	开玩啦
+Desde aquí se abre el emulador directamente en tu partida.	从这里可直接用模拟器打开你的存档。
+Pulsa X en la biblioteca, o toca el botón de jugar.	在游戏库按X，或点开始游戏按钮。
+En la biblioteca, toca el botón de jugar.	在游戏库点开始游戏按钮。
+¿Quién juega?	谁来玩？
+Elige un perfil y SaveDex prepara esa partida antes de abrir el juego. «Nueva partida» empieza de cero sin perder ninguna de las que tienes.	选一个档案，SaveDex会先备好存档再打开游戏。“新游戏”从头开始，现有存档一个都不丢。
+Ahora es solo una demostración: no se abre nada.	现在只是演示，不会打开任何东西。
+Tu Pokédex	你的图鉴
+Junta lo que has visto y capturado en todas tus partidas, o te enseña la de un juego concreto.	汇总所有存档中见过和捕捉的宝可梦，也可只看某一款游戏。
+Vuelve a la biblioteca y entra en Pokédex.	回到游戏库，进入宝可梦图鉴。
+Ahora, las tuyas	轮到你的存档了
+Eso es todo. Al seguir se borran las partidas de ejemplo y te enseño a añadir las de tus emuladores.	就这些。继续后示例存档会删除，我来教你添加模拟器里的存档。
+Pulsa Siguiente para terminar con el ejemplo.	按“下一步”结束示例。
+Añade tus partidas	添加你的存档
+Da permiso para leer los archivos (o elige solo una carpeta), marca las partidas que encuentre y pulsa Añadir. Tiene que haber al menos un guardado hecho dentro del juego. Para crear o editar Pokémon en ellas, activa el Modo avanzado en Ajustes.	授权读取文件（或只选一个文件夹），勾选找到的存档并点“添加”。游戏内至少要保存过一次。要在其中创建或编辑宝可梦，请在设置中开启高级模式。
+Da permiso, marca tus partidas y pulsa Añadir.	授权，勾选存档，点“添加”。
+{0}, tipo {1}	{0}，{1}属性
+Cerrar	关闭
+Volver	返回
+Tipo {0}	{0}属性
+{0}: {1} de {2}	{0}：{1}/{2}
+Añadir partidas	添加存档
+Buscando partidas…	正在查找存档…
+Android no deja leer la carpeta privada de otra app (Android/data). Si tu emulador guarda ahí, cambia en sus ajustes la carpeta de partidas a una normal, como Roms, y vuelve a buscar.	Android不允许读取其他应用的私有文件夹（Android/data）。如果模拟器存在那里，请在其设置中改到普通文件夹（如Roms），再重新查找。
+¿Dónde están tus partidas?	你的存档在哪里？
+Para encontrar los guardados de tus emuladores, SaveDex necesita permiso para leerlos. Elige cuánto quieres abrirle. Nada sale del dispositivo.	要找到模拟器存档，SaveDex需要读取权限。开放多少由你决定。任何数据都不会离开设备。
+Permitir acceso a los archivos	允许访问文件
+Elegir solo una carpeta	只选一个文件夹
+No se ha encontrado ninguna partida	没有找到存档
+En la carpeta elegida no hay guardados reconocibles. Guarda dentro del juego, comprueba que es la carpeta del emulador o elige otra.	所选文件夹里没有可识别的存档。请在游戏内保存，确认是模拟器的文件夹，或换一个。
+Guarda al menos una vez dentro del juego (no solo un estado rápido del emulador) y vuelve a buscar. Si tu emulador usa otra carpeta, elígela o añade el archivo suelto.	请在游戏内至少保存一次（不只是模拟器的即时存档），再重新查找。如果模拟器用其他文件夹，请选中它或单独添加文件。
+Buscar otra vez	重新查找
+Elegir una carpeta	选择文件夹
+O añade un archivo suelto. ¿De qué emulador es?	或单独添加一个文件。它来自哪个模拟器？
+Elegir archivo	选择文件
+¿Falta alguna?	少了哪个？
+Elegir otra carpeta	换个文件夹
+Añadir un archivo suelto	添加单个文件
+Marca alguna partida	请勾选存档
+Añadir 1 partida	添加1个存档
+Añadir {0} partidas	添加{0}个存档
+Añadida	已添加
+Elige un Pokémon para ver su ficha.	选一只宝可梦查看资料。
+Hueco vacío. Tócalo otra vez para ver las opciones.	空位。再点一次查看选项。
+Nv. {0} · {1}	Lv.{0} · {1}
+Cerrar ficha	关闭资料
+Cancelar	取消
+Enviar	送出
+Caja anterior (L)	上一个盒子（L）
+Caja {0} de {1}	盒子{0}/{1}
+Moviendo a {0}	正在移动{0}
+{0}/{1} · {2} en total	{0}/{1} · 共{2}只
+Caja siguiente (R)	下一个盒子（R）
+El banco está vacío. Envía Pokémon desde las cajas de un juego para guardarlos aquí.	银行是空的。从游戏盒子里送宝可梦过来存放吧。
+{0} · Nv. {1} · llegó de {2} el {3}	{0} · Lv.{1} · {3}从{2}来到这里
+Elige un Pokémon para ver de dónde vino.	选一只宝可梦看看它从哪里来。
+Tus partidas, siempre a salvo	你的存档，永远安全
+Casilla {0}, vacía	第{0}格，空
+Casilla {0}, huevo	第{0}格，蛋
+Casilla {0}, {1}, nivel {2}	第{0}格，{1}，{2}级
+, variocolor	，异色
+{0}Nv. {1} · {2} {3}	{0}Lv.{1} · {2} {3}
+ · Variocolor	 · 异色
+Datos	资料
+Naturaleza	性格
+Habilidad	特性
+Objeto	携带物品
+Ninguno	无
+Movimientos	招式
+Sin movimientos	没有招式
+Estadísticas	能力
+PK1	PK1
+PK2	PK2
+Valores individuales (IV)	个体值（IV）
+Puntos de esfuerzo (EV)	基础点数（EV）
+Entrenador y origen	训练家与来历
+Entrenador	训练家
+ID	ID
+Encontrado en	相遇地点
+Desconocido	不明
+Al nivel	相遇等级
+Amistad	亲密度
+No se pudo comprobar este Pokémon.	无法检查这只宝可梦。
+Comprobando…	检查中…
+Ocultar	收起
+1 motivo	1个原因
+{0} motivos	{0}个原因
+Cierra el emulador antes de modificar la partida	修改存档前请关闭模拟器
+Si el juego sigue abierto en el emulador, puede sobrescribir los cambios al guardar. SaveDex hace una copia antes de escribir, pero cierra el emulador primero.	如果游戏仍在模拟器中运行，它保存时可能覆盖更改。SaveDex写入前会备份，但请先关闭模拟器。
+Ya está cerrado	已经关了
+Nueva partida	新建存档
+Nombre de la partida	存档名称
+Cambiar nombre	改名
+Renombrar caja	重命名盒子
+Nombre de la caja	盒子名称
+¿Quitar {0}?	移除{0}？
+SaveDex olvidará este juego, sus partidas y sus copias guardadas. El archivo del emulador no se toca.	SaveDex会忘记这款游戏及其存档和备份。模拟器里的文件不受影响。
+Quitar	移除
+¿A qué partida?	送到哪个存档？
+{0} irá al primer hueco libre de las cajas.	{0}会进入盒子里的第一个空位。
+Te damos la bienvenida	欢迎使用
+SaveDex reúne tus partidas de Pokémon: guarda copias, mueve Pokémon entre juegos y abre el emulador donde lo dejaste.\n\n¿Hacemos un recorrido de unos minutos? Usa dos partidas de ejemplo que se borran al terminar.	SaveDex把你的宝可梦存档集中起来：备份、在游戏间移动宝可梦，并从上次的地方打开模拟器。\n\n花几分钟参观一下吗？会用两个示例存档，结束后删除。
+Empezar el tutorial	开始教程
+Ahora no	暂不
+¿Borrar los iconos?	要删除图标吗？
+Se volverán a descargar cuando hagan falta, si las imágenes en línea están activadas.	若已开启在线图片，需要时会重新下载。
+Entendido	知道了
+Nombre (por ejemplo, Reto o Segunda vuelta)	名称（例如：挑战或二周目）
+Empezar con la partida actual	以当前存档为起点
+Sin copia es una partida nueva: al activarla, el juego empieza desde cero.	不复制则是全新存档：启用后游戏从头开始。
+Crear	创建
+Guardar	保存
+PS	HP
+Ataque	攻击
+Defensa	防御
+At. Esp.	特攻
+Def. Esp.	特防
+Velocidad	速度
+Atq	攻击
+Def	防御
+AtE	特攻
+DfE	特防
+Vel	速度
+Sin fecha	无日期
+Macho	雄性
+Hembra	雌性
+Sin género	无性别
+SaveDex no pudo reconocer el formato de esta partida.	SaveDex无法识别这个存档的格式。
+La casilla de origen está vacía.	原来的格子是空的。
+No se puede usar la casilla de destino. Elige un hueco libre.	无法使用目标格子。请选一个空位。
+La casilla seleccionada está fuera del rango válido de la caja.	所选格子超出了盒子的有效范围。
+No puedes sacar al último Pokémon del equipo.	不能取出队伍中最后一只宝可梦。
+Este Pokémon no existe en ese juego o no se puede adaptar a su formato.	这只宝可梦在那款游戏中不存在，或无法适配其格式。
+Esta operación aún no es compatible con esta generación de guardado.	这一世代的存档暂不支持此操作。
+No se pudo leer o escribir el archivo de la partida. Comprueba los permisos de almacenamiento.	无法读写存档文件。请检查存储权限。
+La verificación tras escribir falló. Se conservó una copia de seguridad automática.	写入后的校验失败。已保留一份自动备份。
+Algo falló al procesar la partida. El archivo no se ha cambiado; inténtalo de nuevo.	处理存档时出错。文件未被改动，请重试。
+No se pudo completar la operación ({0}).	操作未能完成（{0}）。
+No queda espacio en el dispositivo. Libera un poco y vuelve a intentarlo.	设备空间不足。清出一些空间后再试。
+No hay permiso para acceder a esta carpeta o archivo.	没有权限访问这个文件夹或文件。
+No se encontró el archivo de la partida. Puede que se haya movido o que falten permisos de almacenamiento.	找不到存档文件。可能已被移动，或缺少存储权限。
+Falta el archivo de copia de seguridad para esta versión.	这个版本的备份文件缺失。
+Ocurrió un error inesperado. Inténtalo de nuevo.	发生意外错误，请重试。
+Abriendo la partida…	正在打开存档…
+Leyendo la partida…	正在读取存档…
+No se pudo leer la partida	无法读取存档
+Reintentar	重试
+Ver copias guardadas	查看备份
+Esta partida no tiene cajas de almacenamiento.	这个存档没有宝可梦盒子。
+Transferir	传送
+Copiar	复制
+Banco	银行
+Editar	编辑
+Equipo de {0}	{0}的队伍
+{0} de 6	{0}/6
+El equipo está vacío.	队伍是空的。
+Añadir al equipo	加入队伍
+Legal	合法
+Dudoso	可疑
+Ilegal	非法
+{0} de {1} estrellas	{0}/{1}星
+Medallas: {0} de {1}	徽章：{0}/{1}
+Añadir	添加
+Ajustes	设置
+Abriendo tu biblioteca…	正在打开游戏库…
+Nueva partida · guarda en el juego para empezar	新游戏 · 在游戏内保存后开始
+Ábrela para leer su equipo	打开后读取队伍
+Jugar a {0}	游玩{0}
+Medallas: {0} de {1}. 	徽章：{0}/{1}。
+Toca para cerrar.	点击关闭。
+Toca para ver.	点击查看。
+Tu biblioteca está vacía	游戏库是空的
+Añade tus partidas de emulador para ver tus cajas, guardar versiones y llevar Pokémon al banco.	添加模拟器存档，即可查看盒子、保存版本并把宝可梦送进银行。
+Añadir mis partidas	添加我的存档
+Tiempo {0}	时间{0}
+Activa	使用中
+Automático: {0}	自动：{0}
+En automático SaveDex usa el idioma de tu dispositivo.	自动模式下，SaveDex使用设备语言。
+Los nombres de Pokémon, movimientos y lugares salen en inglés: los juegos no están en portugués.	宝可梦、招式和地点名称以英文显示：游戏没有葡萄牙语版。
+Pantallas	屏幕
+Una	单屏
+Dos	双屏
+Se detecta una sola pantalla. "Dos pantallas" se usará en cuanto haya una segunda.	只检测到一块屏幕。接上第二块后“双屏”才会生效。
+Segunda pantalla detectada: se están usando las dos.	检测到第二屏幕：两块都在使用。
+Segunda pantalla detectada, ahora mismo sin usar.	检测到第二屏幕，目前未使用。
+Intercambiar pantallas	交换屏幕
+Cambia de sitio el escaparate y los controles.	对调展示画面和操作界面。
+Sonido	声音
+Efectos	音效
+Música	音乐
+La música calla si ya tienes otra sonando en el dispositivo.	设备正在播放其他音乐时，这里的音乐会静音。
+Movimiento	动效
+Reducir movimiento	减弱动效
+Fondo quieto, sin rebotes ni entradas animadas.	背景静止，没有弹跳和入场动画。
+Imágenes	图片
+Imágenes en línea	在线图片
+Pokémon, personajes, lugares y medallas. Se descargan cuando hacen falta y se guardan en el dispositivo.	宝可梦、人物、地点和徽章图片。需要时下载并保存在设备上。
+Descargando: {0} de {1}	下载中：{0}/{1}
+Cancelar descarga	取消下载
+Descargar todos los iconos	下载全部图标
+Activa "Imágenes en línea" para poder descargarlos.	开启“在线图片”后才能下载。
+No se pudieron descargar {0}. Puedes volver a intentarlo más tarde.	有{0}个下载失败。可稍后再试。
+Guardados en el dispositivo: {0}	设备上已保存：{0}
+Borrar iconos guardados	删除已存图标
+Copias automáticas	自动备份
+Nunca	从不
+Cada cierto tiempo SaveDex guarda una copia de las partidas que hayan cambiado. Se hace en el dispositivo, sin conexión y sin gastar batería cuando está baja.	SaveDex会定时备份有变化的存档。在设备上进行，无需联网，电量低时不耗电。
+Avanzado	高级
+Modo avanzado	高级模式
+Editar Pokémon, ver si son legales y corregirlos.	编辑宝可梦，检查并修正合法性。
+Los Pokémon creados o modificados pueden no ser admitidos en juegos en línea ni en intercambios. Hazlo sabiendo lo que haces.	创建或修改的宝可梦可能无法用于联网游戏和交换。请在清楚后果的前提下使用。
+Acceso al almacenamiento	存储访问权限
+Concedido: SaveDex puede leer y escribir las partidas del dispositivo.	已授权：SaveDex可以读写设备上的存档。
+Limitado a la carpeta que elegiste.	仅限你选择的文件夹。
+Sin acceso todavía. Puedes añadir archivos sueltos igualmente.	尚未授权。仍可添加单个文件。
+Elegir carpeta	选择文件夹
+Un recorrido por todo lo que hace SaveDex, con partidas de ejemplo. Las tuyas no se tocan.	带你了解SaveDex的全部功能，使用示例存档。你自己的存档不会被改动。
+Ver el tutorial	观看教程
+Acerca de	关于
+SaveDex {0}. Software libre con licencia GPLv3.	SaveDex {0}。GPLv3许可的自由软件。
+Ver el código fuente	查看源代码
+La lectura y escritura de partidas usa PKHeX.Core, de kwsch (GPLv3).	存档读写使用kwsch开发的PKHeX.Core（GPLv3）。
+Las imágenes no vienen con la app. Se descargan de PokeAPI, los proyectos pret, Pokémon Showdown, Pokémon Database, WikiDex, PokéWiki y Serebii, y pertenecen a sus dueños.	应用不附带图片。图片从PokeAPI、pret项目、Pokémon Showdown、Pokémon Database、WikiDex、PokéWiki和Serebii下载，版权归各自所有者。
+La tipografía SaveDex Pixel deriva de Press Start 2P y Fusion Pixel (licencia SIL OFL 1.1). Música y sonidos propios.	SaveDex Pixel字体源自Press Start 2P和Fusion Pixel（SIL OFL 1.1许可）。音乐和音效为原创。
+Herramienta no oficial. No está afiliada, respaldada ni patrocinada por Nintendo, The Pokémon Company, Game Freak ni Creatures.	非官方工具。与任天堂、宝可梦公司、Game Freak、Creatures无关联，也未获其认可或赞助。
+Aquí puedes tener varias partidas de este juego. El emulador usa la activa; al pulsar Jugar en otra, pasa a ser la activa.	这款游戏可以有多个存档。模拟器使用启用中的那个；在其他存档上点开始游戏，它就会变为启用。
+Todavía no hay partidas de este juego.	这款游戏还没有存档。
+Cargando el historial…	正在载入历史…
+Esta partida aún no tiene copias.	这个存档还没有备份。
+Copia del {0}	{0}的备份
+Copiar ahora	立即备份
+Ocultar historial	收起历史
+Historial	历史
+Renombrar	改名
+Gen. {0} · {1}	第{0}世代 · {1}
+Elige este perfil para empezar una partida desde cero en {0}.	选这个档案，在{0}从头开始冒险。
+"{0}": guarda en el juego para empezar.	“{0}”：在游戏内保存后开始。
+Guarda en el juego para empezar.	在游戏内保存后开始。
+No se pudo leer esta copia.	无法读取这份备份。
+guardada el {0}	保存于{0}
+Tus partidas, sus copias y tus Pokémon, a salvo en tu dispositivo.	你的存档、备份和宝可梦，都安全地留在设备上。
+Aún no hay Pokémon guardados. Envía alguno desde una de tus partidas.	还没有存入宝可梦。从你的存档里送一只过来吧。
+1 Pokémon guardado a buen recaudo.	妥善保管着1只宝可梦。
+{0} Pokémon guardados a buen recaudo.	妥善保管着{0}只宝可梦。
+Ábrela para leer los datos del entrenador y del equipo.	打开后读取训练家和队伍数据。
+Tiempo	时间
+Dinero	金钱
+Capturados	已捕捉
+Huevo	蛋
+Nv. {0}	Lv.{0}
+SaveDex busca los guardados que tus emuladores escriben en el dispositivo. Nada sale de él.	SaveDex会查找模拟器写在设备上的存档。数据不会离开设备。
+Elige destino	选择目的地
+Escaparate	展示画面
+Controles	操作界面
+Dos pantallas detectadas	检测到两块屏幕
+Una pantalla detectada	检测到一块屏幕
+Cruceta para moverte · A elegir · B atrás · Y opciones · Select medallas. X juega en la biblioteca y coge o suelta en las cajas; L y R cambian de caja.	十字键移动 · A选择 · B返回 · Y选项 · Select徽章。X在游戏库开始游戏，在盒子里抓起或放下；L和R切换盒子。
+¡Copiado!	复制成功！
+¡Transferido!	传送成功！
+{0} ya está en {1}. El original sigue en su sitio.	{0}已在{1}。原来的仍在原处。
+Elige primero un Pokémon en las cajas de un juego.	请先在某款游戏的盒子里选一只宝可梦。
+Equipo, posición {0}	队伍，第{0}位
+Caja {0}, casilla {1}	盒子{0}，第{1}格
+Se queda en {0}	留在{0}
+Sale de {0}	离开{0}
+¿A qué juego se copia?	复制到哪款游戏？
+¿A qué juego va?	去哪款游戏？
+No hay ninguna partida a la que copiar.	没有可以复制到的存档。
+No hay otra partida a la que enviar. Añade una desde el inicio.	没有其他可送往的存档。请在主页添加一个。
+¿En cuál de sus partidas?	选哪个存档？
+Se activará	将会启用
+Elige el juego de destino.	请选择目标游戏。
+, en «{0}»	的“{0}”
+ Antes se activará esa partida.	 会先启用该存档。
+Se copiará {0} a {1}{2}. El original se queda en {3}.{4} Primero se guarda una copia de seguridad.	将把{0}复制到{1}{2}。原来的留在{3}。{4}开始前会做一份备份。
+{0} saldrá de {1} y llegará a {2}{3}.{4} Primero se guarda una copia de las dos partidas.	{0}将离开{1}，前往{2}{3}。{4}开始前会备份两个存档。
+No se pudo copiar: {0}	无法复制：{0}
+No se pudo transferir: {0}	无法传送：{0}
+Ojo: al no pasar por HOME, en {0} saldrá como ilegal en la revisión de legalidad.	注意：由于没有经过HOME，它在{0}的合法性检查中会显示为非法。
+Generación {0} · Entrenador {1}	第{0}世代 · 训练家{1}
+Generación {0}	第{0}世代
+Preparando el taller…	正在准备工坊…
+No se pudieron cargar las opciones de este juego.	无法载入这款游戏的选项。
+Normal	普通
+Forma {0}	形态{0}
+Especie	种类
+Elegir…	请选择…
+Forma	形态
+Apodo (opcional)	昵称（可选）
+Nivel	等级
+Movimiento {0}	招式{0}
+Variocolor	异色
+Legalizar	合法化
+Guardar cambios	保存更改
+Elige una especie para empezar.	先选一个种类吧。
+Legalizando…	合法化中…
+Valores individuales (IV, máx. {0})	个体值（IV，最高{0}）
+Puntos de esfuerzo (EV): {0} de {1}	基础点数（EV）：{0}/{1}
+{0}: {1}, de {2} a {3}	{0}：{1}，范围{2}至{3}
+Buscar: {0}	搜索：{0}
+Buscar	搜索
+No hay resultados.	没有结果。
+Añade una partida para ver su Pokédex.	添加存档即可查看它的图鉴。
+Leyendo su Pokédex…	正在读取图鉴…
+Capturado	已捕捉
+Vistos {0}/{1} · Capturados {2}/{1} · {3}%	见过{0}/{1} · 捕捉{2}/{1} · {3}%
+sin registrar	未登记
+Visto, aún sin capturar	见过，尚未捕捉
+Aún no lo has visto en ninguna partida.	还没在任何存档中见过它。
+Registrado en	登记于
+Solo visto	仅见过
+en el equipo: {0}	队伍中：{0}
+Abriendo la Pokédex…	正在打开图鉴…
+Esta partida aún no tiene Pokédex.	这个存档还没有图鉴。
+Ningún Pokémon cumple este filtro.	没有符合筛选的宝可梦。
+Ficha	资料
+Página	页
+Filtro	筛选
+Ese hueco del banco ya está ocupado.	银行的这个位置已经有宝可梦了。
+El banco está lleno ({0} criaturas).	银行已满（{0}只宝可梦）。
+Caja del banco fuera de rango: {0}	银行盒子超出范围：{0}
+Hueco del banco fuera de rango: {0}	银行位置超出范围：{0}
+Este juego no tiene ninguna ruta de guardado.	这款游戏没有任何存档路径。
+No se pudo abrir el archivo de guardado.	无法打开存档文件。
+No hay permiso para leer este guardado. Vuelve a importarlo.	没有权限读取此存档。请重新导入。
+No se pudo abrir el guardado para escribir.	无法打开存档进行写入。
+No hay permiso para escribir este guardado (solo se puede leer).	没有权限写入此存档（只能读取）。
+Este proveedor de archivos no permite escribir el guardado.	这个文件提供程序不允许写入存档。
+La ruta del guardado no es un archivo.	存档路径不是一个文件。
+El archivo es demasiado grande para ser un guardado.	文件太大，不像是存档。
+Ruta de guardado no válida.	存档路径无效。
+No se pudo acceder a la carpeta del guardado.	无法访问存档文件夹。
+No se puede conservar el acceso a este archivo. Cópialo a la memoria del dispositivo e impórtalo desde allí.	无法保留此文件的访问权限。请复制到设备存储后从那里导入。
+Centro Pokémon	宝可梦中心
+Tienda	友好商店
+Gimnasio	道馆
+Caja {0}	盒子{0}
+Partida principal	主存档
+Partida anterior	旧存档
+No se encontró el slot de guardado.	找不到该存档位。
+El slot indicado no pertenece a este juego.	指定的存档位不属于这款游戏。
+No se encontró ningún archivo de guardado en {0}	在{0}找不到任何存档文件
+El archivo de guardado está vacío (partida nueva sin guardar todavía); no se ha copiado.	存档文件是空的（新游戏尚未保存），没有备份。
+El archivo de guardado está vacío.	存档文件是空的。
+No se encontró la partida.	找不到该存档。
+No puedes borrar la partida activa. Activa otra partida primero y vuelve a intentarlo.	不能删除使用中的存档。请先启用其他存档再试。
+El juego no tiene ningún slot activo.	这款游戏没有启用中的存档位。
+No se pudo exportar la criatura	无法导出宝可梦
+No hay ninguna criatura en ese hueco.	该位置没有宝可梦。
+No se pudo vaciar el hueco del guardado.	无法清空存档中的位置。
+No hay espacio en el banco	银行没有空间
+No se pudo verificar la copia en el banco. No se ha modificado el guardado.	无法验证银行中的副本。存档未被改动。
+{0} La criatura se mantiene a salvo en el banco.	{0}宝可梦在银行里安然无恙。
+ Ha quedado una copia de la criatura en el banco.	 银行里保留了一份该宝可梦的副本。
+No se pudo preparar el cambio	无法准备此更改
+No se puede aplicar ese cambio: el hueco está vacío o los datos no valen para este juego.	无法应用此更改：该位置为空，或数据不适用于这款游戏。
+Error inesperado: {0}	意外错误：{0}
+No se pudo leer el archivo de guardado	无法读取存档文件
+No se encontró el archivo de guardado.	找不到存档文件。
+Error al editar el guardado	编辑存档出错
+No se pudo crear la copia de seguridad previa; no se ha modificado nada	无法创建事前备份，未做任何改动
+El nombre del slot no puede estar vacío.	存档位名称不能为空。
+No se encontró la versión de guardado.	找不到该存档版本。
+error desconocido	未知错误
+La copia de seguridad no se pudo verificar.	备份无法通过验证。
+Falta el archivo de copia de seguridad de esta versión. No se ha modificado el guardado real.	此版本的备份文件缺失。真实存档未被改动。
+La copia de seguridad está dañada (el hash no coincide). No se ha modificado el guardado real.	备份已损坏（哈希不一致）。真实存档未被改动。
+No se pudo leer el guardado antes de escribir: {0}. No se ha modificado.	写入前无法读取存档：{0}。未做改动。
+El guardado cambió mientras se procesaba (¿está abierto el emulador?). No se ha modificado; vuelve a intentarlo.	处理过程中存档发生了变化（模拟器开着吗？）。未做改动，请重试。
+No se pudo escribir el archivo de guardado: {0}. 	无法写入存档文件：{0}。
+La verificación de integridad tras escribir falló. 	写入后的完整性校验失败。
+No había archivo previo que restaurar.	原本没有可还原的文件。
+El archivo original está intacto.	原文件完好无损。
+No se pudo restaurar el archivo original automáticamente, pero la copia previa está a salvo en SaveDex.	无法自动还原原文件，但之前的备份安全地保存在SaveDex中。
+No se encontró el juego de origen.	找不到来源游戏。
+El juego de origen no tiene ningún slot activo.	来源游戏没有启用中的存档位。
+No se encontró el juego de destino.	找不到目标游戏。
+El juego de destino no tiene ningún slot activo.	目标游戏没有启用中的存档位。
+El slot de destino no pertenece a ese juego.	目标存档位不属于那款游戏。
+El origen y el destino son la misma partida. Elige otro slot u otro juego.	来源和目标是同一个存档。请选其他存档位或游戏。
+Los dos juegos usan el mismo archivo de guardado. No se puede transferir.	两款游戏使用同一个存档文件，无法传送。
+El slot de destino no tiene ninguna versión guardada todavía.	目标存档位还没有任何已保存的版本。
+No se pudo abrir el slot de destino	无法打开目标存档位
+No se pudo vaciar el hueco de origen.	无法清空来源位置。
+No se pudo leer la partida de destino	无法读取目标存档
+No se reconoce la partida de destino.	无法识别目标存档。
+No hay ningún hueco libre en las cajas de destino.	目标盒子里没有空位。
+No se pudo colocar la criatura en el destino.	无法将宝可梦放到目标处。
+{0} La criatura sigue en la partida de origen.	{0}宝可梦仍在来源存档中。
+No se pudo activar el slot de destino: {0}.	无法启用目标存档位：{0}。
+{0} La criatura está a salvo en el destino; revisa la partida de origen.	{0}宝可梦已安全到达目标处；请检查来源存档。
+la versión vaciada no quedó registrada	清空后的版本未被记录
+No se pudo vaciar el slot de origen: {0}.	无法清空来源存档位：{0}。
+{0} No se ha transferido nada.	{0}没有传送任何内容。
+{0} No se pudo deshacer el destino: la criatura puede estar en las dos partidas.	{0}无法撤销目标处的改动：宝可梦可能同时在两个存档中。
+No se encontró la criatura en el banco.	在银行里找不到该宝可梦。
+No se pudo colocar la criatura en el guardado.	无法将宝可梦放入存档。
+ La criatura sigue en el banco: revisa la partida antes de volver a sacarla.	 宝可梦仍在银行中：再次取出前请检查存档。
+No se pudo retirar la criatura del banco ({0}). Se ha deshecho el cambio.	无法从银行取出宝可梦（{0}）。改动已撤销。
+La criatura llegó a la partida, pero sigue también en el banco: {0}	宝可梦已到达存档，但银行里也还有：{0}
+No hay forma oficial de pasar un {0} a este juego ({1}).	没有官方途径能把{0}送到这款游戏（{1}）。
+Error inesperado al editar el guardado.	编辑存档时发生意外错误。
+El archivo no es un guardado reconocido.	无法识别此文件是存档。
+La lista de cambios está vacía.	更改列表为空。
+Lista de cambios no válida: {0}	无效的更改列表：{0}
+La lista de cambios no es válida.	更改列表无效。
+El cambio {0} no es válido.	第{0}项更改无效。
+El cambio {0} no indica la operación.	第{0}项更改未指定操作。
+No se pudo generar el guardado: {0}	无法生成存档：{0}
+El guardado generado no tiene el tamaño original.	生成的存档大小与原来不一致。
+El guardado generado no se puede volver a leer.	生成的存档无法重新读取。
+Hueco de origen no válido.	来源位置无效。
+Hueco de destino no válido.	目标位置无效。
+El equipo de este juego no se puede modificar.	这款游戏的队伍无法修改。
+El hueco de origen está vacío.	来源位置是空的。
+Ese hueco del equipo no existe todavía.	队伍里还没有这个位置。
+El equipo no puede tener huecos vacíos.	队伍不能有空位。
+El equipo no puede quedarse sin ningún Pokémon que no sea un huevo.	队伍里至少要留一只不是蛋的宝可梦。
+Hueco no válido.	位置无效。
+El hueco ya está vacío.	该位置已经是空的。
+Faltan los datos de la criatura.	缺少宝可梦数据。
+Falta el formato de la criatura.	缺少宝可梦格式。
+Ese hueco del equipo está ocupado.	队伍的这个位置已被占用。
+El hueco de destino está ocupado.	目标位置已被占用。
+Los datos de la criatura están dañados.	宝可梦数据已损坏。
+Los datos de la criatura no se pueden leer.	无法读取宝可梦数据。
+No se puede pasar entre una edición japonesa y una internacional.	无法在日版和国际版之间传送。
+Un huevo no se puede pasar a un juego de otro formato.	蛋无法送到其他格式的游戏。
+Esa especie o forma no existe en el juego de destino.	目标游戏中不存在该种类或形态。
+El hueco está vacío; no hay nada que sustituir.	该位置为空，没有可替换的。
+La criatura no es del formato de este guardado.	宝可梦的格式与此存档不符。
+Esa especie o forma no existe en este juego.	这款游戏中不存在该种类或形态。
+Este juego no permite renombrar cajas.	这款游戏不支持重命名盒子。
+Número de caja no válido.	盒子编号无效。
+Nombre de caja no válido.	盒子名称无效。
+La caja {0} no existe.	盒子{0}不存在。
+Este guardado no tiene equipo.	这个存档没有队伍。
+Ese hueco del equipo no existe.	队伍里没有这个位置。
+Este guardado no tiene cajas.	这个存档没有盒子。
+Ese hueco no existe.	该位置不存在。
+Ese hueco está bloqueado por el juego.	该位置被游戏锁定。
+El componente de guardados no ha respondido.	存档组件没有响应。
+El emulador guarda una región de consola distinta de la del país de origen de este Pokémon. Una consola real no lo hace, pero no indica que el Pokémon esté manipulado.	模拟器保存的主机区域与这只宝可梦的来源国家不同。实机不会这样，但这并不表示宝可梦被改过。
+Medalla Roca	灰色徽章
+Medalla Cascada	蓝色徽章
+Medalla Trueno	橙色徽章
+Medalla Arcoíris	彩虹徽章
+Medalla Alma	粉红徽章
+Medalla Pantano	金色徽章
+Medalla Volcán	深红徽章
+Medalla Tierra	绿色徽章
+Medalla Céfiro	飞翼徽章
+Medalla Colmena	昆虫徽章
+Medalla Planicie	常规徽章
+Medalla Niebla	幻影徽章
+Medalla Tormenta	打击徽章
+Medalla Mineral	钢铁徽章
+Medalla Glaciar	冰雪徽章
+Medalla Dragón	升龙徽章
+Medalla Piedra	岩石徽章
+Medalla Puño	拳击徽章
+Medalla Dinamo	电力徽章
+Medalla Calor	烈焰徽章
+Medalla Equilibrio	天秤徽章
+Medalla Pluma	白羽徽章
+Medalla Mente	心灵徽章
+Medalla Lluvia	雨滴徽章
+Medalla Lignito	煤炭徽章
+Medalla Bosque	森林徽章
+Medalla Adoquín	铺石徽章
+Medalla Ciénaga	湿地徽章
+Medalla Reliquia	遗迹徽章
+Medalla Mina	矿山徽章
+Medalla Carámbano	冰河徽章
+Medalla Faro	灯塔徽章
+Medalla Trío	三元徽章
+Medalla Base	基础徽章
+Medalla Élitro	甲虫徽章
+Medalla Voltio	伏特徽章
+Medalla Temblor	震动徽章
+Medalla Jet	喷射徽章
+Medalla Candelizo	冰柱徽章
+Medalla Leyenda	传说徽章
+Medalla Ponzoña	毒烟徽章
+Medalla Ola	海浪徽章
+Medalla Insecto	虫虫徽章
+Medalla Muro	岩壁徽章
+Medalla Lid	战斗徽章
+Medalla Hoja	植物徽章
+Medalla Voltaje	电压徽章
+Medalla Hada	妖精徽章
+Medalla Psique	超能徽章
+Medalla Iceberg	冰山徽章
+Medalla Planta	草之徽章
+Medalla Agua	水之徽章
+Medalla Fuego	火之徽章
+Medalla Lucha	格斗之徽章
+Medalla Hielo	冰之徽章
+Medalla Siniestro	恶之徽章
+Kanto	关都
+Johto	城都
+Johto (HeartGold y SoulSilver)	城都（心金·魂银）
+Hoenn	丰缘
+Hoenn (Rubí Omega y Zafiro Alfa)	丰缘（终极红宝石·始源蓝宝石）
+Sinnoh	神奥
+Sinnoh (Platino)	神奥（白金）
+Teselia	合众
+Teselia (Negro 2 y Blanco 2)	合众（黑2·白2）
+Kalos Central	卡洛斯中央
+Kalos Costera	卡洛斯海岸
+Kalos Montañosa	卡洛斯山岳
+Alola	阿罗拉
+Alola (Ultrasol y Ultraluna)	阿罗拉（究极之日·月）
+Kanto (Let's Go)	关都（Let's Go）
+Galar	伽勒尔
+Isla de la Armadura	铠岛
+Nevada Corona	冠之雪原
+Hisui	洗翠
+Paldea	帕底亚
+Kitakami	北上乡
+Academia Arándano	蓝莓学园
+Medalla Roca (Galar)	岩石之徽章
+Medalla Dragón (Galar)	龙之徽章
+Abierta	已打开
+{0} partidas	{0} 个存档
+ROM guardada	已记住 ROM
+Elegir la ROM	选择 ROM
+Copiar y jugar	复制并开始
+¿Llevar la partida a {0}?	要把这个存档带到 {0} 吗？
+SaveDex olvidará esta partida y sus copias guardadas. El archivo del emulador no se toca.	SaveDex 会忘记这个存档及其备份。模拟器的文件不会被改动。
+Está en una carpeta que {0} no lee. SaveDex puede copiarla como una partida más y jugarla. La que hay ahora se guarda antes y no se pierde.	它在 {0} 不读取的文件夹里。SaveDex 可以把它复制为另一个存档并开始游戏。现有的存档会先备份，不会丢失。
+Ningún emulador de la consola lee la carpeta de esta partida. Copia el guardado a la carpeta de tu emulador y añádelo desde allí.	这台主机的模拟器都不读取这个存档所在的文件夹。请把文件复制到模拟器的文件夹，再从那里添加。
+Sellos	印章
+Sellos: {0} de {1}	印章：{0}/{1}
+Entrenador Pokémon oficial	训练家之证
+Prueba de Melemele superada	美乐美乐的考验完成的证明
+Prueba de Akala superada	阿卡拉的考验完成的证明
+Prueba de Ula-Ula superada	乌拉乌拉的考验完成的证明
+Prueba de Poni superada	波尼的考验完成的证明
+Recorrido insular superado	诸岛巡礼完成的证明
+Pokédex de Melemele completada	美乐美乐图鉴完成
+Pokédex de Akala completada	阿卡拉图鉴完成
+Pokédex de Ula-Ula completada	乌拉乌拉图鉴完成
+Pokédex de Poni completada	波尼图鉴完成
+Pokédex de Alola completada	阿罗拉图鉴完成
+50 victorias seguidas en combates individuales	50连胜单打对战达成
+50 victorias seguidas en combates dobles	50连胜双打对战达成
+50 victorias seguidas en combates múltiples	50连胜多人对战达成
+Dominio del Pokévisor	宝可搜寻镜大师认证
+Este archivo no es una copia de SaveDex o está dañado.	该文件不是 SaveDex 备份或已损坏。
+Esta copia es de una versión más nueva de SaveDex. Actualiza la app para abrirla.	此备份来自更新版本的 SaveDex。请更新应用后再打开。
+La copia no se ha escrito bien. Vuelve a intentarlo.	备份未能正确写入，请重试。
+Todavía no hay nada que guardar. Añade antes alguna partida.	还没有可备份的内容。请先添加存档。
+{0} no deja que otras apps guarden en él. Usa «Enviar a otra app».	{0} 不允许其他应用写入。请使用“发送到其他应用”。
+Esa nube	该云盘
+Guardando todas las partidas…	正在备份所有存档…
+No se pudo guardar el ZIP	无法保存 ZIP
+ZIP guardado	ZIP 已保存
+Leyendo la copia…	正在读取备份…
+No se pudo abrir la copia	无法打开备份
+Recuperar esta copia	恢复此备份
+Es del {0} y tiene {1} partidas, {2} versiones y {3} Pokémon en el banco. Se añadirá lo que te falte. No se borra nada ni se tocan los archivos de los emuladores.	备份时间：{0}。存档：{1}，版本：{2}，银行中的宝可梦：{3}。只会添加缺少的内容，不会删除任何东西，也不会改动模拟器的文件。
+Recuperar	恢复
+Recuperando la copia…	正在恢复备份…
+No se pudo recuperar la copia	无法恢复备份
+Copia recuperada	备份已恢复
+Conectando…	正在连接…
+No se pudo conectar	无法连接
+No se pudo hacer la primera copia. Se intentará otra vez en cuanto se pueda.	首次备份失败，将尽快重试。
+La primera copia ya está hecha. Desde ahora se actualiza sola cuando algo cambie.	首次备份已完成。今后有变化时会自动更新。
+Todavía no hay nada que guardar. La primera copia se hará cuando añadas alguna partida.	还没有可备份的内容。添加存档后会进行首次备份。
+Conectado: {0}	已连接：{0}
+Copiando a la nube…	正在复制到云端…
+No se pudo copiar a la nube	无法复制到云端
+Copia en la nube al día	云端备份已是最新
+Desconectar la nube	断开云盘
+SaveDex dejará de actualizar la copia. El archivo que ya está en la nube no se borra.	SaveDex 将停止更新备份。云端已有的文件不会被删除。
+Desconectar	断开
+Están todas tus partidas, con {0} versiones, y el banco.	包含你的所有存档（共 {0} 个版本）和银行。
+{0} versiones antiguas no se han podido leer y no están.	无法读取而未包含的旧版本：{0}。
+Ya lo tenías todo: no hacía falta añadir nada.	你已拥有全部内容，无需添加。
+Añadido: {0} partidas, {1} versiones y {2} Pokémon del banco.	已添加。存档：{0}，版本：{1}，银行宝可梦：{2}。
+{0} elementos estaban dañados y no se han podido recuperar.	已损坏、无法恢复的项目：{0}。
+Termina antes el tutorial.	请先完成教程。
+No se pudo abrir ese archivo. Comprueba la conexión y vuelve a intentarlo.	无法打开该文件。请检查网络后重试。
+{0} ya no deja escribir en ese archivo, o se ha borrado. Desconecta y vuelve a conectar.	{0} 不再允许写入该文件，或文件已被删除。请断开后重新连接。
+La última copia no se pudo hacer. Se intentará otra vez cuando haya conexión.	上次备份失败，联网后将重试。
+Todo en un ZIP	全部打包为 ZIP
+Un solo archivo con todas tus partidas, sus versiones y el banco. Sirve para cambiar de dispositivo o reinstalar SaveDex sin perder nada.	将所有存档、版本和银行打包成一个文件。更换设备或重装 SaveDex 时不会丢失任何内容。
+Guardar en un ZIP	保存为 ZIP
+Enviar a otra app	发送到其他应用
+Recuperar de un ZIP	从 ZIP 恢复
+Copia en la nube	云端备份
+Elige dónde crear la copia: Google Drive o cualquier otra nube que aparezca en el selector de archivos. SaveDex la pondrá al día sola, con Wi-Fi, cada vez que cambie algo.	选择备份的创建位置：Google 云端硬盘或文件选择器中显示的任何其他云盘。有变化时，SaveDex 会通过 Wi-Fi 自动更新。
+Conectar una nube	连接云盘
+Usar una copia que ya tengo	使用已有的备份
+Si tu nube no aparece, como Proton Drive, que no deja escribir a otras apps, usa «Enviar a otra app» cuando quieras subir una copia.	如果没有显示你的云盘（例如 Proton Drive 不允许其他应用写入），可随时使用“发送到其他应用”上传备份。
+Todavía no se ha hecho ninguna copia.	尚未进行过备份。
+Última copia: {0} ({1})	上次备份：{0}（{1}）
+{0} la ha recibido, pero no ha dejado comprobarla.	{0} 已接收备份，但无法进行校验。
+Este archivo está en el propio dispositivo: si lo pierdes o se estropea, la copia se va con él.	该文件就在本设备上：如果设备丢失或损坏，备份也会一起消失。
+Van todas las versiones que guardaste tú y las {0} últimas automáticas de cada partida.	包含你手动保存的所有版本，以及每个存档最近的 {0} 个自动版本。
+Privacidad: sin cuentas, anuncios ni estadísticas. Tus partidas no salen del dispositivo, salvo que conectes tu propia nube. Lo demás que usa internet son las imágenes, y puedes apagarlas arriba.	隐私：无账号、无广告、无统计。除非你连接自己的云盘，否则存档不会离开设备。此外网络只用于图片，可在上方关闭。

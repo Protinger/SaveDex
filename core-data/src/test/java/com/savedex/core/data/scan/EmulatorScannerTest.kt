@@ -147,6 +147,48 @@ class EmulatorScannerTest {
     }
 
     @Test
+    fun `searches a picked folder whole and guesses the emulator`() {
+        val fileSystem = FakeEmulatorFileSystem().apply {
+            addFile("saves/Platinum.sav", sizeBytes = 512L * 1024)
+            addFile("saves/Platinum.nds")
+            addFile("gba v1.2/Emerald.sav", sizeBytes = 128L * 1024)
+            addFile("RetroArch/Red.srm", sizeBytes = 32L * 1024)
+            addFile("backups/Old.sav", sizeBytes = 512L * 1024)
+        }
+
+        val result = EmulatorScanner(
+            fileSystem,
+            treeRoot = SavePath.parse("Mis juegos"),
+            looseDirectories = listOf(""),
+        ).scan()
+
+        assertEquals(
+            mapOf(
+                "saves/Platinum.sav" to Emulator.MELONDS,
+                "gba v1.2/Emerald.sav" to Emulator.MGBA,
+                "RetroArch/Red.srm" to Emulator.RETROARCH,
+            ),
+            result.associate { it.path to it.emulator },
+        )
+    }
+
+    @Test
+    fun `a save in a profile folder keeps that emulator and is reported once`() {
+        val fileSystem = FakeEmulatorFileSystem().apply {
+            addFile("Roms/Gba/Emerald.sav", sizeBytes = 128L * 1024)
+            addFile("Roms/nds/Black.sav", sizeBytes = 512L * 1024)
+            addFile("Documents/other.sav", sizeBytes = 512L * 1024)
+        }
+
+        val result = EmulatorScanner(fileSystem, looseDirectories = LooseSaves.COMMON_DIRECTORIES).scan()
+
+        assertEquals(
+            listOf("Roms/Gba/Emerald.sav" to Emulator.MYBOY, "Roms/nds/Black.sav" to Emulator.MELONDS),
+            result.map { it.path to it.emulator },
+        )
+    }
+
+    @Test
     fun `scans every default profile without crashing on an empty filesystem`() {
         val result = EmulatorScanner(FakeEmulatorFileSystem(), profiles = EmulatorProfiles.all).scan()
 

@@ -15,6 +15,7 @@ import com.savedex.core.domain.SaveEdit
 import com.savedex.core.domain.SavePlace
 import com.savedex.core.domain.SlotRef
 import com.savedex.core.domain.SpeciesOptions
+import com.savedex.core.domain.tr
 import org.json.JSONArray
 import java.util.Base64
 import org.json.JSONObject
@@ -111,7 +112,7 @@ internal fun parseExported(json: String): ExportedPokemon = exported(JSONObject(
 
 private fun report(json: JSONObject) = LegalityReport(
     verdict = LegalityVerdict.valueOf(json.getString("verdict")),
-    issues = json.strings("issues"),
+    issues = json.strings("issues").map { tr(it) },
 )
 
 internal fun parseReport(json: String): LegalityReport = report(JSONObject(json))

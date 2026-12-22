@@ -5,6 +5,7 @@ import android.net.Uri
 import androidx.core.net.toUri
 import androidx.documentfile.provider.DocumentFile
 import com.savedex.core.domain.RealSaveAccess
+import com.savedex.core.domain.tr
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.File
 import java.io.FileNotFoundException
@@ -35,7 +36,7 @@ class DefaultRealSaveAccess @Inject constructor(
     override suspend fun write(path: String, bytes: ByteArray) {
         withContext(Dispatchers.IO) {
             when {
-                path.isBlank() -> throw IOException("Este juego no tiene ninguna ruta de guardado.")
+                path.isBlank() -> throw IOException(tr("Este juego no tiene ninguna ruta de guardado."))
                 path.startsWith(CONTENT_PREFIX) -> writeDocument(path.toUri(), bytes)
                 else -> PlainSaveFiles.write(File(path), bytes)
             }
@@ -45,19 +46,19 @@ class DefaultRealSaveAccess @Inject constructor(
     private fun readDocument(uri: Uri): ByteArray? =
         try {
             val stream = context.contentResolver.openInputStream(uri)
-                ?: throw IOException("No se pudo abrir el archivo de guardado.")
+                ?: throw IOException(tr("No se pudo abrir el archivo de guardado."))
             stream.use { PlainSaveFiles.readLimited(it) }
         } catch (e: FileNotFoundException) {
             if (DocumentFile.fromSingleUri(context, uri)?.exists() == true) throw e
             null
         } catch (e: SecurityException) {
-            throw IOException("No hay permiso para leer este guardado. Vuelve a importarlo.", e)
+            throw IOException(tr("No hay permiso para leer este guardado. Vuelve a importarlo."), e)
         }
 
     private fun writeDocument(uri: Uri, bytes: ByteArray) {
         try {
             val stream = context.contentResolver.openOutputStream(uri, "wt")
-                ?: throw IOException("No se pudo abrir el guardado para escribir.")
+                ?: throw IOException(tr("No se pudo abrir el guardado para escribir."))
             stream.use {
                 it.write(bytes)
                 it.flush()
@@ -65,11 +66,11 @@ class DefaultRealSaveAccess @Inject constructor(
                 if (it is FileOutputStream) runCatching { it.fd.sync() }
             }
         } catch (e: SecurityException) {
-            throw IOException("No hay permiso para escribir este guardado (solo se puede leer).", e)
+            throw IOException(tr("No hay permiso para escribir este guardado (solo se puede leer)."), e)
         } catch (e: IllegalArgumentException) {
-            throw IOException("Este proveedor de archivos no permite escribir el guardado.", e)
+            throw IOException(tr("Este proveedor de archivos no permite escribir el guardado."), e)
         } catch (e: UnsupportedOperationException) {
-            throw IOException("Este proveedor de archivos no permite escribir el guardado.", e)
+            throw IOException(tr("Este proveedor de archivos no permite escribir el guardado."), e)
         }
     }
 

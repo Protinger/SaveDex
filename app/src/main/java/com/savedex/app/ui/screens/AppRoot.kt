@@ -23,6 +23,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -31,6 +32,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
@@ -69,11 +71,12 @@ import com.savedex.app.AppUiState
 import com.savedex.app.AppViewModel
 import com.savedex.app.GameTab
 import com.savedex.app.audio.LocalSoundPlayer
-import com.savedex.app.audio.MusicTrack
 import com.savedex.app.audio.Sfx
 import com.savedex.app.audio.SoundPlayer
 import com.savedex.app.display.DisplayLayout
 import com.savedex.app.display.DualScreenHost
+import com.savedex.app.i18n.AppLanguage
+import com.savedex.app.i18n.Languages
 import com.savedex.app.settings.AppSettings
 import com.savedex.app.sprites.LocalSpriteRepository
 import com.savedex.app.sprites.SpriteRepository
@@ -88,6 +91,8 @@ import com.savedex.app.ui.components.glassContentColor
 import com.savedex.app.ui.components.SdIconButton
 import com.savedex.app.ui.components.SdLoading
 import com.savedex.app.ui.components.SdPanel
+import com.savedex.app.ui.components.keyboardOpen
+import com.savedex.app.ui.components.scrim
 import com.savedex.app.ui.components.sdClickable
 import com.savedex.app.ui.components.usingGamepad
 import com.savedex.app.ui.screens.advanced.AdvancedScreen
@@ -96,6 +101,10 @@ import com.savedex.app.ui.screens.pokedex.PokedexStage
 import com.savedex.app.ui.theme.LocalReduceMotion
 import com.savedex.app.ui.theme.SaveDexColors
 import com.savedex.app.ui.theme.SaveDexTheme
+import com.savedex.app.tutorial.LocalTutorialTarget
+import com.savedex.app.tutorial.TutorialBar
+import com.savedex.app.tutorial.TutorialCard
+import com.savedex.core.domain.tr
 import kotlinx.coroutines.delay
 
 /** System pickers live in the activity window: the second screen has no activity result registry. */
@@ -104,6 +113,10 @@ internal class StoragePickers(
     val folder: () -> Unit,
     val saveFile: () -> Unit,
     val romFile: () -> Unit = {},
+    val exportZip: () -> Unit = {},
+    val importZip: () -> Unit = {},
+    val newCloudFile: () -> Unit = {},
+    val ownCloudFile: () -> Unit = {},
 )
 
 internal val LocalStoragePickers = staticCompositionLocalOf { StoragePickers({}, {}, {}) }
@@ -118,6 +131,7 @@ fun AppRoot(
     val holder = vm.uiState.collectAsState()
     val state by holder
     val badgePanel = remember { BadgePanelState() }
+    val settingsScroll = remember(state.currentRoute == AppRoute.Settings) { ScrollState(0) }
     val keys = remember(vm, badgePanel) { KeyRouter(vm, badgePanel) }
 
     // Composed first, so dialogs and screens that handle Back themselves take priority.
@@ -139,6 +153,7 @@ fun AppRoot(
         LocalSoundPlayer provides soundPlayer,
         LocalSpriteRepository provides sprites,
         LocalBadgePanel provides badgePanel,
+        LocalSettingsScroll provides settingsScroll,
     ) {
         DualScreenHost(
             settings = state.settings,
@@ -147,8 +162,7 @@ fun AppRoot(
                     val latest = holder.value
                     when {
                         !latest.bootDone -> BootScreen(onFinished = vm::finishBoot)
-                        layout.dual && latest.pokedex != null -> PokedexStage(latest, Modifier.fillMaxSize().touchOnly())
-                        layout.dual -> StagePane(latest, vm, layout, Modifier.fillMaxSize().touchOnly())
+                        layout.dual -> StageWithGuide(latest, vm, layout)
                         else -> Deck(latest, vm, layout)
                     }
                 }
@@ -166,7 +180,8 @@ fun AppRoot(
 
 @Composable
 private fun WindowFrame(settings: AppSettings, activityContext: Context, content: @Composable () -> Unit) {
-    SaveDexTheme {
+    val language by Languages.current.collectAsState()
+    SaveDexTheme(if (language == AppLanguage.CHINESE) "zh-Hans" else language.tag) {
         CompositionLocalProvider(
             LocalReduceMotion provides settings.reduceMotion,
             // hiltViewModel() needs a context that leads to the activity; the second screen's window has none.
@@ -177,7 +192,8 @@ private fun WindowFrame(settings: AppSettings, activityContext: Context, content
                 GlassRoot(
                     background = { LivingBackground(Modifier.fillMaxSize(), reduceMotion = settings.reduceMotion) },
                     modifier = Modifier.fillMaxSize(),
-                    content = content,
+                    // Texts are plain strings: a new language means composing the screens again.
+                    content = { key(language) { content() } },
                 )
             }
         }
@@ -209,13 +225,7 @@ private fun SoundEffects(state: AppUiState, soundPlayer: SoundPlayer) {
         soundPlayer.setVolumes(state.settings.sfxVolume, state.settings.musicVolume)
     }
 
-    val track = when {
-        !state.bootDone -> MusicTrack.None
-        state.currentRoute is AppRoute.GameDetail || state.currentRoute is AppRoute.Create ||
-            state.currentRoute == AppRoute.Bank || state.currentRoute == AppRoute.Transfer -> MusicTrack.Boxes
-        else -> MusicTrack.Home
-    }
-    LaunchedEffect(track) { soundPlayer.music(track) }
+    LaunchedEffect(state.bootDone) { soundPlayer.music(state.bootDone) }
 
     LaunchedEffect(Unit) {
         if (!state.bootDone) {
@@ -260,6 +270,15 @@ private fun rememberStoragePickers(vm: AppViewModel): StoragePickers {
     val romFile = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         vm.onRomPicked(result.pickedUri())
     }
+    val exportZip = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        result.pickedUri()?.let(vm::exportLibrary)
+    }
+    val importZip = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        result.pickedUri()?.let(vm::reviewImport)
+    }
+    val cloudFile = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        result.pickedUri()?.let(vm::connectCloud)
+    }
     // The ROM of a game was not found next to its save: ask for it once.
     val romRequest = vm.uiState.collectAsState().value.romPick
     LaunchedEffect(romRequest?.seq) {
@@ -279,6 +298,10 @@ private fun rememberStoragePickers(vm: AppViewModel): StoragePickers {
             },
             folder = { runCatching { folder.launch(vm.createOpenDocumentTreeIntent()) } },
             saveFile = { runCatching { saveFile.launch(vm.createManualSavePickerIntent()) } },
+            exportZip = { runCatching { exportZip.launch(vm.createZipIntent()) } },
+            importZip = { runCatching { importZip.launch(vm.openZipIntent()) } },
+            newCloudFile = { runCatching { cloudFile.launch(vm.createCloudFileIntent()) } },
+            ownCloudFile = { runCatching { cloudFile.launch(vm.openZipIntent()) } },
         )
     }
 }
@@ -289,10 +312,41 @@ private fun Modifier.touchOnly(): Modifier = focusProperties { enter = { FocusRe
 
 // ---- Interactive window ----
 
+/** The showcase screen, with the explanations of the tour below it while it runs. */
+@Composable
+private fun StageWithGuide(state: AppUiState, vm: AppViewModel, layout: DisplayLayout) {
+    Column(Modifier.fillMaxSize().touchOnly(), horizontalAlignment = Alignment.CenterHorizontally) {
+        val stage = Modifier.fillMaxWidth().weight(1f)
+        if (state.pokedex != null) PokedexStage(state, stage) else StagePane(state, vm, layout, stage)
+        state.tutorial?.let { TutorialCard(it.step, Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp)) }
+    }
+}
+
 /** The window the user drives: the current screen plus every overlay. */
 @Composable
 private fun Deck(state: AppUiState, vm: AppViewModel, layout: DisplayLayout) {
-    BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
+    Box(Modifier.fillMaxSize().safeDrawingPadding()) {
+        Column(Modifier.fillMaxSize()) {
+            CompositionLocalProvider(LocalTutorialTarget provides state.tutorial?.step?.target) {
+                DeckScreen(state, vm, layout, Modifier.fillMaxWidth().weight(1f))
+            }
+            state.tutorial?.takeUnless { keyboardOpen() }?.let { tutorial ->
+                TutorialBar(
+                    step = tutorial.step,
+                    explain = !layout.dual,
+                    onNext = { vm.onTutorialNext() },
+                    modifier = Modifier.padding(start = 8.dp, end = 8.dp, bottom = 8.dp),
+                )
+            }
+        }
+        state.busyMessage?.let { BusyOverlay(it) }
+        AppDialogs(state, vm)
+    }
+}
+
+@Composable
+private fun DeckScreen(state: AppUiState, vm: AppViewModel, layout: DisplayLayout, modifier: Modifier) {
+    BoxWithConstraints(modifier) {
         val wide = maxWidth > maxHeight && maxWidth >= SidePanelMinWidth
         val route = state.currentRoute
         val showsDetail = !layout.dual && when (route) {
@@ -319,8 +373,6 @@ private fun Deck(state: AppUiState, vm: AppViewModel, layout: DisplayLayout) {
         PlayPickerOverlay(state, vm)
         // Clear of the hint line at the bottom of the library.
         Toast(state.toast, Modifier.align(Alignment.BottomCenter).padding(bottom = 36.dp))
-        state.busyMessage?.let { BusyOverlay(it) }
-        AppDialogs(state, vm)
     }
 }
 
@@ -344,7 +396,7 @@ private fun RouteContent(state: AppUiState, vm: AppViewModel, layout: DisplayLay
                 AppRoute.Home ->
                     if (state.pokedex != null) PokedexScreen(state, vm, layout, fill) else HomeScreen(state, vm, fill)
                 AppRoute.AddGame -> AddGameScreen(state, vm, fill)
-                is AppRoute.GameDetail -> GameScreen(state, vm, fill)
+                is AppRoute.GameDetail -> GameScreen(state, vm, layout.dual, fill)
                 AppRoute.Bank -> BankScreen(state, vm, fill)
                 AppRoute.Transfer -> TransferScreen(state, vm, fill)
                 is AppRoute.Create -> AdvancedScreen(state, vm, fill)
@@ -365,7 +417,7 @@ private fun SideDetail(state: AppUiState, vm: AppViewModel, modifier: Modifier) 
         Box(modifier, contentAlignment = Alignment.Center) {
             SdPanel(Modifier.fillMaxWidth()) {
                 Text(
-                    text = "Elige una criatura para ver su ficha.",
+                    text = tr("Elige un Pokémon para ver su ficha."),
                     style = MaterialTheme.typography.bodyMedium,
                     color = SaveDexColors.Ink,
                     textAlign = TextAlign.Center,
@@ -378,7 +430,26 @@ private fun SideDetail(state: AppUiState, vm: AppViewModel, modifier: Modifier) 
 
 @Composable
 private fun SelectedBar(state: AppUiState, vm: AppViewModel, modifier: Modifier) {
-    val selected = state.selectedPokemon ?: return
+    val selected = state.selectedPokemon
+    if (selected == null) {
+        // Keeps the bar's room: a grid that grows would put another slot under the finger.
+        val onBox = state.currentRoute is AppRoute.GameDetail && state.gameScreen.tab == GameTab.BOXES
+        Box(
+            modifier = modifier
+                .glass(cornerRadius = GlassDefaults.CardCorner, tint = GlassTint.Regular)
+                .heightIn(min = 64.dp)
+                .padding(horizontal = 14.dp, vertical = 8.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                text = if (onBox) tr("Hueco vacío. Tócalo otra vez para ver las opciones.") else tr("Elige un Pokémon para ver su ficha."),
+                style = MaterialTheme.typography.bodySmall,
+                color = SaveDexColors.Ink,
+                textAlign = TextAlign.Center,
+            )
+        }
+        return
+    }
     val info = selected.info
     Row(
         modifier = modifier
@@ -398,7 +469,7 @@ private fun SelectedBar(state: AppUiState, vm: AppViewModel, modifier: Modifier)
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text = if (info.egg) selected.originLabel else "Nv. ${info.level} · ${selected.originLabel}",
+                text = if (info.egg) selected.originLabel else tr("Nv. {0} · {1}", info.level, selected.originLabel),
                 style = MaterialTheme.typography.bodySmall,
                 color = SaveDexColors.Ink,
                 maxLines = 2,
@@ -419,7 +490,7 @@ private fun DetailSheet(state: AppUiState, vm: AppViewModel, wide: Boolean) {
         Box(
             Modifier
                 .fillMaxSize()
-                .background(SaveDexColors.ShadowTint.copy(alpha = 0.62f))
+                .scrim(SaveDexColors.ShadowTint.copy(alpha = 0.62f))
                 .pointerInput(Unit) { detectTapGestures { vm.closeDetailSheet() } },
         )
         Column(
@@ -436,7 +507,7 @@ private fun DetailSheet(state: AppUiState, vm: AppViewModel, wide: Boolean) {
         ) {
             SdIconButton(
                 icon = SdIcon.Close,
-                contentDescription = "Cerrar ficha",
+                contentDescription = tr("Cerrar ficha"),
                 onClick = vm::closeDetailSheet,
                 modifier = Modifier.align(Alignment.End).focusRequester(close),
             )
@@ -475,7 +546,7 @@ private fun BusyOverlay(message: String) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(SaveDexColors.ShadowTint.copy(alpha = 0.55f))
+            .scrim(SaveDexColors.ShadowTint.copy(alpha = 0.55f))
             .pointerInput(Unit) { detectTapGestures() },
         contentAlignment = Alignment.Center,
     ) {
@@ -512,6 +583,7 @@ private class KeyRouter(private val vm: AppViewModel, private val badgePanel: Ba
         val handled = when {
             !state.bootDone -> (code in GameKeys).also { if (it) vm.finishBoot() }
             state.busyMessage != null -> code in GameKeys
+            code == KeyEvent.KEYCODE_BUTTON_START && state.tutorial != null -> vm.onTutorialNext()
             // The play picker drives itself from its state, so it never depends on where focus happens to be.
             state.playPicker != null && state.dialog == null -> handlePicker(code, state.playPicker.focusedIndex)
             else -> when (code) {

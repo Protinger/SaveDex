@@ -13,6 +13,8 @@ import com.savedex.core.domain.SaveContents
 import com.savedex.core.domain.SaveSlot
 import com.savedex.core.domain.SaveVersion
 import com.savedex.core.domain.SlotRef
+import com.savedex.core.domain.msg
+import com.savedex.core.domain.tr
 
 sealed interface AppRoute {
     data object Home : AppRoute
@@ -21,27 +23,37 @@ sealed interface AppRoute {
     data object Bank : AppRoute
     data object Settings : AppRoute
     data object Transfer : AppRoute
-    /** The creator form; with [editSlot] set it edits the creature in that slot instead of making a new one. */
-    data class Create(val gameId: String, val editSlot: SlotRef? = null) : AppRoute
+    /** The creator form; with [editSlot] set it edits the creature in that slot instead of making a new one.
+     * A new one goes to [into] if that slot is still free, or to the first free one. */
+    data class Create(val gameId: String, val editSlot: SlotRef? = null, val into: SlotRef? = null) : AppRoute
 }
 
-enum class GameTab(val label: String) {
-    BOXES("Cajas"),
-    PARTY("Equipo"),
-    SLOTS("Partidas"),
+enum class GameTab(private val text: String) {
+    BOXES(msg("Cajas")),
+    PARTY(msg("Equipo")),
+    SLOTS(msg("Partidas")),
+    ;
+
+    val label: String get() = tr(text)
 }
 
-enum class DexFilter(val label: String) {
-    ALL("Todos"),
-    CAUGHT("Capturados"),
+enum class DexFilter(private val text: String) {
+    ALL(msg("Todos")),
+    CAUGHT(msg("Tengo")),
     /** Seen but not caught. */
-    SEEN("Vistos"),
-    MISSING("Faltan"),
+    SEEN(msg("Vistos")),
+    MISSING(msg("Faltan")),
+    ;
+
+    val label: String get() = tr(text)
 }
 
-enum class PokedexTab(val label: String) {
-    GENERAL("General"),
-    GAMES("Por juego"),
+enum class PokedexTab(private val text: String) {
+    GENERAL(msg("General")),
+    GAMES(msg("Por juego")),
+    ;
+
+    val label: String get() = tr(text)
 }
 
 /**
@@ -159,7 +171,7 @@ sealed interface AppDialog {
     data class Confirm(
         val title: String,
         val message: String,
-        val confirmLabel: String = "Confirmar",
+        val confirmLabel: String = tr("Confirmar"),
         val destructive: Boolean = false,
         val onConfirm: () -> Unit,
     ) : AppDialog
@@ -174,6 +186,8 @@ sealed interface AppDialog {
     data class WithdrawToGame(val entry: BankEntry) : AppDialog
     data class QuickActions(val title: String, val actions: List<QuickActionItem>) : AppDialog
     data object ClearCacheConfirm : AppDialog
+    /** First run: offers the guided tour. */
+    data object TutorialWelcome : AppDialog
 }
 
 data class QuickActionItem(
@@ -185,7 +199,12 @@ data class QuickActionItem(
 data class AppUiState(
     val bootDone: Boolean = false,
     val navStack: List<AppRoute> = listOf(AppRoute.Home),
+    /** Every save file SaveDex knows, those of one title together. */
     val games: List<Game> = emptyList(),
+    /** One entry per title: what the library shows. */
+    val families: List<GameFamily> = emptyList(),
+    /** Slots of each save, by game id. */
+    val slotCounts: Map<String, Int> = emptyMap(),
     /** False until the library has been read once, so the first-run state doesn't flash. */
     val gamesLoaded: Boolean = false,
     val gameSummaries: Map<String, GameSummary> = emptyMap(),
@@ -213,6 +232,13 @@ data class AppUiState(
     val newGameIds: Set<String> = emptySet(),
     val romPick: RomPickRequest? = null,
     val pokedex: PokedexUiState? = null,
+    /** The guided tour, while it runs. */
+    val tutorial: com.savedex.app.tutorial.TutorialUiState? = null,
+    /** Set while the tour's example games are being created or deleted. */
+    val tutorialBusy: Boolean = false,
+    /** What the whole-library copy is doing, while it does it. */
+    val archiveBusy: String? = null,
+    val cloud: com.savedex.core.data.backup.CloudState = com.savedex.core.data.backup.CloudState(),
     val toast: String? = null,
     val sparkleEventId: Long = 0L,
     val sfxEvent: Pair<Long, com.savedex.app.audio.Sfx>? = null,
@@ -224,15 +250,27 @@ data class AppUiState(
             return games.firstOrNull { it.id == id }
         }
 
+    /** The one save per title the library shows. */
+    val library: List<Game> get() = families.map { it.lead }
+
+    /** The title [gameId] belongs to. */
+    fun familyOf(gameId: String?): GameFamily? = families.firstOrNull { family -> family.members.any { it.id == gameId } }
+
+    /** What names [game] in a list of saves: its title, and where it is when the title has several. */
+    fun nameOf(game: Game): String =
+        if ((familyOf(game.id)?.members?.size ?: 1) > 1) "${game.title} · ${game.whereLabel()}" else game.title
+
     /** Text for the blocking overlay while a save is being read or written outside a screen's own loading state. */
     val busyMessage: String?
         get() = when {
-            transfer?.busy == true -> if (transfer.copy) "Copiando…" else "Transfiriendo…"
-            creating -> "Guardando la criatura…"
-            gameScreen.busy -> gameScreen.busyMessage ?: "Trabajando…"
-            bank.busy -> bank.busyMessage ?: "Trabajando…"
-            addGame.adding -> "Añadiendo partidas…"
-            playBusy -> "Preparando la partida…"
+            transfer?.busy == true -> if (transfer.copy) tr("Copiando…") else tr("Transfiriendo…")
+            creating -> tr("Guardando el Pokémon…")
+            gameScreen.busy -> gameScreen.busyMessage ?: tr("Trabajando…")
+            bank.busy -> bank.busyMessage ?: tr("Trabajando…")
+            addGame.adding -> tr("Añadiendo partidas…")
+            playBusy -> tr("Preparando la partida…")
+            archiveBusy != null -> archiveBusy
+            tutorialBusy -> if (tutorial == null) tr("Preparando el ejemplo…") else tr("Recogiendo el ejemplo…")
             else -> null
         }
 }

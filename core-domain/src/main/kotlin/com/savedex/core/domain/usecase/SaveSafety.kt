@@ -6,6 +6,7 @@ import com.savedex.core.domain.RealSaveAccess
 import com.savedex.core.domain.SaveBackupStore
 import com.savedex.core.domain.SaveRepository
 import com.savedex.core.domain.SaveVersion
+import com.savedex.core.domain.tr
 import java.io.IOException
 import java.util.UUID
 
@@ -17,7 +18,7 @@ class SaveVerificationException(
     cause: Throwable? = null,
 ) : IOException(message, cause)
 
-internal fun Throwable.reason(): String = message ?: this::class.simpleName ?: "error desconocido"
+internal fun Throwable.reason(): String = message ?: this::class.simpleName ?: tr("error desconocido")
 
 /**
  * Stores [bytes] as a new version of [slotId] and checks the copy can be read
@@ -40,7 +41,7 @@ internal suspend fun storeVersion(
     try {
         val stored = backupStore.read(backupPath)
         if (stored == null || Hashing.sha256(stored) != hash) {
-            throw IOException("La copia de seguridad no se pudo verificar.")
+            throw IOException(tr("La copia de seguridad no se pudo verificar."))
         }
         val version = SaveVersion(
             id = UUID.randomUUID().toString(),
@@ -83,10 +84,10 @@ internal suspend fun backupBytesIfChanged(
 /** Bytes of [version], refusing a missing or altered backup file. */
 internal suspend fun readVerifiedBackup(backupStore: SaveBackupStore, version: SaveVersion): ByteArray {
     val bytes = checkNotNull(backupStore.read(version.backupPath)) {
-        "Falta el archivo de copia de seguridad de esta versión. No se ha modificado el guardado real."
+        tr("Falta el archivo de copia de seguridad de esta versión. No se ha modificado el guardado real.")
     }
     check(Hashing.sha256(bytes) == version.hash) {
-        "La copia de seguridad está dañada (el hash no coincide). No se ha modificado el guardado real."
+        tr("La copia de seguridad está dañada (el hash no coincide). No se ha modificado el guardado real.")
     }
     return bytes
 }

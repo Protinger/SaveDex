@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,6 +23,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.savedex.app.AppUiState
 import com.savedex.app.AppViewModel
+import com.savedex.app.i18n.gameTitle
 import com.savedex.app.ui.components.GlassCapsule
 import com.savedex.app.ui.components.GlassTint
 import com.savedex.app.ui.components.glass
@@ -30,6 +32,7 @@ import com.savedex.app.ui.components.SdIconButton
 import com.savedex.app.ui.components.SdTopBar
 import com.savedex.app.ui.theme.SaveDexColors
 import com.savedex.core.domain.BankRepository
+import com.savedex.core.domain.tr
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -47,21 +50,36 @@ fun BankScreen(state: AppUiState, vm: AppViewModel, modifier: Modifier = Modifie
 
     BoxWithConstraints(modifier = modifier.fillMaxSize().padding(8.dp)) {
         val inline = maxWidth >= 780.dp
+        // As in a game's boxes: on the controls screen the actions share the row of the box header.
+        val compactActions = maxWidth >= 460.dp
+
+        @Composable
+        fun IconActions() {
+            val size = Modifier.size(44.dp)
+            if (held != null) {
+                SdIconButton(SdIcon.Close, tr("Cancelar"), { vm.cancelBankPickup() }, size, enabled = !bank.busy)
+                return
+            }
+            val enabled = selected != null && !bank.busy
+            SdIconButton(SdIcon.Move, tr("Mover"), { selected?.let { vm.toggleBankPickup(it.box, it.slot) } }, size, enabled)
+            SdIconButton(SdIcon.Swap, tr("Enviar a una partida"), { vm.openWithdrawDialog() }, size, enabled)
+            SdIconButton(SdIcon.Trash, tr("Liberar"), { selected?.let(vm::requestReleaseFromBank) }, size, enabled)
+        }
 
         @Composable
         fun Actions() {
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                if (held != null) {
-                    ActionChip("Cancelar", SdIcon.Close, enabled = !bank.busy) { vm.cancelBankPickup() }
-                } else {
-                    ActionChip("A un juego", SdIcon.Swap, enabled = selected != null && !bank.busy) {
-                        vm.openWithdrawDialog()
-                    }
-                    ActionChip("Mover", SdIcon.Move, enabled = selected != null && !bank.busy) {
+            HoldableActions(held != null, onCancel = { vm.cancelBankPickup() }, enabled = !bank.busy) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    val enabled = selected != null && !bank.busy
+                    ActionChip(tr("Enviar"), SdIcon.Swap, enabled = enabled) { vm.openWithdrawDialog() }
+                    ActionChip(tr("Mover"), SdIcon.Move, enabled = enabled) {
                         selected?.let { vm.toggleBankPickup(it.box, it.slot) }
+                    }
+                    ActionChip(tr("Liberar"), SdIcon.Trash, enabled = enabled) {
+                        selected?.let(vm::requestReleaseFromBank)
                     }
                 }
             }
@@ -74,7 +92,7 @@ fun BankScreen(state: AppUiState, vm: AppViewModel, modifier: Modifier = Modifie
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                SdIconButton(SdIcon.Left, "Caja anterior (L)", { vm.changeBankBox(-1) })
+                SdIconButton(SdIcon.Left, tr("Caja anterior (L)"), { vm.changeBankBox(-1) })
                 Column(
                     modifier = Modifier
                         .weight(1f)
@@ -85,7 +103,7 @@ fun BankScreen(state: AppUiState, vm: AppViewModel, modifier: Modifier = Modifie
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Text(
-                        text = "Caja ${bank.boxIndex + 1} de ${BankRepository.BOXES}",
+                        text = tr("Caja {0} de {1}", bank.boxIndex + 1, BankRepository.BOXES),
                         style = MaterialTheme.typography.titleMedium,
                         color = SaveDexColors.Ink,
                         maxLines = 1,
@@ -93,9 +111,9 @@ fun BankScreen(state: AppUiState, vm: AppViewModel, modifier: Modifier = Modifie
                     )
                     Text(
                         text = if (held != null) {
-                            "Moviendo a ${held.displayName()}"
+                            tr("Moviendo a {0}", held.displayName())
                         } else {
-                            "${boxEntries.size}/${BankRepository.SLOTS_PER_BOX} · ${entries.size} en total"
+                            tr("{0}/{1} · {2} en total", boxEntries.size, BankRepository.SLOTS_PER_BOX, entries.size)
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = SaveDexColors.Ink,
@@ -103,7 +121,8 @@ fun BankScreen(state: AppUiState, vm: AppViewModel, modifier: Modifier = Modifie
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
-                SdIconButton(SdIcon.Right, "Caja siguiente (R)", { vm.changeBankBox(1) })
+                SdIconButton(SdIcon.Right, tr("Caja siguiente (R)"), { vm.changeBankBox(1) })
+                if (!inline && compactActions) IconActions()
             }
         }
 
@@ -111,7 +130,7 @@ fun BankScreen(state: AppUiState, vm: AppViewModel, modifier: Modifier = Modifie
             modifier = Modifier.fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            SdTopBar(title = "Banco SaveDex", onBack = { vm.navigateBack() })
+            SdTopBar(title = tr("Banco SaveDex"), onBack = { vm.navigateBack() })
 
             if (inline) {
                 Row(
@@ -123,7 +142,7 @@ fun BankScreen(state: AppUiState, vm: AppViewModel, modifier: Modifier = Modifie
                 }
             } else {
                 Header(Modifier.fillMaxWidth())
-                Actions()
+                if (!compactActions) Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { Actions() }
             }
 
             Box(
@@ -155,15 +174,17 @@ fun BankScreen(state: AppUiState, vm: AppViewModel, modifier: Modifier = Modifie
             Text(
                 text = when {
                     entries.isEmpty() ->
-                        "El banco está vacío. Envía criaturas desde las cajas de un juego para guardarlas aquí."
+                        tr("El banco está vacío. Envía Pokémon desde las cajas de un juego para guardarlos aquí.")
                     selected != null ->
-                        "${selected.info.displayName()} · Nv. ${selected.info.level} · llegó de " +
-                            "${selected.originGame} el ${formatDateTime(selected.depositedAtEpochMillis)}"
-                    else -> "Elige una criatura para ver de dónde vino."
+                        tr("{0} · Nv. {1} · llegó de " +
+                            "{2} el {3}", selected.info.displayName(), selected.info.level, gameTitle(selected.originGame), formatDateTime(selected.depositedAtEpochMillis))
+                    else -> tr("Elige un Pokémon para ver de dónde vino.")
                 },
                 style = MaterialTheme.typography.bodySmall,
                 color = SaveDexColors.Ink,
                 textAlign = TextAlign.Center,
+                // On a phone the text takes two lines: always, so the grid does not change size under the finger.
+                minLines = if (compactActions) 1 else 2,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier

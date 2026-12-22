@@ -30,6 +30,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.input.InputMode
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -45,6 +46,7 @@ import com.savedex.app.advanced.AdvancedViewModel
 import com.savedex.app.ui.background.PlaceBackdrop
 import com.savedex.app.sprites.PrefetchBattleSprites
 import com.savedex.app.sprites.PrefetchBoxIcons
+import com.savedex.app.ui.components.FitText
 import com.savedex.app.ui.components.GlassCapsule
 import com.savedex.app.ui.components.GlassDefaults
 import com.savedex.app.ui.components.GlassRoot
@@ -63,12 +65,18 @@ import com.savedex.app.ui.components.glass
 import com.savedex.app.ui.components.glassCell
 import com.savedex.app.ui.components.glassFrame
 import com.savedex.app.ui.components.sdClickable
+import com.savedex.app.ui.components.titleStyles
 import com.savedex.app.ui.components.usingGamepad
 import com.savedex.app.ui.theme.SaveDexColors
+import com.savedex.app.tutorial.TutorialTarget
+import com.savedex.app.tutorial.tutorialTarget
 import com.savedex.core.domain.LegalityVerdict
 import com.savedex.core.domain.PokemonInfo
 import com.savedex.core.domain.SaveContents
 import com.savedex.core.domain.SlotRef
+import com.savedex.core.domain.Term
+import com.savedex.core.domain.boxLabel
+import com.savedex.core.domain.tr
 
 /** Wide enough for three labels, "Partidas" included, in this font. */
 private val TabsWidth = 340.dp
@@ -76,9 +84,17 @@ private val TabsWidth = 340.dp
 /** Width from which tabs share the top bar and actions get a row of their own. */
 private val RoomyWidth = 520.dp
 
+/** Height under which the title gives way to the tabs. */
+private val LowHeight = 440.dp
+
+/** Back, play and create in the top bar, with the gaps between them. */
+private val BarButtonsWidth = 212.dp
+
 /** Width from which the box header and the actions share one row. */
 private val InlineActionsWidth = 780.dp
 private val BoxActionsWidth = 460.dp
+
+private const val PARTY_SIZE = 6
 
 /** Tall enough for two stacked type chips; three rows still fit the controls screen. */
 private val PartyCardHeight = 98.dp
@@ -87,12 +103,12 @@ private val PartyCardHeight = 98.dp
 private val SceneHeaderWidth = 780.dp
 
 @Composable
-fun GameScreen(state: AppUiState, vm: AppViewModel, modifier: Modifier = Modifier) {
+fun GameScreen(state: AppUiState, vm: AppViewModel, dual: Boolean, modifier: Modifier = Modifier) {
     val screen = state.gameScreen
     val game = state.games.firstOrNull { it.id == screen.gameId }
     if (game == null) {
         Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            SdLoading(text = "Abriendo la partida…")
+            SdLoading(text = tr("Abriendo la partida…"))
         }
         return
     }
@@ -107,6 +123,10 @@ fun GameScreen(state: AppUiState, vm: AppViewModel, modifier: Modifier = Modifie
             val inline = maxWidth >= InlineActionsWidth
             val boxActionsInline = maxWidth >= BoxActionsWidth
             val sceneHeader = maxWidth >= SceneHeaderWidth
+            // A phone on its side has little height: the tabs take the title's place so the grid gets another row's worth.
+            val low = !dual && !roomy && maxHeight < LowHeight
+            val tabsInBar = roomy || low
+            val tabsWidth = if (roomy) TabsWidth else maxWidth - BarButtonsWidth
             val tabs = GameTab.entries
             Column(
                 modifier = Modifier.fillMaxSize(),
@@ -116,14 +136,16 @@ fun GameScreen(state: AppUiState, vm: AppViewModel, modifier: Modifier = Modifie
                 val create: @Composable () -> Unit = {
                     SdIconButton(
                         icon = SdIcon.Play,
-                        contentDescription = "Jugar",
+                        contentDescription = tr("Jugar"),
                         onClick = { vm.openPlayPicker(game.id) },
+                        modifier = Modifier.tutorialTarget(TutorialTarget.Play),
                     )
                     if (state.settings.advancedMode) {
                         SdIconButton(
                             icon = SdIcon.Add,
-                            contentDescription = "Crear criatura",
+                            contentDescription = tr("Crear Pokémon"),
                             onClick = { vm.openCreate(game.id) },
+                            modifier = Modifier.tutorialTarget(TutorialTarget.Create),
                         )
                     }
                 }
@@ -138,29 +160,30 @@ fun GameScreen(state: AppUiState, vm: AppViewModel, modifier: Modifier = Modifie
                             options = tabs.map { it.label },
                             selected = screen.tab.ordinal,
                             onSelect = { vm.selectGameTab(tabs[it]) },
-                            modifier = Modifier.width(TabsWidth),
+                            modifier = Modifier.width(TabsWidth).tutorialTarget(TutorialTarget.Tabs),
                         )
                         create()
                     }
                 } else {
-                    // Narrow windows (the controls screen) give the width to the tabs; the title is on the other display.
-                    SdTopBar(title = if (inline) game.title else "", onBack = { vm.navigateBack() }) {
-                        if (roomy) {
+                    // The controls screen gives the width to the tabs: the title is on the other display.
+                    SdTopBar(title = if (inline || (!dual && !low)) game.title else "", onBack = { vm.navigateBack() }) {
+                        if (tabsInBar) {
                             SdTabs(
                                 options = tabs.map { it.label },
                                 selected = screen.tab.ordinal,
                                 onSelect = { vm.selectGameTab(tabs[it]) },
-                                modifier = Modifier.width(TabsWidth),
+                                modifier = Modifier.width(tabsWidth).tutorialTarget(TutorialTarget.Tabs),
                             )
                         }
                         create()
                     }
                 }
-                if (!roomy) {
+                if (!tabsInBar) {
                     SdTabs(
                         options = tabs.map { it.label },
                         selected = screen.tab.ordinal,
                         onSelect = { vm.selectGameTab(tabs[it]) },
+                        modifier = Modifier.tutorialTarget(TutorialTarget.Tabs),
                     )
                 }
 
@@ -173,7 +196,7 @@ fun GameScreen(state: AppUiState, vm: AppViewModel, modifier: Modifier = Modifie
                         loadError != null -> LoadErrorPanel(loadError, vm, Modifier.align(Alignment.Center))
                         contents == null -> SdLoading(
                             modifier = Modifier.align(Alignment.Center),
-                            text = "Leyendo la partida…",
+                            text = tr("Leyendo la partida…"),
                         )
                         screen.tab == GameTab.BOXES -> BoxesTab(
                             state, vm, game.id, contents, boxActionsInline,
@@ -213,7 +236,7 @@ private fun SceneHeader(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            SdIconButton(icon = SdIcon.Back, contentDescription = "Volver", onClick = onBack)
+            SdIconButton(icon = SdIcon.Back, contentDescription = tr("Volver"), onClick = onBack)
             Column(
                 modifier = Modifier
                     .weight(1f)
@@ -226,7 +249,7 @@ private fun SceneHeader(
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     SdIconImage(SdIcon.Pin, Modifier.size(14.dp), tint = SaveDexColors.Ink)
                     Text(
-                        text = place.name,
+                        text = Term.PLACE.of(place.name),
                         style = MaterialTheme.typography.labelMedium,
                         color = SaveDexColors.Ink,
                         maxLines = 1,
@@ -248,7 +271,7 @@ private fun LoadErrorPanel(message: String, vm: AppViewModel, modifier: Modifier
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
-                text = "No se pudo leer la partida",
+                text = tr("No se pudo leer la partida"),
                 style = MaterialTheme.typography.titleLarge,
                 color = SaveDexColors.Ink,
             )
@@ -259,9 +282,9 @@ private fun LoadErrorPanel(message: String, vm: AppViewModel, modifier: Modifier
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth(),
             )
-            SdButton("Reintentar", { vm.reloadCurrentGame() }, icon = SdIcon.Refresh)
+            SdButton(tr("Reintentar"), { vm.reloadCurrentGame() }, icon = SdIcon.Refresh)
             SdButton(
-                "Ver copias guardadas",
+                tr("Ver copias guardadas"),
                 { vm.selectGameTab(GameTab.SLOTS) },
                 style = SdButtonStyle.Secondary,
                 icon = SdIcon.History,
@@ -285,7 +308,7 @@ private fun BoxesTab(
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             SdPanel {
                 Text(
-                    text = "Esta partida no tiene cajas de almacenamiento.",
+                    text = tr("Esta partida no tiene cajas de almacenamiento."),
                     style = MaterialTheme.typography.bodyLarge,
                     color = SaveDexColors.Ink,
                 )
@@ -317,10 +340,10 @@ private fun BoxesTab(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            SdIconButton(SdIcon.Left, "Caja anterior (L)", { vm.changeGameBox(-1) })
-            val title = box.name.ifBlank { "Caja ${box.index + 1}" }
+            SdIconButton(SdIcon.Left, tr("Caja anterior (L)"), { vm.changeGameBox(-1) })
+            val title = boxLabel(box.name, box.index)
             val subtitle = if (held != null) {
-                "Moviendo a ${held.displayName()}"
+                tr("Moviendo a {0}", held.displayName())
             } else {
                 "${screen.boxIndex + 1}/${contents.boxes.size} · ${box.slots.count { it != null }}/${box.slots.size}"
             }
@@ -349,7 +372,7 @@ private fun BoxesTab(
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-            SdIconButton(SdIcon.Right, "Caja siguiente (R)", { vm.changeGameBox(1) })
+            SdIconButton(SdIcon.Right, tr("Caja siguiente (R)"), { vm.changeGameBox(1) })
         }
     }
 
@@ -361,7 +384,7 @@ private fun BoxesTab(
             selected = selected,
             busy = screen.busy,
             advancedMode = state.settings.advancedMode,
-            compact = true,
+            compact = wide,
         )
     }
 
@@ -409,7 +432,7 @@ private fun BoxesTab(
             )
         }
 
-        if (!wide) actions()
+        if (!wide) Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { actions() }
     }
 }
 
@@ -439,23 +462,40 @@ private fun CreatureActions(
             ActionChip(label, icon, enabled = enabled, onClick = onClick)
         }
     }
-    FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        if (holding) {
-            ActionChip("Cancelar", SdIcon.Close, enabled = !busy) { vm.cancelGamePickup() }
-        } else {
-            Action("Mover", SdIcon.Move, enabled = enabled && slot != null) { slot?.let(vm::toggleGamePickup) }
-            Action("Transferir", SdIcon.Swap, enabled = enabled) { vm.startTransfer() }
-            Action("Copiar", SdIcon.Copy, enabled = enabled) { vm.startCopy() }
-            Action("Banco", SdIcon.Bank, enabled = enabled) { vm.requestDepositSelected() }
+    HoldableActions(holding, onCancel = { vm.cancelGamePickup() }, enabled = !busy) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Action(tr("Mover"), SdIcon.Move, enabled = enabled && slot != null) { slot?.let(vm::toggleGamePickup) }
+            Action(tr("Transferir"), SdIcon.Swap, enabled = enabled) { vm.startTransfer() }
+            Action(tr("Copiar"), SdIcon.Copy, enabled = enabled) { vm.startCopy() }
+            Action(tr("Banco"), SdIcon.Bank, enabled = enabled) { vm.requestDepositSelected() }
             if (advancedMode) {
-                Action("Editar", SdIcon.Edit, enabled = enabled && slot != null) { slot?.let { vm.openEdit(gameId, it) } }
+                Action(tr("Editar"), SdIcon.Edit, enabled = enabled && slot != null) { slot?.let { vm.openEdit(gameId, it) } }
             }
         }
     }
 }
+
+/**
+ * The row of [actions], or a cancel button in its place while a creature is held. The row keeps its room, so the
+ * grid next to it stays still under the finger.
+ */
+@Composable
+internal fun HoldableActions(holding: Boolean, onCancel: () -> Unit, enabled: Boolean, actions: @Composable () -> Unit) {
+    Box(contentAlignment = Alignment.Center) {
+        Box(if (holding) Modifier.hiddenButMeasured() else Modifier) { actions() }
+        if (holding) ActionChip(tr("Cancelar"), SdIcon.Close, enabled = enabled, onClick = onCancel)
+    }
+}
+
+/** Takes its place but cannot be seen, touched, focused or read aloud. */
+private fun Modifier.hiddenButMeasured(): Modifier = this
+    .layout { measurable, constraints ->
+        val placeable = measurable.measure(constraints)
+        layout(placeable.width, placeable.height) {}
+    }
 
 @Composable
 internal fun ActionChip(
@@ -540,14 +580,14 @@ private fun PartyTab(
                     .padding(horizontal = 18.dp, vertical = 6.dp),
             ) {
                 Text(
-                    text = "Equipo de ${contents.trainerName}",
+                    text = tr("Equipo de {0}", contents.trainerName),
                     style = MaterialTheme.typography.titleMedium,
                     color = SaveDexColors.Ink,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = screen.heldInfo?.let { "Moviendo a ${it.displayName()}" } ?: "${party.size} de 6",
+                    text = screen.heldInfo?.let { tr("Moviendo a {0}", it.displayName()) } ?: tr("{0} de 6", party.size),
                     style = MaterialTheme.typography.bodySmall,
                     color = SaveDexColors.Ink,
                     maxLines = 1,
@@ -556,7 +596,7 @@ private fun PartyTab(
             }
             if (actionsInline) actions()
         }
-        if (!actionsInline) actions()
+        if (!actionsInline) Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { actions() }
 
         Column(
             modifier = Modifier
@@ -569,11 +609,25 @@ private fun PartyTab(
             if (party.isEmpty()) {
                 SdPanel(Modifier.fillMaxWidth()) {
                     Text(
-                        text = "El equipo está vacío.",
+                        text = tr("El equipo está vacío."),
                         style = MaterialTheme.typography.bodyLarge,
                         color = SaveDexColors.Ink,
                     )
                 }
+            }
+            // A creature brought from a box can swap places with a member, or join them here.
+            if (screen.heldFrom?.box?.let { it != SlotRef.PARTY } == true && party.size < PARTY_SIZE) {
+                SdButton(
+                    text = tr("Añadir al equipo"),
+                    onClick = {
+                        // This button is about to go: leave the focus on the party, not on the back arrow.
+                        requesters.getOrNull(screen.focusedPartyIndex)?.let { runCatching { it.requestFocus() } }
+                        vm.onPartyTapped(party.size)
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                    icon = SdIcon.Add,
+                    style = SdButtonStyle.Secondary,
+                )
             }
             val perRow = if (roomy) 2 else 1
             party.indices.chunked(perRow).forEach { row ->
@@ -654,7 +708,7 @@ private fun PartyCard(
                 if (info.shiny) ShinyMark(Modifier.size(12.dp))
             }
             Text(
-                text = "Nv. ${info.level} · ${genderSymbol(info.gender)}",
+                text = tr("Nv. {0} · {1}", info.level, genderSymbol(info.gender)),
                 style = MaterialTheme.typography.bodySmall,
                 color = SaveDexColors.Ink,
                 maxLines = 1,

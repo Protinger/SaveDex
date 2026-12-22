@@ -9,6 +9,7 @@ import com.savedex.core.domain.SaveEditor
 import com.savedex.core.domain.SaveRepository
 import com.savedex.core.domain.SaveSummaryStore
 import com.savedex.core.domain.SlotRef
+import com.savedex.core.domain.tr
 
 /**
  * Moves a banked creature into the empty slot `to` of `gameId`.
@@ -31,13 +32,13 @@ class WithdrawPokemonUseCase(
 
     private suspend fun withdraw(bankEntryId: String, gameId: String, to: SlotRef): EditResult {
         val entry = bankRepository.get(bankEntryId)
-            ?: abort("EMPTY_SOURCE", "No se encontró la criatura en el banco.")
-        val game = repository.getGame(gameId) ?: abort("IO", "No se encontró el juego.")
+            ?: abort("EMPTY_SOURCE", tr("No se encontró la criatura en el banco."))
+        val game = repository.getGame(gameId) ?: abort("IO", tr("No se encontró el juego."))
         val activeSlot = repository.getActiveSlot(gameId)
-            ?: abort("INTERNAL", "El juego no tiene ningún slot activo.")
+            ?: abort("INTERNAL", tr("El juego no tiene ningún slot activo."))
         val fresh = requireLiveSave(realSaveAccess, game.realPath)
         val filled = applyEdits(saveEditor, fresh, listOf(SaveEdit.Put(entry.pkm, entry.format, to)))
-        if (filled.contentEquals(fresh)) abort("INTERNAL", "No se pudo colocar la criatura en el guardado.")
+        if (filled.contentEquals(fresh)) abort("INTERNAL", tr("No se pudo colocar la criatura en el guardado."))
         safetyBackup(repository, backupStore, activeSlot.id, fresh, clock)
 
         val outcome = writeAndVerify(realSaveAccess, game.realPath, filled, fresh)
@@ -45,7 +46,7 @@ class WithdrawPokemonUseCase(
             val warning = if (outcome.originalRestored) {
                 ""
             } else {
-                " La criatura sigue en el banco: revisa la partida antes de volver a sacarla."
+                tr(" La criatura sigue en el banco: revisa la partida antes de volver a sacarla.")
             }
             abort(outcome.code, outcome.message + warning)
         }
@@ -54,9 +55,9 @@ class WithdrawPokemonUseCase(
         if (deleteError != null && runCatching { bankRepository.get(entry.id) != null }.getOrDefault(true)) {
             val undone = writeAndVerify(realSaveAccess, game.realPath, fresh, filled)
             if (undone is WriteOutcome.Success) {
-                abort("IO", "No se pudo retirar la criatura del banco (${deleteError.reason()}). Se ha deshecho el cambio.")
+                abort("IO", tr("No se pudo retirar la criatura del banco ({0}). Se ha deshecho el cambio.", deleteError.reason()))
             }
-            abort("INTERNAL", "La criatura llegó a la partida, pero sigue también en el banco: ${deleteError.reason()}")
+            abort("INTERNAL", tr("La criatura llegó a la partida, pero sigue también en el banco: {0}", deleteError.reason()))
         }
 
         refreshSummary(summaries, saveEditor, game.id, filled)

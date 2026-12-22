@@ -33,6 +33,8 @@ import com.savedex.app.ui.theme.SaveDexColors
 import com.savedex.app.ui.theme.concentricRadius
 import com.savedex.app.ui.theme.typeColor
 import com.savedex.app.ui.theme.typeContentColor
+import com.savedex.core.domain.Term
+import com.savedex.core.domain.tr
 
 /**
  * A move in the Movimientos list. Its type (in [generation], null for the current one) tints the chip and gives its
@@ -52,7 +54,7 @@ fun MoveChip(
 
     if (type == null) {
         Text(
-            text = name,
+            text = Term.MOVE.of(name),
             style = MaterialTheme.typography.titleSmall,
             color = SaveDexColors.Ink,
             maxLines = maxLines,
@@ -75,7 +77,7 @@ fun MoveChip(
             .background(Brush.verticalGradient(listOf(top, base)))
             .border(width = 1.dp, color = Color.White.copy(alpha = 0.45f), shape = shape)
             .padding(horizontal = 12.dp, vertical = 8.dp)
-            .semantics(mergeDescendants = true) { contentDescription = "$name, tipo $type" },
+            .semantics(mergeDescendants = true) { contentDescription = tr("{0}, tipo {1}", Term.MOVE.of(name), Term.TYPE.of(type)) },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -88,7 +90,7 @@ fun MoveChip(
             )
         }
         Text(
-            text = name,
+            text = Term.MOVE.of(name),
             style = MaterialTheme.typography.titleSmall,
             color = content,
             maxLines = maxLines,

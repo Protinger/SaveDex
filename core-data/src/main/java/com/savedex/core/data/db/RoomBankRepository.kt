@@ -3,6 +3,7 @@ package com.savedex.core.data.db
 import com.savedex.core.domain.BankEntry
 import com.savedex.core.domain.BankRepository
 import com.savedex.core.domain.PokemonInfo
+import com.savedex.core.domain.tr
 import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -37,7 +38,7 @@ class RoomBankRepository internal constructor(
             }
         }
         throw IllegalStateException(
-            "El banco está lleno (${BankRepository.BOXES * BankRepository.SLOTS_PER_BOX} criaturas).",
+            tr("El banco está lleno ({0} criaturas).", BankRepository.BOXES * BankRepository.SLOTS_PER_BOX),
         )
     }
 
@@ -54,8 +55,8 @@ class RoomBankRepository internal constructor(
     override suspend fun delete(id: String) = bankEntryDao.delete(id)
 
     private fun validatePosition(box: Int, slot: Int) {
-        require(box in 0 until BankRepository.BOXES) { "Caja del banco fuera de rango: $box" }
-        require(slot in 0 until BankRepository.SLOTS_PER_BOX) { "Hueco del banco fuera de rango: $slot" }
+        require(box in 0 until BankRepository.BOXES) { tr("Caja del banco fuera de rango: {0}", box) }
+        require(slot in 0 until BankRepository.SLOTS_PER_BOX) { tr("Hueco del banco fuera de rango: {0}", slot) }
     }
 
     private fun toDomain(entity: BankEntryEntity): BankEntry = BankEntry(

@@ -1,5 +1,6 @@
 package com.savedex.core.data.scan
 
+import com.savedex.core.domain.Emulator
 import com.savedex.core.domain.EmulatorProfile
 import com.savedex.core.domain.EmulatorProfiles
 import com.savedex.core.domain.SaveFile
@@ -10,15 +11,42 @@ import com.savedex.core.domain.SaveFile
  *
  * [treeRoot] is where the file system's root sits inside shared storage: empty
  * for the storage root itself, or the folder the user picked through SAF.
+ *
+ * [looseDirectories] are folders of [fileSystem] searched whole, whatever emulator uses them: people keep their
+ * ROMs, and the saves next to them, in all sorts of places.
  */
 class EmulatorScanner(
     private val fileSystem: EmulatorFileSystem,
     private val profiles: List<EmulatorProfile> = EmulatorProfiles.all,
     private val treeRoot: SavePath = SavePath(emptyList()),
+    private val looseDirectories: List<String> = emptyList(),
 ) {
 
     /** A file reachable from two profiles is reported once, for the first of them. */
-    fun scan(): List<SaveFile> = profiles.flatMap(::scanProfile).distinctBy { it.path }
+    fun scan(): List<SaveFile> = (profiles.flatMap(::scanProfile) + looseDirectories.flatMap(::scanLoose)).distinctBy { it.path }
+
+    private fun scanLoose(directory: String): List<SaveFile> {
+        var current = listOf(SavePath(emptyList()))
+        for (segment in SavePath.parse(directory).segments) {
+            current = current.flatMap { parent ->
+                fileSystem.children(parent).filter { it.name.equals(segment, ignoreCase = true) }
+            }
+        }
+        return current.flatMap { walkLoose(it, depth = 0) }
+    }
+
+    private fun walkLoose(directory: SavePath, depth: Int): List<SaveFile> =
+        fileSystem.children(directory).flatMap { child ->
+            when {
+                LooseSaves.looksLikeSave(child.name) ->
+                    listOfNotNull(toSaveFile(child) { size -> LooseSaves.guessEmulator(treeRoot, child, size) })
+                // Told by name: asking a document provider about every ROM of a big collection takes minutes.
+                LooseSaves.looksLikeOtherFile(child.name) -> emptyList()
+                depth < MAX_DEPTH && !isIgnoredDirectory(child.name) && fileSystem.isDirectory(child) ->
+                    walkLoose(child, depth + 1)
+                else -> emptyList()
+            }
+        }
 
     private fun scanProfile(profile: EmulatorProfile): List<SaveFile> =
         profile.saveDirectories.flatMap { directory ->
@@ -53,7 +81,7 @@ class EmulatorScanner(
                     } else {
                         emptyList()
                     }
-                isSaveFile(child, profile) -> listOfNotNull(toSaveFile(child, profile))
+                isSaveFile(child, profile) -> listOfNotNull(toSaveFile(child) { profile.emulator })
                 else -> emptyList()
             }
         }
@@ -68,11 +96,11 @@ class EmulatorScanner(
                     profile.saveFileNames.any { path.name.equals(it, ignoreCase = true) }
                 )
 
-    private fun toSaveFile(path: SavePath, profile: EmulatorProfile): SaveFile? {
+    private fun toSaveFile(path: SavePath, emulator: (sizeBytes: Long) -> Emulator): SaveFile? {
         val metadata = fileSystem.metadata(path) ?: return null
         return SaveFile(
             id = path.toString(),
-            emulator = profile.emulator,
+            emulator = emulator(metadata.sizeBytes),
             path = path.toString(),
             fileName = path.name,
             sizeBytes = metadata.sizeBytes,

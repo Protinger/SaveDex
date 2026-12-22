@@ -48,6 +48,12 @@ class LaunchPlannerTest {
             LaunchPlanner.documentUriForPath("/storage/1234-ABCD/Roms/a.nds"),
         )
         assertNull(LaunchPlanner.documentUriForPath("/data/local/a.nds"))
+        val base = "content://com.android.externalstorage.documents/tree/primary%3A"
+        val document = "/document/primary%3ARoms%2FSwitch%2Fa%20b.nsp"
+        assertEquals(
+            listOf("${base}Roms%2FSwitch$document", "${base}Roms$document", "$base$document"),
+            LaunchPlanner.treeUrisForPath("/storage/emulated/0/Roms/Switch/a b.nsp"),
+        )
     }
 
     @Test
@@ -133,5 +139,14 @@ class LaunchPlannerTest {
         assertEquals(RomRef(path = "/sdcard/a.nds"), RomRef.parse(RomRef(path = "/sdcard/a.nds").serialize()))
         assertEquals(RomRef(documentUri = "content://a/b"), RomRef.parse("content://a/b"))
         assertNull(RomRef.parse(""))
+    }
+
+    @Test
+    fun activityIsFoundWhereverTheInstalledBuildHasIt() {
+        val wanted = "io.github.lime3ds.android.activities.EmulationActivity"
+        val moved = "org.citra.citra_emu.activities.EmulationActivity"
+        assertEquals(moved, LaunchPlanner.matchActivity(wanted, listOf("org.citra.citra_emu.ui.main.MainActivity", moved)))
+        assertEquals(wanted, LaunchPlanner.matchActivity(wanted, listOf(moved, wanted)))
+        assertEquals(wanted, LaunchPlanner.matchActivity(wanted, emptyList()))
     }
 }

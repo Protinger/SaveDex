@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Generates the two made-up saves of the first-run tutorial (app/src/main/assets/tutorial).
+       Run with "dotnet run -c Release" and the output folder as its argument. No game data or user save is involved. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\PkhexBridge.Native\PkhexLogic.cs" />
+    <Compile Include="..\PkhexBridge.Native\PkhexAdvanced.cs" />
+    <Compile Include="..\PkhexBridge.Native\Places*.cs" />
+    <Compile Include="..\PkhexBridge.Native\TrainerCard.cs" />
+    <EmbeddedResource Include="..\PkhexBridge.Native\Data\*.txt" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="PKHeX.Core" Version="26.8.26" />
+  </ItemGroup>
+
+</Project>

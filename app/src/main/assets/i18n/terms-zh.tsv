@@ -1,0 +1,7853 @@
+s	Bulbasaur	妙蛙种子
+s	Ivysaur	妙蛙草
+s	Venusaur	妙蛙花
+s	Charmander	小火龙
+s	Charmeleon	火恐龙
+s	Charizard	喷火龙
+s	Squirtle	杰尼龟
+s	Wartortle	卡咪龟
+s	Blastoise	水箭龟
+s	Caterpie	绿毛虫
+s	Metapod	铁甲蛹
+s	Butterfree	巴大蝶
+s	Weedle	独角虫
+s	Kakuna	铁壳蛹
+s	Beedrill	大针蜂
+s	Pidgey	波波
+s	Pidgeotto	比比鸟
+s	Pidgeot	大比鸟
+s	Rattata	小拉达
+s	Raticate	拉达
+s	Spearow	烈雀
+s	Fearow	大嘴雀
+s	Ekans	阿柏蛇
+s	Arbok	阿柏怪
+s	Pikachu	皮卡丘
+s	Raichu	雷丘
+s	Sandshrew	穿山鼠
+s	Sandslash	穿山王
+s	Nidoran♀	尼多兰
+s	Nidorina	尼多娜
+s	Nidoqueen	尼多后
+s	Nidoran♂	尼多朗
+s	Nidorino	尼多力诺
+s	Nidoking	尼多王
+s	Clefairy	皮皮
+s	Clefable	皮可西
+s	Vulpix	六尾
+s	Ninetales	九尾
+s	Jigglypuff	胖丁
+s	Wigglytuff	胖可丁
+s	Zubat	超音蝠
+s	Golbat	大嘴蝠
+s	Oddish	走路草
+s	Gloom	臭臭花
+s	Vileplume	霸王花
+s	Paras	派拉斯
+s	Parasect	派拉斯特
+s	Venonat	毛球
+s	Venomoth	摩鲁蛾
+s	Diglett	地鼠
+s	Dugtrio	三地鼠
+s	Meowth	喵喵
+s	Persian	猫老大
+s	Psyduck	可达鸭
+s	Golduck	哥达鸭
+s	Mankey	猴怪
+s	Primeape	火暴猴
+s	Growlithe	卡蒂狗
+s	Arcanine	风速狗
+s	Poliwag	蚊香蝌蚪
+s	Poliwhirl	蚊香君
+s	Poliwrath	蚊香泳士
+s	Abra	凯西
+s	Kadabra	勇基拉
+s	Alakazam	胡地
+s	Machop	腕力
+s	Machoke	豪力
+s	Machamp	怪力
+s	Bellsprout	喇叭芽
+s	Weepinbell	口呆花
+s	Victreebel	大食花
+s	Tentacool	玛瑙水母
+s	Tentacruel	毒刺水母
+s	Geodude	小拳石
+s	Graveler	隆隆石
+s	Golem	隆隆岩
+s	Ponyta	小火马
+s	Rapidash	烈焰马
+s	Slowpoke	呆呆兽
+s	Slowbro	呆壳兽
+s	Magnemite	小磁怪
+s	Magneton	三合一磁怪
+s	Farfetch’d	大葱鸭
+s	Doduo	嘟嘟
+s	Dodrio	嘟嘟利
+s	Seel	小海狮
+s	Dewgong	白海狮
+s	Grimer	臭泥
+s	Muk	臭臭泥
+s	Shellder	大舌贝
+s	Cloyster	刺甲贝
+s	Gastly	鬼斯
+s	Haunter	鬼斯通
+s	Gengar	耿鬼
+s	Onix	大岩蛇
+s	Drowzee	催眠貘
+s	Hypno	引梦貘人
+s	Krabby	大钳蟹
+s	Kingler	巨钳蟹
+s	Voltorb	霹雳电球
+s	Electrode	顽皮雷弹
+s	Exeggcute	蛋蛋
+s	Exeggutor	椰蛋树
+s	Cubone	卡拉卡拉
+s	Marowak	嘎啦嘎啦
+s	Hitmonlee	飞腿郎
+s	Hitmonchan	快拳郎
+s	Lickitung	大舌头
+s	Koffing	瓦斯弹
+s	Weezing	双弹瓦斯
+s	Rhyhorn	独角犀牛
+s	Rhydon	钻角犀兽
+s	Chansey	吉利蛋
+s	Tangela	蔓藤怪
+s	Kangaskhan	袋兽
+s	Horsea	墨海马
+s	Seadra	海刺龙
+s	Goldeen	角金鱼
+s	Seaking	金鱼王
+s	Staryu	海星星
+s	Starmie	宝石海星
+s	Mr. Mime	魔墙人偶
+s	Scyther	飞天螳螂
+s	Jynx	迷唇姐
+s	Electabuzz	电击兽
+s	Magmar	鸭嘴火兽
+s	Pinsir	凯罗斯
+s	Tauros	肯泰罗
+s	Magikarp	鲤鱼王
+s	Gyarados	暴鲤龙
+s	Lapras	拉普拉斯
+s	Ditto	百变怪
+s	Eevee	伊布
+s	Vaporeon	水伊布
+s	Jolteon	雷伊布
+s	Flareon	火伊布
+s	Porygon	多边兽
+s	Omanyte	菊石兽
+s	Omastar	多刺菊石兽
+s	Kabuto	化石盔
+s	Kabutops	镰刀盔
+s	Aerodactyl	化石翼龙
+s	Snorlax	卡比兽
+s	Articuno	急冻鸟
+s	Zapdos	闪电鸟
+s	Moltres	火焰鸟
+s	Dratini	迷你龙
+s	Dragonair	哈克龙
+s	Dragonite	快龙
+s	Mewtwo	超梦
+s	Mew	梦幻
+s	Chikorita	菊草叶
+s	Bayleef	月桂叶
+s	Meganium	大竺葵
+s	Cyndaquil	火球鼠
+s	Quilava	火岩鼠
+s	Typhlosion	火暴兽
+s	Totodile	小锯鳄
+s	Croconaw	蓝鳄
+s	Feraligatr	大力鳄
+s	Sentret	尾立
+s	Furret	大尾立
+s	Hoothoot	咕咕
+s	Noctowl	猫头夜鹰
+s	Ledyba	芭瓢虫
+s	Ledian	安瓢虫
+s	Spinarak	圆丝蛛
+s	Ariados	阿利多斯
+s	Crobat	叉字蝠
+s	Chinchou	灯笼鱼
+s	Lanturn	电灯怪
+s	Pichu	皮丘
+s	Cleffa	皮宝宝
+s	Igglybuff	宝宝丁
+s	Togepi	波克比
+s	Togetic	波克基古
+s	Natu	天然雀
+s	Xatu	天然鸟
+s	Mareep	咩利羊
+s	Flaaffy	茸茸羊
+s	Ampharos	电龙
+s	Bellossom	美丽花
+s	Marill	玛力露
+s	Azumarill	玛力露丽
+s	Sudowoodo	树才怪
+s	Politoed	蚊香蛙皇
+s	Hoppip	毽子草
+s	Skiploom	毽子花
+s	Jumpluff	毽子棉
+s	Aipom	长尾怪手
+s	Sunkern	向日种子
+s	Sunflora	向日花怪
+s	Yanma	蜻蜻蜓
+s	Wooper	乌波
+s	Quagsire	沼王
+s	Espeon	太阳伊布
+s	Umbreon	月亮伊布
+s	Murkrow	黑暗鸦
+s	Slowking	呆呆王
+s	Misdreavus	梦妖
+s	Unown	未知图腾
+s	Wobbuffet	果然翁
+s	Girafarig	麒麟奇
+s	Pineco	榛果球
+s	Forretress	佛烈托斯
+s	Dunsparce	土龙弟弟
+s	Gligar	天蝎
+s	Steelix	大钢蛇
+s	Snubbull	布鲁
+s	Granbull	布鲁皇
+s	Qwilfish	千针鱼
+s	Scizor	巨钳螳螂
+s	Shuckle	壶壶
+s	Heracross	赫拉克罗斯
+s	Sneasel	狃拉
+s	Teddiursa	熊宝宝
+s	Ursaring	圈圈熊
+s	Slugma	熔岩虫
+s	Magcargo	熔岩蜗牛
+s	Swinub	小山猪
+s	Piloswine	长毛猪
+s	Corsola	太阳珊瑚
+s	Remoraid	铁炮鱼
+s	Octillery	章鱼桶
+s	Delibird	信使鸟
+s	Mantine	巨翅飞鱼
+s	Skarmory	盔甲鸟
+s	Houndour	戴鲁比
+s	Houndoom	黑鲁加
+s	Kingdra	刺龙王
+s	Phanpy	小小象
+s	Donphan	顿甲
+s	Porygon2	多边兽２型
+s	Stantler	惊角鹿
+s	Smeargle	图图犬
+s	Tyrogue	无畏小子
+s	Hitmontop	战舞郎
+s	Smoochum	迷唇娃
+s	Elekid	电击怪
+s	Magby	鸭嘴宝宝
+s	Miltank	大奶罐
+s	Blissey	幸福蛋
+s	Raikou	雷公
+s	Entei	炎帝
+s	Suicune	水君
+s	Larvitar	幼基拉斯
+s	Pupitar	沙基拉斯
+s	Tyranitar	班基拉斯
+s	Lugia	洛奇亚
+s	Ho-Oh	凤王
+s	Celebi	时拉比
+s	Treecko	木守宫
+s	Grovyle	森林蜥蜴
+s	Sceptile	蜥蜴王
+s	Torchic	火稚鸡
+s	Combusken	力壮鸡
+s	Blaziken	火焰鸡
+s	Mudkip	水跃鱼
+s	Marshtomp	沼跃鱼
+s	Swampert	巨沼怪
+s	Poochyena	土狼犬
+s	Mightyena	大狼犬
+s	Zigzagoon	蛇纹熊
+s	Linoone	直冲熊
+s	Wurmple	刺尾虫
+s	Silcoon	甲壳茧
+s	Beautifly	狩猎凤蝶
+s	Cascoon	盾甲茧
+s	Dustox	毒粉蛾
+s	Lotad	莲叶童子
+s	Lombre	莲帽小童
+s	Ludicolo	乐天河童
+s	Seedot	橡实果
+s	Nuzleaf	长鼻叶
+s	Shiftry	狡猾天狗
+s	Taillow	傲骨燕
+s	Swellow	大王燕
+s	Wingull	长翅鸥
+s	Pelipper	大嘴鸥
+s	Ralts	拉鲁拉丝
+s	Kirlia	奇鲁莉安
+s	Gardevoir	沙奈朵
+s	Surskit	溜溜糖球
+s	Masquerain	雨翅蛾
+s	Shroomish	蘑蘑菇
+s	Breloom	斗笠菇
+s	Slakoth	懒人獭
+s	Vigoroth	过动猿
+s	Slaking	请假王
+s	Nincada	土居忍士
+s	Ninjask	铁面忍者
+s	Shedinja	脱壳忍者
+s	Whismur	咕妞妞
+s	Loudred	吼爆弹
+s	Exploud	爆音怪
+s	Makuhita	幕下力士
+s	Hariyama	铁掌力士
+s	Azurill	露力丽
+s	Nosepass	朝北鼻
+s	Skitty	向尾喵
+s	Delcatty	优雅猫
+s	Sableye	勾魂眼
+s	Mawile	大嘴娃
+s	Aron	可可多拉
+s	Lairon	可多拉
+s	Aggron	波士可多拉
+s	Meditite	玛沙那
+s	Medicham	恰雷姆
+s	Electrike	落雷兽
+s	Manectric	雷电兽
+s	Plusle	正电拍拍
+s	Minun	负电拍拍
+s	Volbeat	电萤虫
+s	Illumise	甜甜萤
+s	Roselia	毒蔷薇
+s	Gulpin	溶食兽
+s	Swalot	吞食兽
+s	Carvanha	利牙鱼
+s	Sharpedo	巨牙鲨
+s	Wailmer	吼吼鲸
+s	Wailord	吼鲸王
+s	Numel	呆火驼
+s	Camerupt	喷火驼
+s	Torkoal	煤炭龟
+s	Spoink	跳跳猪
+s	Grumpig	噗噗猪
+s	Spinda	晃晃斑
+s	Trapinch	大颚蚁
+s	Vibrava	超音波幼虫
+s	Flygon	沙漠蜻蜓
+s	Cacnea	刺球仙人掌
+s	Cacturne	梦歌仙人掌
+s	Swablu	青绵鸟
+s	Altaria	七夕青鸟
+s	Zangoose	猫鼬斩
+s	Seviper	饭匙蛇
+s	Lunatone	月石
+s	Solrock	太阳岩
+s	Barboach	泥泥鳅
+s	Whiscash	鲶鱼王
+s	Corphish	龙虾小兵
+s	Crawdaunt	铁螯龙虾
+s	Baltoy	天秤偶
+s	Claydol	念力土偶
+s	Lileep	触手百合
+s	Cradily	摇篮百合
+s	Anorith	太古羽虫
+s	Armaldo	太古盔甲
+s	Feebas	丑丑鱼
+s	Milotic	美纳斯
+s	Castform	飘浮泡泡
+s	Kecleon	变隐龙
+s	Shuppet	怨影娃娃
+s	Banette	诅咒娃娃
+s	Duskull	夜巡灵
+s	Dusclops	彷徨夜灵
+s	Tropius	热带龙
+s	Chimecho	风铃铃
+s	Absol	阿勃梭鲁
+s	Wynaut	小果然
+s	Snorunt	雪童子
+s	Glalie	冰鬼护
+s	Spheal	海豹球
+s	Sealeo	海魔狮
+s	Walrein	帝牙海狮
+s	Clamperl	珍珠贝
+s	Huntail	猎斑鱼
+s	Gorebyss	樱花鱼
+s	Relicanth	古空棘鱼
+s	Luvdisc	爱心鱼
+s	Bagon	宝贝龙
+s	Shelgon	甲壳龙
+s	Salamence	暴飞龙
+s	Beldum	铁哑铃
+s	Metang	金属怪
+s	Metagross	巨金怪
+s	Regirock	雷吉洛克
+s	Regice	雷吉艾斯
+s	Registeel	雷吉斯奇鲁
+s	Latias	拉帝亚斯
+s	Latios	拉帝欧斯
+s	Kyogre	盖欧卡
+s	Groudon	固拉多
+s	Rayquaza	烈空坐
+s	Jirachi	基拉祈
+s	Deoxys	代欧奇希斯
+s	Turtwig	草苗龟
+s	Grotle	树林龟
+s	Torterra	土台龟
+s	Chimchar	小火焰猴
+s	Monferno	猛火猴
+s	Infernape	烈焰猴
+s	Piplup	波加曼
+s	Prinplup	波皇子
+s	Empoleon	帝王拿波
+s	Starly	姆克儿
+s	Staravia	姆克鸟
+s	Staraptor	姆克鹰
+s	Bidoof	大牙狸
+s	Bibarel	大尾狸
+s	Kricketot	圆法师
+s	Kricketune	音箱蟀
+s	Shinx	小猫怪
+s	Luxio	勒克猫
+s	Luxray	伦琴猫
+s	Budew	含羞苞
+s	Roserade	罗丝雷朵
+s	Cranidos	头盖龙
+s	Rampardos	战槌龙
+s	Shieldon	盾甲龙
+s	Bastiodon	护城龙
+s	Burmy	结草儿
+s	Wormadam	结草贵妇
+s	Mothim	绅士蛾
+s	Combee	三蜜蜂
+s	Vespiquen	蜂女王
+s	Pachirisu	帕奇利兹
+s	Buizel	泳圈鼬
+s	Floatzel	浮潜鼬
+s	Cherubi	樱花宝
+s	Cherrim	樱花儿
+s	Shellos	无壳海兔
+s	Gastrodon	海兔兽
+s	Ambipom	双尾怪手
+s	Drifloon	飘飘球
+s	Drifblim	随风球
+s	Buneary	卷卷耳
+s	Lopunny	长耳兔
+s	Mismagius	梦妖魔
+s	Honchkrow	乌鸦头头
+s	Glameow	魅力喵
+s	Purugly	东施喵
+s	Chingling	铃铛响
+s	Stunky	臭鼬噗
+s	Skuntank	坦克臭鼬
+s	Bronzor	铜镜怪
+s	Bronzong	青铜钟
+s	Bonsly	盆才怪
+s	Mime Jr.	魔尼尼
+s	Happiny	小福蛋
+s	Chatot	聒噪鸟
+s	Spiritomb	花岩怪
+s	Gible	圆陆鲨
+s	Gabite	尖牙陆鲨
+s	Garchomp	烈咬陆鲨
+s	Munchlax	小卡比兽
+s	Riolu	利欧路
+s	Lucario	路卡利欧
+s	Hippopotas	沙河马
+s	Hippowdon	河马兽
+s	Skorupi	钳尾蝎
+s	Drapion	龙王蝎
+s	Croagunk	不良蛙
+s	Toxicroak	毒骷蛙
+s	Carnivine	尖牙笼
+s	Finneon	荧光鱼
+s	Lumineon	霓虹鱼
+s	Mantyke	小球飞鱼
+s	Snover	雪笠怪
+s	Abomasnow	暴雪王
+s	Weavile	玛狃拉
+s	Magnezone	自爆磁怪
+s	Lickilicky	大舌舔
+s	Rhyperior	超甲狂犀
+s	Tangrowth	巨蔓藤
+s	Electivire	电击魔兽
+s	Magmortar	鸭嘴炎兽
+s	Togekiss	波克基斯
+s	Yanmega	远古巨蜓
+s	Leafeon	叶伊布
+s	Glaceon	冰伊布
+s	Gliscor	天蝎王
+s	Mamoswine	象牙猪
+s	Porygon-Z	多边兽乙型
+s	Gallade	艾路雷朵
+s	Probopass	大朝北鼻
+s	Dusknoir	黑夜魔灵
+s	Froslass	雪妖女
+s	Rotom	洛托姆
+s	Uxie	由克希
+s	Mesprit	艾姆利多
+s	Azelf	亚克诺姆
+s	Dialga	帝牙卢卡
+s	Palkia	帕路奇亚
+s	Heatran	席多蓝恩
+s	Regigigas	雷吉奇卡斯
+s	Giratina	骑拉帝纳
+s	Cresselia	克雷色利亚
+s	Phione	霏欧纳
+s	Manaphy	玛纳霏
+s	Darkrai	达克莱伊
+s	Shaymin	谢米
+s	Arceus	阿尔宙斯
+s	Victini	比克提尼
+s	Snivy	藤藤蛇
+s	Servine	青藤蛇
+s	Serperior	君主蛇
+s	Tepig	暖暖猪
+s	Pignite	炒炒猪
+s	Emboar	炎武王
+s	Oshawott	水水獭
+s	Dewott	双刃丸
+s	Samurott	大剑鬼
+s	Patrat	探探鼠
+s	Watchog	步哨鼠
+s	Lillipup	小约克
+s	Herdier	哈约克
+s	Stoutland	长毛狗
+s	Purrloin	扒手猫
+s	Liepard	酷豹
+s	Pansage	花椰猴
+s	Simisage	花椰猿
+s	Pansear	爆香猴
+s	Simisear	爆香猿
+s	Panpour	冷水猴
+s	Simipour	冷水猿
+s	Munna	食梦梦
+s	Musharna	梦梦蚀
+s	Pidove	豆豆鸽
+s	Tranquill	咕咕鸽
+s	Unfezant	高傲雉鸡
+s	Blitzle	斑斑马
+s	Zebstrika	雷电斑马
+s	Roggenrola	石丸子
+s	Boldore	地幔岩
+s	Gigalith	庞岩怪
+s	Woobat	滚滚蝙蝠
+s	Swoobat	心蝙蝠
+s	Drilbur	螺钉地鼠
+s	Excadrill	龙头地鼠
+s	Audino	差不多娃娃
+s	Timburr	搬运小匠
+s	Gurdurr	铁骨土人
+s	Conkeldurr	修建老匠
+s	Tympole	圆蝌蚪
+s	Palpitoad	蓝蟾蜍
+s	Seismitoad	蟾蜍王
+s	Throh	投摔鬼
+s	Sawk	打击鬼
+s	Sewaddle	虫宝包
+s	Swadloon	宝包茧
+s	Leavanny	保姆虫
+s	Venipede	百足蜈蚣
+s	Whirlipede	车轮球
+s	Scolipede	蜈蚣王
+s	Cottonee	木棉球
+s	Whimsicott	风妖精
+s	Petilil	百合根娃娃
+s	Lilligant	裙儿小姐
+s	Basculin	野蛮鲈鱼
+s	Sandile	黑眼鳄
+s	Krokorok	混混鳄
+s	Krookodile	流氓鳄
+s	Darumaka	火红不倒翁
+s	Darmanitan	达摩狒狒
+s	Maractus	沙铃仙人掌
+s	Dwebble	石居蟹
+s	Crustle	岩殿居蟹
+s	Scraggy	滑滑小子
+s	Scrafty	头巾混混
+s	Sigilyph	象征鸟
+s	Yamask	哭哭面具
+s	Cofagrigus	迭失棺
+s	Tirtouga	原盖海龟
+s	Carracosta	肋骨海龟
+s	Archen	始祖小鸟
+s	Archeops	始祖大鸟
+s	Trubbish	破破袋
+s	Garbodor	灰尘山
+s	Zorua	索罗亚
+s	Zoroark	索罗亚克
+s	Minccino	泡沫栗鼠
+s	Cinccino	奇诺栗鼠
+s	Gothita	哥德宝宝
+s	Gothorita	哥德小童
+s	Gothitelle	哥德小姐
+s	Solosis	单卵细胞球
+s	Duosion	双卵细胞球
+s	Reuniclus	人造细胞卵
+s	Ducklett	鸭宝宝
+s	Swanna	舞天鹅
+s	Vanillite	迷你冰
+s	Vanillish	多多冰
+s	Vanilluxe	双倍多多冰
+s	Deerling	四季鹿
+s	Sawsbuck	萌芽鹿
+s	Emolga	电飞鼠
+s	Karrablast	盖盖虫
+s	Escavalier	骑士蜗牛
+s	Foongus	哎呀球菇
+s	Amoonguss	败露球菇
+s	Frillish	轻飘飘
+s	Jellicent	胖嘟嘟
+s	Alomomola	保姆曼波
+s	Joltik	电电虫
+s	Galvantula	电蜘蛛
+s	Ferroseed	种子铁球
+s	Ferrothorn	坚果哑铃
+s	Klink	齿轮儿
+s	Klang	齿轮组
+s	Klinklang	齿轮怪
+s	Tynamo	麻麻小鱼
+s	Eelektrik	麻麻鳗
+s	Eelektross	麻麻鳗鱼王
+s	Elgyem	小灰怪
+s	Beheeyem	大宇怪
+s	Litwick	烛光灵
+s	Lampent	灯火幽灵
+s	Chandelure	水晶灯火灵
+s	Axew	牙牙
+s	Fraxure	斧牙龙
+s	Haxorus	双斧战龙
+s	Cubchoo	喷嚏熊
+s	Beartic	冻原熊
+s	Cryogonal	几何雪花
+s	Shelmet	小嘴蜗
+s	Accelgor	敏捷虫
+s	Stunfisk	泥巴鱼
+s	Mienfoo	功夫鼬
+s	Mienshao	师父鼬
+s	Druddigon	赤面龙
+s	Golett	泥偶小人
+s	Golurk	泥偶巨人
+s	Pawniard	驹刀小兵
+s	Bisharp	劈斩司令
+s	Bouffalant	爆炸头水牛
+s	Rufflet	毛头小鹰
+s	Braviary	勇士雄鹰
+s	Vullaby	秃鹰丫头
+s	Mandibuzz	秃鹰娜
+s	Heatmor	熔蚁兽
+s	Durant	铁蚁
+s	Deino	单首龙
+s	Zweilous	双首暴龙
+s	Hydreigon	三首恶龙
+s	Larvesta	燃烧虫
+s	Volcarona	火神蛾
+s	Cobalion	勾帕路翁
+s	Terrakion	代拉基翁
+s	Virizion	毕力吉翁
+s	Tornadus	龙卷云
+s	Thundurus	雷电云
+s	Reshiram	莱希拉姆
+s	Zekrom	捷克罗姆
+s	Landorus	土地云
+s	Kyurem	酋雷姆
+s	Keldeo	凯路迪欧
+s	Meloetta	美洛耶塔
+s	Genesect	盖诺赛克特
+s	Chespin	哈力栗
+s	Quilladin	胖胖哈力
+s	Chesnaught	布里卡隆
+s	Fennekin	火狐狸
+s	Braixen	长尾火狐
+s	Delphox	妖火红狐
+s	Froakie	呱呱泡蛙
+s	Frogadier	呱头蛙
+s	Greninja	甲贺忍蛙
+s	Bunnelby	掘掘兔
+s	Diggersby	掘地兔
+s	Fletchling	小箭雀
+s	Fletchinder	火箭雀
+s	Talonflame	烈箭鹰
+s	Scatterbug	粉蝶虫
+s	Spewpa	粉蝶蛹
+s	Vivillon	彩粉蝶
+s	Litleo	小狮狮
+s	Pyroar	火炎狮
+s	Flabébé	花蓓蓓
+s	Floette	花叶蒂
+s	Florges	花洁夫人
+s	Skiddo	坐骑小羊
+s	Gogoat	坐骑山羊
+s	Pancham	顽皮熊猫
+s	Pangoro	霸道熊猫
+s	Furfrou	多丽米亚
+s	Espurr	妙喵
+s	Meowstic	超能妙喵
+s	Honedge	独剑鞘
+s	Doublade	双剑鞘
+s	Aegislash	坚盾剑怪
+s	Spritzee	粉香香
+s	Aromatisse	芳香精
+s	Swirlix	绵绵泡芙
+s	Slurpuff	胖甜妮
+s	Inkay	好啦鱿
+s	Malamar	乌贼王
+s	Binacle	龟脚脚
+s	Barbaracle	龟足巨铠
+s	Skrelp	垃垃藻
+s	Dragalge	毒藻龙
+s	Clauncher	铁臂枪虾
+s	Clawitzer	钢炮臂虾
+s	Helioptile	伞电蜥
+s	Heliolisk	光电伞蜥
+s	Tyrunt	宝宝暴龙
+s	Tyrantrum	怪颚龙
+s	Amaura	冰雪龙
+s	Aurorus	冰雪巨龙
+s	Sylveon	仙子伊布
+s	Hawlucha	摔角鹰人
+s	Dedenne	咚咚鼠
+s	Carbink	小碎钻
+s	Goomy	黏黏宝
+s	Sliggoo	黏美儿
+s	Goodra	黏美龙
+s	Klefki	钥圈儿
+s	Phantump	小木灵
+s	Trevenant	朽木妖
+s	Pumpkaboo	南瓜精
+s	Gourgeist	南瓜怪人
+s	Bergmite	冰宝
+s	Avalugg	冰岩怪
+s	Noibat	嗡蝠
+s	Noivern	音波龙
+s	Xerneas	哲尔尼亚斯
+s	Yveltal	伊裴尔塔尔
+s	Zygarde	基格尔德
+s	Diancie	蒂安希
+s	Hoopa	胡帕
+s	Volcanion	波尔凯尼恩
+s	Rowlet	木木枭
+s	Dartrix	投羽枭
+s	Decidueye	狙射树枭
+s	Litten	火斑喵
+s	Torracat	炎热喵
+s	Incineroar	炽焰咆哮虎
+s	Popplio	球球海狮
+s	Brionne	花漾海狮
+s	Primarina	西狮海壬
+s	Pikipek	小笃儿
+s	Trumbeak	喇叭啄鸟
+s	Toucannon	铳嘴大鸟
+s	Yungoos	猫鼬少
+s	Gumshoos	猫鼬探长
+s	Grubbin	强颚鸡母虫
+s	Charjabug	虫电宝
+s	Vikavolt	锹农炮虫
+s	Crabrawler	好胜蟹
+s	Crabominable	好胜毛蟹
+s	Oricorio	花舞鸟
+s	Cutiefly	萌虻
+s	Ribombee	蝶结萌虻
+s	Rockruff	岩狗狗
+s	Lycanroc	鬃岩狼人
+s	Wishiwashi	弱丁鱼
+s	Mareanie	好坏星
+s	Toxapex	超坏星
+s	Mudbray	泥驴仔
+s	Mudsdale	重泥挽马
+s	Dewpider	滴蛛
+s	Araquanid	滴蛛霸
+s	Fomantis	伪螳草
+s	Lurantis	兰螳花
+s	Morelull	睡睡菇
+s	Shiinotic	灯罩夜菇
+s	Salandit	夜盗火蜥
+s	Salazzle	焰后蜥
+s	Stufful	童偶熊
+s	Bewear	穿着熊
+s	Bounsweet	甜竹竹
+s	Steenee	甜舞妮
+s	Tsareena	甜冷美后
+s	Comfey	花疗环环
+s	Oranguru	智挥猩
+s	Passimian	投掷猴
+s	Wimpod	胆小虫
+s	Golisopod	具甲武者
+s	Sandygast	沙丘娃
+s	Palossand	噬沙堡爷
+s	Pyukumuku	拳海参
+s	Código Cero	属性：空
+s	Silvally	银伴战兽
+s	Minior	小陨星
+s	Komala	树枕尾熊
+s	Turtonator	爆焰龟兽
+s	Togedemaru	托戈德玛尔
+s	Mimikyu	谜拟丘
+s	Bruxish	磨牙彩皮鱼
+s	Drampa	老翁龙
+s	Dhelmise	破破舵轮
+s	Jangmo-o	心鳞宝
+s	Hakamo-o	鳞甲龙
+s	Kommo-o	杖尾鳞甲龙
+s	Tapu Koko	卡璞・鸣鸣
+s	Tapu Lele	卡璞・蝶蝶
+s	Tapu Bulu	卡璞・哞哞
+s	Tapu Fini	卡璞・鳍鳍
+s	Cosmog	科斯莫古
+s	Cosmoem	科斯莫姆
+s	Solgaleo	索尔迦雷欧
+s	Lunala	露奈雅拉
+s	Nihilego	虚吾伊德
+s	Buzzwole	爆肌蚊
+s	Pheromosa	费洛美螂
+s	Xurkitree	电束木
+s	Celesteela	铁火辉夜
+s	Kartana	纸御剑
+s	Guzzlord	恶食大王
+s	Necrozma	奈克洛兹玛
+s	Magearna	玛机雅娜
+s	Marshadow	玛夏多
+s	Poipole	毒贝比
+s	Naganadel	四颚针龙
+s	Stakataka	垒磊石
+s	Blacephalon	砰头小丑
+s	Zeraora	捷拉奥拉
+s	Meltan	美录坦
+s	Melmetal	美录梅塔
+s	Grookey	敲音猴
+s	Thwackey	啪咚猴
+s	Rillaboom	轰擂金刚猩
+s	Scorbunny	炎兔儿
+s	Raboot	腾蹴小将
+s	Cinderace	闪焰王牌
+s	Sobble	泪眼蜥
+s	Drizzile	变涩蜥
+s	Inteleon	千面避役
+s	Skwovet	贪心栗鼠
+s	Greedent	藏饱栗鼠
+s	Rookidee	稚山雀
+s	Corvisquire	蓝鸦
+s	Corviknight	钢铠鸦
+s	Blipbug	索侦虫
+s	Dottler	天罩虫
+s	Orbeetle	以欧路普
+s	Nickit	狡小狐
+s	Thievul	猾大狐
+s	Gossifleur	幼棉棉
+s	Eldegoss	白蓬蓬
+s	Wooloo	毛辫羊
+s	Dubwool	毛毛角羊
+s	Chewtle	咬咬龟
+s	Drednaw	暴噬龟
+s	Yamper	来电汪
+s	Boltund	逐电犬
+s	Rolycoly	小炭仔
+s	Carkol	大炭车
+s	Coalossal	巨炭山
+s	Applin	啃果虫
+s	Flapple	苹裹龙
+s	Appletun	丰蜜龙
+s	Silicobra	沙包蛇
+s	Sandaconda	沙螺蟒
+s	Cramorant	古月鸟
+s	Arrokuda	刺梭鱼
+s	Barraskewda	戽斗尖梭
+s	Toxel	电音婴
+s	Toxtricity	颤弦蝾螈
+s	Sizzlipede	烧火蚣
+s	Centiskorch	焚焰蚣
+s	Clobbopus	拳拳蛸
+s	Grapploct	八爪武师
+s	Sinistea	来悲茶
+s	Polteageist	怖思壶
+s	Hatenna	迷布莉姆
+s	Hattrem	提布莉姆
+s	Hatterene	布莉姆温
+s	Impidimp	捣蛋小妖
+s	Morgrem	诈唬魔
+s	Grimmsnarl	长毛巨魔
+s	Obstagoon	堵拦熊
+s	Perrserker	喵头目
+s	Cursola	魔灵珊瑚
+s	Sirfetch’d	葱游兵
+s	Mr. Rime	踏冰人偶
+s	Runerigus	迭失板
+s	Milcery	小仙奶
+s	Alcremie	霜奶仙
+s	Falinks	列阵兵
+s	Pincurchin	啪嚓海胆
+s	Snom	雪吞虫
+s	Frosmoth	雪绒蛾
+s	Stonjourner	巨石丁
+s	Eiscue	冰砌鹅
+s	Indeedee	爱管侍
+s	Morpeko	莫鲁贝可
+s	Cufant	铜象
+s	Copperajah	大王铜象
+s	Dracozolt	雷鸟龙
+s	Arctozolt	雷鸟海兽
+s	Dracovish	鳃鱼龙
+s	Arctovish	鳃鱼海兽
+s	Duraludon	铝钢龙
+s	Dreepy	多龙梅西亚
+s	Drakloak	多龙奇
+s	Dragapult	多龙巴鲁托
+s	Zacian	苍响
+s	Zamazenta	藏玛然特
+s	Eternatus	无极汰那
+s	Kubfu	熊徒弟
+s	Urshifu	武道熊师
+s	Zarude	萨戮德
+s	Regieleki	雷吉艾勒奇
+s	Regidrago	雷吉铎拉戈
+s	Glastrier	雪暴马
+s	Spectrier	灵幽马
+s	Calyrex	蕾冠王
+s	Wyrdeer	诡角鹿
+s	Kleavor	劈斧螳螂
+s	Ursaluna	月月熊
+s	Basculegion	幽尾玄鱼
+s	Sneasler	大狃拉
+s	Overqwil	万针鱼
+s	Enamorus	眷恋云
+s	Sprigatito	新叶喵
+s	Floragato	蒂蕾喵
+s	Meowscarada	魔幻假面喵
+s	Fuecoco	呆火鳄
+s	Crocalor	炙烫鳄
+s	Skeledirge	骨纹巨声鳄
+s	Quaxly	润水鸭
+s	Quaxwell	涌跃鸭
+s	Quaquaval	狂欢浪舞鸭
+s	Lechonk	爱吃豚
+s	Oinkologne	飘香豚
+s	Tarountula	团珠蛛
+s	Spidops	操陷蛛
+s	Nymble	豆蟋蟀
+s	Lokix	烈腿蝗
+s	Pawmi	布拨
+s	Pawmo	布土拨
+s	Pawmot	巴布土拨
+s	Tandemaus	一对鼠
+s	Maushold	一家鼠
+s	Fidough	狗仔包
+s	Dachsbun	麻花犬
+s	Smoliv	迷你芙
+s	Dolliv	奥利纽
+s	Arboliva	奥利瓦
+s	Squawkabilly	怒鹦哥
+s	Nacli	盐石宝
+s	Naclstack	盐石垒
+s	Garganacl	盐石巨灵
+s	Charcadet	炭小侍
+s	Armarouge	红莲铠骑
+s	Ceruledge	苍炎刃鬼
+s	Tadbulb	光蚪仔
+s	Bellibolt	电肚蛙
+s	Wattrel	电海燕
+s	Kilowattrel	大电海燕
+s	Maschiff	偶叫獒
+s	Mabosstiff	獒教父
+s	Shroodle	滋汁鼹
+s	Grafaiai	涂标客
+s	Bramblin	纳噬草
+s	Brambleghast	怖纳噬草
+s	Toedscool	原野水母
+s	Toedscruel	陆地水母
+s	Klawf	毛崖蟹
+s	Capsakid	热辣娃
+s	Scovillain	狠辣椒
+s	Rellor	虫滚泥
+s	Rabsca	虫甲圣
+s	Flittle	飘飘雏
+s	Espathra	超能艳鸵
+s	Tinkatink	小锻匠
+s	Tinkatuff	巧锻匠
+s	Tinkaton	巨锻匠
+s	Wiglett	海地鼠
+s	Wugtrio	三海地鼠
+s	Bombirdier	下石鸟
+s	Finizen	波普海豚
+s	Palafin	海豚侠
+s	Varoom	噗隆隆
+s	Revavroom	普隆隆姆
+s	Cyclizar	摩托蜥
+s	Orthworm	拖拖蚓
+s	Glimmet	晶光芽
+s	Glimmora	晶光花
+s	Greavard	墓仔狗
+s	Houndstone	墓扬犬
+s	Flamigo	缠红鹤
+s	Cetoddle	走鲸
+s	Cetitan	浩大鲸
+s	Veluza	轻身鳕
+s	Dondozo	吃吼霸
+s	Tatsugiri	米立龙
+s	Annihilape	弃世猴
+s	Clodsire	土王
+s	Farigiraf	奇麒麟
+s	Dudunsparce	土龙节节
+s	Kingambit	仆刀将军
+s	Colmilargo	雄伟牙
+s	Colagrito	吼叫尾
+s	Furioseta	猛恶菇
+s	Melenaleteo	振翼发
+s	Reptalada	爬地翅
+s	Pelarena	沙铁皮
+s	Ferrodada	铁辙迹
+s	Ferrosaco	铁包袱
+s	Ferropalmas	铁臂膀
+s	Ferrocuello	铁脖颈
+s	Ferropolilla	铁毒蛾
+s	Ferropúas	铁荆棘
+s	Frigibax	凉脊龙
+s	Arctibax	冻脊龙
+s	Baxcalibur	戟脊龙
+s	Gimmighoul	索财灵
+s	Gholdengo	赛富豪
+s	Wo-Chien	古简蜗
+s	Chien-Pao	古剑豹
+s	Ting-Lu	古鼎鹿
+s	Chi-Yu	古玉鱼
+s	Bramaluna	轰鸣月
+s	Ferropaladín	铁武者
+s	Koraidon	故勒顿
+s	Miraidon	密勒顿
+s	Ondulagua	波荡水
+s	Ferroverdor	铁斑叶
+s	Dipplin	裹蜜虫
+s	Poltchageist	斯魔茶
+s	Sinistcha	来悲粗茶
+s	Okidogi	够赞狗
+s	Munkidori	愿增猿
+s	Fezandipiti	吉雉鸡
+s	Ogerpon	厄诡椪
+s	Archaludon	铝钢桥龙
+s	Hydrapple	蜜集大蛇
+s	Flamariete	破空焰
+s	Electrofuria	猛雷鼓
+s	Ferromole	铁磐岩
+s	Ferrotesta	铁头壳
+s	Terapagos	太乐巴戈斯
+s	Pecharunt	桃歹郎
+m	(Ningún)	(无)
+m	Destructor	拍击
+m	Golpe Kárate	空手劈
+m	Doble Bofetón	连环巴掌
+m	Puño Cometa	连续拳
+m	Megapuño	百万吨重拳
+m	Día de Pago	聚宝功
+m	Puño Fuego	火焰拳
+m	Puño Hielo	冰冻拳
+m	Puño Trueno	雷电拳
+m	Arañazo	抓
+m	Agarre	夹住
+m	Guillotina	极落钳
+m	Viento Cortante	旋风刀
+m	Danza Espada	剑舞
+m	Corte	居合劈
+m	Tornado	起风
+m	Ataque Ala	翅膀攻击
+m	Remolino	吹飞
+m	Vuelo	飞翔
+m	Atadura	绑紧
+m	Atizar	摔打
+m	Látigo Cepa	藤鞭
+m	Pisotón	踩踏
+m	Doble Patada	二连踢
+m	Megapatada	百万吨重踢
+m	Patada Salto	飞踢
+m	Patada Giro	回旋踢
+m	Ataque Arena	泼沙
+m	Golpe Cabeza	头锤
+m	Cornada	角撞
+m	Ataque Furia	乱击
+m	Perforador	角钻
+m	Placaje	撞击
+m	Golpe Cuerpo	泰山压顶
+m	Constricción	紧束
+m	Derribo	猛撞
+m	Saña	大闹一番
+m	Doble Filo	舍身冲撞
+m	Agitacola	摇尾巴
+m	Picotazo Veneno	毒针
+m	Doble Ataque	双针
+m	Pin Misil	飞弹针
+m	Malicioso	瞪眼
+m	Mordisco	咬住
+m	Gruñido	叫声
+m	Rugido	吼叫
+m	Canto	唱歌
+m	Supersónico	超音波
+m	Bomba Sónica	音爆
+m	Anulación	定身法
+m	Ácido	溶解液
+m	Ascuas	火花
+m	Lanzallamas	喷射火焰
+m	Neblina	白雾
+m	Pistola Agua	水枪
+m	Hidrobomba	水炮
+m	Surf	冲浪
+m	Rayo Hielo	冰冻光束
+m	Ventisca	暴风雪
+m	Psicorrayo	幻象光线
+m	Rayo Burbuja	泡沫光线
+m	Rayo Aurora	极光束
+m	Hiperrayo	破坏光线
+m	Picotazo	啄
+m	Pico Taladro	啄钻
+m	Sumisión	深渊翻滚
+m	Patada Baja	踢倒
+m	Contraataque	双倍奉还
+m	Sísmico	地球上投
+m	Fuerza	怪力
+m	Absorber	吸取
+m	Megaagotar	超级吸取
+m	Drenadoras	寄生种子
+m	Desarrollo	生长
+m	Hoja Afilada	飞叶快刀
+m	Rayo Solar	日光束
+m	Polvo Veneno	毒粉
+m	Paralizador	麻痹粉
+m	Somnífero	催眠粉
+m	Danza Pétalo	花瓣舞
+m	Disparo Demora	吐丝
+m	Furia Dragón	龙之怒
+m	Giro Fuego	火焰旋涡
+m	Impactrueno	电击
+m	Rayo	十万伏特
+m	Onda Trueno	电磁波
+m	Trueno	打雷
+m	Lanzarrocas	落石
+m	Terremoto	地震
+m	Fisura	地裂
+m	Excavar	挖洞
+m	Tóxico	剧毒
+m	Confusión	念力
+m	Psíquico	精神强念
+m	Hipnosis	催眠术
+m	Meditación	瑜伽姿势
+m	Agilidad	高速移动
+m	Ataque Rápido	电光一闪
+m	Furia	愤怒
+m	Teletransporte	瞬间移动
+m	Tinieblas	黑夜魔影
+m	Mimético	模仿
+m	Chirrido	刺耳声
+m	Doble Equipo	影子分身
+m	Recuperación	自我再生
+m	Fortaleza	变硬
+m	Reducción	变小
+m	Pantalla de Humo	烟幕
+m	Rayo Confuso	奇异之光
+m	Refugio	缩入壳中
+m	Rizo Defensa	变圆
+m	Barrera	屏障
+m	Pantalla de Luz	光墙
+m	Niebla	黑雾
+m	Reflejo	反射壁
+m	Foco Energía	聚气
+m	Venganza	忍耐
+m	Metrónomo	挥指
+m	Espejo	鹦鹉学舌
+m	Autodestrucción	玉石俱碎
+m	Bomba Huevo	炸蛋
+m	Lengüetazo	舌舔
+m	Polución	浊雾
+m	Residuos	污泥攻击
+m	Hueso Palo	骨棒
+m	Llamarada	大字爆炎
+m	Cascada	攀瀑
+m	Tenaza	贝壳夹击
+m	Meteoros	高速星星
+m	Cabezazo	火箭头锤
+m	Clavo Cañón	尖刺加农炮
+m	Restricción	缠绕
+m	Amnesia	瞬间失忆
+m	Kinético	折弯汤匙
+m	Ovocuración	生蛋
+m	Pat. Salto Alta	飞膝踢
+m	Deslumbrar	大蛇瞪眼
+m	Comesueños	食梦
+m	Gas Venenoso	毒瓦斯
+m	Bombardeo	投球
+m	Chupavidas	汲取
+m	Beso Amoroso	恶魔之吻
+m	Ataque Aéreo	神鸟猛击
+m	Transformación	变身
+m	Burbuja	泡沫
+m	Puño Mareo	迷昏拳
+m	Espora	蘑菇孢子
+m	Destello	闪光
+m	Psicoonda	精神波
+m	Salpicadura	跃起
+m	Armadura Ácida	溶化
+m	Martillazo	蟹钳锤
+m	Explosión	大爆炸
+m	Golpes Furia	乱抓
+m	Huesomerang	骨头回力镖
+m	Descanso	睡觉
+m	Avalancha	岩崩
+m	Hipercolmillo	终结门牙
+m	Afilar	棱角化
+m	Conversión	纹理
+m	Triataque	三重攻击
+m	Superdiente	愤怒门牙
+m	Cuchillada	劈开
+m	Sustituto	替身
+m	Forcejeo	挣扎
+m	Esquema	写生
+m	Triple Patada	三连踢
+m	Ladrón	小偷
+m	Telaraña	蛛网
+m	Telépata	心之眼
+m	Pesadilla	恶梦
+m	Rueda Fuego	火焰轮
+m	Ronquido	打鼾
+m	Maldición	咒术
+m	Azote	抓狂
+m	Conversión 2	纹理２
+m	Aerochorro	气旋攻击
+m	Esporagodón	棉孢子
+m	Inversión	绝处逢生
+m	Rencor	怨恨
+m	Nieve Polvo	细雪
+m	Protección	守住
+m	Ultrapuño	音速拳
+m	Cara Susto	可怕面孔
+m	Finta	出奇一击
+m	Beso Dulce	天使之吻
+m	Tambor	腹鼓
+m	Bomba Lodo	污泥炸弹
+m	Bofetón Lodo	掷泥
+m	Pulpocañón	章鱼桶炮
+m	Púas	撒菱
+m	Electrocañón	电磁炮
+m	Profecía	识破
+m	Mismo Destino	同命
+m	Canto Mortal	终焉之歌
+m	Viento Hielo	冰冻之风
+m	Detección	看穿
+m	Ataque Óseo	骨棒乱打
+m	Fijar Blanco	锁定
+m	Enfado	逆鳞
+m	Tormenta Arena	沙暴
+m	Gigadrenado	终极吸取
+m	Aguante	挺住
+m	Encanto	撒娇
+m	Rodar	滚动
+m	Falso Tortazo	点到为止
+m	Contoneo	虚张声势
+m	Batido	喝牛奶
+m	Chispa	电光
+m	Corte Furia	连斩
+m	Ala de Acero	钢翼
+m	Mal de Ojo	黑色目光
+m	Atracción	迷人
+m	Sonámbulo	梦话
+m	Cascabel Cura	治愈铃声
+m	Retribución	报恩
+m	Presente	礼物
+m	Frustración	迁怒
+m	Velo Sagrado	神秘守护
+m	Divide Dolor	分担痛楚
+m	Fuego Sagrado	神圣之火
+m	Magnitud	震级
+m	Puño Dinámico	爆裂拳
+m	Megacuerno	超级角击
+m	Dragoaliento	龙息
+m	Relevo	接棒
+m	Otra Vez	再来一次
+m	Persecución	追打
+m	Giro Rápido	高速旋转
+m	Dulce Aroma	甜甜香气
+m	Cola Férrea	铁尾
+m	Garra Metal	金属爪
+m	Llave Vital	借力摔
+m	Sol Matinal	晨光
+m	Fotosíntesis	光合作用
+m	Luz Lunar	月光
+m	Poder Oculto	觉醒力量
+m	Tajo Cruzado	十字劈
+m	Ciclón	龙卷风
+m	Danza Lluvia	求雨
+m	Día Soleado	大晴天
+m	Triturar	咬碎
+m	Manto Espejo	镜面反射
+m	Autosugestión	自我暗示
+m	Veloc. Extrema	神速
+m	Poder Pasado	原始之力
+m	Bola Sombra	暗影球
+m	Premonición	预知未来
+m	Golpe Roca	碎岩
+m	Torbellino	潮旋
+m	Paliza	围攻
+m	Sorpresa	击掌奇袭
+m	Alboroto	吵闹
+m	Reserva	蓄力
+m	Escupir	喷出
+m	Tragar	吞下
+m	Onda Ígnea	热风
+m	Granizo	冰雹
+m	Tormento	无理取闹
+m	Camelo	吹捧
+m	Fuego Fatuo	磷火
+m	Legado	临别礼物
+m	Imagen	硬撑
+m	Puño Certero	真气拳
+m	Estímulo	清醒
+m	Señuelo	看我嘛
+m	Adaptación	自然之力
+m	Carga	充电
+m	Mofa	挑衅
+m	Refuerzo	帮助
+m	Truco	戏法
+m	Imitación	扮演
+m	Deseo	祈愿
+m	Ayuda	借助
+m	Arraigo	扎根
+m	Fuerza Bruta	蛮力
+m	Capa Mágica	魔法反射
+m	Reciclaje	回收利用
+m	Desquite	报复
+m	Demolición	劈瓦
+m	Bostezo	哈欠
+m	Desarme	拍落
+m	Esfuerzo	蛮干
+m	Estallido	喷火
+m	Intercambio	特性互换
+m	Sellar	封印
+m	Alivio	焕然一新
+m	Rabia	怨念
+m	Robo	化为己用
+m	Daño Secreto	秘密之力
+m	Buceo	潜水
+m	Empujón	猛推
+m	Camuflaje	保护色
+m	Luminicola	萤火
+m	Resplandor	洁净光芒
+m	Bola Neblina	薄雾球
+m	Danza Pluma	羽毛舞
+m	Danza Caos	摇晃舞
+m	Patada Ígnea	火焰踢
+m	Chapoteo Lodo	玩泥巴
+m	Bola Hielo	冰球
+m	Brazo Pincho	尖刺臂
+m	Relajo	偷懒
+m	Vozarrón	巨声
+m	Colmillo Veneno	剧毒牙
+m	Garra Brutal	撕裂爪
+m	Anillo Ígneo	爆炸烈焰
+m	Hidrocañón	加农水炮
+m	Puño Meteoro	彗星拳
+m	Impresionar	惊吓
+m	Meteorobola	气象球
+m	Aromaterapia	芳香治疗
+m	Llanto Falso	假哭
+m	Aire Afilado	空气利刃
+m	Sofoco	过热
+m	Rastreo	气味侦测
+m	Tumba Rocas	岩石封锁
+m	Viento Plata	银色旋风
+m	Eco Metálico	金属音
+m	Silbato	草笛
+m	Cosquillas	挠痒
+m	Masa Cósmica	宇宙力量
+m	Salpicar	喷水
+m	Rayo Señal	信号光束
+m	Puño Sombra	暗影拳
+m	Paranormal	神通力
+m	Gancho Alto	冲天拳
+m	Bucle Arena	流沙深渊
+m	Frío Polar	绝对零度
+m	Agua Lodosa	浊流
+m	Semilladora	种子机关枪
+m	Golpe Aéreo	燕返
+m	Carámbano	冰锥
+m	Defensa Férrea	铁壁
+m	Bloqueo	挡路
+m	Aullido	长嚎
+m	Garra Dragón	龙爪
+m	Planta Feroz	疯狂植物
+m	Corpulencia	健美
+m	Bote	弹跳
+m	Disparo Lodo	泥巴射击
+m	Cola Veneno	毒尾
+m	Antojo	渴望
+m	Placaje Eléc	伏特攻击
+m	Hoja Mágica	魔法叶
+m	Hidrochorro	玩水
+m	Paz Mental	冥想
+m	Hoja Aguda	叶刃
+m	Danza Dragón	龙之舞
+m	Pedrada	岩石爆击
+m	Onda Voltio	电击波
+m	Hidropulso	水之波动
+m	Deseo Oculto	破灭之愿
+m	Psicoataque	精神突进
+m	Respiro	羽栖
+m	Gravedad	重力
+m	Gran Ojo	奇迹之眼
+m	Espabila	唤醒巴掌
+m	Machada	臂锤
+m	Giro Bola	陀螺球
+m	Deseo Cura	治愈之愿
+m	Salmuera	盐水
+m	Don Natural	自然之恩
+m	Amago	佯攻
+m	Picoteo	啄食
+m	Viento Afín	顺风
+m	Acupresión	点穴
+m	Represión Metal	金属爆炸
+m	Ida y Vuelta	急速折返
+m	A Bocajarro	近身战
+m	Vendetta	以牙还牙
+m	Buena Baza	恶意追击
+m	Embargo	查封
+m	Lanzamiento	投掷
+m	Psicocambio	精神转移
+m	As Oculto	王牌
+m	Anticura	回复封锁
+m	Estrujón	绞紧
+m	Truco Fuerza	力量戏法
+m	Bilis	胃液
+m	Conjuro	幸运咒语
+m	Yo Primero	抢先一步
+m	Copión	仿效
+m	Cambiafuerza	力量互换
+m	Cambiadefensa	防守互换
+m	Castigo	惩罚
+m	Última Baza	珍藏
+m	Abatidoras	烦恼种子
+m	Golpe Bajo	突袭
+m	Púas Tóxicas	毒菱
+m	Cambiaalmas	心灵互换
+m	Acua Aro	水流环
+m	Levitón	电磁飘浮
+m	Envite Ígneo	闪焰冲锋
+m	Palmeo	发劲
+m	Esfera Aural	波导弹
+m	Pulimento	岩石打磨
+m	Puya Nociva	毒击
+m	Pulso Umbrío	恶之波动
+m	Tajo Umbrío	暗袭要害
+m	Acua Cola	水流尾
+m	Bomba Germen	种子炸弹
+m	Tajo Aéreo	空气之刃
+m	Tijera X	十字剪
+m	Zumbido	虫鸣
+m	Pulso Dragón	龙之波动
+m	Carga Dragón	龙之俯冲
+m	Joya de Luz	力量宝石
+m	Puño Drenaje	吸取拳
+m	Onda Vacío	真空波
+m	Onda Certera	真气弹
+m	Energibola	能量球
+m	Pájaro Osado	勇鸟猛攻
+m	Tierra Viva	大地之力
+m	Trapicheo	掉包
+m	Gigaimpacto	终极冲击
+m	Maquinación	诡计
+m	Puño Bala	子弹拳
+m	Alud	雪崩
+m	Esquirla Helada	冰砾
+m	Garra Umbría	暗影爪
+m	Colmillo Rayo	雷电牙
+m	Colmillo Hielo	冰冻牙
+m	Colmillo Ígneo	火焰牙
+m	Sombra Vil	影子偷袭
+m	Bomba Fango	泥巴炸弹
+m	Psicocorte	精神利刃
+m	Cabezazo Zen	意念头锤
+m	Disparo Espejo	镜光射击
+m	Cañón Resplandor	加农光炮
+m	Treparrocas	攀岩
+m	Despejar	清除浓雾
+m	Espacio Raro	戏法空间
+m	Cometa Draco	流星群
+m	Chispazo	放电
+m	Humareda	喷烟
+m	Lluevehojas	飞叶风暴
+m	Latigazo	强力鞭打
+m	Romperrocas	岩石炮
+m	Veneno X	十字毒刃
+m	Lanzamugre	垃圾射击
+m	Cabeza de Hierro	铁头
+m	Bomba Imán	磁铁炸弹
+m	Roca Afilada	尖石攻击
+m	Seducción	诱惑
+m	Trampa Rocas	隐形岩
+m	Hierba Lazo	打草结
+m	Cháchara	喋喋不休
+m	Sentencia	制裁光砾
+m	Picadura	虫咬
+m	Rayo Carga	充电光束
+m	Mazazo	木槌
+m	Acua Jet	水流喷射
+m	Al Ataque	攻击指令
+m	A Defender	防御指令
+m	Auxilio	回复指令
+m	Testarazo	双刃头锤
+m	Doble Golpe	二连击
+m	Distorsión	时光咆哮
+m	Corte Vacío	亚空裂斩
+m	Danza Lunar	新月舞
+m	Agarrón	捏碎
+m	Lluvia Ígnea	熔岩风暴
+m	Brecha Negra	暗黑洞
+m	Fulgor Semilla	种子闪光
+m	Viento Aciago	奇异之风
+m	Golpe Umbrío	暗影潜袭
+m	Afilagarras	磨爪
+m	Vasta Guardia	广域防守
+m	Isoguardia	防守平分
+m	Isofuerza	力量平分
+m	Zona Extraña	奇妙空间
+m	Psicocarga	精神冲击
+m	Carga Tóxica	毒液冲击
+m	Aligerar	身体轻量化
+m	Polvo Ira	愤怒粉
+m	Telequinesis	意念移物
+m	Zona Mágica	魔法空间
+m	Antiaéreo	击落
+m	Llave Corsé	山岚摔
+m	Pirotecnia	烈焰溅射
+m	Onda Tóxica	污泥波
+m	Danza Aleteo	蝶舞
+m	Cuerpo Pesado	重磅冲撞
+m	Sincrorruido	同步干扰
+m	Bola Voltio	电球
+m	Empapar	浸水
+m	Nitrocarga	蓄能焰袭
+m	Enrosque	盘蜷
+m	Puntapié	下盘踢
+m	Bomba Ácida	酸液炸弹
+m	Juego Sucio	移花接木
+m	Onda Simple	单纯光束
+m	Danza Amiga	找伙伴
+m	Cede Paso	您先请
+m	Canon	轮唱
+m	Eco Voz	回声
+m	Guardia Baja	逐步击破
+m	Niebla Clara	清除之烟
+m	Poder Reserva	辅助力量
+m	Anticipo	快速防守
+m	Cambio de Banda	交换场地
+m	Escaldar	热水
+m	Rompecoraza	破壳
+m	Pulso Cura	治愈波动
+m	Infortunio	祸不单行
+m	Caída Libre	自由落体
+m	Cambio de Marcha	换档
+m	Llave Giro	巴投
+m	Calcinación	烧净
+m	Último Lugar	延后
+m	Acróbata	杂技
+m	Clonatipo	镜面属性
+m	Represalia	报仇
+m	Sacrificio	搏命
+m	Ofrenda	传递礼物
+m	Infierno	烈火深渊
+m	Voto Agua	水之誓约
+m	Voto Fuego	火之誓约
+m	Voto Planta	草之誓约
+m	Voltiocambio	伏特替换
+m	Estoicismo	虫之抵抗
+m	Terratemblor	重踏
+m	Vaho Gélido	冰息
+m	Cola Dragón	龙尾
+m	Avivar	自我激励
+m	Electrotela	电网
+m	Voltio Cruel	疯狂伏特
+m	Taladradora	直冲钻
+m	Golpe Bis	二连劈
+m	Arrumaco	爱心印章
+m	Asta Drenaje	木角
+m	Espada Santa	圣剑
+m	Concha Filo	贝壳刃
+m	Golpe Calor	高温重压
+m	Ciclón de Hojas	青草搅拌器
+m	Rodillo de Púas	疯狂滚压
+m	Rizo Algodón	棉花防守
+m	Pulso Noche	暗黑爆破
+m	Onda Mental	精神击破
+m	Plumerazo	扫尾拍打
+m	Vendaval	暴风
+m	Ariete	爆炸头突击
+m	Rueda Doble	齿轮飞盘
+m	Bomba Ígnea	火焰弹
+m	Tecno Shock	高科技光炮
+m	Canto Arcaico	古老之歌
+m	Sable Místico	神秘之剑
+m	Mundo Gélido	冰封世界
+m	Ataque Fulgor	雷击
+m	Llama Azul	青焰
+m	Danza Llama	火之舞
+m	Rayo Gélido	冰冻伏特
+m	Llama Gélida	极寒冷焰
+m	Alarido	大声咆哮
+m	Chuzos	冰柱坠击
+m	V de Fuego	Ｖ热焰
+m	Llama Fusión	交错火焰
+m	Rayo Fusión	交错闪电
+m	Plancha Voladora	飞身重压
+m	Escudo Tatami	掀榻榻米
+m	Eructo	打嗝
+m	Fertilizante	耕地
+m	Red Viscosa	黏黏网
+m	Aguijón Letal	致命针刺
+m	Golpe Fantasma	潜灵奇袭
+m	Halloween	万圣夜
+m	Rugido de Guerra	战吼
+m	Cortina Plasma	等离子浴
+m	Carga Parábola	抛物面充电
+m	Condena Silvana	森林咒术
+m	Tormenta Floral	落英缤纷
+m	Liofilización	冷冻干燥
+m	Voz Cautivadora	魅惑之声
+m	Última Palabra	抛下狠话
+m	Reversión	颠倒
+m	Beso Drenaje	吸取之吻
+m	Truco Defensa	戏法防守
+m	Defensa Floral	鲜花防守
+m	Campo de Hierba	青草场地
+m	Campo de Niebla	薄雾场地
+m	Electrificación	输电
+m	Carantoña	嬉闹
+m	Viento Feérico	妖精之风
+m	Fuerza Lunar	月亮之力
+m	Estruendo	爆音波
+m	Cerrojo Feérico	妖精之锁
+m	Escudo Real	王者盾牌
+m	Camaradería	和睦相处
+m	Confidencia	密语
+m	Torm. Diamantes	钻石风暴
+m	Chorro de Vapor	蒸汽爆炸
+m	Paso Dimensional	异次元洞
+m	Shuriken de Agua	飞水手里剑
+m	Llama Embrujada	魔法火焰
+m	Barrera Espinosa	尖刺防守
+m	Niebla Aromática	芳香薄雾
+m	Onda Anómala	怪异电波
+m	Trampa Venenosa	毒液陷阱
+m	Polvo Explosivo	粉尘
+m	Geocontrol	大地掌控
+m	Aura Magnética	磁场操控
+m	Paga Extra	欢乐时光
+m	Campo Eléctrico	电气场地
+m	Brillo Mágico	魔法闪耀
+m	Celebración	庆祝
+m	Manos Juntas	牵手
+m	Ojitos Tiernos	圆瞳
+m	Moflete Estático	蹭蹭脸颊
+m	Clemencia	手下留情
+m	Acoso	纠缠不休
+m	Puño Incremento	增强拳
+m	Ala Mortífera	归天之翼
+m	Mil Flechas	千箭齐发
+m	Mil Temblores	千波激荡
+m	Fuerza Telúrica	大地神力
+m	Luz Aniquiladora	破灭之光
+m	Pulso Primigenio	根源波动
+m	Filo del Abismo	断崖之剑
+m	Ascenso Draco	画龙点睛
+m	Cerco Dimensión	异次元猛攻
+m	Carrera Arrolladora (P)	究极无敌大冲撞 (P)
+m	Carrera Arrolladora (S)	究极无敌大冲撞 (S)
+m	Ráfaga Demoledora (P)	全力无双激烈拳 (P)
+m	Ráfaga Demoledora (S)	全力无双激烈拳 (S)
+m	Picado Supersónico (P)	极速俯冲轰烈撞 (P)
+m	Picado Supersónico (S)	极速俯冲轰烈撞 (S)
+m	Diluvio Corrosivo (P)	强酸剧毒灭绝雨 (P)
+m	Diluvio Corrosivo (S)	强酸剧毒灭绝雨 (S)
+m	Barrena Telúrica (P)	地隆啸天大终结 (P)
+m	Barrena Telúrica (S)	地隆啸天大终结 (S)
+m	Aplastamiento Gigalítico (P)	毁天灭地巨岩坠 (P)
+m	Aplastamiento Gigalítico (S)	毁天灭地巨岩坠 (S)
+m	Guadaña Sedosa (P)	绝对捕食回旋斩 (P)
+m	Guadaña Sedosa (S)	绝对捕食回旋斩 (S)
+m	Presa Espectral (P)	无尽暗夜之诱惑 (P)
+m	Presa Espectral (S)	无尽暗夜之诱惑 (S)
+m	Hélice Trepanadora (P)	超绝螺旋连击 (P)
+m	Hélice Trepanadora (S)	超绝螺旋连击 (S)
+m	Hecatombe Pírica (P)	超强极限爆焰弹 (P)
+m	Hecatombe Pírica (S)	超强极限爆焰弹 (S)
+m	Hidrovórtice Abisal (P)	超级水流大漩涡 (P)
+m	Hidrovórtice Abisal (S)	超级水流大漩涡 (S)
+m	Megatón Floral (P)	绚烂缤纷花怒放 (P)
+m	Megatón Floral (S)	绚烂缤纷花怒放 (S)
+m	Gigavoltio Destructor (P)	终极伏特狂雷闪 (P)
+m	Gigavoltio Destructor (S)	终极伏特狂雷闪 (S)
+m	Disruptor Psíquico (P)	至高精神破坏波 (P)
+m	Disruptor Psíquico (S)	至高精神破坏波 (S)
+m	Crioaliento Despiadado (P)	激狂大地万里冰 (P)
+m	Crioaliento Despiadado (S)	激狂大地万里冰 (S)
+m	Dracoaliento Devastador (P)	究极巨龙震天地 (P)
+m	Dracoaliento Devastador (S)	究极巨龙震天地 (S)
+m	Agujero Negro Aniquilador (P)	黑洞吞噬万物灭 (P)
+m	Agujero Negro Aniquilador (S)	黑洞吞噬万物灭 (S)
+m	Arrumaco Sideral (P)	可爱星星飞天撞 (P)
+m	Arrumaco Sideral (S)	可爱星星飞天撞 (S)
+m	Pikavoltio Letal	皮卡皮卡必杀击
+m	Recogearena	集沙
+m	Escaramuza	迎头一击
+m	Búnker	碉堡
+m	Puntada Sombría	缝影
+m	Lariat Oscuro	ＤＤ金勾臂
+m	Aria Burbuja	泡影的咏叹调
+m	Martillo Hielo	冰锤
+m	Cura Floral	花疗
+m	Fuerza Equina	十万马力
+m	Absorbefuerza	吸取力量
+m	Cuchilla Solar	日光刃
+m	Follaje	树叶
+m	Foco	聚光灯
+m	Hilo Venenoso	毒丝
+m	Aguzar	磨砺
+m	Piñón Auxiliar	辅助齿轮
+m	Golpe Mordaza	深渊突刺
+m	Bola de Polen	花粉团
+m	Anclaje	掷锚
+m	Campo Psíquico	精神场地
+m	Plancha	猛扑
+m	Látigo Ígneo	火焰鞭
+m	Chulería	嚣张
+m	Llama Final	燃尽
+m	Cambiavelocidad	速度互换
+m	Cuerno Certero	修长之角
+m	Purificación	净化
+m	Danza Despertar	觉醒之舞
+m	Núcleo Castigo	核心惩罚者
+m	Patada Tropical	热带踢
+m	Mandato	号令
+m	Pico Cañón	鸟嘴加农炮
+m	Fragor Escamas	鳞片噪音
+m	Martillo Dragón	龙锤
+m	Giro Vil	狂舞挥打
+m	Velo Aurora	极光幕
+m	Aluvión de Flechas Sombrías	遮天蔽日暗影箭
+m	Hiperplancha Oscura	极恶飞跃粉碎击
+m	Sinfonía de la Diva Marina	海神庄严交响乐
+m	Cólera del Guardián	巨人卫士・阿罗拉
+m	Constelación Robaalmas	七星夺魂腿
+m	Surfeo Galvánico	驾雷驭电戏冲浪
+m	Arrojo Intempestivo	认真起来大爆击
+m	Novena Potencia	九彩升华齐聚顶
+m	Supernova Original	起源超新星大爆炸
+m	Coraza Trampa	陷阱甲壳
+m	Cañón Floral	花朵加农炮
+m	Psicocolmillo	精神之牙
+m	Pataleta	跺脚
+m	Hueso Sombrío	暗影之骨
+m	Roca Veloz	冲岩
+m	Hidroariete	水流裂破
+m	Láser Prisma	棱镜镭射
+m	Robasombra	暗影偷盗
+m	Meteoimpacto	流星闪冲
+m	Rayo Umbrío	暗影之光
+m	Ojos Llorosos	泪眼汪汪
+m	Electropunzada	麻麻刺刺
+m	Furia Natural	自然之怒
+m	Multiataque	多属性攻击
+m	Gigarrayo Fulminante	千万伏特
+m	Cabeza Sorpresa	惊爆大头
+m	Puños Plasma	等离子闪电拳
+m	Géiser Fotónico	光子喷涌
+m	Fotodestrucción Apocalíptica	焚天灭世炽光爆
+m	Embestida Solar	日光回旋下苍穹
+m	Deflagración Lunar	月华飞溅落灵霄
+m	Somanta Amistosa	亲密无间大乱揍
+m	Tempestad Rocosa	狼啸石牙飓风暴
+m	Estruendo Implacable	炽魂热舞烈音爆
+m	Pikaturbo	电电加速
+m	Salpikasurf	滔滔冲浪
+m	Pikapicado	飘飘坠落
+m	Pikatormenta	闪闪雷光
+m	Vapodrenaje	活活气泡
+m	Joltioparálisis	麻麻电击
+m	Flarembestida	熊熊火爆
+m	Espeaura	哗哗气场
+m	Umbreozona	坏坏领域
+m	Leafitobombas	茁茁炸弹
+m	Glaceoprisma	冰冰霜冻
+m	Sylveotornado	亮亮风暴
+m	Eevimpacto	砰砰击破
+m	Ferropuño Doble	钢拳双击
+m	Maxibarrera	极巨防壁
+m	Cañón Dinamax	极巨炮
+m	Disparo Certero	狙击
+m	Presa Maxilar	紧咬不放
+m	Atiborramiento	大快朵颐
+m	Bastión Final	背水一战
+m	Alquitranazo	沥青射击
+m	Polvo Mágico	魔法粉
+m	Dracoflechas	龙箭
+m	Hora del Té	茶会
+m	Octopresa	蛸固
+m	Electropico	电喙
+m	Branquibocado	鳃咬
+m	Cambio de Cancha	换场
+m	Maxignición	极巨火爆
+m	Maxinsecto	极巨虫蛊
+m	Maxitormenta	极巨闪电
+m	Maxiataque	极巨攻击
+m	Maxipuño	极巨拳斗
+m	Maxiespectro	极巨幽魂
+m	Maxihelada	极巨寒冰
+m	Maxiácido	极巨酸毒
+m	Maxichorro	极巨水流
+m	Maxiciclón	极巨飞冲
+m	Maxiestela	极巨妖精
+m	Maxidraco	极巨龙骑
+m	Maxionda	极巨超能
+m	Maxilito	极巨岩石
+m	Maxitemblor	极巨大地
+m	Maxisombra	极巨恶霸
+m	Maxiflora	极巨草原
+m	Maximetal	极巨钢铁
+m	Estruendo Escama	魂舞烈音爆
+m	Plancha Corporal	扑击
+m	Decoración	装饰
+m	Batería Asalto	鼓击
+m	Cepo	捕兽夹
+m	Balón Ígneo	火焰球
+m	Tajo Supremo	巨兽斩
+m	Embate Supremo	巨兽弹
+m	Rueda Aural	气场轮
+m	Vasto Impacto	广域破坏
+m	Punzada Rama	木枝突刺
+m	Amplificador	破音
+m	Ácido Málico	苹果酸
+m	Fuerza G	万有引力
+m	Choque Anímico	灵魂冲击
+m	Cautivapor	神奇蒸汽
+m	Gota Vital	生命水滴
+m	Obstrucción	拦堵
+m	Irreverencia	假跪真撞
+m	Asalto Estelar	流星突击
+m	Rayo Infinito	无极光束
+m	Metaláser	铁蹄光线
+m	Vasta Fuerza	广域战力
+m	Allanador Férreo	铁滚轮
+m	Ráfaga Escamas	鳞射
+m	Rayo Meteórico	流星光束
+m	Moluscañón	臂贝武器
+m	Bruma Explosiva	薄雾炸裂
+m	Fitoimpulso	青草滑梯
+m	Alto Voltaje	电力上升
+m	Pulso de Campo	大地波动
+m	Golpe Rastrero	爬击
+m	Envidia Ardiente	妒火
+m	Desahogo	泄愤
+m	Poltergeist	灵骚
+m	Gas Corrosivo	腐蚀气体
+m	Motivación	指导
+m	Viraje	快速折返
+m	Triple Axel	三旋击
+m	Ala Bis	双翼
+m	Arenas Ardientes	热沙大地
+m	Cura Selvática	丛林治疗
+m	Golpe Oscuro	暗冥强击
+m	Azote Torrencial	水流连打
+m	Electrojaula	雷电囚笼
+m	Dracoenergía	巨龙威能
+m	Mirada Heladora	冰冷视线
+m	Furia Candente	怒火中烧
+m	Patada Relámpago	雷鸣蹴击
+m	Lanza Glacial	雪矛
+m	Orbes Espectro	星碎
+m	Conjuro Funesto	诡异咒语
+m	Garra Nociva	克命爪
+m	Asalto Barrera	屏障猛攻
+m	Cambiapoder	力量转换
+m	Hachazo Pétreo	岩斧
+m	Ciclón Primavera	阳春风暴
+m	Poder Místico	神秘之力
+m	Erupción de Ira	大愤慨
+m	Envite Acuático	波动冲
+m	Clorofiláser	叶绿爆震
+m	Viento Carámbano	冰山风
+m	Danza Triunfal	胜利之舞
+m	Arremetida	突飞猛扑
+m	Mil Púas Tóxicas	毒千针
+m	Ala Aural	气场之翼
+m	Rencor Reprimido	冤冤相报
+m	Retracción	闭关
+m	Triple Flecha	三连箭
+m	Marcha Espectral	群魔乱舞
+m	Tajo Metralla	秘剑・千重涛
+m	Vendaval Gélido	枯叶风暴
+m	Electormenta	鸣雷风暴
+m	Simún de Arena	热沙风暴
+m	Plegaria Lunar	新月祈祷
+m	Bálsamo Osado	勇气填充
+m	Teraexplosión	太晶爆发
+m	Telatrampa	线阱
+m	Patada Hacha	下压踢
+m	Homenaje Póstumo	扫墓
+m	Fotocolisión	琉光冲激
+m	Oído Cocina	上菜
+m	Puño Jet	喷射拳
+m	Extracto Picante	辣椒精华
+m	Quemarrueda	疾速转轮
+m	Proliferación	鼠数儿
+m	Pirueta Helada	冰旋
+m	Asalto Espadón	巨剑突击
+m	Plegaria Vital	复生祈祷
+m	Salazón	盐腌
+m	Triple Inmersión	三连钻
+m	Giro Mortífero	晶光转转
+m	Decalcomanía	描绘
+m	Deslome	甩肉
+m	Genufendiente	仆刀
+m	Truco Floral	千变万花
+m	Canto Ardiente	闪焰高歌
+m	Danza Acuática	流水旋舞
+m	Furia Taurina	怒牛
+m	Fiebre Dorada	淘金潮
+m	Psicohojas	精神剑
+m	Hidrovapor	水蒸气
+m	Calamidad	大灾难
+m	Nitrochoque	全开猛撞
+m	Electroderrape	闪电猛冲
+m	Autotomía	断尾
+m	Fría Acogida	冷笑话
+m	Limpieza General	大扫除
+m	Paisaje Nevado	雪景
+m	Brinco	虫扑
+m	Abrecaminos	起草
+m	Agua Fría	泼冷水
+m	Hipertaladro	强力钻
+m	Láser Doble	双光束
+m	Puño Furia	愤怒之拳
+m	Cañón Armadura	铠农炮
+m	Espada Lamento	悔念剑
+m	Electropalmas	电光双击
+m	Martillo Colosal	巨力锤
+m	Resarcimiento	复仇
+m	Tajo Acuático	水波刀
+m	Pirochoque	灼热暴冲
+m	Ominochoque	黑暗暴冲
+m	Ponzochoque	剧毒暴冲
+m	Pugnachoque	格斗暴冲
+m	Feerichoque	魔法暴冲
+m	Luna Roja	血月
+m	Cañón Batidor	刷刷茶炮
+m	Bomba Caramelo	糖浆炸弹
+m	Garrote Liana	棘藤棒
+m	Electrorrayo	电光束
+m	Teraclúster	晶光星群
+m	Láser Veleidoso	随机光
+m	Llama Protectora	火焰守护
+m	Relámpago Súbito	迅雷
+m	Filo Potente	强刃攻击
+m	Tajo Taquión	迅子利刃
+m	Prensa Metálica	硬压
+m	Bramido Dragón	龙声鼓舞
+m	Canto Encantador	魅诱之声
+m	Cólera Ardiente	豁出去
+m	Plancha Voltaica	闪电强袭
+m	Psicorruido	精神噪音
+m	Palma Rauda	快手还击
+m	Cadena Virulenta	邪毒锁链
+m	Luz Devastadora	归无之光
+a	(Ningún)	(无)
+a	Hedor	恶臭
+a	Llovizna	降雨
+a	Impulso	加速
+a	Armadura Batalla	战斗盔甲
+a	Robustez	结实
+a	Humedad	湿气
+a	Flexibilidad	柔软
+a	Velo Arena	沙隐
+a	Elec. Estática	静电
+a	Absorbe Elec	蓄电
+a	Absorbe Agua	储水
+a	Despiste	迟钝
+a	Aclimatación	无关天气
+a	Ojo Compuesto	复眼
+a	Insomnio	不眠
+a	Cambio Color	变色
+a	Inmunidad	免疫
+a	Absorbe Fuego	引火
+a	Polvo Escudo	鳞粉
+a	Ritmo Propio	我行我素
+a	Ventosas	吸盘
+a	Intimidación	威吓
+a	Sombra Trampa	踩影
+a	Piel Tosca	粗糙皮肤
+a	Superguarda	神奇守护
+a	Levitación	飘浮
+a	Efecto Espora	孢子
+a	Sincronía	同步
+a	Cuerpo Puro	恒净之躯
+a	Cura Natural	自然回复
+a	Pararrayos	避雷针
+a	Dicha	天恩
+a	Nado Rápido	悠游自如
+a	Clorofila	叶绿素
+a	Iluminación	发光
+a	Calco	复制
+a	Potencia	大力士
+a	Punto Tóxico	毒刺
+a	Fuerza Mental	精神力
+a	Escudo Magma	熔岩铠甲
+a	Velo Agua	水幕
+a	Imán	磁力
+a	Insonorizar	隔音
+a	Cura Lluvia	雨盘
+a	Chorro Arena	扬沙
+a	Presión	压迫感
+a	Sebo	厚脂肪
+a	Madrugar	早起
+a	Cuerpo Llama	火焰之躯
+a	Fuga	逃跑
+a	Vista Lince	锐利目光
+a	Corte Fuerte	怪力钳
+a	Recogida	捡拾
+a	Pereza	懒惰
+a	Entusiasmo	活力
+a	Gran Encanto	迷人之躯
+a	Más	正电
+a	Menos	负电
+a	Predicción	阴晴不定
+a	Viscosidad	黏着
+a	Mudar	蜕皮
+a	Agallas	毅力
+a	Escama Especial	神奇鳞片
+a	Viscosecreción	污泥浆
+a	Espesura	茂盛
+a	Mar Llamas	猛火
+a	Torrente	激流
+a	Enjambre	虫之预感
+a	Cabeza Roca	坚硬脑袋
+a	Sequía	日照
+a	Trampa Arena	沙穴
+a	Espíritu Vital	干劲
+a	Humo Blanco	白色烟雾
+a	Energía Pura	瑜伽之力
+a	Caparazón	硬壳盔甲
+a	Esclusa de Aire	气闸
+a	Tumbos	蹒跚
+a	Electromotor	电气引擎
+a	Rivalidad	斗争心
+a	Impasible	不屈之心
+a	Manto Níveo	雪隐
+a	Gula	贪吃鬼
+a	Irascible	愤怒穴位
+a	Liviano	轻装
+a	Ignífugo	耐热
+a	Simple	单纯
+a	Piel Seca	干燥皮肤
+a	Descarga	下载
+a	Puño Férreo	铁拳
+a	Antídoto	毒疗
+a	Adaptable	适应力
+a	Encadenado	连续攻击
+a	Hidratación	湿润之躯
+a	Poder Solar	太阳之力
+a	Pies Rápidos	飞毛腿
+a	Normalidad	一般皮肤
+a	Francotirador	狙击手
+a	Muro Mágico	魔法防守
+a	Indefenso	无防守
+a	Rezagado	慢出
+a	Experto	技术高手
+a	Defensa Hoja	叶子防守
+a	Zoquete	笨拙
+a	Rompemoldes	破格
+a	Afortunado	超幸运
+a	Detonación	诱爆
+a	Anticipación	危险预知
+a	Alerta	预知梦
+a	Ignorante	纯朴
+a	Cromolente	有色眼镜
+a	Filtro	过滤
+a	Inicio Lento	慢启动
+a	Intrépido	胆量
+a	Colector	引水
+a	Gélido	冰冻之躯
+a	Roca Sólida	坚硬岩石
+a	Nevada	降雪
+a	Recogemiel	采蜜
+a	Cacheo	察觉
+a	Audaz	舍身
+a	Multitipo	多属性
+a	Don Floral	花之礼
+a	Mal Sueño	梦魇
+a	Hurto	顺手牵羊
+a	Potencia Bruta	强行
+a	Respondón	唱反调
+a	Nerviosismo	紧张感
+a	Competitivo	不服输
+a	Flaqueza	软弱
+a	Cuerpo Maldito	咒术之躯
+a	Alma Cura	治愈之心
+a	Compiescolta	友情防守
+a	Armadura Frágil	碎裂铠甲
+a	Metal Pesado	重金属
+a	Metal Liviano	轻金属
+a	Multiescamas	多重鳞片
+a	Ímpetu Tóxico	中毒激升
+a	Ímpetu Ardiente	受热激升
+a	Cosecha	收获
+a	Telepatía	心灵感应
+a	Veleta	心情不定
+a	Funda	防尘
+a	Toque Tóxico	毒手
+a	Regeneración	再生力
+a	Sacapecho	健壮胸肌
+a	Ímpetu Arena	拨沙
+a	Piel Milagro	奇迹皮肤
+a	Cálculo Final	分析
+a	Ilusión	幻觉
+a	Impostor	变身者
+a	Allanamiento	穿透
+a	Momia	木乃伊
+a	Autoestima	自信过度
+a	Justiciero	正义之心
+a	Cobardía	胆怯
+a	Espejo Mágico	魔法镜
+a	Herbívoro	食草
+a	Bromista	恶作剧之心
+a	Poder Arena	沙之力
+a	Punta Acero	铁刺
+a	Modo Daruma	达摩模式
+a	Tinovictoria	胜利之星
+a	Turbollama	涡轮火焰
+a	Terravoltaje	兆级电压
+a	Velo Aroma	芳香幕
+a	Velo Flor	花幕
+a	Carrillo	颊囊
+a	Mutatipo	变幻自如
+a	Pelaje Recio	毛皮大衣
+a	Prestidigitador	魔术师
+a	Antibalas	防弹
+a	Tenacidad	好胜
+a	Mandíbula Fuerte	强壮之颚
+a	Piel Helada	冰冻皮肤
+a	Velo Dulce	甜幕
+a	Cambio Táctico	战斗切换
+a	Alas Vendaval	疾风之翼
+a	Megadisparador	超级发射器
+a	Manto Frondoso	草之毛皮
+a	Simbiosis	共生
+a	Garra Dura	硬爪
+a	Piel Feérica	妖精皮肤
+a	Baba	黏滑
+a	Piel Celeste	飞行皮肤
+a	Amor Filial	亲子爱
+a	Aura Oscura	暗黑气场
+a	Aura Feérica	妖精气场
+a	Rompeaura	气场破坏
+a	Mar del Albor	始源之海
+a	Tierra del Ocaso	终结之地
+a	Ráfaga Delta	德尔塔气流
+a	Firmeza	持久力
+a	Huida	跃跃欲逃
+a	Retirada	危险回避
+a	Hidrorrefuerzo	遇水凝固
+a	Ensañamiento	不仁不义
+a	Escudo Limitado	界限盾壳
+a	Vigilante	蹲守
+a	Pompa	水泡
+a	Acero Templado	钢能力者
+a	Cólera	怒火冲天
+a	Quitanieves	拨雪
+a	Remoto	远隔
+a	Voz Fluida	湿润之声
+a	Primer Auxilio	先行治疗
+a	Piel Eléctrica	电气皮肤
+a	Cola Surf	冲浪之尾
+a	Banco	鱼群
+a	Disfraz	画皮
+a	Fuerte Afecto	牵绊变身
+a	Agrupamiento	群聚变形
+a	Corrosión	腐蚀
+a	Letargo Perenne	绝对睡眠
+a	Regia Presencia	女王的威严
+a	Revés	飞出的内在物
+a	Pareja de Baile	舞者
+a	Batería	蓄电池
+a	Peluche	毛茸茸
+a	Cuerpo Vívido	鲜艳之躯
+a	Coránima	魂心
+a	Rizos Rebeldes	卷发
+a	Receptor	接球手
+a	Reacción Química	化学之力
+a	Ultraimpulso	异兽提升
+a	Sistema Alfa	ＡＲ系统
+a	Electrogénesis	电气制造者
+a	Psicogénesis	精神制造者
+a	Nebulogénesis	薄雾制造者
+a	Herbogénesis	青草制造者
+a	Guardia Metálica	金属防护
+a	Guardia Espectro	幻影防守
+a	Armadura Prisma	棱镜装甲
+a	Fuerza Cerebral	脑核之力
+a	Espada Indómita	不挠之剑
+a	Escudo Recio	不屈之盾
+a	Líbero	自由者
+a	Recogebolas	捡球
+a	Pelusa	棉絮
+a	Hélice Caudal	螺旋尾鳍
+a	Coraza Reflejo	镜甲
+a	Tragamisil	一口导弹
+a	Acérrimo	坚毅
+a	Combustible	蒸汽机
+a	Punk Rock	庞克摇滚
+a	Expulsarena	吐沙
+a	Escama de Hielo	冰鳞粉
+a	Maduración	熟成
+a	Cara de Hielo	结冻头
+a	Fuente Energía	能量点
+a	Mimetismo	拟态
+a	Antibarrera	除障
+a	Alma Acerada	钢之意志
+a	Cuerpo Mortal	灭亡之躯
+a	Alma Errante	游魂
+a	Monotema	一猩一意
+a	Gas Reactivo	化学变化气体
+a	Velo Pastel	粉彩护幕
+a	Mutapetito	饱了又饿
+a	Mano Rápida	速击
+a	Puño Invisible	无形拳
+a	Medicina Extraña	怪药
+a	Transistor	电晶体
+a	Mandíbula Dragón	龙颚
+a	Relincho Blanco	苍白嘶鸣
+a	Relincho Negro	漆黑嘶鸣
+a	Unidad Ecuestre (Glastrier)	人马一体 (雪暴马)
+a	Unidad Ecuestre (Spectrier)	人马一体 (灵幽马)
+a	Olor Persistente	甩不掉的气味
+a	Disemillar	掉出种子
+a	Termoconversión	热交换
+a	Coraza Ira	愤怒甲壳
+a	Sal Purificadora	洁净之盐
+a	Cuerpo Horneado	焦香之躯
+a	Surcavientos	乘风
+a	Perro Guardián	看门犬
+a	Transportarrocas	搬岩
+a	Energía Eólica	风力发电
+a	Cambio Heroico	全能变身
+a	Comandar	发号施令
+a	Dinamo	电力转换
+a	Paleosíntesis	古代活性
+a	Carga Cuark	夸克充能
+a	Cuerpo Áureo	黄金之躯
+a	Caldero Debacle	灾祸之鼎
+a	Espada Debacle	灾祸之剑
+a	Tablilla Debacle	灾祸之简
+a	Abalorio Debacle	灾祸之玉
+a	Latido Oricalco	绯红脉动
+a	Motor Hadrónico	强子引擎
+a	Oportunista	跟风
+a	Rumia	反刍
+a	Cortante	锋锐
+a	General Supremo	大将
+a	Unísono	同台共演
+a	Capa Tóxica	毒满地
+a	Cola Armadura	尾甲
+a	Geofagia	食土
+a	Poder Fúngico	菌丝之力
+a	Hospitalidad	款待
+a	Ojo Mental	心眼
+a	Evocarrecuerdos (Turquesa)	面影辉映 (碧草面具)
+a	Evocarrecuerdos (Horno)	面影辉映 (火灶面具)
+a	Evocarrecuerdos (Fuente)	面影辉映 (水井面具)
+a	Evocarrecuerdos (Cimiento)	面影辉映 (础石面具)
+a	Cadena Tóxica	毒锁链
+a	Néctar Dulce	甘露之蜜
+a	Teracambio	太晶变形
+a	Teracaparazón	太晶甲壳
+a	Teraformación 0	归零化境
+a	Títere Tóxico	毒傀儡
+n	Fuerte	勤奋
+n	Huraña	怕寂寞
+n	Audaz	勇敢
+n	Firme	固执
+n	Pícara	顽皮
+n	Osada	大胆
+n	Dócil	坦率
+n	Plácida	悠闲
+n	Agitada	淘气
+n	Floja	乐天
+n	Miedosa	胆小
+n	Activa	急躁
+n	Seria	认真
+n	Alegre	爽朗
+n	Ingenua	天真
+n	Modesta	内敛
+n	Afable	慢吞吞
+n	Mansa	冷静
+n	Tímida	害羞
+n	Alocada	马虎
+n	Serena	温和
+n	Amable	温顺
+n	Grosera	自大
+n	Cauta	慎重
+n	Rara	浮躁
+t	Normal	一般
+t	Lucha	格斗
+t	Volador	飞行
+t	Veneno	毒
+t	Tierra	地面
+t	Roca	岩石
+t	Bicho	虫
+t	Fantasma	幽灵
+t	Acero	钢
+t	Fuego	火
+t	Agua	水
+t	Planta	草
+t	Eléctrico	电
+t	Psíquico	超能力
+t	Hielo	冰
+t	Dragón	龙
+t	Siniestro	恶
+t	Hada	妖精
+t	Astral	星晶
+i	(Ningún)	(无)
+i	Master Ball	大师球
+i	Ultra Ball	高级球
+i	Super Ball	超级球
+i	Poké Ball	精灵球
+i	Safari Ball	狩猎球
+i	Malla Ball	捕网球
+i	Buceo Ball	潜水球
+i	Nido Ball	巢穴球
+i	Acopio Ball	重复球
+i	Turno Ball	计时球
+i	Lujo Ball	豪华球
+i	Honor Ball	纪念球
+i	Ocaso Ball	黑暗球
+i	Sana Ball	治愈球
+i	Veloz Ball	先机球
+i	Gloria Ball	贵重球
+i	Poción	伤药
+i	Antídoto	解毒药
+i	Antiquemar	灼伤药
+i	Antihielo	解冻药
+i	Despertar	解眠药
+i	Antiparalizador	解麻药
+i	Restaurar Todo	全复药
+i	Poción Máxima	全满药
+i	Hiperpoción	厉害伤药
+i	Superpoción	好伤药
+i	Cura Total	万灵药
+i	Revivir	活力碎片
+i	Revivir Máximo	活力块
+i	Agua Fresca	美味之水
+i	Refresco	劲爽汽水
+i	Limonada	果汁牛奶
+i	Leche Mu-mu	哞哞鲜奶
+i	Polvo Energía	元气粉
+i	Raíz Energía	元气根
+i	Polvo Curación	万能粉
+i	Hierba Revivir	复活草
+i	Éter	ＰＰ单项小补剂
+i	Éter Máximo	ＰＰ单项全补剂
+i	Elixir	ＰＰ多项小补剂
+i	Elixir Máximo	ＰＰ多项全补剂
+i	Galleta Lava	釜炎仙贝
+i	Zumo de Baya	树果汁
+i	Ceniza Sagrada	圣灰
+i	Más PS	ＨＰ增强剂
+i	Proteína	攻击增强剂
+i	Hierro	防御增强剂
+i	Carbohidratos	速度增强剂
+i	Calcio	特攻增强剂
+i	Caramelo Raro	神奇糖果
+i	Más PP	ＰＰ提升剂
+i	Zinc	特防增强剂
+i	PP Máximos	ＰＰ极限提升剂
+i	Barrita Plus	森之羊羹
+i	Protección X	能力防守
+i	Crítico X	要害攻击
+i	Ataque X	力量强化
+i	Defensa X	防御强化
+i	Velocidad X	速度强化
+i	Precisión X	命中强化
+i	Ataque Especial X	特攻强化
+i	Defensa Especial X	特防强化
+i	Pokémuñeco	皮皮玩偶
+i	Cola de Skitty	向尾喵的尾巴
+i	Flauta Azul	蓝色玻璃哨
+i	Flauta Amarilla	黄色玻璃哨
+i	Flauta Roja	红色玻璃哨
+i	Flauta Negra	黑色玻璃哨
+i	Flauta Blanca	白色玻璃哨
+i	Sal Cardumen	浅滩海盐
+i	Concha Cardumen	浅滩贝壳
+i	Parte Roja	红色碎片
+i	Parte Azul	蓝色碎片
+i	Parte Amarilla	黄色碎片
+i	Parte Verde	绿色碎片
+i	Superrepelente	白银喷雾
+i	Repelente Máximo	黄金喷雾
+i	Cuerda Huida	离洞绳
+i	Repelente	除虫喷雾
+i	Piedra Solar	日之石
+i	Piedra Lunar	月之石
+i	Piedra Fuego	火之石
+i	Piedra Trueno	雷之石
+i	Piedra Agua	水之石
+i	Piedra Hoja	叶之石
+i	Miniseta	小蘑菇
+i	Seta Grande	大蘑菇
+i	Perla	珍珠
+i	Perla Grande	大珍珠
+i	Polvo Estelar	星星沙子
+i	Trozo de Estrella	星星碎片
+i	Pepita de Oro	金珠
+i	Escama Corazón	心之鳞片
+i	Miel	甜甜蜜
+i	Abono Rápido	速速肥
+i	Abono Lento	湿湿肥
+i	Abono Fijador	久久肥
+i	Abono Brote	粘粘肥
+i	Fósil Raíz	根状化石
+i	Fósil Garra	爪子化石
+i	Fósil Hélix	贝壳化石
+i	Fósil Domo	甲壳化石
+i	Ámbar Viejo	秘密琥珀
+i	Fósil Coraza	盾甲化石
+i	Fósil Cráneo	头盖化石
+i	Hueso Raro	贵重骨头
+i	Piedra Día	光之石
+i	Piedra Noche	暗之石
+i	Piedra Alba	觉醒之石
+i	Piedra Oval	浑圆之石
+i	Piedra Espíritu	楔石
+i	Griseosfera	白金宝珠
+i	Té	茶
+i	(?)	？？？
+i	Autógrafo	马志士的签名
+i	HidroROM	水流卡带
+i	FulgoROM	闪电卡带
+i	PiroROM	火焰卡带
+i	CrioROM	冰冻卡带
+i	Caja de Pokémon (1)	宝可梦盒 (1)
+i	Botiquín	回复口袋
+i	Estuche de MT	招式学习器盒
+i	Tarro de Caramelos	糖果罐
+i	Bolsillo de Mejoras	强化口袋
+i	Maleta	换装箱
+i	Bolsillo de Captura	捕捉口袋
+i	Bolsillo de Combate	对战口袋
+i	Corazón Dulce	心形甜点
+i	Diamansfera	金刚宝珠
+i	Lustresfera	白玉宝珠
+i	Carta Inicial	初次邮件
+i	Carta Favoritos	喜爱邮件
+i	Carta Invitar	邀请邮件
+i	Carta Gracias	感谢邮件
+i	Carta Pregunta	询问邮件
+i	Carta Gustos	推荐邮件
+i	Carta Respuesta	回复邮件
+i	Carta Puente S	桥梁邮件Ｓ
+i	Carta Puente F	桥梁邮件Ｈ
+i	Carta Puente A	桥梁邮件Ｃ
+i	Carta Puente V	桥梁邮件Ｖ
+i	Carta Puente P	桥梁邮件Ｗ
+i	Baya Zreza	樱子果
+i	Baya Atania	零余果
+i	Baya Meloc	桃桃果
+i	Baya Safre	莓莓果
+i	Baya Perasi	利木果
+i	Baya Zanama	苹野果
+i	Baya Aranja	橙橙果
+i	Baya Caquic	柿仔果
+i	Baya Ziuela	木子果
+i	Baya Zidra	文柚果
+i	Baya Higog	勿花果
+i	Baya Wiki	异奇果
+i	Baya Ango	芒芒果
+i	Baya Guaya	乐芭果
+i	Baya Pabaya	芭亚果
+i	Baya Frambu	蔓莓果
+i	Baya Oram	墨莓果
+i	Baya Latano	蕉香果
+i	Baya Peragu	西梨果
+i	Baya Pinia	凰梨果
+i	Baya Grana	榴石果
+i	Baya Algama	藻根果
+i	Baya Ispero	比巴果
+i	Baya Meluce	哈密果
+i	Baya Uvav	萄葡果
+i	Baya Tamate	茄番果
+i	Baya Mais	玉黍果
+i	Baya Aostan	岳竹果
+i	Baya Rautan	茸丹果
+i	Baya Monli	檬柠果
+i	Baya Wikano	刺角果
+i	Baya Plama	椰木果
+i	Baya Sambia	瓜西果
+i	Baya Rudion	金枕果
+i	Baya Andano	靛莓果
+i	Baya Caoca	巧可果
+i	Baya Pasio	千香果
+i	Baya Gualot	烛木果
+i	Baya Tamar	罗子果
+i	Baya Rimoya	番荔果
+i	Baya Pomaro	莲蒲果
+i	Baya Kebia	通通果
+i	Baya Acardo	腰木果
+i	Baya Kouba	棱瓜果
+i	Baya Payapa	福禄果
+i	Baya Yecana	扁樱果
+i	Baya Alcho	草蚕果
+i	Baya Drasi	佛柑果
+i	Baya Anjiro	莓榴果
+i	Baya Dillo	刺耳果
+i	Baya Baribá	霹霹果
+i	Baya Chilan	灯浆果
+i	Baya Lichi	枝荔果
+i	Baya Gonlan	龙睛果
+i	Baya Aslac	沙鳞果
+i	Baya Yapati	龙火果
+i	Baya Aricoc	杏仔果
+i	Baya Zonlan	兰萨果
+i	Baya Arabol	星桃果
+i	Baya Enigma	谜芝果
+i	Baya Lagro	奇秘果
+i	Baya Chiri	释陀果
+i	Baya Jaboca	嘉珍果
+i	Baya Magua	雾莲果
+i	Polvo Brillo	光粉
+i	Hierba Blanca	白色香草
+i	Brazal Firme	强制锻炼器
+i	Repartir Experiencia	学习装置
+i	Garra Rápida	先制之爪
+i	Cascabel Alivio	安抚之铃
+i	Hierba Mental	心灵香草
+i	Cinta Elección	讲究头带
+i	Roca del Rey	王者之证
+i	Polvo Plata	银粉
+i	Moneda Amuleto	护符金币
+i	Amuleto	洁净之符
+i	Rocío Bondad	心之水滴
+i	Diente Marino	深海之牙
+i	Escama Marina	深海鳞片
+i	Bola de Humo	烟雾球
+i	Piedra Eterna	不变之石
+i	Cinta Aguante	气势头带
+i	Huevo Suerte	幸运蛋
+i	Periscopio	焦点镜
+i	Revest. Metálico	金属膜
+i	Restos	吃剩的东西
+i	Escama de Dragón	龙之鳞片
+i	Bola Luminosa	电气球
+i	Arena Fina	柔软沙子
+i	Piedra Dura	硬石头
+i	Semilla Milagro	奇迹种子
+i	Gafas de Sol	黑色眼镜
+i	Cinturón Negro	黑带
+i	Imán	磁铁
+i	Agua Mística	神秘水滴
+i	Pico Afilado	锐利鸟嘴
+i	Flecha Venenosa	毒针
+i	Hielo Perpetuo	不融冰
+i	Hechizo	咒术之符
+i	Cuchara Torcida	弯曲的汤匙
+i	Carbón	木炭
+i	Colmillo de Dragón	龙之牙
+i	Pañuelo de Seda	丝绸围巾
+i	Mejora	升级数据
+i	Cascabel Concha	贝壳之铃
+i	Incienso Marino	海潮薰香
+i	Incienso Suave	悠闲薰香
+i	Puño Suerte	吉利拳
+i	Polvo Metálico	金属粉
+i	Hueso Grueso	粗骨头
+i	Puerro	大葱
+i	Pañuelo Rojo	红色头巾
+i	Pañuelo Azul	蓝色头巾
+i	Pañuelo Rosa	粉红头巾
+i	Pañuelo Verde	绿色头巾
+i	Pañuelo Amarillo	黄色头巾
+i	Lupa	广角镜
+i	Cinta Fuerte	力量头带
+i	Gafas Especiales	博识眼镜
+i	Cinturón de Experto	达人带
+i	Refleluz	光之黏土
+i	Vidasfera	生命宝珠
+i	Hierba Única	强力香草
+i	Toxisfera	剧毒宝珠
+i	Llamasfera	火焰宝珠
+i	Polvo Veloz	速度粉
+i	Banda Aguante	气势披带
+i	Telescopio	对焦镜
+i	Metrónomo	节拍器
+i	Bola Férrea	黑色铁球
+i	Cola Plúmbea	后攻之尾
+i	Lazo Destino	红线
+i	Lodo Negro	黑色污泥
+i	Roca Helada	冰冷岩石
+i	Roca Suave	沙沙岩石
+i	Roca Calor	炽热岩石
+i	Roca Lluvia	潮湿岩石
+i	Garra Garfio	紧缠钩爪
+i	Pañuelo Elección	讲究围巾
+i	Toxiestrella	附着针
+i	Brazal Recio	力量护腕
+i	Cinto Recio	力量腰带
+i	Lente Recia	力量镜
+i	Banda Recia	力量束带
+i	Tobillera Recia	力量护踝
+i	Pesa Recia	力量负重
+i	Muda Concha	美丽空壳
+i	Raíz Grande	大根茎
+i	Gafas Elección	讲究眼镜
+i	Tabla Llama	火球石板
+i	Tabla Linfa	水滴石板
+i	Tabla Trueno	雷电石板
+i	Tabla Pradal	碧绿石板
+i	Tabla Helada	冰柱石板
+i	Tabla Fuerte	拳头石板
+i	Tabla Tóxica	剧毒石板
+i	Tabla Terrax	大地石板
+i	Tabla Cielo	蓝天石板
+i	Tabla Mental	神奇石板
+i	Tabla Bicho	玉虫石板
+i	Tabla Pétrea	岩石石板
+i	Tabla Terror	妖怪石板
+i	Tabla Draco	龙之石板
+i	Tabla Oscura	恶颜石板
+i	Tabla Acero	钢铁石板
+i	Incienso Raro	奇异薰香
+i	Incienso Roca	岩石薰香
+i	Incienso Lento	饱腹薰香
+i	Incienso Acua	涟漪薰香
+i	Incienso Floral	花朵薰香
+i	Incienso Duplo	幸运薰香
+i	Incienso Puro	洁净薰香
+i	Protector	护具
+i	Electrizador	电力增幅器
+i	Magmatizador	熔岩增幅器
+i	Disco Extraño	可疑补丁
+i	Tela Terrible	灵界之布
+i	Garra Afilada	锐利之爪
+i	Colmillo Agudo	锐利之牙
+i	MT01	招式学习器０１
+i	MT02	招式学习器０２
+i	MT03	招式学习器０３
+i	MT04	招式学习器０４
+i	MT05	招式学习器０５
+i	MT06	招式学习器０６
+i	MT07	招式学习器０７
+i	MT08	招式学习器０８
+i	MT09	招式学习器０９
+i	MT10	招式学习器１０
+i	MT11	招式学习器１１
+i	MT12	招式学习器１２
+i	MT13	招式学习器１３
+i	MT14	招式学习器１４
+i	MT15	招式学习器１５
+i	MT16	招式学习器１６
+i	MT17	招式学习器１７
+i	MT18	招式学习器１８
+i	MT19	招式学习器１９
+i	MT20	招式学习器２０
+i	MT21	招式学习器２１
+i	MT22	招式学习器２２
+i	MT23	招式学习器２３
+i	MT24	招式学习器２４
+i	MT25	招式学习器２５
+i	MT26	招式学习器２６
+i	MT27	招式学习器２７
+i	MT28	招式学习器２８
+i	MT29	招式学习器２９
+i	MT30	招式学习器３０
+i	MT31	招式学习器３１
+i	MT32	招式学习器３２
+i	MT33	招式学习器３３
+i	MT34	招式学习器３４
+i	MT35	招式学习器３５
+i	MT36	招式学习器３６
+i	MT37	招式学习器３７
+i	MT38	招式学习器３８
+i	MT39	招式学习器３９
+i	MT40	招式学习器４０
+i	MT41	招式学习器４１
+i	MT42	招式学习器４２
+i	MT43	招式学习器４３
+i	MT44	招式学习器４４
+i	MT45	招式学习器４５
+i	MT46	招式学习器４６
+i	MT47	招式学习器４７
+i	MT48	招式学习器４８
+i	MT49	招式学习器４９
+i	MT50	招式学习器５０
+i	MT51	招式学习器５１
+i	MT52	招式学习器５２
+i	MT53	招式学习器５３
+i	MT54	招式学习器５４
+i	MT55	招式学习器５５
+i	MT56	招式学习器５６
+i	MT57	招式学习器５７
+i	MT58	招式学习器５８
+i	MT59	招式学习器５９
+i	MT60	招式学习器６０
+i	MT61	招式学习器６１
+i	MT62	招式学习器６２
+i	MT63	招式学习器６３
+i	MT64	招式学习器６４
+i	MT65	招式学习器６５
+i	MT66	招式学习器６６
+i	MT67	招式学习器６７
+i	MT68	招式学习器６８
+i	MT69	招式学习器６９
+i	MT70	招式学习器７０
+i	MT71	招式学习器７１
+i	MT72	招式学习器７２
+i	MT73	招式学习器７３
+i	MT74	招式学习器７４
+i	MT75	招式学习器７５
+i	MT76	招式学习器７６
+i	MT77	招式学习器７７
+i	MT78	招式学习器７８
+i	MT79	招式学习器７９
+i	MT80	招式学习器８０
+i	MT81	招式学习器８１
+i	MT82	招式学习器８２
+i	MT83	招式学习器８３
+i	MT84	招式学习器８４
+i	MT85	招式学习器８５
+i	MT86	招式学习器８６
+i	MT87	招式学习器８７
+i	MT88	招式学习器８８
+i	MT89	招式学习器８９
+i	MT90	招式学习器９０
+i	MT91	招式学习器９１
+i	MT92	招式学习器９２
+i	MO01	秘传学习器０１
+i	MO02	秘传学习器０２
+i	MO03	秘传学习器０３
+i	MO04	秘传学习器０４
+i	MO05	秘传学习器０５
+i	MO06	秘传学习器０６
+i	MO07 (G4)	秘传学习器０7 (G4)
+i	MO08 (G4)	秘传学习器０8 (G4)
+i	Kit de Explorador	探险套装
+i	Saca Botín	宝物袋
+i	Reglamento	规则书
+i	Poké Radar	宝可追踪
+i	Tarjeta de Puntos	点数卡
+i	Guía de Viaje	冒险笔记
+i	Caja de Sellos	贴纸盒
+i	Caja Corazón	饰品盒
+i	Bolsa de Sellos	贴纸袋
+i	Bloc de Amigos	朋友手册
+i	Llave de la Central	发电厂钥匙
+i	Talismán	古代护符
+i	Llave Galaxia	银河队钥匙
+i	Cadena Roja	红色锁链
+i	Mapa	城镇地图
+i	Buscapelea	对战搜寻器
+i	Monedero	代币盒
+i	Caña Vieja	破旧钓竿
+i	Caña Buena	好钓竿
+i	Supercaña	厉害钓竿
+i	Psydugadera	可达鸭喷壶
+i	Pokochera	宝芬盒
+i	Bici	自行车
+i	Llave de la Suite	房间钥匙
+i	Carta del Prof. Oak	大木的信
+i	Pluma Lunar	新月之羽
+i	Carné de Socio	会员卡
+i	Flauta Azur	天界之笛
+i	Ticket del Barco (HG/SS)	船票 (HG/SS)
+i	Pase de Concurso	华丽大赛参加证
+i	Piedra Magma	火山镇石
+i	Paquete (HG/SS)	包裹 (HG/SS)
+i	Cupón 1	兑换券１
+i	Cupón 2	兑换券２
+i	Cupón 3	兑换券３
+i	Llave del Almacén (DPPt)	仓库钥匙 (DPPt)
+i	Medicina Secreta (G4)	秘传之药 (G4)
+i	Cámara Lucha	对战记录器
+i	Gracídea	葛拉西蒂亚花
+i	Llave Secreta (Pt)	秘密钥匙 (Pt)
+i	Caja Bonguri	球果盒
+i	Bloc Unown	未知图腾笔记
+i	Plantabayas	树果种植盆
+i	Zahorí	探宝器
+i	Tarjeta Azul	蓝卡
+i	Cola de Slowpoke	美味尾巴
+i	Cascabel Claro	透明铃铛
+i	Llave Magnética (HG/SS)	钥匙卡 (HG/SS)
+i	Llave del Sótano (HG/SS)	地下钥匙 (HG/SS)
+i	Squirgadera	杰尼龟喷壶
+i	Escama Roja	红色鳞片
+i	Objeto Perdido (HG/SS)	遗失物 (HG/SS)
+i	Magnetopase	磁浮列车自由票
+i	Maquinaria	机械零件
+i	Pluma Plateada	银色之羽
+i	Pluma Arcoíris	虹色之羽
+i	Huevo Misterioso	神奇蛋
+i	Bonguri Rojo	红球果
+i	Bonguri Azul	蓝球果
+i	Bonguri Amarillo	黄球果
+i	Bonguri Verde	绿球果
+i	Bonguri Rosa	粉球果
+i	Bonguri Blanco	白球果
+i	Bonguri Negro	黑球果
+i	Rapid Ball	速度球
+i	Nivel Ball	等级球
+i	Cebo Ball	诱饵球
+i	Peso Ball	沉重球
+i	Amor Ball	甜蜜球
+i	Amigo Ball	友友球
+i	Luna Ball	月亮球
+i	Competi Ball	竞赛球
+i	Parque Ball	公园球
+i	Álbum	相册
+i	Reproductor GB	ＧＢ播放器
+i	Cascabel Oleaje	海声铃铛
+i	Caramelo Furia	愤怒馒头
+i	Tarjeta de Datos 01	数据卡０１
+i	Tarjeta de Datos 02	数据卡０２
+i	Tarjeta de Datos 03	数据卡０３
+i	Tarjeta de Datos 04	数据卡０４
+i	Tarjeta de Datos 05	数据卡０５
+i	Tarjeta de Datos 06	数据卡０６
+i	Tarjeta de Datos 07	数据卡０７
+i	Tarjeta de Datos 08	数据卡０８
+i	Tarjeta de Datos 09	数据卡０９
+i	Tarjeta de Datos 10	数据卡１０
+i	Tarjeta de Datos 11	数据卡１１
+i	Tarjeta de Datos 12	数据卡１２
+i	Tarjeta de Datos 13	数据卡１３
+i	Tarjeta de Datos 14	数据卡１４
+i	Tarjeta de Datos 15	数据卡１５
+i	Tarjeta de Datos 16	数据卡１６
+i	Tarjeta de Datos 17	数据卡１７
+i	Tarjeta de Datos 18	数据卡１８
+i	Tarjeta de Datos 19	数据卡１９
+i	Tarjeta de Datos 20	数据卡２０
+i	Tarjeta de Datos 21	数据卡２１
+i	Tarjeta de Datos 22	数据卡２２
+i	Tarjeta de Datos 23	数据卡２３
+i	Tarjeta de Datos 24	数据卡２４
+i	Tarjeta de Datos 25	数据卡２５
+i	Tarjeta de Datos 26	数据卡２６
+i	Tarjeta de Datos 27	数据卡２７
+i	Esfera Verde	草绿色宝珠
+i	Cápsula Candado	上锁的容器
+i	Prisma Rojo	朱红色宝珠
+i	Prisma Azul	靛蓝色宝珠
+i	Misticristal	谜之水晶
+i	Escama Bella	美丽鳞片
+i	Mineral Evolutivo	进化奇石
+i	Piedra Pómez	轻石
+i	Casco Dentado	凸凸头盔
+i	Globo Helio	气球
+i	Tarjeta Roja	红牌
+i	Blanco	标靶
+i	Banda Atadura	紧绑束带
+i	Tubérculo	球根
+i	Pila	充电电池
+i	Botón Escape	逃脱按键
+i	Gema Fuego	火之宝石
+i	Gema Agua	水之宝石
+i	Gema Eléctrico	电之宝石
+i	Gema Planta	草之宝石
+i	Gema Hielo	冰之宝石
+i	Gema Lucha	格斗宝石
+i	Gema Veneno	毒之宝石
+i	Gema Tierra	地面宝石
+i	Gema Volador	飞行宝石
+i	Gema Psíquico	超能力宝石
+i	Gema Bicho	虫之宝石
+i	Gema Roca	岩石宝石
+i	Gema Fantasma	幽灵宝石
+i	Gema Dragón	龙之宝石
+i	Gema Siniestro	恶之宝石
+i	Gema Acero	钢之宝石
+i	Gema Normal	一般宝石
+i	Pluma Vigor	体力之羽
+i	Pluma Músculo	肌力之羽
+i	Pluma Aguante	抵抗之羽
+i	Pluma Intelecto	智力之羽
+i	Pluma Mente	精神之羽
+i	Pluma Ímpetu	瞬发之羽
+i	Pluma Bella	美丽之羽
+i	Fósil Tapa	背盖化石
+i	Fósil Pluma	羽毛化石
+i	Tarjeta Libertad	自由船票
+i	Regalosfera	释出之玉
+i	Ensueño Ball	梦境球
+i	Pokéseñuelo	宝可尾草
+i	Neceser	物品箱
+i	Cráneo de Dragón	龙之骨
+i	Seta Aroma	芳香蘑菇
+i	Maxipepita de Oro	巨大金珠
+i	Sarta de Perlas	丸子珍珠
+i	Fragmento de Cometa	彗星碎片
+i	Real de Cobre	古代铜币
+i	Real de Plata	古代银币
+i	Real de Oro	古代金币
+i	Ánfora Antigua	古代之壶
+i	Brazal Antiguo	古代手镯
+i	Efigie Antigua	古代石像
+i	Corona Antigua	古代王冠
+i	Porcehelado	飞云冰淇淋
+i	Crítico X 2	要害攻击２
+i	Velocidad X 2	速度强化２
+i	Ataque Especial X 2	特攻强化２
+i	Defensa Especial X 2	特防强化２
+i	Defensa X 2	防御强化２
+i	Ataque X 2	力量强化２
+i	Precisión X 2	命中强化２
+i	Velocidad X 3	速度强化３
+i	Ataque Especial X 3	特攻强化３
+i	Defensa Especial X 3	特防强化３
+i	Defensa X 3	防御强化３
+i	Ataque X 3	力量强化３
+i	Precisión X 3	命中强化３
+i	Velocidad X 6	速度强化６
+i	Ataque Especial X 6	特攻强化６
+i	Defensa Especial X 6	特防强化６
+i	Defensa X 6	防御强化６
+i	Ataque X 6	力量强化６
+i	Precisión X 6	命中强化６
+i	Habilitador	？？？
+i	Tiraobjeto	？？？
+i	Activaobjeto	？？？
+i	Quitaestado	？？？
+i	Crítico X 3	要害攻击３
+i	Orbe Claro	光明石
+i	Orbe Oscuro	黑暗石
+i	MT93	招式学习器９３
+i	MT94	招式学习器９４
+i	MT95	招式学习器９５
+i	Videomisor (M)	即时通讯器 (M)
+i	Envío 1	配送物品１
+i	Envío 2	配送物品２
+i	Envío 3	配送物品３
+i	Videomisor (F)	即时通讯器 (F)
+i	Caja de Insignias	奖牌盒
+i	Punta ADN	基因之楔
+i	Punta ADN (2)	基因之楔 (2)
+i	Pase	许可证
+i	Amuleto Oval	圆形护符
+i	Amuleto Iris	闪耀护符
+i	Tarjeta Plasma	等离子卡
+i	Pañuelo Sucio	脏手帕
+i	Acromáquina	阿克罗玛机器
+i	Objeto Perdido (M)	遗忘物 (M)
+i	Objeto Perdido (F)	遗忘物 (F)
+i	Espejo Veraz	现形镜
+i	Seguro de Debilidad	弱点保险
+i	Chaleco Asalto	突击背心
+i	Holomisor	全息影像通讯器
+i	Carta del Profesor	博士的信
+i	Patines	轮滑鞋
+i	Tabla Duende	妖精石板
+i	Cápsula Habilidad	特性胶囊
+i	Dulce de Nata	泡沫奶油
+i	Saquito Fragante	香袋
+i	Musgo Brillante	光苔
+i	Bola de Nieve	雪球
+i	Gafa Protectora	防尘护目镜
+i	Pokéflauta	宝可梦之笛
+i	Abono Fértil	硕果肥
+i	Abono Sorpresa	吃惊肥
+i	Abono Fructífero	劲劲肥
+i	Abono Insólito	超效肥
+i	Gengarita	耿鬼进化石
+i	Gardevoirita	沙奈朵进化石
+i	Ampharosita	电龙进化石
+i	Venusaurita	妙蛙花进化石
+i	Charizardita X	喷火龙进化石Ｘ
+i	Blastoisita	水箭龟进化石
+i	Mewtwoita X	超梦进化石Ｘ
+i	Mewtwoita Y	超梦进化石Ｙ
+i	Blazikenita	火焰鸡进化石
+i	Medichamita	恰雷姆进化石
+i	Houndoomita	黑鲁加进化石
+i	Aggronita	波士可多拉进化石
+i	Banettita	诅咒娃娃进化石
+i	Tyranitarita	班基拉斯进化石
+i	Scizorita	巨钳螳螂进化石
+i	Pinsirita	凯罗斯进化石
+i	Aerodactylita	化石翼龙进化石
+i	Lucarita	路卡利欧进化石
+i	Abomasnowita	暴雪王进化石
+i	Kangaskhanita	袋兽进化石
+i	Gyaradosita	暴鲤龙进化石
+i	Absolita	阿勃梭鲁进化石
+i	Charizardita Y	喷火龙进化石Ｙ
+i	Alakazamita	胡地进化石
+i	Heracrossita	赫拉克罗斯进化石
+i	Mawilita	大嘴娃进化石
+i	Manectricita	雷电兽进化石
+i	Garchompita	烈咬陆鲨进化石
+i	Latiasita	拉帝亚斯进化石
+i	Latiosita	拉帝欧斯进化石
+i	Baya Hibis	洛玫果
+i	Baya Biglia	亚开果
+i	Baya Maranga	香罗果
+i	Lotadgadera	莲叶童子喷壶
+i	MT96	招式学习器９６
+i	MT97	招式学习器９７
+i	MT98	招式学习器９８
+i	MT99	招式学习器９９
+i	MT100 (G6-8)	招式学习器１００ (G6-8)
+i	Pase de la Central	发电厂通行证
+i	Megaaro	超级环
+i	Piedra Insólita	似珍石
+i	Piedra Común	常见石
+i	Vale de Descuento	折价券
+i	Llave del Ascensor	电梯钥匙
+i	Abono del TMV	ＴＭＶ自由票
+i	Emblema de Kalos	卡洛斯勋章
+i	Guía de Aventura	探险心得
+i	Estatuilla Rara	神秘摆设
+i	Portalentillas	隐形眼镜盒
+i	Kit de Maquillaje	化妆包
+i	Maleta (2)	衣物箱 (2)
+i	Galette Luminalia	密阿雷格雷派饼
+i	Galleta Yantra	娑罗沙布蕾
+i	Fósil Mandíbula	颚之化石
+i	Fósil Aleta	鳍之化石
+i	Boleto Handsome	帅哥券
+i	Bici (2)	自行车 (2)
+i	Holomisor (2)	全息影像通讯器 (2)
+i	Gema Hada	妖精宝石
+i	Megacolgante	超级坠饰
+i	Megaguante	超级手套
+i	Bici de Carreras	音速自行车
+i	Bici Acrobática	越野自行车
+i	Wailmegadera	吼吼鲸喷壶
+i	Piezas Devon	得文的物品
+i	Saco de Hollín	集灰袋
+i	Llave del Sótano (OR/AS)	地下钥匙 (OR/AS)
+i	Kit de Pokécubos	宝可方块套装
+i	Carta a Máximo	给大吾的信
+i	Ticket Eón	无限船票
+i	Escáner	探测器
+i	Gafas Aislantes	ＧＯＧＯ护目镜
+i	Meteorito (1)	陨石 (1)
+i	Llave Habitación 1	１号客房的钥匙
+i	Llave Habitación 2	２号客房的钥匙
+i	Llave Habitación 4	４号客房的钥匙
+i	Llave Habitación 6	６号客房的钥匙
+i	Llave del Almacén (OR/AS)	仓库钥匙 (OR/AS)
+i	Detector Devon	得文侦测镜
+i	Ticket del Barco (OR/AS)	船票 (OR/AS)
+i	MO07	秘传学习器０７
+i	Bombona Devon	得文潜水装备
+i	Traje de Gala	演出礼服
+i	Vestido de Gala (2)	演出礼裙 (2)
+i	Traje Magma	熔岩装
+i	Traje Aqua	海洋装
+i	Entrada para Dos	双人票
+i	Megapulsera	超级手镯
+i	Megacollar	超级吊坠
+i	Megagafas	超级眼镜
+i	Megaancla	超级船锚
+i	Megabroche	超级领针
+i	Megatiara	超级头冠
+i	Megatobillera	超级脚镯
+i	Meteorito (2)	陨石 (2)
+i	Swampertita	巨沼怪进化石
+i	Sceptilita	蜥蜴王进化石
+i	Sableynita	勾魂眼进化石
+i	Altarianita	七夕青鸟进化石
+i	Galladita	艾路雷朵进化石
+i	Audinita	差不多娃娃进化石
+i	Metagrossita	巨金怪进化石
+i	Sharpedonita	巨牙鲨进化石
+i	Slowbronita	呆壳兽进化石
+i	Steelixita	大钢蛇进化石
+i	Pidgeotita	大比鸟进化石
+i	Glalita	冰鬼护进化石
+i	Diancita	蒂安希进化石
+i	Vasija de Castigo	惩戒之壶
+i	Megabrazalete	超级护腕
+i	Cameruptita	喷火驼进化石
+i	Lopunnita	长耳兔进化石
+i	Salamencita	暴飞龙进化石
+i	Beedrillita	大针蜂进化石
+i	Meteorito (3)	陨石 (3)
+i	Meteorito (4)	陨石 (4)
+i	Piedra Activadora	钥石
+i	Fragmento Meteorito	陨石碎片
+i	Flauta Eón	无限之笛
+i	Normastal Z	一般Ｚ
+i	Pirostal Z	火Ｚ
+i	Hidrostal Z	水Ｚ
+i	Electrostal Z	电Ｚ
+i	Fitostal Z	草Ｚ
+i	Criostal Z	冰Ｚ
+i	Lizastal Z	格斗Ｚ
+i	Toxistal Z	毒Ｚ
+i	Geostal Z	地面Ｚ
+i	Aerostal Z	飞行Ｚ
+i	Psicostal Z	超能力Ｚ
+i	Insectostal Z	虫Ｚ
+i	Litostal Z	岩石Ｚ
+i	Espectrostal Z	幽灵Ｚ
+i	Dracostal Z	龙Ｚ
+i	Nictostal Z	恶Ｚ
+i	Metalostal Z	钢Ｚ
+i	Feeristal Z	妖精Ｚ
+i	Pikastal Z	皮卡丘Ｚ
+i	Chapa Plateada	银色王冠
+i	Chapa Dorada	金色王冠
+i	Pulsera Z	Ｚ手环
+i	Dueyestal Z	狙射树枭Ｚ
+i	Incinostal Z	炽焰咆哮虎Ｚ
+i	Primastal Z	西狮海壬Ｚ
+i	Tapistal Z	卡璞Ｚ
+i	Marshastal Z	玛夏多Ｚ
+i	Alo-Raistal Z	阿罗雷Ｚ
+i	Snorlastal Z	卡比兽Ｚ
+i	Eeveestal Z	伊布Ｚ
+i	Mewstal Z	梦幻Ｚ
+i	Normastal Z [Z]	一般Ｚ [Z]
+i	Pirostal Z [Z]	火Ｚ [Z]
+i	Hidrostal Z [Z]	水Ｚ [Z]
+i	Electrostal Z [Z]	电Ｚ [Z]
+i	Fitostal Z [Z]	草Ｚ [Z]
+i	Criostal Z [Z]	冰Ｚ [Z]
+i	Lizastal Z [Z]	格斗Ｚ [Z]
+i	Toxistal Z [Z]	毒Ｚ [Z]
+i	Geostal Z [Z]	地面Ｚ [Z]
+i	Aerostal Z [Z]	飞行Ｚ [Z]
+i	Psicostal Z [Z]	超能力Ｚ [Z]
+i	Insectostal Z [Z]	虫Ｚ [Z]
+i	Litostal Z [Z]	岩石Ｚ [Z]
+i	Espectrostal Z [Z]	幽灵Ｚ [Z]
+i	Dracostal Z [Z]	龙Ｚ [Z]
+i	Nictostal Z [Z]	恶Ｚ [Z]
+i	Metalostal Z [Z]	钢Ｚ [Z]
+i	Feeristal Z [Z]	妖精Ｚ [Z]
+i	Pikastal Z [Z]	皮卡丘Ｚ [Z]
+i	Dueyestal Z [Z]	狙射树枭Ｚ [Z]
+i	Incinostal Z [Z]	炽焰咆哮虎Ｚ [Z]
+i	Primastal Z [Z]	西狮海壬Ｚ [Z]
+i	Tapistal Z [Z]	卡璞Ｚ [Z]
+i	Marshastal Z [Z]	玛夏多Ｚ [Z]
+i	Alo-Raistal Z [Z]	阿罗雷Ｚ [Z]
+i	Snorlastal Z [Z]	卡比兽Ｚ [Z]
+i	Eeveestal Z [Z]	伊布Ｚ [Z]
+i	Mewstal Z [Z]	梦幻Ｚ [Z]
+i	Ash-Pikastal Z [Z]	智皮卡Ｚ [Z]
+i	Ash-Pikastal Z	智皮卡Ｚ
+i	Zurrón	材料袋
+i	Caña (SM)	钓竿 (SM)
+i	Máscara del Profesor	博士的面罩
+i	Festicupón	圆庆票
+i	Piedra Brillante	光辉石
+i	Nerviosfera	胆怯球
+i	Arca de Zygarde	基格尔德多面体
+i	Piedra Hielo	冰之石
+i	Buscamontura	骑行装置
+i	Ente Ball	究极球
+i	Malasada Maxi	大马拉萨达
+i	Néctar Rojo	朱红色花蜜
+i	Néctar Amarillo	金黄色花蜜
+i	Néctar Rosa	桃粉色花蜜
+i	Néctar Violeta	兰紫色花蜜
+i	Flauta Solar	太阳之笛
+i	Flauta Lunar	月亮之笛
+i	Nota Intrigante	奇异卡片
+i	Baya Frambu Plateada	银色蔓莓果
+i	Baya Frambu Dorada	金色蔓莓果
+i	Baya Latano Plateada	银色蕉香果
+i	Baya Latano Dorada	金色蕉香果
+i	Baya Pinia Plateada	银色凰梨果
+i	Baya Pinia Dorada	金色凰梨果
+i	Llave Secreta	秘密钥匙
+i	Ticket del Barco (GP/GE)	船票 (GP/GE)
+i	Visor Silph	西尔佛检视镜
+i	Paquete	包裹
+i	Llave Magnética	钥匙卡
+i	Dentadura de Oro	金假牙
+i	Llave del Ascensor (GP/GE)	电梯钥匙 (GP/GE)
+i	Cubresuelos	大地膜
+i	Paracontacto	部位护具
+i	Semilla Electro	电气种子
+i	Semilla Psique	精神种子
+i	Semilla Bruma	薄雾种子
+i	Semilla Hierba	青草种子
+i	Muelle Estirado	松掉的弹簧
+i	Tiza	粉笔石
+i	Canica	弹珠
+i	Pendiente	一边的耳环
+i	Cristal Marino	海边的玻璃
+i	Hoja de Oro	金色叶子
+i	Hoja de Plata	银色叶子
+i	Bola de Arcilla	光滑泥球
+i	Concha Tropical	南国贝壳
+i	Hoja Escrita (GP)	树叶信 (GP)
+i	Hoja Escrita (GE)	树叶信 (GE)
+i	Ramo Pequeño	小小花束
+i	Colonia	引虫香水
+i	Supercolonia	白银香水
+i	Colonia Máxima	黄金香水
+i	Rokikos	深灰米果
+i	Disco Lucha	战斗存储碟
+i	Disco Volador	飞翔存储碟
+i	Disco Veneno	毒存储碟
+i	Disco Tierra	大地存储碟
+i	Disco Roca	岩石存储碟
+i	Disco Bicho	虫子存储碟
+i	Disco Fantasma	幽灵存储碟
+i	Disco Acero	钢铁存储碟
+i	Disco Fuego	火焰存储碟
+i	Disco Agua	清水存储碟
+i	Disco Planta	青草存储碟
+i	Disco Eléctrico	电子存储碟
+i	Disco Psíquico	精神存储碟
+i	Disco Hielo	冰雪存储碟
+i	Disco Dragón	龙存储碟
+i	Disco Siniestro	黑暗存储碟
+i	Disco Hada	妖精存储碟
+i	Solgaleostal Z	索尔迦雷欧Ｚ
+i	Lunalastal Z	露奈雅拉Ｚ
+i	Ultranecrostal Z	究极奈克洛Ｚ
+i	Mimikyustal Z	谜拟丘Ｚ
+i	Lycanrostal Z	鬃岩狼人Ｚ
+i	Kommostal Z	杖尾鳞甲龙Ｚ
+i	Solgaleostal Z [Z]	索尔迦雷欧Ｚ [Z]
+i	Lunalastal Z [Z]	露奈雅拉Ｚ [Z]
+i	Ultranecrostal Z [Z]	究极奈克洛Ｚ [Z]
+i	Mimikyustal Z [Z]	谜拟丘Ｚ [Z]
+i	Lycanrostal Z [Z]	鬃岩狼人Ｚ [Z]
+i	Kommostal Z [Z]	杖尾鳞甲龙Ｚ [Z]
+i	Superpulsera Z	Ｚ强力手环
+i	Pétalo Rosa	粉红花瓣
+i	Pétalo Naranja	橙色花瓣
+i	Pétalo Azul	蓝色花瓣
+i	Pétalo Rojo	红色花瓣
+i	Pétalo Verde	绿色花瓣
+i	Pétalo Amarillo	黄色花瓣
+i	Pétalo Violeta	紫色花瓣
+i	Flor Irisada	虹色之花
+i	Medalla Fulgor	桔色徽章
+i	Necrosol	奈克洛索尔合体器
+i	Necroluna	奈克洛露奈合体器
+i	Necrosol (2)	奈克洛索尔合体器 (2)
+i	Necroluna (2)	奈克洛露奈合体器 (2)
+i	Cristal Z (Liam)	伊利马一般Ｚ
+i	Poké Ball Ajena	留下的精灵球
+i	Cupón Eclosión	孵蛋碰碰
+i	Cupón Rebaja	优惠碰碰
+i	Cupón Botín	零花钱碰碰
+i	Cupón Experiencia	经验碰碰
+i	Cupón Amistad	亲密碰碰
+i	Cupón Reclamo	相遇碰碰
+i	Cupón Sigilo	隐身碰碰
+i	Cupón PS	ＨＰ回复碰碰
+i	Cupón PP	ＰＰ回复碰碰
+i	Cupón Refuerzo	加油碰碰
+i	Cupón Captura	捕捉碰碰
+i	Caramelo Vigor	元气糖果
+i	Caramelo Músculo	力量糖果
+i	Caramelo Aguante	守护糖果
+i	Caramelo Intelecto	知识糖果
+i	Caramelo Mente	心灵糖果
+i	Caramelo Ímpetu	敏捷糖果
+i	Caramelo Vigor +	元气糖果Ｌ
+i	Caramelo Músculo +	力量糖果Ｌ
+i	Caramelo Aguante +	守护糖果Ｌ
+i	Caramelo Intelecto +	知识糖果Ｌ
+i	Caramelo Mente +	心灵糖果Ｌ
+i	Caramelo Ímpetu +	敏捷糖果Ｌ
+i	Caramelo Vigor ++	元气糖果ＸＬ
+i	Caramelo Músculo ++	力量糖果ＸＬ
+i	Caramelo Aguante ++	守护糖果ＸＬ
+i	Caramelo Intelecto ++	知识糖果ＸＬ
+i	Caramelo Mente ++	心灵糖果ＸＬ
+i	Caramelo Ímpetu ++	敏捷糖果ＸＬ
+i	Caramelo Bulbasaur	妙蛙种子的糖果
+i	Caramelo Charmander	小火龙的糖果
+i	Caramelo Squirtle	杰尼龟的糖果
+i	Caramelo Caterpie	绿毛虫的糖果
+i	Caramelo Weedle	独角虫的糖果
+i	Caramelo Pidgey	波波的糖果
+i	Caramelo Rattata	小拉达的糖果
+i	Caramelo Spearow	烈雀的糖果
+i	Caramelo Ekans	阿柏蛇的糖果
+i	Caramelo Pikachu	皮卡丘的糖果
+i	Caramelo Sandshrew	穿山鼠的糖果
+i	Caramelo Nidoran♀	尼多兰的糖果
+i	Caramelo Nidoran♂	尼多朗的糖果
+i	Caramelo Clefairy	皮皮的糖果
+i	Caramelo Vulpix	六尾的糖果
+i	Caramelo Jigglypuff	胖丁的糖果
+i	Caramelo Zubat	超音蝠的糖果
+i	Caramelo Oddish	走路草的糖果
+i	Caramelo Paras	派拉斯的糖果
+i	Caramelo Venonat	毛球的糖果
+i	Caramelo Diglett	地鼠的糖果
+i	Caramelo Meowth	喵喵的糖果
+i	Caramelo Psyduck	可达鸭的糖果
+i	Caramelo Mankey	猴怪的糖果
+i	Caramelo Growlithe	卡蒂狗的糖果
+i	Caramelo Poliwag	蚊香蝌蚪的糖果
+i	Caramelo Abra	凯西的糖果
+i	Caramelo Machop	腕力的糖果
+i	Caramelo Bellsprout	喇叭芽的糖果
+i	Caramelo Tentacool	玛瑙水母的糖果
+i	Caramelo Geodude	小拳石的糖果
+i	Caramelo Ponyta	小火马的糖果
+i	Caramelo Slowpoke	呆呆兽的糖果
+i	Caramelo Magnemite	小磁怪的糖果
+i	Caramelo Farfetch’d	大葱鸭的糖果
+i	Caramelo Doduo	嘟嘟的糖果
+i	Caramelo Seel	小海狮的糖果
+i	Caramelo Grimer	臭泥的糖果
+i	Caramelo Shellder	大舌贝的糖果
+i	Caramelo Gastly	鬼斯的糖果
+i	Caramelo Onix	大岩蛇的糖果
+i	Caramelo Drowzee	催眠貘的糖果
+i	Caramelo Krabby	大钳蟹的糖果
+i	Caramelo Voltorb	霹雳电球的糖果
+i	Caramelo Exeggcute	蛋蛋的糖果
+i	Caramelo Cubone	卡拉卡拉的糖果
+i	Caramelo Hitmonlee	飞腿郎的糖果
+i	Caramelo Hitmonchan	快拳郎的糖果
+i	Caramelo Lickitung	大舌头的糖果
+i	Caramelo Koffing	瓦斯弹的糖果
+i	Caramelo Rhyhorn	独角犀牛的糖果
+i	Caramelo Chansey	吉利蛋的糖果
+i	Caramelo Tangela	蔓藤怪的糖果
+i	Caramelo Kangaskhan	袋兽的糖果
+i	Caramelo Horsea	墨海马的糖果
+i	Caramelo Goldeen	角金鱼的糖果
+i	Caramelo Staryu	海星星的糖果
+i	Caramelo Mr. Mime	魔墙人偶的糖果
+i	Caramelo Scyther	飞天螳螂的糖果
+i	Caramelo Jynx	迷唇姐的糖果
+i	Caramelo Electabuzz	电击兽的糖果
+i	Caramelo Pinsir	凯罗斯的糖果
+i	Caramelo Tauros	肯泰罗的糖果
+i	Caramelo Magikarp	鲤鱼王的糖果
+i	Caramelo Lapras	拉普拉斯的糖果
+i	Caramelo Ditto	百变怪的糖果
+i	Caramelo Eevee	伊布的糖果
+i	Caramelo Porygon	多边兽的糖果
+i	Caramelo Omanyte	菊石兽的糖果
+i	Caramelo Kabuto	化石盔的糖果
+i	Caramelo Aerodactyl	化石翼龙的糖果
+i	Caramelo Snorlax	卡比兽的糖果
+i	Caramelo Articuno	急冻鸟的糖果
+i	Caramelo Zapdos	闪电鸟的糖果
+i	Caramelo Moltres	火焰鸟的糖果
+i	Caramelo Dratini	迷你龙的糖果
+i	Caramelo Mewtwo	超梦的糖果
+i	Caramelo Mew	梦幻的糖果
+i	Caramelo Meltan	美录坦的糖果
+i	Caramelo Magmar	鸭嘴火兽的糖果
+i	Recomendación	推荐函
+i	Caja de Pokémon (2)	宝可梦盒 (2)
+i	Estrella Deseo	许愿星
+i	Maximuñequera	极巨腕带
+i	Caña (SW/SH)	钓竿 (SW/SH)
+i	Bici Rotom (1)	洛托姆自行车 (1)
+i	Salchichas	粗绞肉香肠
+i	Lata de Darren	饱伯罐头
+i	Lata de Bach	巴哈罐头
+i	Lata de Habas	豆子罐头
+i	Pan de Molde	吐司面包
+i	Pasta	通心粉
+i	Setas	袋装蕈菇
+i	Cola Ahumada	烟熏尾巴
+i	Puerro Grueso	粗枝大葱
+i	Manzana Selecta	特选苹果
+i	Huesos Finos	细骨
+i	Patatas	袋装土豆
+i	Hierba Intensa	水边香草
+i	Verduras	袋装蔬菜
+i	Frituras	炸物拼盘
+i	Huevo Duro	水煮蛋
+i	Kit de Acampada	露营组合
+i	Espada Oxidada	腐朽的剑
+i	Escudo Oxidado	腐朽的盾
+i	Ornitofósil	化石鸟
+i	Ictiofósil	化石鱼
+i	Dracofósil	化石龙
+i	Plesiofósil	化石海兽
+i	Confite Fresa	草莓糖饰
+i	Confite Corazón	爱心糖饰
+i	Confite Fruto	野莓糖饰
+i	Confite Trébol	幸运草糖饰
+i	Confite Flor	花朵糖饰
+i	Confite Estrella	星星糖饰
+i	Confite Lazo	蝴蝶结糖饰
+i	Manzana Dulce	甜甜苹果
+i	Manzana Ácida	酸酸苹果
+i	Espray Bucal	爽喉喷雾
+i	Mochila Escape	避难背包
+i	Botas Gruesas	厚底靴
+i	Seguro de Fallo	打空保险
+i	Servicio Raro	客房服务
+i	Parasol Multiuso	万能伞
+i	Caramelo Exp. XS	经验糖果ＸＳ
+i	Caramelo Exp. S	经验糖果Ｓ
+i	Caramelo Exp. M	经验糖果Ｍ
+i	Caramelo Exp. L	经验糖果Ｌ
+i	Caramelo Exp. XL	经验糖果ＸＬ
+i	Caramelo Dinamax	极巨糖果
+i	DT00	招式记录００
+i	DT01	招式记录０１
+i	DT02	招式记录０２
+i	DT03	招式记录０３
+i	DT04	招式记录０４
+i	DT05	招式记录０５
+i	DT06	招式记录０６
+i	DT07	招式记录０７
+i	DT08	招式记录０８
+i	DT09	招式记录０９
+i	DT10	招式记录１０
+i	DT11	招式记录１１
+i	DT12	招式记录１２
+i	DT13	招式记录１３
+i	DT14	招式记录１４
+i	DT15	招式记录１５
+i	DT16	招式记录１６
+i	DT17	招式记录１７
+i	DT18	招式记录１８
+i	DT19	招式记录１９
+i	DT20	招式记录２０
+i	DT21	招式记录２１
+i	DT22	招式记录２２
+i	DT23	招式记录２３
+i	DT24	招式记录２４
+i	DT25	招式记录２５
+i	DT26	招式记录２６
+i	DT27	招式记录２７
+i	DT28	招式记录２８
+i	DT29	招式记录２９
+i	DT30	招式记录３０
+i	DT31	招式记录３１
+i	DT32	招式记录３２
+i	DT33	招式记录３３
+i	DT34	招式记录３４
+i	DT35	招式记录３５
+i	DT36	招式记录３６
+i	DT37	招式记录３７
+i	DT38	招式记录３８
+i	DT39	招式记录３９
+i	DT40	招式记录４０
+i	DT41	招式记录４１
+i	DT42	招式记录４２
+i	DT43	招式记录４３
+i	DT44	招式记录４４
+i	DT45	招式记录４５
+i	DT46	招式记录４６
+i	DT47	招式记录４７
+i	DT48	招式记录４８
+i	DT49	招式记录４９
+i	DT50	招式记录５０
+i	DT51	招式记录５１
+i	DT52	招式记录５２
+i	DT53	招式记录５３
+i	DT54	招式记录５４
+i	DT55	招式记录５５
+i	DT56	招式记录５６
+i	DT57	招式记录５７
+i	DT58	招式记录５８
+i	DT59	招式记录５９
+i	DT60	招式记录６０
+i	DT61	招式记录６１
+i	DT62	招式记录６２
+i	DT63	招式记录６３
+i	DT64	招式记录６４
+i	DT65	招式记录６５
+i	DT66	招式记录６６
+i	DT67	招式记录６７
+i	DT68	招式记录６８
+i	DT69	招式记录６９
+i	DT70	招式记录７０
+i	DT71	招式记录７１
+i	DT72	招式记录７２
+i	DT73	招式记录７３
+i	DT74	招式记录７４
+i	DT75	招式记录７５
+i	DT76	招式记录７６
+i	DT77	招式记录７７
+i	DT78	招式记录７８
+i	DT79	招式记录７９
+i	DT80	招式记录８０
+i	DT81	招式记录８１
+i	DT82	招式记录８２
+i	DT83	招式记录８３
+i	DT84	招式记录８４
+i	DT85	招式记录８５
+i	DT86	招式记录８６
+i	DT87	招式记录８７
+i	DT88	招式记录８８
+i	DT89	招式记录８９
+i	DT90	招式记录９０
+i	DT91	招式记录９１
+i	DT92	招式记录９２
+i	DT93	招式记录９３
+i	DT94	招式记录９４
+i	DT95	招式记录９５
+i	DT96	招式记录９６
+i	DT97	招式记录９７
+i	DT98	招式记录９８
+i	DT99	招式记录９９
+i	MT00	招式学习器００
+i	Menta Huraña	怕寂寞薄荷
+i	Menta Firme	固执薄荷
+i	Menta Pícara	顽皮薄荷
+i	Menta Audaz	勇敢薄荷
+i	Menta Osada	大胆薄荷
+i	Menta Agitada	淘气薄荷
+i	Menta Floja	乐天薄荷
+i	Menta Plácida	悠闲薄荷
+i	Menta Modesta	内敛薄荷
+i	Menta Afable	慢吞吞薄荷
+i	Menta Alocada	马虎薄荷
+i	Menta Mansa	冷静薄荷
+i	Menta Serena	温和薄荷
+i	Menta Amable	温顺薄荷
+i	Menta Cauta	慎重薄荷
+i	Menta Grosera	自大薄荷
+i	Menta Miedosa	胆小薄荷
+i	Menta Activa	急躁薄荷
+i	Menta Alegre	爽朗薄荷
+i	Menta Ingenua	天真薄荷
+i	Menta Seria	认真薄荷
+i	Trozo Deseo	许愿星块
+i	Tetera Agrietada	破裂的茶壶
+i	Tetera Rota	缺损的茶壶
+i	Supertapones	厉害耳塞
+i	Fruta Tropical	袋装果实
+i	Queso Mu-mu	哞哞乳酪
+i	Especias	香料组合
+i	Nata Fresca	鲜鲜奶油
+i	Curri de Bote	即食咖喱
+i	Leche de Coco	椰奶
+i	Fideos de Bote	即食面
+i	Hamburguesas	即食肉排
+i	Especias Gigamax	超极粉
+i	Trocito Deseo	许愿星碎片
+i	Bici Rotom (2)	洛托姆自行车 (2)
+i	Amuleto Captura	防晃护符
+i	Carta Ajada	陈旧的信
+i	Autógrafo del Grupo	乐队的签名
+i	Libro de Sonia	索妮亚的书
+i	Catálogo Rotom	洛托姆型录
+i	Maxipanal	极巨甜蜜
+i	Maxiseta	极巨菇菇
+i	Rama de Galanuez	伽勒豆蔻枝
+i	Brazal Galanuez	伽勒豆蔻手环
+i	Tarjeta Chic	时尚名人卡
+i	Pase Armadura	铠甲车票
+i	Bici Rotom (3)	洛托姆自行车 (3)
+i	Bici Rotom (4)	洛托姆自行车 (4)
+i	Amuleto Experiencia	经验护符
+i	Duralium	铠甲矿石
+i	Amuleto Emblema	证章护符
+i	Riendas Unión (1)	牵绊缰绳 (1)
+i	Riendas Unión (2)	牵绊缰绳 (2)
+i	Corona Galanuez	伽勒豆蔻花圈
+i	Leyenda 1	传说笔记１
+i	Leyenda 2	传说笔记２
+i	Leyenda 3	传说笔记３
+i	Leyenda (?)	传说笔记？
+i	Pase Corona	王冠车票
+i	Corona Tallada	木雕王冠
+i	Pétalo Fulgor	光辉花瓣
+i	Crin Blanca	白色鬃毛
+i	Crin Negra	黑色鬃毛
+i	Zanahoria Nívea	冰萝卜
+i	Zanahoria Oscura	黑萝卜
+i	Maxinium	极矿石
+i	Semillas Zanahoria	萝卜种子
+i	Parche Habilidad	特性膏药
+i	Riendas Unión (3)	牵绊缰绳 (3)
+i	Calmasfera Tiempo	时之镇宝
+i	Calmasfera Espacio	空之镇宝
+i	Calmasfera	镇宝
+i	Cordón Unión	联系绳
+i	Bizcocho Clásico	家乡玛芬
+i	Bonguri	球果果
+i	Bizcocho Jubileo	祝庆玛芬
+i	Gragea Multi	多重强化
+i	Gragea Crítica (LA)	要害攻击 (LA)
+i	Aperitivo Elección	讲究粽
+i	Encurtidoble	双倍腌菜
+i	Bocadito Inversión	颠倒烧
+i	Helecho Rizado	弹子萁
+i	Semilla Dominio	精通种子
+i	Poké Ball (-) (LA)	精灵球 (-) (LA)
+i	Hielo Eterno	永恒之冰
+i	Garra de Uxie	由克希之爪
+i	Diente de Azelf	亚克诺姆之牙
+i	Pluma de Mesprit	艾姆利多之翅
+i	Guijarro Rojo	玉石
+i	Flauta Celestial	神阖之笛
+i	Remedio	中药
+i	Superremedio	好中药
+i	Miel Brillante	晶晶蜜
+i	Espiga Vivaz	旺旺谷
+i	Haba Suculenta	滚滚豆
+i	Seta Esponjosa	糯糯菇
+i	Mineral Crocante	坚坚矿
+i	Madera	木材
+i	Hierba Regia	皇叶
+i	Calmasfera Pantano	沼之镇宝
+i	Poké Ball (~)	精灵球 (~)
+i	Super Ball (~)	超级球 (~)
+i	Ultra Ball (~)	高级球 (~)
+i	Pluma Ball (~)	飞羽球 (~)
+i	Pokémuñeca (~)	宝可梦木娃娃 (~)
+i	Bola Humareda (~)	烟弹 (~)
+i	Bola Ruidosa (~)	声弹 (~)
+i	Bola Pegajosa (~)	黏丸 (~)
+i	Trozo de Estrella (~)	星星碎片 (~)
+i	Cebo de Setas (~)	菇诱团 (~)
+i	Hierba Repelente	除虫草
+i	Cebo Meloso (~)	蜜诱团 (~)
+i	Cebo de Grano (~)	谷诱团 (~)
+i	Cebo de Habas (~)	豆诱团 (~)
+i	Cebo Mineral (~)	矿诱团 (~)
+i	Poción (~)	伤药 (~)
+i	Superpoción (~)	好伤药 (~)
+i	Hiperpoción (~)	厉害伤药 (~)
+i	Poción Máxima (~)	全满药 (~)
+i	Restaurar Todo (~)	全复药 (~)
+i	Remedio (~)	中药 (~)
+i	Superremedio (~)	好中药 (~)
+i	Hiperremedio (~)	厉害中药 (~)
+i	Barrita Plus (~)	森之羊羹 (~)
+i	Bizcocho Jubileo (~)	祝庆玛芬 (~)
+i	Cura Total (~)	万灵药 (~)
+i	Revivir (~)	活力碎片 (~)
+i	Revivir Máximo (~)	活力块 (~)
+i	Píldora Éter (~)	ＰＰ单项全补剂 (~)
+i	Píldora Elixir (~)	ＰＰ多项全补剂 (~)
+i	Aerosol Sigilo (~)	匿声喷雾 (~)
+i	Gragea Ofensiva (~)	进攻药丸 (~)
+i	Gragea Defensiva (~)	防守药丸 (~)
+i	Gragea Crítica (~)	要害攻击 (~)
+i	Gragea Evasiva (~)	闪避强化 (~)
+i	Gragea Multi (~)	多重强化 (~)
+i	Calmasfera Bosque	森之镇宝
+i	Pepita de Hierro	碎铁
+i	Guijarro Negro	黑玉石
+i	Guijarro Celeste	天蓝玉石
+i	Bola de Lodo	泥丸
+i	Marimo Ruidoso	惊声藻
+i	Fumibulbo	烟芋
+i	Bonguri Pocho	蛀球果
+i	Bola de Nieve (LA)	雪丸 (LA)
+i	Bola Pegajosa	黏丸
+i	Mineral Negro	黑奇石
+i	Bloque de Turba	泥炭块
+i	Aerosol Sigilo	匿声喷雾
+i	Puerro Medicinal	疗草
+i	Revibrote	活力蕾
+i	Hierba Éter	ＰＰ草
+i	Amuleto Sustituto 2	替身护符２
+i	Amuleto Sustituto 3	替身护符３
+i	Seta Espada	剑舞菇
+i	Seta Férrea	铁壁木耳
+i	Seta Evasiva	影分菇
+i	Seta Crítica	要害松露
+i	Rábano Arenero	沙滩萝卜
+i	Amuleto Sustituto 4	替身护符４
+i	Amuleto Sustituto 5	替身护符５
+i	Trufa Dulce	甜松露
+i	Masa para Cebo	诱团原料
+i	Poké Ball (LA)	精灵球 (LA)
+i	Super Ball (LA)	超级球 (LA)
+i	Ultra Ball (LA)	高级球 (LA)
+i	Pluma Ball	飞羽球
+i	Bola Ruidosa	声弹
+i	Bola Humareda	烟弹
+i	Pokémuñeca	宝可梦木娃娃
+i	Calmasfera Volcán	火山镇宝
+i	Calmasfera Montaña	山之镇宝
+i	Calmasfera Nieve	雪之镇宝
+i	Cebo Meloso	蜜诱团
+i	Cebo de Grano	谷诱团
+i	Cebo de Habas	豆诱团
+i	Cebo de Setas	菇诱团
+i	Cebo Mineral	矿诱团
+i	Bocadito Inversión (~)	颠倒烧 (~)
+i	Aperitivo Elección (~)	讲究粽 (~)
+i	Encurtidoble (~)	双倍腌菜 (~)
+i	Amuleto Protector 1	安全护符１
+i	Amuleto Protector 2	安全护符２
+i	Amuleto Protector 3	安全护符３
+i	Amuleto Protector 4	安全护符４
+i	Amuleto Protector 5	安全护符５
+i	Diario Rasgado	破损日记
+i	Amuleto Salud 1	健康护符１
+i	Amuleto Salud 2	健康护符２
+i	Amuleto Salud 3	健康护符３
+i	Amuleto Salud 4	健康护符４
+i	Amuleto Salud 5	健康护符５
+i	Trozo de Losa	石板碎块
+i	Cebo Basculegion	幽尾玄鱼丸
+i	Diario Antiguo	古老日记
+i	Ala Ball	飞翼球
+i	Aero Ball	飞梭球
+i	Peso Ball (LA)	沉重球 (LA)
+i	Kilo Ball	超重球
+i	Quintal Ball	巨重球
+i	Ala Ball (~)	飞翼球 (~)
+i	Aero Ball (~)	飞梭球 (~)
+i	Peso Ball (~)	沉重球 (~)
+i	Baya Lupu	花啤果
+i	Hiperremedio	厉害中药
+i	Gragea Ofensiva	进攻药丸
+i	Gragea Defensiva	防守药丸
+i	Gragea Evasiva	闪避强化
+i	Polvo Esfuerzo	奋斗沙
+i	Grava Esfuerzo	奋斗砾
+i	Piedra Esfuerzo	奋斗石
+i	Roca Esfuerzo	奋斗岩
+i	Medicina Secreta (LA)	秘传之药 (LA)
+i	Amuleto Sustituto 1	替身护符１
+i	Objeto perdido (1)	他人的遗失物 (1)
+i	Objeto perdido (2)	他人的遗失物 (2)
+i	Objeto perdido (3)	他人的遗失物 (3)
+i	Objeto perdido (4)	他人的遗失物 (4)
+i	Objeto perdido (5)	他人的遗失物 (5)
+i	Origen Ball	起源球
+i	Mena Origen	起源矿石
+i	Gran Diamansfera	大金刚宝玉
+i	Gran Lustresfera	大白宝玉
+i	Gran Griseosfera	大白金宝玉
+i	Tabla Neutra	净空石板
+i	Kit de Artesanía	工艺套组
+i	Kilo Ball (~)	超重球 (~)
+i	Quintal Ball (~)	巨重球 (~)
+i	Extraña Ball	奇异球
+i	Pokédex	宝可梦图鉴
+i	Poema Antiguo 1	古老诗文１
+i	Poema Antiguo 2	古老诗文２
+i	Poema Antiguo 3	古老诗文３
+i	Poema Antiguo 4	古老诗文４
+i	Poema Antiguo 5	古老诗文５
+i	Poema Antiguo 6	古老诗文６
+i	Poema Antiguo 7	古老诗文７
+i	Poema Antiguo 8	古老诗文８
+i	Poema Antiguo 9	古老诗文９
+i	Poema Antiguo 10	古老诗文１０
+i	Poema Antiguo 11	古老诗文１１
+i	Poema Antiguo 12	古老诗文１２
+i	Poema Antiguo 13	古老诗文１３
+i	Poema Antiguo 14	古老诗文１４
+i	Poema Antiguo 15	古老诗文１５
+i	Poema Antiguo 16	古老诗文１６
+i	Poema Antiguo 17	古老诗文１７
+i	Poema Antiguo 18	古老诗文１８
+i	Poema Antiguo 19	古老诗文１９
+i	Poema Antiguo 20	古老诗文２０
+i	Esquirla Extraña S	谜之碎片Ｓ
+i	Esquirla Extraña L	谜之碎片Ｌ
+i	Taladro	挖洞钻
+i	Losa Kanto	关都石板
+i	Losa Johto	城都石板
+i	Losa Empatía	心之石板
+i	Losa Arcoíris	彩虹石板
+i	Losa Tormenta	暴风石板
+i	Losa Mar	大海石板
+i	Losa Tierra	大陆石板
+i	Losa Cielo	天空石板
+i	Losa Genética	基因石板
+i	Losa Inicio	引导石板
+i	Losa Distorsión	毁坏石板
+i	Reproductor DS	ＤＳ播放器
+i	Tabla Legendaria	传说石板
+i	SmartRotom	手机洛托姆
+i	Bocadillo	三明治
+i	Poké Ball de Koraidon	故勒顿的球
+i	Poké Ball de Miraidon	密勒顿的球
+i	Orbe Teracristal	太晶珠
+i	Libro Escarlata (1)	朱之书 (1)
+i	Libro Púrpura (1)	紫之书 (1)
+i	Cartera de Fuco	海岱的钱包
+i	Bambú Pequeño	小竹笋
+i	Bambú Grande	大竹笋
+i	Manuscrito Sombras	恶之挂轴
+i	Manuscrito Aguas	水之挂轴
+i	Armadura Maldita	咒术之铠
+i	Teralito Normal	一般太晶碎块
+i	Teralito Fuego	火太晶碎块
+i	Teralito Agua	水太晶碎块
+i	Teralito Eléctrico	电太晶碎块
+i	Teralito Planta	草太晶碎块
+i	Teralito Hielo	冰太晶碎块
+i	Teralito Lucha	格斗太晶碎块
+i	Teralito Veneno	毒太晶碎块
+i	Teralito Tierra	地面太晶碎块
+i	Teralito Volador	飞行太晶碎块
+i	Teralito Psíquico	超能力太晶碎块
+i	Teralito Bicho	虫太晶碎块
+i	Teralito Roca	岩石太晶碎块
+i	Teralito Fantasma	幽灵太晶碎块
+i	Teralito Dragón	龙太晶碎块
+i	Teralito Siniestro	恶太晶碎块
+i	Teralito Acero	钢太晶碎块
+i	Teralito Hada	妖精太晶碎块
+i	Energía Potenciadora	驱劲能量
+i	Escudo Habilidad	特性护具
+i	Amuleto Puro	清净坠饰
+i	Hierba Copia	模仿香草
+i	Guante de Boxeo	拳击手套
+i	Capa Furtiva	密探斗篷
+i	Dado Trucado	机变骰子
+i	Barra de Pan	长棍面包
+i	Mayonesa	蛋黄酱
+i	Kétchup	番茄酱
+i	Mostaza	黄芥末酱
+i	Mantequilla	黄油
+i	Crema de Cacahuete	花生酱
+i	Salsa Picante	辣酱
+i	Sal	盐
+i	Pimienta	胡椒
+i	Yogur	酸奶
+i	Nata Montada	鲜奶油
+i	Queso Crema	奶油芝士
+i	Confitura de Bayas	莓果酱
+i	Mermelada	橘子酱
+i	Aceite de Oliva	橄榄油
+i	Vinagre	醋
+i	Especia Oculta Dulce	秘传：甜味料
+i	Especia Oculta Salada	秘传：咸味料
+i	Especia Oculta Ácida	秘传：酸味料
+i	Especia Oculta Amarga	秘传：苦味料
+i	Especia Oculta Picante	秘传：辣味料
+i	Lechuga	生菜
+i	Tomate	番茄片
+i	Tomate Cherri	小番茄块
+i	Pepino	小黄瓜片
+i	Pepinillo	酸黄瓜片
+i	Cebolla	洋葱片
+i	Cebolla Roja	红洋葱
+i	Pimiento Verde	青椒片
+i	Pimiento Rojo	红椒片
+i	Pimiento Amarillo	黄椒片
+i	Aguacate	牛油果
+i	Panceta	煎培根
+i	Jamón Cocido	火腿片
+i	Jamón Serrano	生火腿
+i	Chorizo	煎辣香肠
+i	Butifarra	香草香肠
+i	Hamburguesa	汉堡排
+i	Surimi de Klawf	毛崖蟹棒
+i	Filete Ahumado	烟熏鱼片
+i	Filete Frito	炸鱼片
+i	Huevo Cocido	水煮蛋片
+i	Tortilla	烘蛋
+i	Tofu	豆腐
+i	Arroz	米饭
+i	Fideos	面条
+i	Ensaladilla	土豆沙拉
+i	Queso	芝士片
+i	Plátano	香蕉片
+i	Fresa	草莓片
+i	Manzana	苹果片
+i	Kiwi	奇异果片
+i	Piña	凤梨片
+i	Jalapeño	小辣椒
+i	Rábano Picante	辣根
+i	Curri en Polvo	咖喱粉
+i	Wasabi	芥末酱
+i	Berros	豆瓣菜
+i	Albahaca	罗勒
+i	Colmillo de Venonat	毛球的牙
+i	Tierra de Diglett	地鼠的土
+i	Pelo de Meowth	喵喵的毛
+i	Plumón de Psyduck	可达鸭的羽绒
+i	Pelo de Mankey	猴怪的毛
+i	Pelo de Growlithe	卡蒂狗的毛
+i	Garra de Slowpoke	呆呆兽的爪子
+i	Tornillo de Magnemite	小磁怪的螺丝
+i	Toxinas de Grimer	臭泥的毒素
+i	Perla de Shellder	大舌贝的珍珠
+i	Gas de Gastly	鬼斯的气体
+i	Pelo de Drowzee	催眠貘的毛
+i	Electricidad de Voltorb	霹雳电球的电力
+i	Garra de Scyther	飞天螳螂的爪子
+i	Pelo de Tauros	肯泰罗的毛
+i	Escama de Magikarp	鲤鱼王的鳞片
+i	Pegote de Ditto	百变怪的黏糊
+i	Pelo de Eevee	伊布的毛
+i	Escama de Dratini	迷你龙的鳞片
+i	Pelo de Pichu	皮丘的毛
+i	Pelo de Igglybuff	宝宝丁的毛
+i	Lana de Mareep	咩利羊的毛球
+i	Hoja de Hoppip	毽子草的叶片
+i	Hoja de Sunkern	向日种子的叶片
+i	Tesoro de Murkrow	黑暗鸦的宝物
+i	Lágrima de Misdreavus	梦妖的眼泪
+i	Pelo de Girafarig	麒麟奇的毛
+i	Corteza de Pineco	榛果球的壳
+i	Escama de Dunsparce	土龙弟弟的鳞片
+i	Púa de Qwilfish	千针鱼的刺
+i	Garra de Heracross	赫拉克罗斯的爪子
+i	Garra de Sneasel	狃拉的爪子
+i	Garra de Teddiursa	熊宝宝的爪子
+i	Paquete de Delibird	信使鸟的行李
+i	Colmillo de Houndour	戴鲁比的牙
+i	Uña de Phanpy	小小象的爪子
+i	Pelo de Stantler	惊角鹿的毛
+i	Garra de Larvitar	幼基拉斯的爪子
+i	Pluma de Wingull	长翅鸥的羽毛
+i	Pertenencia de Ralts	拉鲁拉丝的掉落物
+i	Néctar de Surskit	溜溜糖球的蜜
+i	Esporas de Shroomish	蘑蘑菇的孢子
+i	Pelo de Slakoth	懒人獭的毛
+i	Sudor de Makuhita	幕下力士的汗
+i	Pelo de Azurill	露力丽的毛
+i	Gema de Sableye	勾魂眼的宝石
+i	Sudor de Meditite	玛沙那的汗
+i	Secreción de Gulpin	溶食兽的黏液
+i	Lava de Numel	呆火驼的熔岩
+i	Carbón de Torkoal	煤炭龟的煤炭
+i	Perla de Spoink	跳跳猪的珍珠
+i	Espina de Cacnea	刺球仙人掌的刺
+i	Pluma de Swablu	青绵鸟的羽毛
+i	Garra de Zangoose	猫鼬斩的爪子
+i	Colmillo de Seviper	饭匙蛇的牙
+i	Secreción de Barboach	泥泥鳅的黏液
+i	Retal de Shuppet	怨影娃娃的残片
+i	Hoja de Tropius	热带龙的叶片
+i	Pelo de Snorunt	雪童子的毛
+i	Escama de Luvdisc	爱心鱼的鳞片
+i	Escama de Bagon	宝贝龙的鳞片
+i	Pluma de Starly	姆克儿的羽毛
+i	Muda de Kricketot	圆法师的蜕壳
+i	Colmillo de Shinx	小猫怪的牙
+i	Miel de Combee	三蜜蜂的蜜
+i	Pelo de Pachirisu	帕奇利兹的毛
+i	Pelo de Buizel	泳圈鼬的毛
+i	Secreción de Shellos	无壳海兔的黏液
+i	Gas de Drifloon	飘飘球的气体
+i	Pelo de Stunky	臭鼬噗的毛
+i	Fragmento de Bronzor	铜镜怪的碎片
+i	Lágrima de Bonsly	盆才怪的眼泪
+i	Pertenencia de Happiny	小福蛋的掉落物
+i	Fragmento de Spiritomb	花岩怪的碎片
+i	Escama de Gible	圆陆鲨的鳞片
+i	Pelo de Riolu	利欧路的毛
+i	Arena de Hippopotas	沙河马的沙
+i	Toxinas de Croagunk	不良蛙的毒素
+i	Escama de Finneon	荧光鱼的鳞片
+i	Baya de Snover	雪笠怪的果实
+i	Electricidad de Rotom	洛托姆的电力
+i	Hoja de Petilil	百合根娃娃的叶片
+i	Colmillo de Basculin	野蛮鲈鱼的牙
+i	Garra de Sandile	黑眼鳄的爪子
+i	Pelo de Zorua	索罗亚的毛
+i	Pestaña de Gothita	哥德宝宝的睫毛
+i	Pelo de Deerling	四季鹿的毛
+i	Esporas de Foongus	哎呀球菇的孢子
+i	Secreción de Alomomola	保姆曼波的黏液
+i	Secreción de Tynamo	麻麻小鱼的黏液
+i	Escama de Axew	牙牙的鳞片
+i	Pelo de Cubchoo	喷嚏熊的毛
+i	Hielo de Cryogonal	几何雪花的冰
+i	Cuchilla de Pawniard	驹刀小兵的刀
+i	Pluma de Rufflet	毛头小鹰的羽毛
+i	Escama de Deino	单首龙的鳞片
+i	Pelo de Larvesta	燃烧虫的毛
+i	Pluma de Fletchling	小箭雀的羽毛
+i	Polvo de Scatterbug	粉蝶虫的粉
+i	Mechón de Litleo	小狮狮的鬃毛
+i	Polen de Flabébé	花蓓蓓的花粉
+i	Hoja de Skiddo	坐骑小羊的叶片
+i	Alga de Skrelp	垃垃藻的碎藻
+i	Pinza de Clauncher	铁臂枪虾的钳子
+i	Plumón de Hawlucha	摔角鹰人的羽绒
+i	Pelo de Dedenne	咚咚鼠的毛
+i	Secreción de Goomy	黏黏宝的黏液
+i	Llave de Klefki	钥圈儿的钥匙
+i	Hielo de Bergmite	冰宝的冰
+i	Pelo de Noibat	嗡蝠的毛
+i	Pelo de Yungoos	猫鼬少的毛
+i	Cáscara de Crabrawler	好胜蟹的壳
+i	Pluma de Oricorio	花舞鸟的羽毛
+i	Roca de Rockruff	岩狗狗的岩石
+i	Aguijón de Mareanie	好坏星的刺
+i	Lodo de Mudbray	泥驴仔的泥巴
+i	Hoja de Fomantis	伪螳草的叶片
+i	Gas de Salandit	夜盗火蜥的气体
+i	Sudor de Bounsweet	甜竹竹的汗
+i	Pelo de Oranguru	智挥猩的毛
+i	Pelo de Passimian	投掷猴的毛
+i	Arena de Sandygast	沙丘娃的沙
+i	Garra de Komala	树枕尾熊的爪子
+i	Retal de Mimikyu	谜拟丘的残片
+i	Diente de Bruxish	磨牙彩皮鱼的牙齿
+i	Garra de Chewtle	咬咬龟的爪子
+i	Pelo de Skwovet	贪心栗鼠的毛
+i	Escama de Arrokuda	刺梭鱼的鳞片
+i	Pluma de Rookidee	稚山雀的羽毛
+i	Electricidad de Toxel	电音婴的电力
+i	Sudor de Falinks	列阵兵的汗
+i	Óxido de Cufant	铜象的锈
+i	Carbón de Rolycoly	小炭仔的煤炭
+i	Arena de Silicobra	沙包蛇的沙
+i	Pelo de Indeedee	爱管侍的毛
+i	Púa de Pincurchin	啪嚓海胆的针
+i	Hilo de Snom	雪吞虫的丝
+i	Pelo de Impidimp	捣蛋小妖的毛
+i	Zumo de Applin	啃果虫的果汁
+i	Fragmento de Sinistea	来悲茶的碎片
+i	Pertenencia de Hatenna	迷布莉姆的掉落物
+i	Roca de Stonjourner	巨石丁的岩石
+i	Plumón de Eiscue	冰砌鹅的羽绒
+i	Polvo de Dreepy	多龙梅西亚的粉
+i	Pelo de Lechonk	爱吃豚的毛
+i	Hilo de Tarountula	团珠蛛的丝
+i	Garra de Nymble	豆蟋蟀的爪子
+i	Barro de Rellor	虫滚泥的泥巴
+i	Cera de Greavard	墓仔狗的蜡
+i	Plumón de Flittle	飘飘雏的羽绒
+i	Arena de Wiglett	海地鼠的沙
+i	Bigote de Dondozo	吃吼霸的胡须
+i	Carne de Veluza	轻身鳕的鱼片
+i	Secreción de Finizen	波普海豚的黏液
+i	Aceite de Smoliv	迷你芙的油
+i	Semilla de Capsakid	热辣娃的种子
+i	Secreción de Tadbulb	光蚪仔的黏液
+i	Gas de Varoom	噗隆隆的气体
+i	Óxido de Orthworm	拖拖蚓的锈
+i	Pelo de Tandemaus	一对鼠的毛
+i	Grasa de Cetoddle	走鲸的油脂
+i	Escama de Frigibax	凉脊龙的鳞片
+i	Escama de Tatsugiri	米立龙的鳞片
+i	Escama de Cyclizar	摩托蜥的鳞片
+i	Pelo de Pawmi	布拨的毛
+i	Pluma de Wattrel	电海燕的羽毛
+i	Pluma de Bombirdier	下石鸟的羽毛
+i	Pluma de Squawkabilly	怒鹦哥的羽毛
+i	Plumón de Flamigo	缠红鹤的羽绒
+i	Pinza de Klawf	毛崖蟹的钳子
+i	Sal de Nacli	盐石宝的盐
+i	Cristal de Glimmet	晶光芽的结晶
+i	Tinta de Shroodle	滋汁鼹的墨汁
+i	Pelo de Fidough	狗仔包的毛
+i	Colmillo de Maschiff	偶叫獒的牙
+i	Rama de Bramblin	纳噬草的枝条
+i	Moneda de Gimmighoul	索财灵的硬币
+i	Pelo de Tinkatink	小锻匠的毛
+i	Hollín de Charcadet	炭小侍的煤灰
+i	Pliegue de Toedscool	原野水母的薄片
+i	Secreción de Wooper	乌波的黏液
+i	MT100	招式学习器１００
+i	MT101	招式学习器１０１
+i	MT102	招式学习器１０２
+i	MT103	招式学习器１０３
+i	MT104	招式学习器１０４
+i	MT105	招式学习器１０５
+i	MT106	招式学习器１０６
+i	MT107	招式学习器１０７
+i	MT108	招式学习器１０８
+i	MT109	招式学习器１０９
+i	MT110	招式学习器１１０
+i	MT111	招式学习器１１１
+i	MT112	招式学习器１１２
+i	MT113	招式学习器１１３
+i	MT114	招式学习器１１４
+i	MT115	招式学习器１１５
+i	MT116	招式学习器１１６
+i	MT117	招式学习器１１７
+i	MT118	招式学习器１１８
+i	MT119	招式学习器１１９
+i	MT120	招式学习器１２０
+i	MT121	招式学习器１２１
+i	MT122	招式学习器１２２
+i	MT123	招式学习器１２３
+i	MT124	招式学习器１２４
+i	MT125	招式学习器１２５
+i	MT126	招式学习器１２６
+i	MT127	招式学习器１２７
+i	MT128	招式学习器１２８
+i	MT129	招式学习器１２９
+i	MT130	招式学习器１３０
+i	MT131	招式学习器１３１
+i	MT132	招式学习器１３２
+i	MT133	招式学习器１３３
+i	MT134	招式学习器１３４
+i	MT135	招式学习器１３５
+i	MT136	招式学习器１３６
+i	MT137	招式学习器１３７
+i	MT138	招式学习器１３８
+i	MT139	招式学习器１３９
+i	MT140	招式学习器１４０
+i	MT141	招式学习器１４１
+i	MT142	招式学习器１４２
+i	MT143	招式学习器１４３
+i	MT144	招式学习器１４４
+i	MT145	招式学习器１４５
+i	MT146	招式学习器１４６
+i	MT147	招式学习器１４７
+i	MT148	招式学习器１４８
+i	MT149	招式学习器１４９
+i	MT150	招式学习器１５０
+i	MT151	招式学习器１５１
+i	MT152	招式学习器１５２
+i	MT153	招式学习器１５３
+i	MT154	招式学习器１５４
+i	MT155	招式学习器１５５
+i	MT156	招式学习器１５６
+i	MT157	招式学习器１５７
+i	MT158	招式学习器１５８
+i	MT159	招式学习器１５９
+i	MT160	招式学习器１６０
+i	MT161	招式学习器１６１
+i	MT162	招式学习器１６２
+i	MT163	招式学习器１６３
+i	MT164	招式学习器１６４
+i	MT165	招式学习器１６５
+i	MT166	招式学习器１６６
+i	MT167	招式学习器１６７
+i	MT168	招式学习器１６８
+i	MT169	招式学习器１６９
+i	MT170	招式学习器１７０
+i	MT171	招式学习器１７１
+i	MT172	招式学习器１７２
+i	MT173	招式学习器１７３
+i	MT174	招式学习器１７４
+i	MT175	招式学习器１７５
+i	MT176	招式学习器１７６
+i	MT177	招式学习器１７７
+i	MT178	招式学习器１７８
+i	MT179	招式学习器１７９
+i	MT180	招式学习器１８０
+i	MT181	招式学习器１８１
+i	MT182	招式学习器１８２
+i	MT183	招式学习器１８３
+i	MT184	招式学习器１８４
+i	MT185	招式学习器１８５
+i	MT186	招式学习器１８６
+i	MT187	招式学习器１８７
+i	MT188	招式学习器１８８
+i	MT189	招式学习器１８９
+i	MT190	招式学习器１９０
+i	MT191	招式学习器１９１
+i	MT192	招式学习器１９２
+i	MT193	招式学习器１９３
+i	MT194	招式学习器１９４
+i	MT195	招式学习器１９５
+i	MT196	招式学习器１９６
+i	MT197	招式学习器１９７
+i	MT198	招式学习器１９８
+i	MT199	招式学习器１９９
+i	MT200	招式学习器２００
+i	MT201	招式学习器２０１
+i	MT202	招式学习器２０２
+i	MT203	招式学习器２０３
+i	MT204	招式学习器２０４
+i	MT205	招式学习器２０５
+i	MT206	招式学习器２０６
+i	MT207	招式学习器２０７
+i	MT208	招式学习器２０８
+i	MT209	招式学习器２０９
+i	MT210	招式学习器２１０
+i	MT211	招式学习器２１１
+i	MT212	招式学习器２１２
+i	MT213	招式学习器２１３
+i	MT214	招式学习器２１４
+i	MT215	招式学习器２１５
+i	MT216	招式学习器２１６
+i	MT217	招式学习器２１７
+i	MT218	招式学习器２１８
+i	MT219	招式学习器２１９
+i	MT220	招式学习器２２０
+i	MT221	招式学习器２２１
+i	MT222	招式学习器２２２
+i	MT223	招式学习器２２３
+i	MT224	招式学习器２２４
+i	MT225	招式学习器２２５
+i	MT226	招式学习器２２６
+i	MT227	招式学习器２２７
+i	MT228	招式学习器２２８
+i	MT229	招式学习器２２９
+i	Kit de Pícnic	野餐组合
+i	Termo Academia (1)	校园水壶 (1)
+i	Termo Academia (2)	校园水壶 (2)
+i	Termo Lunares	圆点水壶
+i	Termo Rayas	条纹水壶
+i	Termo Rombos	菱纹水壶
+i	Taza Academia (1)	校园水杯 (1)
+i	Taza Academia (2)	校园水杯 (2)
+i	Taza Raya Vertical	直条纹水杯
+i	Taza Lunares	圆点水杯
+i	Taza Flores	花朵水杯
+i	Mantel Academia (1)	校园桌巾 (1)
+i	Mantel Academia (2)	校园桌巾 (2)
+i	Mantel Cuco	幻彩桌巾
+i	Mantel Naturaleza	大自然桌巾
+i	Mantel Espectral	鬼祟桌巾
+i	Pelota Academia (1)	校园球 (1)
+i	Pelota Academia (2)	校园球 (2)
+i	Pelota Marill	玛力露球
+i	Pelota Ovillo	毛线球
+i	Pelota Cibernética	电竞球
+i	Palillo Dorado	金色三明治签
+i	Palillo Plateado	银色三明治签
+i	Palillo Bandera Roja	红旗子三明治签
+i	Palillo Bandera Azul	蓝旗子三明治签
+i	Palillo Pikachu	皮卡丘三明治签
+i	Palillo Pikaguiño	眨眼皮卡丘三明治签
+i	Palillo Eevee	伊布三明治签
+i	Palillo Eevee Feliz	笑脸伊布三明治签
+i	Palillo Ball Azul	蓝珠珠三明治签
+i	Armadura Auspiciosa	庆祝之铠
+i	Distintivo de Líder	头领凭证
+i	Termo Rosa	粉红水壶
+i	Termo Azul	蓝色水壶
+i	Termo Amarillo	黄色水壶
+i	Termo Metal Rojo	红纹不锈钢水壶
+i	Termo Metal Amarillo	黄纹不锈钢水壶
+i	Termo Metal Azul	蓝纹不锈钢水壶
+i	Termo Plateado	银钛水壶
+i	Taza Raya Horizontal	横条纹水杯
+i	Taza Rombos	菱纹水杯
+i	Taza Llamas	火焰水杯
+i	Taza Rosa	粉红水杯
+i	Taza Azul	蓝色水杯
+i	Taza Amarilla	黄色水杯
+i	Taza Pikachu	皮卡丘水杯
+i	Taza Eevee	伊布水杯
+i	Taza Slowpoke	呆呆兽水杯
+i	Taza Plateada	银钛水杯
+i	Pelota Pilates	瑜伽球
+i	Mantel Cuadros Ámbar	黄色格子桌巾
+i	Mantel Cuadros Azul	蓝色格子桌巾
+i	Mantel Cuadros Rojo	红色格子桌巾
+i	Mantel Hierba Alta	黑白草丛桌巾
+i	Mantel Combate	对决桌巾
+i	Mantel Monstruoso	怪兽桌巾
+i	Mantel Rayas	条纹桌巾
+i	Mantel Rombos	菱纹桌巾
+i	Mantel Lunares	圆点桌巾
+i	Mantel Malva	紫色桌巾
+i	Mantel Menta	浅绿桌巾
+i	Mantel Beis	米色桌巾
+i	Mantel Amarillo	黄色桌巾
+i	Mantel Azul	蓝色桌巾
+i	Mantel Rosa	粉红桌巾
+i	Termo Dorado	金钛水壶
+i	Termo Bronceado	铜钛水壶
+i	Taza Dorada	金钛水杯
+i	Taza Bronceada	铜钛水杯
+i	Palillo Ball Verde	绿珠珠三明治签
+i	Palillo Ball Roja	红珠珠三明治签
+i	Palillo Bengala	烟花祝庆三明治签
+i	Palillo Heroico	勇者之剑三明治签
+i	Palillo Estrella	魔法星星三明治签
+i	Palillo Corazón	魔法甜心三明治签
+i	Palillo Sombrilla	阳伞三明治签
+i	Palillo Flor Azul	晴空花三明治签
+i	Palillo Flor Naranja	夕阳花三明治签
+i	Palillo Flor Rosa	朝霞花三明治签
+i	Plato Azul	蓝色盘子
+i	Plato Verde	绿色盘子
+i	Plato Naranja	橘色盘子
+i	Plato Rojo	红色盘子
+i	Plato Blanco	白色盘子
+i	Plato Amarillo	黄色盘子
+i	Pluma Feérica	妖精之羽
+i	Manzana Melosa	蜜汁苹果
+i	Cuenco Mediocre	凡作茶碗
+i	Cuenco Exquisito	杰作茶碗
+i	Máscara Turquesa	碧草面具
+i	Máscara Cimiento	础石面具
+i	Máscara Fuente	水井面具
+i	Máscara Horno	火灶面具
+i	Tarjeta Chic Verde	碧之时尚名人卡
+i	Fragmento de Cristal	结晶碎片
+i	Mochi Vigor	体力粘糕
+i	Mochi Músculo	肌力粘糕
+i	Mochi Aguante	抵抗粘糕
+i	Mochi Intelecto	智力粘糕
+i	Mochi Mente	精神粘糕
+i	Mochi Ímpetu	瞬发粘糕
+i	Sillas Simples	简约椅子
+i	Sillas Academia (SL)	校园椅子 (SL)
+i	Sillas Academia (VL)	校园椅子 (VL)
+i	Sillas Cucas	幻彩椅子
+i	Sillas Naturaleza	大自然椅子
+i	Sillas Espectrales	鬼祟椅子
+i	Sillas Cuadros Ámbares	黄色格子椅子
+i	Sillas Cuadros Azules	蓝色格子椅子
+i	Sillas Cuadros Rojas	红色格子椅子
+i	Sillas Hierba Alta	草丛椅子
+i	Sillas Combate	对决椅子
+i	Sillas Monstruosas	怪兽椅子
+i	Sillas Rayas	条纹椅子
+i	Sillas Rombos	菱纹椅子
+i	Sillas Lunares	圆点椅子
+i	Sillas Malvas	紫色椅子
+i	Sillas Menta	浅绿椅子
+i	Sillas Beis	米色椅子
+i	Sillas Amarillas	黄色椅子
+i	Sillas Azules	蓝色椅子
+i	Sillas Rosas	粉红椅子
+i	Colmillo de Ekans	阿柏蛇的牙
+i	Garra de Sandshrew	穿山鼠的爪子
+i	Pelo de Cleffa	皮宝宝的毛
+i	Pelo de Vulpix	六尾的毛
+i	Secreción de Poliwag	蚊香蝌蚪的黏液
+i	Liana de Bellsprout	喇叭芽的藤蔓
+i	Fragmento de Geodude	小拳石的碎片
+i	Gas de Koffing	瓦斯弹的气体
+i	Colmillo de Munchlax	小卡比兽的牙
+i	Pelo de Sentret	尾立的毛
+i	Pluma de Hoothoot	咕咕的羽毛
+i	Hilo de Spinarak	圆丝蛛的丝
+i	Pelo de Aipom	长尾怪手的毛
+i	Aguijón de Yanma	蜻蜻蜓的刺
+i	Colmillo de Gligar	天蝎的牙
+i	Lava de Slugma	熔岩虫的熔岩
+i	Pelo de Swinub	小山猪的毛
+i	Colmillo de Poochyena	土狼犬的牙
+i	Hoja de Lotad	莲叶童子的叶片
+i	Tallo de Seedot	橡实果的枝条
+i	Fragmento de Nosepass	朝北鼻的碎片
+i	Fluido de Volbeat	电萤虫的汁液
+i	Fluido de Illumise	甜甜萤的汁液
+i	Cáscara de Corphish	龙虾小兵的壳
+i	Escama de Feebas	丑丑鱼的鳞片
+i	Fragmento de Duskull	夜巡灵的碎片
+i	Fragmento de Chingling	铃铛响的碎片
+i	Sudor de Timburr	搬运小匠的汗
+i	Hoja de Sewaddle	虫宝包的叶片
+i	Pluma de Ducklett	鸭宝宝的羽毛
+i	Hollín de Litwick	烛光灵的煤灰
+i	Garra de Mienfoo	功夫鼬的爪子
+i	Pluma de Vullaby	秃鹰丫头的羽毛
+i	Gema de Carbink	小碎钻的宝石
+i	Rama de Phantump	小木灵的枝条
+i	Hilo de Grubbin	强颚鸡母虫的丝
+i	Polvo de Cutiefly	萌虻的粉
+i	Escama de Jangmo-o	心鳞宝的鳞片
+i	Plumón de Cramorant	古月鸟的羽绒
+i	Semilla de Morpeko	莫鲁贝可的种子
+i	Polvo de Poltchageist	斯魔茶的粉
+i	Mochi Reinicio	净空粘糕
+i	Paloselfi Rotom	洛拍棒
+i	Amuleto Cristalino	晶耀护符
+i	Metal Compuesto	复合金属
+i	Tarjeta Chic Azul	蓝之时尚名人卡
+i	Hoja de Oddish	走路草的叶片
+i	Aguijón de Tentacool	玛瑙水母的针
+i	Plumón de Doduo	嘟嘟的羽绒
+i	Pelo de Seel	小海狮的毛
+i	Cáscara de Exeggcute	蛋蛋的壳
+i	Sudor de Tyrogue	无畏小子的汗
+i	Colmillo de Rhyhorn	独角犀牛的牙
+i	Tinta de Horsea	墨海马的墨汁
+i	Pelo de Elekid	电击怪的毛
+i	Pelo de Magby	鸭嘴宝宝的毛
+i	Lágrima de Lapras	拉普拉斯的眼泪
+i	Fragmento de Porygon	多边兽的碎片
+i	Electricidad de Chinchou	灯笼鱼的电力
+i	Pelo de Snubbull	布鲁的毛
+i	Pluma de Skarmory	盔甲鸟的羽毛
+i	Pintura de Smeargle	图图犬的墨汁
+i	Pelo de Plusle	正电拍拍的毛
+i	Pelo de Minun	负电拍拍的毛
+i	Coraza de Trapinch	大颚蚁的壳
+i	Garra de Beldum	铁哑铃的爪子
+i	Púa de Cranidos	头盖龙的刺
+i	Garra de Shieldon	盾甲龙的爪子
+i	Mechón de Blitzle	斑斑马的鬃毛
+i	Garra de Drilbur	螺钉地鼠的爪子
+i	Algodón de Cottonee	木棉球的棉絮
+i	Sudor de Scraggy	滑滑小子的汗
+i	Pelo de Minccino	泡沫栗鼠的毛
+i	Gel de Solosis	单卵细胞球的凝胶
+i	Hilo de Joltik	电电虫的丝
+i	Fragmento de Golett	泥偶小人的碎片
+i	Pelo de Espurr	妙喵的毛
+i	Tinta de Inkay	好啦鱿的墨汁
+i	Pluma de Pikipek	小笃儿的羽毛
+i	Hilo de Dewpider	滴蛛的丝
+i	Flor de Comfey	花疗环环的花
+i	Caparazón de Minior	小陨星的壳
+i	Nata de Milcery	小仙奶的奶油
+i	Óxido de Duraludon	铝钢龙的锈
+i	Galleta Articuno	急冻鸟的点心
+i	Galleta Zapdos	闪电鸟的点心
+i	Galleta Moltres	火焰鸟的点心
+i	Galleta Raikou	雷公的点心
+i	Galleta Entei	炎帝的点心
+i	Galleta Suicune	水君的点心
+i	Galleta Lugia	洛奇亚的点心
+i	Galleta Ho-Oh	凤王的点心
+i	Galleta Latias	拉帝亚斯的点心
+i	Galleta Latios	拉帝欧斯的点心
+i	Galleta Kyogre	盖欧卡的点心
+i	Galleta Groudon	固拉多的点心
+i	Galleta Rayquaza	烈空坐的点心
+i	Galleta Cobalion	勾帕路翁的点心
+i	Galleta Terrakion	代拉基翁的点心
+i	Galleta Virizion	毕力吉翁的点心
+i	Galleta Reshiram	莱希拉姆的点心
+i	Galleta Zekrom	捷克罗姆的点心
+i	Galleta Kyurem	酋雷姆的点心
+i	Galleta Solgaleo	索尔迦雷欧的点心
+i	Galleta Lunala	露奈雅拉的点心
+i	Galleta Necrozma	奈克洛兹玛的点心
+i	Galleta Kubfu	熊徒弟的点心
+i	Galleta Glastrier	雪暴马的点心
+i	Galleta Spectrier	灵幽马的点心
+i	Disco Índigo	蓝之光碟
+i	Palillo Ígneo	鸭嘴炎兽三明治签
+i	Teralito Astral	星晶太晶碎块
+i	Baya Meloc Singular	幻之桃桃果
+i	Mantel Arándano	蓝莓桌巾
+i	Sillas Arándano	蓝莓椅子
+i	Sincromisor	同步器
+i	Meteorito	陨石
+i	Libro Escarlata (2)	朱之书 (2)
+i	Libro Púrpura (2)	紫之书 (2)
+i	Libro de Brie	零之秘宝
+i	Semilla Dominio (ZA)	精通种子 (ZA)
+i	Clefablita	皮可西进化石
+i	Victreebelita	大食花进化石
+i	Starmita	宝石海星进化石
+i	Dragonitita	快龙进化石
+i	Meganiumita	大竺葵进化石
+i	Feraligatrita	大力鳄进化石
+i	Skarmorita	盔甲鸟进化石
+i	Froslassita	雪妖女进化石
+i	Heatranita	席多蓝恩进化石
+i	Darkrainita	达克莱伊进化石
+i	Emboarita	炎武王进化石
+i	Excadrillita	龙头地鼠进化石
+i	Scolipedita	蜈蚣王进化石
+i	Scraftita	头巾混混进化石
+i	Eelektrossita	麻麻鳗鱼王进化石
+i	Chandelurita	水晶灯火灵进化石
+i	Chesnaughtita	布里卡隆进化石
+i	Delphoxita	妖火红狐进化石
+i	Greninjanita	甲贺忍蛙进化石
+i	Pyroarita	火炎狮进化石
+i	Floettita	花叶蒂进化石
+i	Malamarita	乌贼王进化石
+i	Barbaraclita	龟足巨铠进化石
+i	Dragalgita	毒藻龙进化石
+i	Hawluchanita	摔角鹰人进化石
+i	Zygardita	基格尔德进化石
+i	Drampanita	老翁龙进化石
+i	Zeraoranita	捷拉奥拉进化石
+i	Falinksita	列阵兵进化石
+i	Llave Habitación 202	２０２号客房的钥匙
+i	Supergalette Luminalia	厉害密阿雷格雷派饼
+i	Llave Laboratorio A	研究所的钥匙卡Ａ
+i	Llave Laboratorio B	研究所的钥匙卡Ｂ
+i	Llave Laboratorio C	研究所的钥匙卡Ｃ
+i	Piedrecita	小石头
+i	Anillo Preciado	纪念戒指
+i	Amuleto de Naria Firmado	签名玩偶
+i	Basura Suculenta	美味垃圾
+i	Ramita Revitalizante	活力小树枝
+i	Enseres de Bárbara	玳萝的遗忘物
+i	Mantequilla de Luminalia	密阿雷黄油
+i	Supermantequilla	超级黄油
+i	Hipermantequilla	高级黄油
+i	Ultramantequilla	究极黄油
+i	Mantequilla Máxima	大师黄油
+i	Mantequilla D	异次元黄油
+i	Sal Gruesa de Hoenn	丰缘的粗盐
+i	Especia Negra	黑香料
+i	Aceite de Arboliva	奥利瓦油
+i	Caramelos Chispeantes	噼里啪啦糖果
+i	Carta Importante	重要信件
+i	Anillo Preciado (-)	纪念戒指 (-)
+i	Pañuelo Mugriento	脏围巾
+i	Megaesquirla	超级碎片
+i	Tornillo Colorido	彩色螺丝
+i	Amuleto de Naria Rojo (1)	红色卡娜莉玩偶 (1)
+i	Amuleto de Naria Rojo (2)	红色卡娜莉玩偶 (2)
+i	Amuleto de Naria Rojo (3)	红色卡娜莉玩偶 (3)
+i	Amuleto de Naria Dorado (1)	金色卡娜莉玩偶 (1)
+i	Amuleto de Naria Dorado (2)	金色卡娜莉玩偶 (2)
+i	Amuleto de Naria Dorado (3)	金色卡娜莉玩偶 (3)
+i	Amuleto de Naria Rosa (1)	粉红色卡娜莉玩偶 (1)
+i	Amuleto de Naria Rosa (2)	粉红色卡娜莉玩偶 (2)
+i	Amuleto de Naria Rosa (3)	粉红色卡娜莉玩偶 (3)
+i	Amuleto de Naria Verde (1)	绿色卡娜莉玩偶 (1)
+i	Amuleto de Naria Verde (2)	绿色卡娜莉玩偶 (2)
+i	Amuleto de Naria Verde (3)	绿色卡娜莉玩偶 (3)
+i	Amuleto de Naria Azul (1)	蓝色卡娜莉玩偶 (1)
+i	Amuleto de Naria Azul (2)	蓝色卡娜莉玩偶 (2)
+i	Amuleto de Naria Azul (3)	蓝色卡娜莉玩偶 (3)
+i	Raichunita X	雷丘进化石Ｘ
+i	Raichunita Y	雷丘进化石Ｙ
+i	Chimechita	风铃铃进化石
+i	Absolita Z	阿勃梭鲁进化石Ｚ
+i	Staraptorita	姆克鹰进化石
+i	Garchompita Z	烈咬陆鲨进化石Ｚ
+i	Lucarita Z	路卡利欧进化石Ｚ
+i	Golurkita	泥偶巨人进化石
+i	Meowsticita	超能妙喵进化石
+i	Crabominablita	好胜毛蟹进化石
+i	Golisopodita	具甲武者进化石
+i	Magearnita	玛机雅娜进化石
+i	Scovillainita	狠辣椒进化石
+i	Baxcaliburita	戟脊龙进化石
+i	Tatsugirita	米立龙进化石
+i	Glimmoranita	晶光花进化石
+i	Baya Zreza D	异次元樱子果
+i	Baya Atania D	异次元零余果
+i	Baya Meloc D	异次元桃桃果
+i	Baya Safre D	异次元莓莓果
+i	Baya Perasi D	异次元利木果
+i	Baya Aranja D	异次元橙橙果
+i	Baya Caquic D	异次元柿仔果
+i	Baya Ziuela D	异次元木子果
+i	Baya Zidra D	异次元文柚果
+i	Baya Grana D	异次元榴石果
+i	Baya Algama D	异次元藻根果
+i	Baya Ispero D	异次元比巴果
+i	Baya Meluce D	异次元哈密果
+i	Baya Uvav D	异次元萄葡果
+i	Baya Tamate D	异次元茄番果
+i	Baya Caoca D	异次元巧可果
+i	Baya Pasio D	异次元千香果
+i	Baya Gualot D	异次元烛木果
+i	Baya Tamar D	异次元罗子果
+i	Baya Rimoya D	异次元番荔果
+i	Baya Pomaro D	异次元莲蒲果
+i	Baya Kebia D	异次元通通果
+i	Baya Acardo D	异次元腰木果
+i	Baya Kouba D	异次元棱瓜果
+i	Baya Payapa D	异次元福禄果
+i	Baya Yecana D	异次元扁樱果
+i	Baya Alcho D	异次元草蚕果
+i	Baya Drasi D	异次元佛柑果
+i	Baya Anjiro D	异次元莓榴果
+i	Baya Dillo D	异次元刺耳果
+i	Baya Baribá D	异次元霹霹果
+i	Baya Chilan D	异次元灯浆果
+i	Baya Hibis D	异次元洛玫果
+i	Pan de Naria	卡娜莉面包
+i	Ningún	(无)
+i	Bicicleta	自行车
+i	Medalla Roca	灰色徽章
+i	Medalla Cascada	蓝色徽章
+i	Medalla Trueno	橘色徽章
+i	Medalla Arcoiris	彩虹徽章
+i	Medalla Alma	粉红徽章
+i	Medalla Pantano	金黄徽章
+i	Medalla Volcán	深红徽章
+i	Medalla Tierra	绿色徽章
+i	Ámbar viejo	秘密琥珀
+i	Carburante	速度增强剂
+i	Fósil domo	甲壳化石
+i	Fósil hélix	贝壳化石
+i	Llave secreta	秘密钥匙
+i	Bono bici	兑换券
+i	Llave magnética	钥匙卡
+i	Pepita	金珠
+i	Más PP (Sin uso)	ＰＰ提升剂（未使用）
+i	Poké Muñeco	皮皮玩偶
+i	Protec. Especial	能力防守
+i	Directo	要害攻击
+i	Moneda	代币
+i	Ticket barco	船票
+i	Dientes oro	金假牙
+i	Especial X	特殊强化
+i	Correo Oak	包裹
+i	Buscaobjetos	探宝器
+i	Scope Silph	西尔佛检视镜
+i	Poké flauta	宝可梦之笛
+i	Llave ascensor	电梯钥匙
+i	Repartir Exp	学习装置
+i	HM01	秘传学习器０１
+i	HM02	秘传学习器０２
+i	HM03	秘传学习器０３
+i	HM04	秘传学习器０４
+i	HM05	秘传学习器０５
+i	TM01	招式学习器０１
+i	TM02	招式学习器０２
+i	TM03	招式学习器０３
+i	TM04	招式学习器０４
+i	TM05	招式学习器０５
+i	TM06	招式学习器０６
+i	TM07	招式学习器０７
+i	TM08	招式学习器０８
+i	TM09	招式学习器０９
+i	TM10	招式学习器１０
+i	TM11	招式学习器１１
+i	TM12	招式学习器１２
+i	TM13	招式学习器１３
+i	TM14	招式学习器１４
+i	TM15	招式学习器１５
+i	TM16	招式学习器１６
+i	TM17	招式学习器１７
+i	TM18	招式学习器１８
+i	TM19	招式学习器１９
+i	TM20	招式学习器２０
+i	TM21	招式学习器２１
+i	TM22	招式学习器２２
+i	TM23	招式学习器２３
+i	TM24	招式学习器２４
+i	TM25	招式学习器２５
+i	TM26	招式学习器２６
+i	TM27	招式学习器２７
+i	TM28	招式学习器２８
+i	TM29	招式学习器２９
+i	TM30	招式学习器３０
+i	TM31	招式学习器３１
+i	TM32	招式学习器３２
+i	TM33	招式学习器３３
+i	TM34	招式学习器３４
+i	TM35	招式学习器３５
+i	TM36	招式学习器３６
+i	TM37	招式学习器３７
+i	TM38	招式学习器３８
+i	TM39	招式学习器３９
+i	TM40	招式学习器４０
+i	TM41	招式学习器４１
+i	TM42	招式学习器４２
+i	TM43	招式学习器４３
+i	TM44	招式学习器４４
+i	TM45	招式学习器４５
+i	TM46	招式学习器４６
+i	TM47	招式学习器４７
+i	TM48	招式学习器４８
+i	TM49	招式学习器４９
+i	TM50	招式学习器５０
+i	TM51	招式学习器５１
+i	TM52	招式学习器５２
+i	TM53	招式学习器５３
+i	TM54	招式学习器５４
+i	TM55	招式学习器５５
+i	Polvo brillo	光粉
+i	Teru-sama (0)	卡比丘 (06)
+i	Teru-sama (1)	卡比丘 (19)
+i	Puño suerte	吉利拳
+i	Polvo metálico	金属粉
+i	Teru-sama (2)	卡比丘 (2D)
+i	Teru-sama (3)	卡比丘 (32)
+i	Teru-sama (4)	卡比丘 (38)
+i	Hoja plata	银色叶子
+i	Escama roja	红色鳞片
+i	Poción secreta	秘传之药
+i	Huevo misterioso	神奇蛋
+i	Campana clara*	透明铃铛*
+i	Ala plateada	银色之羽
+i	Bayantídoto	解毒的果实
+i	Hoja oro	金色叶子
+i	Antiparabaya	消除麻痹的果实
+i	Antiquembaya	烧烤的果实
+i	Baya Hielo	冰冻的果实
+i	Flecha venenosa	毒针
+i	Bayamarga	苦涩的果实
+i	Baya Menta	薄荷的果实
+i	Bonguri rojo	红球果
+i	Mini Seta	小蘑菇
+i	Bonguri azul	蓝球果
+i	Teru-sama (5)	卡比丘 (5A)
+i	Bonguri amarillo	黄球果
+i	Bonguri verde	绿球果
+i	Bonguri blanco	白球果
+i	Bonguri negro	黑球果
+i	Teru-sama (6)	卡比丘 (64)
+i	Bonguri rosa	粉球果
+i	Cola Slowpoke	美味尾巴
+i	Lazo rosa	粉红色丝带
+i	Palo	大葱
+i	Bola humo	烟雾球
+i	Antiderretir	不融冰
+i	Baya Milagro	奇迹的果实
+i	Caramelo furia	愤怒馒头
+i	GS Ball*	ＧＳ球*
+i	Tarjeta azul*	蓝卡*
+i	Semilla milagro	奇迹种子
+i	Hueso grueso	粗骨头
+i	Cinta Focus	气势头带
+i	Teru-sama (7)	卡比丘 (78)
+i	Piedra dura	硬石头
+i	Ticket huevo*	宝可梦的蛋兑换券
+i	Objeto perdido	遗失物
+i	Polvoestelar	星星沙子
+i	Trozo Estrella	星星碎片
+i	Llave sótano	地下钥匙
+i	Pase del tren	定期月票
+i	Teru-sama (8)	卡比丘 (87)
+i	Teru-sama (9)	卡比丘 (88)
+i	Teru-sama (10)	卡比丘 (89)
+i	Teru-sama (11)	卡比丘 (8D)
+i	Teru-sama (12)	卡比丘 (8E)
+i	Colmillo Dragón	龙之牙
+i	Teru-sama (13)	卡比丘 (91)
+i	Teru-sama (14)	卡比丘 (93)
+i	Teru-sama (15)	卡比丘 (94)
+i	Teru-sama (16)	卡比丘 (95)
+i	Baya Misterio	神奇的果实
+i	Escamadragón	龙之鳞片
+i	Gen loco	破坏基因
+i	Teru-sama (17)	卡比丘 (99)
+i	Teru-sama (18)	卡比丘 (9A)
+i	Teru-sama (19)	卡比丘 (9B)
+i	Carta flor	花案邮件
+i	Teru-sama (20)	卡比丘 (A2)
+i	Bolaluminosa	电气球
+i	Caja Normal	木箱
+i	Caja Grande	桐木箱
+i	Cinta lunares	水玉色之带
+i	Teru-sama (21)	卡比丘 (AB)
+i	Baya	树果
+i	Baya Dorada	黄金的果实
+i	Regadera	杰尼龟喷壶
+i	Teru-sama (22)	卡比丘 (B0)
+i	Ala arcoíris	虹色之羽
+i	Teru-sama (23)	卡比丘 (B3)
+i	Ladrillo	砖瓦碎片
+i	Carta surf	冲浪邮件
+i	Carta azul	海洋邮件
+i	Carta retrato	肖像邮件
+i	Carta amor	可爱邮件
+i	Carta eón	伊布邮件
+i	Carta morfosis	变身邮件
+i	Carta celeste	蓝天邮件
+i	Carta música	音符邮件
+i	Carta espejismo	梦幻邮件
+i	Teru-sama (24)	卡比丘 (BE)
+i	MT04 (Sin uso)	招式学习器０４(未使用)
+i	MT28 (Sin uso)	招式学习器２８(未使用)
+i	MO08 (Sin uso)	秘传学习器０８ (未使用)
+i	MO09 (Sin uso)	秘传学习器０９ (未使用)
+i	MO10 (Sin uso)	秘传学习器１０ (未使用)
+i	MO11 (Sin uso)	秘传学习器１１ (未使用)
+i	MO12 (Sin uso)	秘传学习器１２ (未使用)
+i	Cola Skitty	向尾喵的尾巴
+i	Carta Naranja	橙色邮件
+i	Carta Puerto	港口邮件
+i	Carta Brillo	闪亮邮件
+i	Carta Imán	机械邮件
+i	Carta Madera	木纹邮件
+i	Carta Ola	波涛邮件
+i	Carta Imagen	珠宝邮件
+i	Carta Sombra	影子邮件
+i	Carta Tropical	热带邮件
+i	Carta Sueño	梦境邮件
+i	Carta Fabulosa	奇迹邮件
+i	Carta Retro	复古邮件
+i	Campana Alivio	安抚之铃
+i	Cinta Elegida	讲究头带
+i	Bola Humo	烟雾球
+i	Pañuelo Seda	丝绸围巾
+i	Campana Concha	贝壳之铃
+i	Bici carrera	音速自行车
+i	Ticket Barco	船票
+i	Pase Concurso	华丽大赛参加证
+i	Cubo Wailmer	吼吼鲸喷壶
+i	Saco hollín	集灰袋
+i	Bici acrobática	越野自行车
+i	Tubo pokécubos	宝可方块盒
+i	Carta	给大吾的信
+i	Ticket eón	无限船票
+i	Esfera roja	红色宝珠
+i	Esfera azul	蓝色宝珠
+i	Gafas aislantes	ＧＯＧＯ护目镜
+i	Llave cabina 1	１号客房的钥匙
+i	Llave cabina 2	２号客房的钥匙
+i	Llave cabina 4	４号客房的钥匙
+i	Llave cabina 6	６号客房的钥匙
+i	Llave almacén	仓库钥匙
+i	Fósil raíz	根桩化石
+i	Fósil garra	爪子化石
+i	MO08	秘传学习器０８
+i	Memorín	声音记录器
+i	Tubo MT/MO	招式学习器盒
+i	Saco bayas	树果袋
+i	Poké Tele	教学电视
+i	Tri-Ticket	三岛通行船券
+i	Iris-Ticket	七彩通行船券
+i	Misti-Ticket	神秘船票
+i	Ori-Ticket	极光船票
+i	Bote polvos	粉末收集瓶
+i	Rubí	红宝石
+i	Zafiro	蓝宝石
+i	Signo Magma	熔岩标志
+i	Mapa viejo	古航海图
+i	Carta Hierba	青草邮件
+i	Carta Fuego	火焰邮件
+i	Carta Pompas	水蓝邮件
+i	Carta Flores	绽放邮件
+i	Carta Mina	隧道邮件
+i	Carta Acero	钢铁邮件
+i	Carta Corazón	甜蜜邮件
+i	Carta Nieve	暴雪邮件
+i	Carta Sideral	空间邮件
+i	Carta Aérea	天空邮件
+i	Carta Mosaico	彩嵌邮件
+i	Carta Pared	砖块邮件
+i	MT001	招式学习器００１
+i	MT002	招式学习器００２
+i	MT003	招式学习器００３
+i	MT004	招式学习器００４
+i	MT005	招式学习器００５
+i	MT006	招式学习器００６
+i	MT007	招式学习器００７
+i	MT008	招式学习器００８
+i	MT009	招式学习器００９
+i	MT010	招式学习器０１０
+i	MT011	招式学习器０１１
+i	MT012	招式学习器０１２
+i	MT013	招式学习器０１３
+i	MT014	招式学习器０１４
+i	MT015	招式学习器０１５
+i	MT016	招式学习器０１６
+i	MT017	招式学习器０１７
+i	MT018	招式学习器０１８
+i	MT019	招式学习器０１９
+i	MT020	招式学习器０２０
+i	MT021	招式学习器０２１
+i	MT022	招式学习器０２２
+i	MT023	招式学习器０２３
+i	MT024	招式学习器０２４
+i	MT025	招式学习器０２５
+i	MT026	招式学习器０２６
+i	MT027	招式学习器０２７
+i	MT028	招式学习器０２８
+i	MT029	招式学习器０２９
+i	MT030	招式学习器０３０
+i	MT031	招式学习器０３１
+i	MT032	招式学习器０３２
+i	MT033	招式学习器０３３
+i	MT034	招式学习器０３４
+i	MT035	招式学习器０３５
+i	MT036	招式学习器０３６
+i	MT037	招式学习器０３７
+i	MT038	招式学习器０３８
+i	MT039	招式学习器０３９
+i	MT040	招式学习器０４０
+i	MT041	招式学习器０４１
+i	MT042	招式学习器０４２
+i	MT043	招式学习器０４３
+i	MT044	招式学习器０４４
+i	MT045	招式学习器０４５
+i	MT046	招式学习器０４６
+i	MT047	招式学习器０４７
+i	MT048	招式学习器０４８
+i	MT049	招式学习器０４９
+i	MT050	招式学习器０５０
+i	MT051	招式学习器０５１
+i	MT052	招式学习器０５２
+i	MT053	招式学习器０５３
+i	MT054	招式学习器０５４
+i	MT055	招式学习器０５５
+i	MT056	招式学习器０５６
+i	MT057	招式学习器０５７
+i	MT058	招式学习器０５８
+i	MT059	招式学习器０５９
+i	MT060	招式学习器０６０
+i	MT061	招式学习器０６１
+i	MT062	招式学习器０６２
+i	MT063	招式学习器０６３
+i	MT064	招式学习器０６４
+i	MT065	招式学习器０６５
+i	MT066	招式学习器０６６
+i	MT067	招式学习器０６７
+i	MT068	招式学习器０６８
+i	MT069	招式学习器０６９
+i	MT070	招式学习器０７０
+i	MT071	招式学习器０７１
+i	MT072	招式学习器０７２
+i	MT073	招式学习器０７３
+i	MT074	招式学习器０７４
+i	MT075	招式学习器０７５
+i	MT076	招式学习器０７６
+i	MT077	招式学习器０７７
+i	MT078	招式学习器０７８
+i	MT079	招式学习器０７９
+i	MT080	招式学习器０８０
+i	MT081	招式学习器０８１
+i	MT082	招式学习器０８２
+i	MT083	招式学习器０８３
+i	MT084	招式学习器０８４
+i	MT085	招式学习器０８５
+i	MT086	招式学习器０８６
+i	MT087	招式学习器０８７
+i	MT088	招式学习器０８８
+i	MT089	招式学习器０８９
+i	MT090	招式学习器０９０
+i	MT091	招式学习器０９１
+i	MT092	招式学习器０９２
+i	MT093	招式学习器０９３
+i	MT094	招式学习器０９４
+i	MT095	招式学习器０９５
+i	MT096	招式学习器０９６
+i	MT097	招式学习器０９７
+i	MT098	招式学习器０９８
+i	MT099	招式学习器０９９
+i	MT93(-)	招式学习器９３(-)
+i	MT94(-)	招式学习器９４(-)
+i	MT95(-)	招式学习器９５(-)
+i	MT96(-)	招式学习器９６(-)
+i	MT97(-)	招式学习器９７(-)
+i	MT98(-)	招式学习器９８(-)
+i	MT99(-)	招式学习器９９(-)
+i	MT100 (G6-8)(-)	招式学习器１００ (G6-8)(-)
+f	Normal	一般
+f	Sol	太阳的样子
+f	Lluvia	雨水的样子
+f	Nieve	雪云的样子
+f	Ataque	攻击形态
+f	Defensa	防御形态
+f	Velocidad	速度形态
+f	Planta	草木蓑衣
+f	Arena	砂土蓑衣
+f	Basura	垃圾蓑衣
+f	Encapotado	阴天形态
+f	Soleado	晴天形态
+f	Oeste	西海
+f	Mar Este	东海
+f	Calor	加热
+f	Lavado	清洗
+f	Frío	结冰
+f	Ventilador	旋转
+f	Corte	切割
+f	Modificada	别种形态
+f	Origen	起源形态
+f	Tierra	地面
+f	Cielo	天空形态
+f	Lucha	格斗
+f	Volador	飞行
+f	Veneno	毒
+f	Roca	岩石
+f	Bicho	虫
+f	Fantasma	幽灵
+f	Acero	钢
+f	Fuego	火
+f	Agua	水
+f	Eléctrico	电
+f	Psíquico	超能力
+f	Hielo	冰
+f	Dragón	龙
+f	Siniestro	恶
+f	Hada	妖精
+f	Raya Roja	红色
+f	Raya Azul	蓝色
+f	Daruma	达摩模式
+f	Primavera	春天的样子
+f	Verano	夏天的样子
+f	Otoño	秋天的样子
+f	Invierno	冬天的样子
+f	Avatar	化身形态
+f	Tótem	灵兽形态
+f	Blanco	焰白酋雷姆
+f	Negro	暗黑酋雷姆
+f	Habitual	平常的样子
+f	Brío	觉悟的样子
+f	Lírica	歌声形态
+f	Danza	舞步形态
+f	Ash	小智版甲贺忍蛙
+f	Polar	冰雪花纹
+f	Taiga	雪国花纹
+f	Tundra	雪原花纹
+f	Continental	大陆花纹
+f	Vergel	庭园花纹
+f	Oriental	高雅花纹
+f	Floral	花园花纹
+f	Moderno	摩登花纹
+f	Marino	大海花纹
+f	Isleño	群岛花纹
+f	Estepa	荒野花纹
+f	Desierto	沙尘花纹
+f	Oasis	大河花纹
+f	Monzón	骤雨花纹
+f	Pantano	热带草原花纹
+f	Solar	太阳花纹
+f	Océano	大洋花纹
+f	Jungla	热带雨林花纹
+f	Fantasía	幻彩花纹
+f	Poké Ball	球球花纹
+f	Roja	红色
+f	Amarilla	黄色
+f	Naranja	橙色
+f	Azul	蓝色
+f	Blanca	白色
+f	Salvaje	野生的样子
+f	Corazón	心形造型
+f	Estrella	星形造型
+f	Rombo	菱形造型
+f	Señorita	淑女造型
+f	Dama	贵妇造型
+f	Caballero	绅士造型
+f	Aristocrático	女王造型
+f	Kabuki	歌舞伎造型
+f	Faraónico	国王造型
+f	Escudo	盾牌形态
+f	Filo	刀剑形态
+f	Pequeño	小尺寸
+f	Grande	大尺寸
+f	Extragrande	特大尺寸
+f	Relajado	放松模式
+f	Activo	活跃模式
+f	50%	50％形态
+f	10%	10％形态
+f	10%-C	10％形态-C
+f	50%-C	50％形态-C
+f	Completa	完全体形态
+f	Contenido	惩戒胡帕
+f	Desatado	解放胡帕
+f	Apasionado	热辣热辣风格
+f	Animado	啪滋啪滋风格
+f	Plácido	呼拉呼拉风格
+f	Refinado	轻盈轻盈风格
+f	Forma Crepuscular	黄昏的样子
+f	Diurna	白昼的样子
+f	Nocturna	黑夜的样子
+f	Individual	单独的样子
+f	Banco	鱼群的样子
+f	M-Rojo	流星的样子
+f	M-Naranja	流星的样子
+f	M-Amarillo	流星的样子
+f	M-Verde	流星的样子
+f	M-Azul	流星的样子
+f	M-Añil	流星的样子
+f	M-Violeta	流星的样子
+f	N-Rojo	红色核心
+f	N-Naranja	橙色核心
+f	N-Amarillo	黄色核心
+f	N-Verde	绿色核心
+f	N-Azul	浅蓝色核心
+f	N-Añil	蓝色核心
+f	N-Violeta	紫色核心
+f	Encubierta	化形的样子
+f	Descubierta	现形的样子
+f	Melena Crepuscular	黄昏之鬃
+f	Alas del Alba	拂晓之翼
+f	Vetusto	５００年前的颜色
+f	Tragatodo	一口吞的样子
+f	Engulletodo	大口吞的样子
+f	Aguda	高调的样子
+f	Grave	低调的样子
+f	Falsificada	赝品
+f	Genuina	真品
+f	Crema de Vainilla	奶香香草
+f	Rosa	奶香红钻
+f	de Té	奶香抹茶
+f	de Menta	奶香薄荷
+f	de Limón	奶香柠檬
+f	Salada	奶香雪盐
+f	Caramelo	焦糖综合
+f	Tres Sabores	三色综合
+f	Cara de Hielo	结冻头
+f	Cara Deshielo	解冻头
+f	Saciada	满腹花纹
+f	Voraz	空腹花纹
+f	Guerrero	百战勇者
+f	Suprema	剑之王/盾之王
+f	Brusco	一击流
+f	Fluido	连击流
+f	Papá	阿爸
+f	Glacial	骑白马的样子
+f	Espectral	骑黑马的样子
+f	Familia de Tres	三只家庭
+f	Familia de Cuatro	四只家庭
+f	Verde	绿色
+f	Ingenua	平凡形态
+f	Heroica	全能形态
+f	Curvada	上弓姿势
+f	Lánguida	下垂姿势
+f	Recta	平挺姿势
+f	Binodular	二节形态
+f	Trinodular	三节形态
+f	Cofre	宝箱形态
+f	Andante	徒步形态
+f	Plena	完全形态
+f	Limitada	制限形态
+f	Carrera	疾驰形态
+f	Nado	破浪形态
+f	Planeo	乘风形态
+f	Pleno	完整模式
+f	Limitado	受限模式
+f	Conducción	行驶模式
+f	Flote	浮水模式
+f	Fraudulenta	冒牌货的样子
+f	Opulenta	高档货的样子
+f	Mediocre	凡作的样子
+f	Exquisita	杰作的样子
+f	Turquesa	碧草面具
+f	Fuente	水井面具
+f	Horno	火灶面具
+f	Cimiento	础石面具
+f	*Turquesa	*碧草面具
+f	*Fuente	*水井面具
+f	*Horno	*火灶面具
+f	*Cimiento	*础石面具
+f	Teracristal	太晶形态
+f	Astral	星晶形态
+f	Picoreja	刺刺耳皮丘
+f	Mega	超级
+f	Mega X	超级 Ｘ
+f	Mega Y	超级 Ｙ
+f	Roquera	重摇滚
+f	Aristócrata	贵妇
+f	Superstar	偶像
+f	Erudita	博士
+f	Enmascarada	蒙面
+f	Coqueta	换装
+f	Primigenia	原始回归
+f	Eterna	永恒
+f	Curvada-Mega	上弓姿势-超级
+f	Lánguida-Mega	下垂姿势-超级
+f	Recta-Mega	平挺姿势-超级
+f	Alola	阿罗拉的样子
+f	Original	初始帽子
+f	Hoenn	丰缘帽子
+f	Sinnoh	神奥帽子
+f	Teselia	合众帽子
+f	Kalos	卡洛斯帽子
+f	Gorra Compañero	就决定是你了之帽子
+f	*Descubierta	*现形的样子
+f	Ultra	究极奈克洛兹玛
+f	Trotamundos	世界帽子
+f	Galar	伽勒尔的样子
+f	Hisui	洗翠的样子
+f	Galar Daruma	伽勒尔的样子 达摩模式
+f	Infinito	无极巨化
+f	Señor	王的样子
+f	Paldea Combatiente	帕底亚的样子 斗战
+f	Paldea Ardiente	帕底亚的样子 火炽
+f	Paldea Acuática	帕底亚的样子 水澜
+f	Paldea	帕底亚的样子
+f	Mediana	中颗种
+f	Pequeña	小颗种
+f	Enorme	巨颗种
+f	Luna Carmesí	赫月
+f	Legendaria	传说
+f	Señora	女王的样子
+f	Mega Z	超级 Ｚ
+f	♂-Mega	♂-超级
+f	♀-Mega	♀-超级
+f	Normal-Mega	一般-超级
+f	Vetusto-Mega	５００年前的颜色-超级
+g	Zafiro	蓝宝石
+g	Rubí	红宝石
+g	Esmeralda	绿宝石
+g	Rojo Fuego	火红
+g	Verde Hoja	叶绿
+g	Oro HeartGold	心金
+g	Plata SoulSilver	魂银
+g	Diamante	钻石
+g	Perla	珍珠
+g	Platino	白金
+g	Colosseum/XD	竞技场/XD
+g	Battle Revolution	对战革命
+g	Blanca	白
+g	Negra	黑
+g	Blanca 2	白２
+g	Negra 2	黑２
+g	X	Ｘ
+g	Y	Ｙ
+g	Zafiro Alfa	阿尔法蓝宝石
+g	Rubí Omega	欧米伽红宝石
+g	Sol	太阳
+g	Luna	月亮
+g	Ultrasol	究极之日
+g	Ultraluna	究极之月
+g	Roja	红
+g	Azul [INT]/Verde [JP]	蓝 [国际]/绿 [日]
+g	Azul [JP]	蓝 [日]
+g	Amarilla	黄
+g	Oro	金
+g	Plata	银
+g	Cristal	水晶
+g	Let's Go, Pikachu!	Let's Go！皮卡丘
+g	Let's Go, Eevee!	Let's Go！伊布
+g	Espada	剑
+g	Escudo	盾
+g	Leyendas: Arceus	传说 阿尔宙斯
+g	Diamante Brillante	晶灿钻石
+g	Perla Reluciente	明亮珍珠
+g	Escarlata	朱
+g	Púrpura	紫
+g	Leyendas: Z-A	传说 宝可梦Z-A
+l	Pueblo Primavera	若叶镇
+l	Ruta 29	29号道路
+l	Ciudad Cerezo	吉花市
+l	Ruta 30	30号道路
+l	Ruta 31	31号道路
+l	Ciudad Malva	桔梗市
+l	Torre Bellsprout	喇叭芽之塔
+l	Ruta 32	32号道路
+l	Ruinas Alfa	阿露福遗迹
+l	Cueva Unión	互连洞
+l	Ruta 33	33号道路
+l	Pueblo Azalea	桧皮镇
+l	Pozo Slowpoke	呆呆兽之井
+l	Encinar	栎树林
+l	Ruta 34	34号道路
+l	Ciudad Trigal	满金市
+l	Torre Radio	满金电台
+l	Ruta 35	35号道路
+l	Parque Nacional	自然公园
+l	Ruta 36	36号道路
+l	Ruta 37	37号道路
+l	Ciudad Iris	缘朱市
+l	Torre Hojalata	铃铛塔
+l	Torre Quemada	烧焦塔
+l	Ruta 38	38号道路
+l	Ruta 39	39号道路
+l	Ciudad Olivo	浅葱市
+l	Faro	光辉灯塔
+l	Torre Batalla	对战塔
+l	Ruta 40	40号水路
+l	Islas Remolino	漩涡岛
+l	Ruta 41	41号水路
+l	Ciudad Orquídea	湛蓝市
+l	Ruta 42	42号道路
+l	Mt. Mortero	擂钵山
+l	Pueblo Caoba	卡吉镇
+l	Ruta 43	43号道路
+l	Lago de la Furia	愤怒之湖
+l	Ruta 44	44号道路
+l	Ruta Helada	冰雪小径
+l	Ciudad Endrino	烟墨市
+l	Guarida Dragón	龙穴
+l	Ruta 45	45号道路
+l	Cueva Oscura	黑暗穴
+l	Ruta 46	46号道路
+l	Cueva Plateada	白银山
+l	Pueblo Paleta	真新镇
+l	Ruta 1	1号道路
+l	Ciudad Verde	常青市
+l	Ruta 2	2号道路
+l	Ciudad Plateada	深灰市
+l	Ruta 3	3号道路
+l	Mt. Moon	月见山
+l	Ruta 4	4号道路
+l	Ciudad Celeste	华蓝市
+l	Ruta 24	24号道路
+l	Ruta 25	25号道路
+l	Ruta 5	5号道路
+l	Subterráneo	地下通道
+l	Ruta 6	6号道路
+l	Ciudad Carmín	枯叶市
+l	Cueva Diglett	地鼠洞穴
+l	Ruta 7	7号道路
+l	Ruta 8	8号道路
+l	Ruta 9	9号道路
+l	Túnel Roca	岩山隧道
+l	Ruta 10	10号道路
+l	Central Energía	无人发电站
+l	Pueblo Lavanda	紫苑镇
+l	Torre Lavanda	紫苑播音塔
+l	Ciudad Azulona	玉虹市
+l	Ciudad Azafrán	金黄市
+l	Ruta 11	11号道路
+l	Ruta 12	12号道路
+l	Ruta 13	13号道路
+l	Ruta 14	14号道路
+l	Ruta 15	15号道路
+l	Ruta 16	16号道路
+l	Ruta 17	17号道路
+l	Ruta 18	18号道路
+l	Ciudad Fucsia	浅红市
+l	Ruta 19	19号水路
+l	Ruta 20	20号水路
+l	Islas Espuma	双子岛
+l	Isla Canela	红莲岛
+l	Ruta 21	21号水路
+l	Ruta 22	22号道路
+l	Calle Victoria	冠军之路
+l	Ruta 23	23号道路
+l	Meseta Añil	石英高原
+l	Ruta 26	26号道路
+l	Ruta 27	27号道路
+l	Cataratas Tohjo	都城瀑布
+l	Ruta 28	28号道路
+l	Ferry	码头
+l	(No puedo decir)	(不可描述)
+l	(Evento)	(活动)
+l	Pueblo Escaso	古玫镇
+l	Pueblo Azuliza	武斗镇
+l	Pueblo Lavacalda	釜炎镇
+l	Pueblo Pardal	秋叶镇
+l	Pueblo Verdegal	绿茵镇
+l	Pueblo Oromar	暮水镇
+l	Ciudad Petalia	橙华市
+l	Ciudad Portual	凯那市
+l	Ciudad Malvalona	紫堇市
+l	Ciudad Férrica	卡那兹市
+l	Ciudad Arborada	茵郁市
+l	Ciudad Calagua	水静市
+l	Ciudad Algaria	绿岭市
+l	Arrecípolis	琉璃市
+l	Ciudad Colosalia	彩悠市
+l	Ruta 101	101号道路
+l	Ruta 102	102号道路
+l	Ruta 103	103号道路
+l	Ruta 104	104号道路
+l	Ruta 105	105号水路
+l	Ruta 106	106号水路
+l	Ruta 107	107号水路
+l	Ruta 108	108号水路
+l	Ruta 109	109号水路
+l	Ruta 110	110号道路
+l	Ruta 111	111号道路
+l	Ruta 112	112号道路
+l	Ruta 113	113号道路
+l	Ruta 114	114号道路
+l	Ruta 115	115号道路
+l	Ruta 116	116号道路
+l	Ruta 117	117号道路
+l	Ruta 118	118号道路
+l	Ruta 119	119号道路
+l	Ruta 120	120号道路
+l	Ruta 121	121号道路
+l	Ruta 122	122号水路
+l	Ruta 123	123号道路
+l	Ruta 124	124号水路
+l	Ruta 125	125号水路
+l	Ruta 126	126号水路
+l	Ruta 127	127号水路
+l	Ruta 128	128号水路
+l	Ruta 129	129号水路
+l	Ruta 130	130号水路
+l	Ruta 131	131号水路
+l	Ruta 132	132号水路
+l	Ruta 133	133号水路
+l	Ruta 134	134号水路
+l	Bajo el agua (Ruta 124)	水下 (124号水路)
+l	Bajo el agua	水下
+l	Bajo el agua (Ruta 126)	水下 (126号水路)
+l	Bajo el agua (Ruta 127)	水下 (127号水路)
+l	Bajo el agua (Ruta 128)	水下 (128号水路)
+l	Bajo el agua (Arrecípolis)	水下 (琉璃市)
+l	Cueva Granito	石之洞窟
+l	Monte Cenizo	烟囱山
+l	Zona Safari (RZE)	狩猎地带 (红蓝绿宝石)
+l	Zona Safari	狩猎地带
+l	Torre Batalla (RZ) / Frente Batalla (E)	对战塔 (红蓝宝石) / 对战开拓区 (绿宝石)
+l	Frente Batalla	对战开拓区
+l	Bosque Petalia	橙华森林
+l	Túnel Fervergal	卡绿隧道
+l	Nao Abandonada	弃船
+l	Malvalanova	新紫堇
+l	Cascada Meteoro	流星瀑布
+l	Cascada Meteoro (sin usar)	流星瀑布 (未使用)
+l	Monte Pírico	送神山
+l	Guarida	秘密指挥部
+l	Cueva Cardumen	浅滩洞穴
+l	Caverna Abisal	海底洞窟
+l	Bajo el agua (Caverna Abisal)	水下 (海底洞窟)
+l	Calle Victoria (RZE)	冠军之路 (红蓝绿宝石)
+l	Isla Espejismo	幻之岛
+l	Cueva Ancestral	觉醒神殿
+l	Isla del Sur	南方孤岛
+l	Senda Ígnea	烈焰小径
+l	Senda Ígnea (sin usar)	烈焰小径 (未使用)
+l	Desfiladero	凹凸山道
+l	Desfiladero (sin usar)	凹凸山道 (未使用)
+l	Cámara Sellada	布告石室
+l	Bajo el agua (Ruta 134)	水下 (134号水路)
+l	Gruta Solar	天旱石窟
+l	Cueva Insular	小岛洞穴
+l	Ruinas Desierto	沙漠遗迹
+l	Tumba Antigua	古代坟墓
+l	Interior Camión	货车内
+l	Pilar Celeste	天空之柱
+l	Base Secreta	秘密基地
+l	Ruta 4 (Centro Pokémon)	4号道路 (宝可梦中心)
+l	Ruta 10 (Centro Pokémon)	10号道路 (宝可梦中心)
+l	Bosque Verde	常青森林
+l	S.S. Anne	圣特安努号
+l	Vía Subterránea (Rutas 5-6)	地下通道 (5-6号道路)
+l	Vía Subterránea	地下通道
+l	Vía Subterránea (Rutas 7-8)	地下通道 (7-8号道路)
+l	Calle Victoria (Kanto)	冠军之路 (关都)
+l	Guarida Rocket	火箭队基地
+l	Silph S.A.	西尔佛公司
+l	Mansión Pokémon	宝可梦屋
+l	Zona Safari (Kanto)	狩猎地带 (关都)
+l	Liga Pokémon	宝可梦联盟
+l	Torre Pokémon	宝可梦塔
+l	Cueva Celeste	华蓝洞窟
+l	Isla Prima	第1岛
+l	Isla Secunda	第2岛
+l	Isla Tera	第3岛
+l	Isla Quarta	第4岛
+l	Isla Inta	第5岛
+l	Isla Sétima	第7岛
+l	Isla Exta	第6岛
+l	Camino Candente	热气之路
+l	Playa Tesoro	宝物海滩
+l	Cabo Extremo	边缘海岬
+l	Puente Unión	索桥
+l	Puerto Isla Tera	第3岛码头
+l	Exta Archi7	6号七之岛
+l	Sétima Archi7	7号七之岛
+l	Uctava Archi7	8号七之岛
+l	Ovena Archi7	9号七之岛
+l	Lugar de Recreo	豪华度假区
+l	Aquarinto	水之迷宫
+l	Prado Isla Inta	第５岛空地
+l	Pilar Recuerdo	回忆之塔
+l	Isla Aislada	外岛
+l	Vía Verde	绿之步道
+l	Vía Acuática	水之步道
+l	Valle Ruinas	遗迹山谷
+l	Torre Desafío (exterior)	训练家之塔 (外围)
+l	Torre Desafío	训练家之塔
+l	Entrada al Cañón	溪谷入口
+l	Cañón Sétano	七宝溪谷
+l	Ruinas Sete	阿斯卡纳遗迹
+l	Idos Archi7	22号七之岛
+l	Itres Archi7	23号七之岛
+l	Icuatro Archi7	24号七之岛
+l	Roca Ombligo (RFVH)	肚脐岩 (火红叶绿)
+l	Roca Ombligo	肚脐岩
+l	Mt. Ascuas	灯火山
+l	Bosque Baya	果实森林
+l	Cueva Glaciada	冻瀑洞窟
+l	Almacén Rocket	火箭队仓库
+l	Cueva Punteada	点之穴
+l	Cueva Perdida	不归之穴
+l	Bosquejo	标志之林
+l	Cueva Cambiante (RFVH)	变化洞窟 (火红叶绿)
+l	Cueva Cambiante	变化洞窟
+l	Cámaras Sete	阿斯卡纳石室
+l	Vía Isla Tera	第3岛隧道
+l	Llave Sete	阿斯卡纳的钥匙
+l	Isla Origen (RFVH)	诞生之岛 (火红叶绿)
+l	Isla Origen	诞生之岛
+l	Cámara Anémuna	伊莱斯石室
+l	Cámara Tulipdos	那藏石室
+l	Cámara Trisante	由格石室
+l	Cámara Quarciso	阿利波卡石室
+l	Cámara Hibinca	科斗石室
+l	Cámara Seiris	阿努泽石室
+l	Cámara Pasiete	澳利弗石室
+l	Balneario Ascuas	灯火温泉
+l	CC Azulona (RFVH)	玉虹百货公司 (火红叶绿) / 特殊区域 (绿宝石)
+l	CC Azulona	玉虹百货公司
+l	Guarida Aqua	海洋队基地
+l	Guarida Magma	熔岩队基地
+l	Torre Espejismo	幻影之塔
+l	Isla Origen (E)	诞生之岛 (绿宝石)
+l	Isla Suprema	边境的小岛
+l	Cueva Taller	工匠之穴
+l	Cueva Marina	海之窟
+l	Bajo el agua (Cueva Marina)	水下 (海之窟)
+l	Cueva Terrena	陆之窟
+l	Bajo el agua (Ruta 105)	水下 (105号水路)
+l	Bajo el agua (Ruta 125)	水下 (125号水路)
+l	Bajo el agua (Ruta 129)	水下 (129号水路)
+l	Gruta Desértica	沙漠的地下道
+l	Cueva Cambiante (E)	变化洞窟 (绿宝石)
+l	Roca Ombligo (E)	肚脐岩 (绿宝石)
+l	Colina Desafío	训练家之丘
+l	(Huevo regalado)	(礼物蛋)
+l	(intercambio del juego)	(游戏内交换)
+l	(encuentro fatídico)	(命运的相遇)
+l	Puesto de Servicio (C) / Laboratorio de Cífer (XD) [001]	郊外休息站 (圆竞) / 暗影研究所 (XD) [001]
+l	Puesto de Servicio	郊外休息站
+l	Laboratorio de Cífer	暗影研究所
+l	Puesto de Servicio (C) [002]	郊外休息站 (圆竞) [002]
+l	Ciudad Oasis (C) [003]	硅铍市 (圆竞) [003]
+l	Ciudad Oasis	硅铍市
+l	Ciudad Oasis (C) [004]	硅铍市 (圆竞) [004]
+l	Casa del Alcalde (C) [005]	市长的家 (圆竞) [005]
+l	Casa del Alcalde	市长的家
+l	Casa del Alcalde (C) [006]	市长的家 (圆竞) [006]
+l	Ciudad Oasis (C) / Laboratorio de Cífer (XD) [007]	硅铍市 (圆竞) / 暗影研究所 (XD) [007]
+l	Ciudad Oasis (C) / Laboratorio de Cífer (XD) [008]	硅铍市 (圆竞) / 暗影研究所 (XD) [008]
+l	Ciudad Oasis (C) / Laboratorio de Cífer (XD) [009]	硅铍市 (圆竞) / 暗影研究所 (XD) [009]
+l	Ciudad Oasis (C) / Laboratorio de Cífer (XD) [010]	硅铍市 (圆竞) / 暗影研究所 (XD) [010]
+l	Centro Prepa (C) / Laboratorio de Cífer (XD) [011]	训练家训练中心 (圆竞) / 暗影研究所 (XD) [011]
+l	Centro Prepa	训练家训练中心
+l	Centro Prepa (C) / Monte Batalla (XD) [012]	训练家训练中心 (圆竞) / 对战山 (XD) [012]
+l	Monte Batalla	对战山
+l	Coliseo de Oasis (C) / Monte Batalla (XD) [013]	硅铍运动场 (圆竞) / 对战山 (XD) [013]
+l	Coliseo de Oasis	硅铍运动场
+l	Coliseo de Oasis (C) / Monte Batalla (XD) [014]	硅铍运动场 (圆竞) / 对战山 (XD) [014]
+l	Pueblo Pirita (C) / Monte Batalla (XD) [015]	黄铁镇 (圆竞) / 对战山 (XD) [015]
+l	Pueblo Pirita	黄铁镇
+l	Pueblo Pirita (C) / Monte Batalla (XD) [016]	黄铁镇 (圆竞) / 对战山 (XD) [016]
+l	Pueblo Pirita (C) / Monte Batalla (XD) [017]	黄铁镇 (圆竞) / 对战山 (XD) [017]
+l	Pueblo Pirita (C) / Monte Batalla (XD) [018]	黄铁镇 (圆竞) / 对战山 (XD) [018]
+l	Pueblo Pirita (C) / Monte Batalla (XD) [019]	黄铁镇 (圆竞) / 对战山 (XD) [019]
+l	Pueblo Pirita (C) / Monte Batalla (XD) [020]	黄铁镇 (圆竞) / 对战山 (XD) [020]
+l	Pueblo Pirita (C) / Monte Batalla (XD) [021]	黄铁镇 (圆竞) / 对战山 (XD) [021]
+l	Pueblo Pirita (C) [022]	黄铁镇 (圆竞) [022]
+l	Pueblo Pirita (C) / Monte Batalla (XD) [023]	黄铁镇 (圆竞) / 对战山 (XD) [023]
+l	Pueblo Pirita (C) / Monte Batalla (XD) [024]	黄铁镇 (圆竞) / 对战山 (XD) [024]
+l	Edificio de Pirita (C) / Monte Batalla (XD) [025]	黄铁大楼 (圆竞) / 对战山 (XD) [025]
+l	Edificio de Pirita	黄铁大楼
+l	Edificio de Pirita (C) / Monte Batalla (XD) [026]	黄铁大楼 (圆竞) / 对战山 (XD) [026]
+l	Edificio de Pirita (C) / Monte Batalla (XD) [027]	黄铁大楼 (圆竞) / 对战山 (XD) [027]
+l	Edificio de Pirita (C) / Monte Batalla (XD) [028]	黄铁大楼 (圆竞) / 对战山 (XD) [028]
+l	Cueva de Pirita (C) / Monte Batalla (XD) [029]	黄铁洞窟 (圆竞) / 对战山 (XD) [029]
+l	Cueva de Pirita	黄铁洞窟
+l	Guarida de Discal (C) / Monte Batalla (XD) [030]	迪斯裘基地 (圆竞) / 对战山 (XD) [030]
+l	Guarida de Discal	迪斯裘基地
+l	Cueva de Pirita (C) / Monte Batalla (XD) [031]	黄铁洞窟 (圆竞) / 对战山 (XD) [031]
+l	Cueva de Pirita (C) / Monte Batalla (XD) [032]	黄铁洞窟 (圆竞) / 对战山 (XD) [032]
+l	Cueva de Pirita (C) / Monte Batalla (XD) [033]	黄铁洞窟 (圆竞) / 对战山 (XD) [033]
+l	Cueva de Pirita (C) / Monte Batalla (XD) [034]	黄铁洞窟 (圆竞) / 对战山 (XD) [034]
+l	Coliseo de Pirita (C) / Buque Libra (XD) [035]	黄铁竞技场 (圆竞) / 天秤座号 (XD) [035]
+l	Coliseo de Pirita	黄铁竞技场
+l	Buque Libra	天秤座号
+l	Villa Ágata (C) / Buque Libra (XD) [036]	玛瑙村 (圆竞) / 天秤座号 (XD) [036]
+l	Villa Ágata	玛瑙村
+l	Cueva Legendaria (C) / Buque Libra (XD) [037]	祠堂洞窟 (圆竞) / 天秤座号 (XD) [037]
+l	Cueva Legendaria	祠堂洞窟
+l	Cueva Legendaria (C) / Buque Libra (XD) [038]	祠堂洞窟 (圆竞) / 天秤座号 (XD) [038]
+l	Villa Ágata (C) / Buque Libra (XD) [039]	玛瑙村 (圆竞) / 天秤座号 (XD) [039]
+l	Villa Ágata (C) / Buque Libra (XD) [040]	玛瑙村 (圆竞) / 天秤座号 (XD) [040]
+l	Villa Ágata (C) / Buque Libra (XD) [041]	玛瑙村 (圆竞) / 天秤座号 (XD) [041]
+l	Villa Ágata (C) / Buque Libra (XD) [042]	玛瑙村 (圆竞) / 天秤座号 (XD) [042]
+l	Villa Ágata (C) / Buque Libra (XD) [043]	玛瑙村 (圆竞) / 天秤座号 (XD) [043]
+l	Villa Ágata (C) / Buque Libra (XD) [044]	玛瑙村 (圆竞) / 天秤座号 (XD) [044]
+l	Villa Ágata (C) / Torre Colosal (XD) [045]	玛瑙村 (圆竞) / 雄黄塔 (XD) [045]
+l	Torre Colosal	雄黄塔
+l	Villa Ágata (C) / Torre Colosal (XD) [046]	玛瑙村 (圆竞) / 雄黄塔 (XD) [046]
+l	Básix (C) [047]	地下城 (圆竞) [047]
+l	Básix	地下城
+l	Básix (C) [048]	地下城 (圆竞) [048]
+l	Básix (C) / Torre Colosal (XD) [049]	地下城 (圆竞) / 雄黄塔 (XD) [049]
+l	Básix (C) / Torre Colosal (XD) [050]	地下城 (圆竞) / 雄黄塔 (XD) [050]
+l	Básix (C) / Torre Colosal (XD) [051]	地下城 (圆竞) / 雄黄塔 (XD) [051]
+l	Básix (C) [052]	地下城 (圆竞) [052]
+l	Básix (C) [053]	地下城 (圆竞) [053]
+l	Básix (C) [054]	地下城 (圆竞) [054]
+l	Básix (C) [055]	地下城 (圆竞) [055]
+l	Metro de Básix (C) / Torre Colosal (XD) [057]	地下城的地铁 (圆竞) / 雄黄塔 (XD) [057]
+l	Metro de Básix	地下城的地铁
+l	Metro de Básix (C) / Torre Colosal (XD) [058]	地下城的地铁 (圆竞) / 雄黄塔 (XD) [058]
+l	Metro de Básix (C) / Torre Colosal (XD) [059]	地下城的地铁 (圆竞) / 雄黄塔 (XD) [059]
+l	Metro de Básix (C) / Torre Colosal (XD) [060]	地下城的地铁 (圆竞) / 雄黄塔 (XD) [060]
+l	Metro de Básix (C) / Torre Colosal (XD) [061]	地下城的地铁 (圆竞) / 雄黄塔 (XD) [061]
+l	Básix (C) [062]	地下城 (圆竞) [062]
+l	Coliseo de Básix (C) [063]	地下城竞技场 (圆竞) [063]
+l	Coliseo de Básix	地下城竞技场
+l	Coliseo Minérea (C) / Fábrica Cífer (XD) [064]	底下竞技场 (圆竞) / 暗影秘密工厂 (XD) [064]
+l	Coliseo Minérea	底下竞技场
+l	Fábrica Cífer	暗影秘密工厂
+l	Frente del Laboratorio (C) / Fábrica Cífer (XD) [065]	研究所前门 (圆竞) / 暗影秘密工厂 (XD) [065]
+l	Frente del Laboratorio	研究所前门
+l	Laboratorio (C) / Fábrica Cífer (XD) [066]	研究所 (圆竞) / 暗影秘密工厂 (XD) [066]
+l	Laboratorio	研究所
+l	Laboratorio (C) / Fábrica Cífer (XD) [067]	研究所 (圆竞) / 暗影秘密工厂 (XD) [067]
+l	Laboratorio (C) / Fábrica Cífer (XD) [068]	研究所 (圆竞) / 暗影秘密工厂 (XD) [068]
+l	Laboratorio (C) / Fábrica Cífer (XD) [069]	研究所 (圆竞) / 暗影秘密工厂 (XD) [069]
+l	Laboratorio (C) / Fábrica Cífer (XD) [070]	研究所 (圆竞) / 暗影秘密工厂 (XD) [070]
+l	Laboratorio (C) / Fábrica Cífer (XD) [071]	研究所 (圆竞) / 暗影秘密工厂 (XD) [071]
+l	Laboratorio (C) / Isla Tempesta (XD) [072]	研究所 (圆竞) / 镍暗岛 (XD) [072]
+l	Isla Tempesta	镍暗岛
+l	Laboratorio (C) / Isla Tempesta (XD) [073]	研究所 (圆竞) / 镍暗岛 (XD) [073]
+l	Monte Batalla (C) / Isla Tempesta (XD) [074]	对战山 (圆竞) / 镍暗岛 (XD) [074]
+l	Monte Batalla (C) / Isla Tempesta (XD) [075]	对战山 (圆竞) / 镍暗岛 (XD) [075]
+l	Monte Batalla (C) / Isla Tempesta (XD) [076]	对战山 (圆竞) / 镍暗岛 (XD) [076]
+l	Monte Batalla (C) / Isla Tempesta (XD) [077]	对战山 (圆竞) / 镍暗岛 (XD) [077]
+l	Monte Batalla (C) / Isla Tempesta (XD) [078]	对战山 (圆竞) / 镍暗岛 (XD) [078]
+l	Monte Batalla (C) / Isla Tempesta (XD) [079]	对战山 (圆竞) / 镍暗岛 (XD) [079]
+l	Monte Batalla (C) / Isla Tempesta (XD) [080]	对战山 (圆竞) / 镍暗岛 (XD) [080]
+l	Monte Batalla (C) / Isla Tempesta (XD) [081]	对战山 (圆竞) / 镍暗岛 (XD) [081]
+l	Monte Batalla (C) / Isla Tempesta (XD) [082]	对战山 (圆竞) / 镍暗岛 (XD) [082]
+l	Monte Batalla (C) / Isla Tempesta (XD) [083]	对战山 (圆竞) / 镍暗岛 (XD) [083]
+l	Monte Batalla (C) / Isla Tempesta (XD) [084]	对战山 (圆竞) / 镍暗岛 (XD) [084]
+l	Monte Batalla (C) / Isla Tempesta (XD) [085]	对战山 (圆竞) / 镍暗岛 (XD) [085]
+l	Monte Batalla (C) / Isla Tempesta (XD) [086]	对战山 (圆竞) / 镍暗岛 (XD) [086]
+l	Monte Batalla (C) / Isla Tempesta (XD) [087]	对战山 (圆竞) / 镍暗岛 (XD) [087]
+l	Monte Batalla (C) / Isla Tempesta (XD) [088]	对战山 (圆竞) / 镍暗岛 (XD) [088]
+l	Monte Batalla (C) / Isla Tempesta (XD) [089]	对战山 (圆竞) / 镍暗岛 (XD) [089]
+l	Monte Batalla (C) / Roca (XD) [090]	对战山 (圆竞) / 岩场 (XD) [090]
+l	Roca	岩场
+l	Monte Batalla (C) / Remanso (XD) [091]	对战山 (圆竞) / 绿洲 (XD) [091]
+l	Remanso	绿洲
+l	Monte Batalla (C) / Cueva (XD) [092]	对战山 (圆竞) / 洞窟 (XD) [092]
+l	Cueva	洞窟
+l	Monte Batalla (C) / Ciudad Oasis (XD) [093]	对战山 (圆竞) / 硅铍市 (XD) [093]
+l	Monte Batalla (C) / Ciudad Oasis (XD) [094]	对战山 (圆竞) / 硅铍市 (XD) [094]
+l	Coliseo Monte Batalla (C) / Ciudad Oasis (XD) [095]	对战山 (圆竞) / 硅铍市 (XD) [095]
+l	Coliseo Monte Batalla	对战山
+l	Ciudad Oasis (XD) [096]	硅铍市 (XD) [096]
+l	Ciudad Oasis (XD) [097]	硅铍市 (XD) [097]
+l	Ciudad Oasis (XD) [098]	硅铍市 (XD) [098]
+l	Ciudad Oasis (XD) [099]	硅铍市 (XD) [099]
+l	Ciudad Oasis (XD) [100]	硅铍市 (XD) [100]
+l	Ciudad Oasis (XD) [101]	硅铍市 (XD) [101]
+l	Torre Colosal (C) / Ciudad Oasis (XD) [102]	雄黄塔 (圆竞) / 硅铍市 (XD) [102]
+l	Cúpula Torre (C) / Ciudad Oasis (XD) [103]	雄黄塔巨蛋 (圆竞) / 硅铍市 (XD) [103]
+l	Cúpula Torre	雄黄塔巨蛋
+l	Cúpula Torre (C) / Ciudad Oasis (XD) [104]	雄黄塔巨蛋 (圆竞) / 硅铍市 (XD) [104]
+l	Cúpula Torre (C) / Ciudad Oasis (XD) [105]	雄黄塔巨蛋 (圆竞) / 硅铍市 (XD) [105]
+l	Cúpula Torre (C) / Ciudad Oasis (XD) [106]	雄黄塔巨蛋 (圆竞) / 硅铍市 (XD) [106]
+l	Cúpula Torre (C) / Ciudad Oasis (XD) [107]	雄黄塔巨蛋 (圆竞) / 硅铍市 (XD) [107]
+l	Cúpula Torre (C) / Pueblo Pirita (XD) [108]	雄黄塔巨蛋 (圆竞) / 黄铁镇 (XD) [108]
+l	Cúpula Torre (C) / Pueblo Pirita (XD) [109]	雄黄塔巨蛋 (圆竞) / 黄铁镇 (XD) [109]
+l	Cúpula Torre (C) / Pueblo Pirita (XD) [110]	雄黄塔巨蛋 (圆竞) / 黄铁镇 (XD) [110]
+l	Cúpula Torre (C) / Pueblo Pirita (XD) [111]	雄黄塔巨蛋 (圆竞) / 黄铁镇 (XD) [111]
+l	Cúpula Torre (C) / Pueblo Pirita (XD) [112]	雄黄塔巨蛋 (圆竞) / 黄铁镇 (XD) [112]
+l	Cúpula Torre (C) / Pueblo Pirita (XD) [113]	雄黄塔巨蛋 (圆竞) / 黄铁镇 (XD) [113]
+l	Vestíbulo Torre (C) [114]	雄黄塔大堂 (圆竞) [114]
+l	Vestíbulo Torre	雄黄塔大堂
+l	Torre Colosal (C) / Pueblo Pirita (XD) [115]	雄黄塔 (圆竞) / 黄铁镇 (XD) [115]
+l	Torre Colosal (C) / Pueblo Pirita (XD) [116]	雄黄塔 (圆竞) / 黄铁镇 (XD) [116]
+l	Torre Colosal (C) / Pueblo Pirita (XD) [117]	雄黄塔 (圆竞) / 黄铁镇 (XD) [117]
+l	Coliseo Colosal (C) / Pueblo Pirita (XD) [118]	雄黄塔竞技场 (圆竞) / 黄铁镇 (XD) [118]
+l	Coliseo Colosal	雄黄塔竞技场
+l	Ciudad Oasis (C) / Pueblo Pirita (XD) [119]	硅铍市 (圆竞) / 黄铁镇 (XD) [119]
+l	Coliseo de Pirita (C) / Pueblo Pirita (XD) [120]	黄铁竞技场 (圆竞) / 黄铁镇 (XD) [120]
+l	Coliseo de Básix (C) / Pueblo Pirita (XD) [121]	地下城竞技场 (圆竞) / 黄铁镇 (XD) [121]
+l	Básix (C) / Pueblo Pirita (XD) [122]	地下城 (圆竞) / 黄铁镇 (XD) [122]
+l	Torre Colosal (C) / Pueblo Pirita (XD) [123]	雄黄塔 (圆竞) / 黄铁镇 (XD) [123]
+l	Torre Colosal (C) [124]	雄黄塔 (圆竞) [124]
+l	Coliseo Minérea (C) / Villa Ágata (XD) [125]	底下竞技场 (圆竞) / 玛瑙村 (XD) [125]
+l	Coliseo Aura (C) / Villa Ágata (XD) [126]	欧雷竞技场 (圆竞) / 玛瑙村 (XD) [126]
+l	Coliseo Aura	欧雷竞技场
+l	Básix (C) / Villa Ágata (XD) [127]	地下城 (圆竞) / 玛瑙村 (XD) [127]
+l	Ciudad Oasis (C) / Villa Ágata (XD) [128]	硅铍市 (圆竞) / 玛瑙村 (XD) [128]
+l	Guarida de Cepo (C) / Villa Ágata (XD) [129]	夺取队基地 (圆竞) / 玛瑙村 (XD) [129]
+l	Guarida de Cepo	夺取队基地
+l	Guarida de Cepo (C) / Villa Ágata (XD) [130]	夺取队基地 (圆竞) / 玛瑙村 (XD) [130]
+l	Guarida de Cepo (C) / Villa Ágata (XD) [131]	夺取队基地 (圆竞) / 玛瑙村 (XD) [131]
+l	Guarida de Cepo (C) / Villa Ágata (XD) [132]	夺取队基地 (圆竞) / 玛瑙村 (XD) [132]
+l	Guarida de Cepo (C) / Villa Ágata (XD) [133]	夺取队基地 (圆竞) / 玛瑙村 (XD) [133]
+l	Guarida de Cepo (C) / Villa Ágata (XD) [134]	夺取队基地 (圆竞) / 玛瑙村 (XD) [134]
+l	Guarida de Cepo (C) / Villa Ágata (XD) [135]	夺取队基地 (圆竞) / 玛瑙村 (XD) [135]
+l	Guarida de Cepo (C) [136]	夺取队基地 (圆竞) [136]
+l	Guarida de Cepo (C) [137]	夺取队基地 (圆竞) [137]
+l	Metro de Básix (C) / Laboratorio Pokémon (XD) [138]	地下城的地铁 (圆竞) / 宝可梦综合研究所 (XD) [138]
+l	Laboratorio Pokémon	宝可梦综合研究所
+l	Metro de Básix (C) / Laboratorio Pokémon (XD) [139]	地下城的地铁 (圆竞) / 宝可梦综合研究所 (XD) [139]
+l	Laboratorio (C) / Laboratorio Pokémon (XD) [140]	研究所 (圆竞) / 宝可梦综合研究所 (XD) [140]
+l	Laboratorio (C) / Laboratorio Pokémon (XD) [141]	研究所 (圆竞) / 宝可梦综合研究所 (XD) [141]
+l	Coliseo de Pirita (C) / Laboratorio Pokémon (XD) [142]	黄铁竞技场 (圆竞) / 宝可梦综合研究所 (XD) [142]
+l	Laboratorio Pokémon (XD) [143]	宝可梦综合研究所 (XD) [143]
+l	Puerto Ancla (XD) [144]	菫青港 (XD) [144]
+l	Puerto Ancla	菫青港
+l	Puerto Ancla (XD) [145]	菫青港 (XD) [145]
+l	Puerto Ancla (XD) [146]	菫青港 (XD) [146]
+l	Puerto Ancla (XD) [147]	菫青港 (XD) [147]
+l	Puerto Ancla (XD) [148]	菫青港 (XD) [148]
+l	Puerto Ancla (XD) [149]	菫青港 (XD) [149]
+l	Puerto Ancla (XD) [150]	菫青港 (XD) [150]
+l	Puerto Ancla (XD) [151]	菫青港 (XD) [151]
+l	Puerto Ancla (XD) [152]	菫青港 (XD) [152]
+l	Puerto Ancla (XD) [153]	菫青港 (XD) [153]
+l	Puerto Ancla (XD) [154]	菫青港 (XD) [154]
+l	Puerto Ancla (XD) [155]	菫青港 (XD) [155]
+l	Puerto Ancla (XD) [156]	菫青港 (XD) [156]
+l	Puerto Ancla (XD) [157]	菫青港 (XD) [157]
+l	Puerto Ancla (XD) [158]	菫青港 (XD) [158]
+l	Puerto Ancla (XD) [159]	菫青港 (XD) [159]
+l	Puerto Ancla (XD) [160]	菫青港 (XD) [160]
+l	Puerto Ancla (XD) [161]	菫青港 (XD) [161]
+l	Puerto Ancla (XD) [162]	菫青港 (XD) [162]
+l	Puesto de Servicio (XD) [163]	郊外休息站 (XD) [163]
+l	Puesto de Servicio (XD) [164]	郊外休息站 (XD) [164]
+l	Guarida de Cepo (XD) [165]	夺取队基地 (XD) [165]
+l	Guarida de Cepo (XD) [166]	夺取队基地 (XD) [166]
+l	Guarida de Cepo (XD) [167]	夺取队基地 (XD) [167]
+l	Guarida de Cepo (XD) [168]	夺取队基地 (XD) [168]
+l	Mansión de Mecán (XD) [169]	姜荷博士之屋 (XD) [169]
+l	Mansión de Mecán	姜荷博士之屋
+l	Mansión de Mecán (XD) [170]	姜荷博士之屋 (XD) [170]
+l	Mansión de Mecán (XD) [171]	姜荷博士之屋 (XD) [171]
+l	Mansión de Mecán (XD) [172]	姜荷博士之屋 (XD) [172]
+l	Mansión de Mecán (XD) [173]	姜荷博士之屋 (XD) [173]
+l	Coliseo Aura (XD) [174]	欧雷竞技场 (XD) [174]
+l	Ciudad Oasis (XD) [181]	硅铍市 (XD) [181]
+l	Puesto de Servicio (C) [200]	郊外休息站 (圆竞) [200]
+l	Guarida de Cepo (C) [201]	夺取队基地 (圆竞) [201]
+l	Ciudad Oasis (C) [202]	硅铍市 (圆竞) [202]
+l	Centro Prepa (C) [203]	训练家训练中心 (圆竞) [203]
+l	Casa del Alcalde (C) [204]	市长的家 (圆竞) [204]
+l	Pueblo Pirita (C) [205]	黄铁镇 (圆竞) [205]
+l	Cueva de Pirita (C) [206]	黄铁洞窟 (圆竞) [206]
+l	Edificio de Pirita (C) [207]	黄铁大楼 (圆竞) [207]
+l	Villa Ágata (C) [208]	玛瑙村 (圆竞) [208]
+l	Villa Ágata (C) [209]	玛瑙村 (圆竞) [209]
+l	Cueva Legendaria (C) [210]	祠堂洞窟 (圆竞) [210]
+l	Básix (C) [211]	地下城 (圆竞) [211]
+l	Básix (C) [212]	地下城 (圆竞) [212]
+l	Metro de Básix (C) [213]	地下城的地铁 (圆竞) [213]
+l	Frente del Laboratorio (C) [214]	研究所前门 (圆竞) [214]
+l	Laboratorio (C) [215]	研究所 (圆竞) [215]
+l	Monte Batalla (C) [216]	对战山 (圆竞) [216]
+l	Monte Batalla (C) [217]	对战山 (圆竞) [217]
+l	Monte Batalla (C) [218]	对战山 (圆竞) [218]
+l	Monte Batalla (C) [219]	对战山 (圆竞) [219]
+l	Monte Batalla (C) [220]	对战山 (圆竞) [220]
+l	Cúpula Torre (C) [221]	雄黄塔巨蛋 (圆竞) [221]
+l	Vestíbulo Torre (C) [222]	雄黄塔大堂 (圆竞) [222]
+l	Torre Colosal (C) [223]	雄黄塔 (圆竞) [223]
+l	Torre Colosal (C) [224]	雄黄塔 (圆竞) [224]
+l	Torre Colosal P1 (C) [225]	雄黄塔二楼 (圆竞) [225]
+l	Torre Colosal P1	雄黄塔二楼
+l	Torre Colosal P1 (C) [226]	雄黄塔二楼 (圆竞) [226]
+l	Coliseo Colosal (C)	雄黄塔竞技场 (圆竞)
+l	Coliseo Mt. Batalla (C)	对战山竞技场 (圆竞)
+l	Coliseo Mt. Batalla	对战山竞技场
+l	Pueblo Hojaverde	双叶镇
+l	Pueblo Arena	真砂镇
+l	Pueblo Aromaflor	花苑镇
+l	Pueblo Sosiego	随意镇
+l	Pueblo Caelestis	神和镇
+l	Ciudad Jubileo	祝庆市
+l	Ciudad Canal	水脉市
+l	Ciudad Pirita	黑金市
+l	Ciudad Vetusta	百代市
+l	Ciudad Corazón	家缘市
+l	Ciudad Pradera	野原市
+l	Ciudad Rocavelo	帷幕市
+l	Ciudad Marina	滨海市
+l	Ciudad Puntaneva	雪峰市
+l	Ruta 201	201号道路
+l	Ruta 202	202号道路
+l	Ruta 203	203号道路
+l	Ruta 204	204号道路
+l	Ruta 205	205号道路
+l	Ruta 206	206号道路
+l	Ruta 207	207号道路
+l	Ruta 208	208号道路
+l	Ruta 209	２０９号道路
+l	Ruta 210	２１０号道路
+l	Ruta 211	211号道路
+l	Ruta 212	２１２号道路
+l	Ruta 213	２１３号道路
+l	Ruta 214	214号道路
+l	Ruta 215	215号道路
+l	Ruta 216	216号道路
+l	Ruta 217	217号道路
+l	Ruta 218	218号道路
+l	Ruta 219	219号道路
+l	Ruta 220	220号水路
+l	Ruta 221	221号道路
+l	Ruta 222	２２２号道路
+l	Ruta 223	223号水路
+l	Ruta 224	224号道路
+l	Ruta 225	225号道路
+l	Ruta 226	226号水路
+l	Ruta 227	227号道路
+l	Ruta 228	２２８号道路
+l	Ruta 229	229号道路
+l	Ruta 230	230号水路
+l	Mina Pirita	黑金炭坑
+l	Valle Eólico	山谷发电厂
+l	Bosque Vetusto	百代森林
+l	Forja Fuego	多多罗钢铁厂
+l	Monte Corona	天冠山
+l	Columna Lanza	枪之柱
+l	Gran Pantano	大湿地
+l	Ruinas Sosiego	随意遗迹
+l	Calle Victoria (D/P/Pt)	冠军之路 (D/P/Pt)
+l	Parque Compi	伙伴公园
+l	Plaza Amistad	互动广场
+l	Senda Desolada	荒芜小道
+l	Prado Aromaflor	花苑花田
+l	Puerta Pirita	黑金闸口
+l	Isla Plenilunio	满月岛
+l	Fuente Despedida	送行之泉
+l	Cueva Retorno	归途洞窟
+l	Paraíso Floral	花之乐园
+l	Templo Puntaneva	雪峰神殿
+l	Cueva Extravío	迷幻洞窟
+l	Mina Ruinamaníaco	遗迹迷洞穴
+l	Túnel Maníaco	遗迹迷隧道
+l	Jardín Trofeo	自豪的后院
+l	Isla Hierro	钢铁岛
+l	Vieja Mansión	森之洋馆
+l	Base Galaxia	银河队基地
+l	Orilla Veraz	心齐湖畔
+l	Orilla Valor	立志湖畔
+l	Orilla Agudeza	睿智湖畔
+l	Vía Manantial	隐泉之路
+l	Lago Veraz	心齐湖
+l	Lago Valor	立志湖
+l	Lago Agudeza	睿智湖
+l	Isla Lunanueva	新月岛
+l	Zona de Combate	战斗区
+l	Zona Sobrevivir	生存区
+l	Zona de Descanso	名胜区
+l	Montaña Dura	严酷山
+l	Vía Costera	破海之路
+l	Sala del Origen	起始之殿
+l	Caverna Veraz	心齐湖洞穴
+l	Caverna Valor	立志湖洞穴
+l	Caverna Agudeza	睿智湖洞穴
+l	Jubileo TV	祝庆电视台
+l	Poké-reloj S.A.	宝可表公司
+l	Dojo PKMN	训练家学校
+l	Museo Minero	黑金炭坑博物馆
+l	Floristería	花店
+l	Tienda de Bicis	自行车店
+l	Auditorio	华丽大赛会场
+l	Pokochería	宝芬料理厨房
+l	Templo	异文化建筑
+l	Guardería PKMN	培育屋
+l	C. C. Rocavelo	帷幕百货
+l	Casino	游戏城
+l	Biblioteca Canal	水脉图书馆
+l	Faro Visión (D/P/Pt)	导航灯塔 (D/P/Pt)
+l	Faro Visión	导航灯塔
+l	Mercado Marino	滨海市场
+l	Casa Huellas	足迹博士的家
+l	Cafetería	咖啡馆
+l	Gran Lago	湖畔大饭店
+l	Restaurante	餐厅
+l	Parque Batalla	对战公园
+l	Fábrica Batalla	对战工厂
+l	Castillo Batalla	对战城堡
+l	Ruleta Batalla	对战轮盘
+l	Sala Batalla	对战舞台
+l	Mundo Distorsión	毁坏的世界
+l	Terminal Global	全球终端
+l	Mansión	别墅
+l	Café Revancha	对决场
+l	Sala de ROTOM	洛托姆的房间
+l	Edificio Galaxia	银河百代大厦
+l	Ruinas Hierro	黑金遗迹
+l	Ruinas Iceberg	冰山遗迹
+l	Ruinas Pico Roca	岩山遗迹
+l	Monte Plateado	白银山
+l	Ruta 47	47号道路
+l	Ruta 48	48号道路
+l	Cueva DIGLETT	地鼠洞穴
+l	Torre BELLSPROUT	喇叭芽之塔
+l	Torre Campana	铃铛塔
+l	Pozo SLOWPOKE	呆呆兽之井
+l	Faro (HG/SS)	光辉灯塔 (HG/SS)
+l	Escon. T. Rocket	火箭队基地
+l	Túnel Trigal	满金地道
+l	Cueva M Plateado	白银山洞窟
+l	Calle Victoria (HG/SS)	冠军之路 (HG/SS)
+l	Carpa Pokéathlon	宝可梦全能竞技赛巨蛋
+l	S.S. Aqua	水流号
+l	Entrada Safari	狩猎地带入口
+l	Cueva Acantilado	断崖洞窟
+l	Acceso al Frente	开拓区入口
+l	Senda Dindón	铃音小道
+l	Ruinas de Sinjoh	神都遗迹
+l	Torre Oculta	埋藏之塔
+l	Pokéwalker	宝可计步器
+l	Paso Acantilado	断崖入口
+l	Pareja guardería	培育屋夫妇
+l	Intercambio (NPC)	连接交换 (NPC)
+l	Intercambio	连接交换
+l	Intercambio (Huevo)	连接交换 (蛋)
+l	Kanto	关都地区
+l	Johto	城都地区
+l	Hoenn	丰缘地区
+l	Sinnoh	神奥地区
+l	Tierra lejana	遥远的土地
+l	Viajero	旅行大叔
+l	Quinoa	亚玄
+l	Cintia	竹兰
+l	Lugar misterioso	神秘的地方
+l	Sr. Pokémon	宝可梦爷爷
+l	Cástor	阿始
+l	Lugar encantador	美丽的地方
+l	Pokémon Ranger	宝可梦巡护员
+l	Lugar lejano	遥远的地方
+l	Película Pokémon	宝可梦电影
+l	Película PKMN 06	宝可梦电影06
+l	Película PKMN 07	宝可梦电影07
+l	Película PKMN 08	宝可梦电影08
+l	Película PKMN 09	宝可梦电影09
+l	Película PKMN 10	宝可梦电影10
+l	Película PKMN 11	宝可梦电影11
+l	Película PKMN 12	宝可梦电影12
+l	Película PKMN 13	宝可梦电影13
+l	Película PKMN 14	宝可梦电影14
+l	Película PKMN 15	宝可梦电影15
+l	Película PKMN 16	宝可梦电影16
+l	Animación PKMN	宝可梦动画片
+l	Space World	太空世界
+l	Space World 06	太空世界06
+l	Space World 07	太空世界07
+l	Space World 08	太空世界08
+l	Space World 09	太空世界09
+l	Space World 10	太空世界10
+l	Space World 11	太空世界11
+l	Space World 12	太空世界12
+l	Space World 13	太空世界13
+l	Space World 14	太空世界14
+l	Space World 15	太空世界15
+l	Space World 16	太空世界16
+l	Pokémon Festa	宝可梦庆典
+l	Pokémon Festa 06	宝可梦庆典06
+l	Pokémon Festa 07	宝可梦庆典07
+l	Pokémon Festa 08	宝可梦庆典08
+l	Pokémon Festa 09	宝可梦庆典09
+l	Pokémon Festa 10	宝可梦庆典10
+l	Pokémon Festa 11	宝可梦庆典11
+l	Pokémon Festa 12	宝可梦庆典12
+l	Pokémon Festa 13	宝可梦庆典13
+l	Pokémon Festa 14	宝可梦庆典14
+l	Pokémon Festa 15	宝可梦庆典15
+l	Pokémon Festa 16	宝可梦庆典16
+l	POKéPARK	宝可公园
+l	POKéPARK 06	宝可公园06
+l	POKéPARK 07	宝可公园07
+l	POKéPARK 08	宝可公园08
+l	POKéPARK 09	宝可公园09
+l	POKéPARK 10	宝可公园10
+l	POKéPARK 11	宝可公园11
+l	POKéPARK 12	宝可公园12
+l	POKéPARK 13	宝可公园13
+l	POKéPARK 14	宝可公园14
+l	POKéPARK 15	宝可公园15
+l	POKéPARK 16	宝可公园16
+l	Pokémon Center	宝可梦中心
+l	PC Tokio	东京PC
+l	PC Osaka	大阪PC
+l	PC Fukuoka	福冈PC
+l	PC Nagoya	名古屋PC
+l	PC Sapporo	札幌PC
+l	PC Yokohama	横滨PC
+l	Nintendo World	纽约PC
+l	Evento PKMN	宝可梦活动
+l	Evento PKMN 06	宝可梦活动06
+l	Evento PKMN 07	宝可梦活动07
+l	Evento PKMN 08	宝可梦活动08
+l	Evento PKMN 09	宝可梦活动09
+l	Evento PKMN 10	宝可梦活动10
+l	Evento PKMN 11	宝可梦活动11
+l	Evento PKMN 12	宝可梦活动12
+l	Evento PKMN 13	宝可梦活动13
+l	Evento PKMN 14	宝可梦活动14
+l	Evento PKMN 15	宝可梦活动15
+l	Evento PKMN 16	宝可梦活动16
+l	Evento Wi-Fi	Wi-Fi活动
+l	Regalo Wi-Fi	Wi-Fi礼物
+l	Club fans PKMN	发烧友俱乐部
+l	Sitio Evento	活动会场
+l	Concierto Evento	音乐会
+l	Lugar lejano (-)	遥远的地方 (-)
+l	\xf000ą\x0001\x0001 de \xf000Ā\x0001\x0000	\xf000Ā\x0001\x0000的\xf000ą\x0001\x0001
+l	Pueblo Arcilla	鹿子镇
+l	Pueblo Terracota	唐草镇
+l	Ciudad Gres	三曜市
+l	Ciudad Esmalte	七宝市
+l	Ciudad Porcelana	飞云市
+l	Ciudad Mayólica	雷文市
+l	Ciudad Fayenza	帆巴市
+l	Ciudad Loza	吹寄市
+l	Ciudad Teja	雪花市
+l	Ciudad Caolín	双龙市
+l	Solar de los Sueños	梦的遗址
+l	Bosque Azulejo	矢车森林
+l	Zona Desierto	荒野名胜区
+l	Castillo Ancestral	古代城
+l	Alm. Frigoríficos/PWT	冷冻仓库/宝可梦世界锦标赛
+l	Cueva Electrorroca	电气石洞穴
+l	Monte Tuerca	罗斯山
+l	Torre Duodraco	龙螺旋之塔
+l	Calle Victoria (B/W)	冠军之路 (B/W)
+l	Pueblo Ladrillo	笼目镇
+l	Pueblo Arenisca	涟漪镇
+l	Pueblo Biscuit	金轮镇
+l	Palacio de N	N的城堡
+l	Real Teselia	皇家合众号
+l	Estación Radial	齿轮站
+l	Metro Batalla	对战地铁
+l	Teatro Musical	音乐剧会馆
+l	Ciudad Negra	黑色市
+l	Bosque Blanco	白森林
+l	Torre Unión	联合塔
+l	Cueva Manantial	泉源洞穴
+l	Cueva Loza	吹寄洞穴
+l	Claro Filosofía	思索之原
+l	Torre de los Cielos	天堂之塔
+l	Pantano Teja	雪花湿地
+l	Centro Comercial	R9购物广场
+l	Gruta Superación	修行岩屋
+l	Laboratorio Transfer	传送工厂
+l	Boquete Gigante	巨人洞窟
+l	Isla Libertad	自由庭园岛
+l	Laboratorio P+P	P2实验室
+l	Puente Saeta	天箭桥
+l	Puente de Fayenza	帆巴吊桥
+l	Puente Axial	圆筒桥
+l	Puente Villa	村庄桥
+l	Puente Progreso	奇幻桥
+l	Zona Nexo	连入
+l	Santuario Abundancia	丰饶之祠
+l	Bahía Arenisca	涟漪湾
+l	Bosque Perdidos	迷幻森林
+l	Cámara de Pruebas	试炼之室
+l	Estancia Orientación	引导之间
+l	Bosque Nexo	连入之森
+l	Ciudad Mayólica (B/W)	雷文市 (B/W)
+l	Ciudad Fayenza (B/W)	帆巴市 (B/W)
+l	Ciudad Loza (B/W)	吹寄市 (B/W)
+l	Ciudad Teja (B/W)	雪花市 (B/W)
+l	Ciudad Caolín (B/W)	双龙市 (B/W)
+l	Pueblo Arcilla (B/W)	鹿子镇 (B/W)
+l	Bosque Blanco (B/W)	白森林 (B/W)
+l	Ciudad Negra (B/W)	黑色市 (B/W)
+l	Alm. Frigoríficos (B/W)	冷冻仓库 (B/W)
+l	Alm. Frigoríficos	冷冻仓库
+l	Cueva Electrorroca (B/W)	电气石洞穴 (B/W)
+l	Monte Tuerca (B/W)	罗斯山 (B/W)
+l	Torre Duodraco (B/W)	龙螺旋之塔 (B/W)
+l	Boquete Gigante (B/W)	巨人洞窟 (B/W)
+l	Puente de Fayenza (B/W)	帆巴吊桥 (B/W)
+l	Puente Axial (B/W)	圆筒桥 (B/W)
+l	Puente Villa (B/W)	村庄桥 (B/W)
+l	Puente Progreso (B/W)	奇幻桥 (B/W)
+l	Ruta 5 (B/W)	5号道路 (B/W)
+l	Ruta 6 (B/W)	6号道路 (B/W)
+l	Ruta 7 (B/W)	7号道路 (B/W)
+l	Ruta 8 (B/W)	8号道路 (B/W)
+l	Ruta 9 (B/W)	9号道路 (B/W)
+l	Ruta 11 (B/W)	11号道路 (B/W)
+l	Ruta 12 (B/W)	12号道路 (B/W)
+l	Ruta 13 (B/W)	13号道路 (B/W)
+l	Ruta 14 (B/W)	14号道路 (B/W)
+l	Ruta 15 (B/W)	15号道路 (B/W)
+l	Ruta 16 (B/W)	16号道路 (B/W)
+l	Pueblo Ladrillo (B/W)	笼目镇 (B/W)
+l	Pueblo Arenisca (B/W)	涟漪镇 (B/W)
+l	Acceso Terracota	唐草闸口
+l	Acceso Arenisca	涟漪闸口
+l	Acceso Esmalte	七宝闸口
+l	Acceso Porcelana	飞云闸口
+l	Acceso Mayólica	雷文闸口
+l	Acceso Caolín	双龙闸口
+l	Acceso Negro	黑色闸口
+l	Acceso Blanco	白色闸口
+l	Acceso Puente	桥梁闸口
+l	Acceso Ruta	道路闸口
+l	Ruinas Submarinas	海底遗迹
+l	Ciudad Engobe	桧扇市
+l	Ciudad Hormigón	立涌市
+l	Ciudad Marga	青海波市
+l	Pokéwood	宝可梦好莱坞
+l	Galería Unión	汇合大道
+l	Pueblo Ocre	算木镇
+l	Pueblo Chamota	山路镇
+l	Cloacas Porcelana	飞云下水道
+l	Rancho Ocre	算木牧场
+l	Polígono Hormigón	立涌联合工业区
+l	Montaña Reversia	反转山
+l	Villa Horroris	陌生人之家
+l	Calle Victoria (B2/W2)	冠军之路 (B2/W2)
+l	Fragata Plasma	等离子驱逐舰
+l	Pasadizo Ancestral	古代秘道
+l	Túnel Yakón	菊老大之路
+l	Cavernogal Blanco	白色树洞
+l	Rascacielos Negro	黑色摩天楼
+l	Gruta Marina	海边洞穴
+l	Cueva Psique	心之空洞
+l	Claro Oculto	隐藏洞穴
+l	Acuatúnel	海洋隧道
+l	Acceso Hormigón	立涌闸口
+l	Acceso Engobe	桧扇闸口
+l	Reserva Natural	自然保护区
+l	Insigniárium	奖牌事务所
+l	Ruinas Subterráneas	地底遗迹
+l	Sala Pico Roca	岩山之室
+l	Sala Iceberg	冰山之室
+l	Sala Hierro	黑金之室
+l	Arboleda Promesa	誓约之林
+l	Pokétransfer	宝可传送
+l	Celebi (Zorua 1)	时拉比 (索罗亚 1)
+l	Celebi	时拉比
+l	Celebi (Zorua 2)	时拉比 (索罗亚 2)
+l	Zoroark (1)	索罗亚克 (1)
+l	Zoroark	索罗亚克
+l	Zoroark (2)	索罗亚克 (2)
+l	Zona Nexo (-)	连入 (-)
+l	RAdar Pokémon	宝可梦AR搜寻器
+l	Película PKMN 17	宝可梦电影17
+l	Película PKMN 18	宝可梦电影18
+l	Película PKMN 19	宝可梦电影19
+l	Película PKMN 20	宝可梦电影20
+l	Centro Pokémon	宝可梦中心
+l	CP Tokio	东京PC
+l	CP Osaka	大阪PC
+l	CP Fukuoka	福冈PC
+l	CP Nagoya	名古屋PC
+l	CP Sapporo	札幌PC
+l	CP Yokohama	横滨PC
+l	Campeonato Mundial	WCS
+l	Camp. Mundial 2010	WCS2010
+l	Camp. Mundial 2011	WCS2011
+l	Camp. Mundial 2012	WCS2012
+l	Camp. Mundial 2013	WCS2013
+l	Camp. Mundial 2014	WCS2014
+l	Camp. Mundial 2015	WCS2015
+l	Camp. Mundial 2016	WCS2016
+l	Camp. Mundial 2017	WCS2017
+l	Camp. Mundial 2018	WCS2018
+l	Camp. Mundial 2019	WCS2019
+l	Camp. Mundial 2020	WCS2020
+l	Campeonato	Worlds
+l	Campeonato 2010	Worlds2010
+l	Campeonato 2011	Worlds2011
+l	Campeonato 2012	Worlds2012
+l	Campeonato 2013	Worlds2013
+l	Campeonato 2014	Worlds2014
+l	Campeonato 2015	Worlds2015
+l	Campeonato 2016	Worlds2016
+l	Campeonato 2017	Worlds2017
+l	Campeonato 2018	Worlds2018
+l	Campeonato 2019	Worlds2019
+l	Campeonato 2020	Worlds2020
+l	Evento de VJ	VGE
+l	Evento de VJ 2010	VGE2010
+l	Evento de VJ 2011	VGE2011
+l	Evento de VJ 2012	VGE2012
+l	Evento de VJ 2013	VGE2013
+l	Evento de VJ 2014	VGE2014
+l	Evento de VJ 2015	VGE2015
+l	Evento de VJ 2016	VGE2016
+l	Evento de VJ 2017	VGE2017
+l	Evento de VJ 2018	VGE2018
+l	Evento de VJ 2019	VGE2019
+l	Evento de VJ 2020	VGE2020
+l	Torneo	对战大赛
+l	Evento de Juegos	游戏活动
+l	Club Fans PKMN	发烧友俱乐部
+l	Pokémon Sunday	宝可梦星期天
+l	Plaza Reto	挑战广场
+l	Reto Batalla	战斗挑战
+l	Pista Entrenadores	训练家大会
+l	Tour de Batalla	战斗巡演
+l	Concierto Pokémon	音乐会
+l	Unión Ranger	巡护员联盟
+l	Pokémon Dream World	PDW
+l	Evento PKMN 17	宝可梦活动17
+l	Evento PKMN 18	宝可梦活动18
+l	Evento PKMN 19	宝可梦活动19
+l	Evento PKMN 20	宝可梦活动20
+l	Pokémon Festa 17	宝可梦庆典17
+l	Pokémon Festa 18	宝可梦庆典18
+l	Pokémon Festa 19	宝可梦庆典19
+l	Pokémon Festa 20	宝可梦庆典20
+l	POKÉPARK (0)	宝可公园 (0)
+l	POKÉPARK	宝可公园
+l	POKÉPARK 10 (1)	宝可公园10 (1)
+l	POKÉPARK 10	宝可公园10
+l	POKÉPARK 11 (2)	宝可公园11 (2)
+l	POKÉPARK 11	宝可公园11
+l	POKÉPARK 12 (3)	宝可公园12 (3)
+l	POKÉPARK 12	宝可公园12
+l	POKÉPARK 13 (4)	宝可公园13 (4)
+l	POKÉPARK 13	宝可公园13
+l	POKÉPARK 14 (5)	宝可公园14 (5)
+l	POKÉPARK 14	宝可公园14
+l	POKÉPARK 15 (6)	宝可公园15 (6)
+l	POKÉPARK 15	宝可公园15
+l	POKÉPARK 16 (7)	宝可公园16 (7)
+l	POKÉPARK 16	宝可公园16
+l	POKÉPARK 17 (8)	宝可公园17 (8)
+l	POKÉPARK 17	宝可公园17
+l	POKÉPARK 18 (9)	宝可公园18 (9)
+l	POKÉPARK 18	宝可公园18
+l	POKÉPARK 19 (10)	宝可公园19 (10)
+l	POKÉPARK 19	宝可公园19
+l	POKÉPARK 20 (11)	宝可公园20 (11)
+l	POKÉPARK 20	宝可公园20
+l	Persona lejana	远处的人
+l	Criapokémon (Huevo)	寻宝猎人 (蛋)
+l	Criapokémon	寻宝猎人
+l	Pueblo Boceto	朝香镇
+l	Ruta 1 (Sendero Boceto)	1号道路 (朝香小径)
+l	Pueblo Acuarela	美川镇
+l	Ruta 2 (Vía del Avance)	2号道路 (前进通道)
+l	Bosque de Novarte	白檀森林
+l	Ruta 3 (Senda Despejada)	3号道路 (开阔道路)
+l	Ciudad Novarte	白檀市
+l	Ruta 4 (Senda del Parterre)	4号道路 (庭园街道)
+l	Ciudad Luminalia	密阿雷市
+l	Torre Prisma	密阿雷道馆
+l	Laboratorios Lysson	弗拉达利研究所
+l	Ruta 5 (Vía Repecho)	5号道路 (斜坡道路)
+l	Pueblo Vánitas	古木镇
+l	Castillo Caduco	逊毕勒城
+l	Ruta 6 (Alameda del Palacio)	6号道路 (宫殿林荫道)
+l	Palacio Cénit	巴尔法姆香殿
+l	Ruta 7 (Paseo de la Ribera)	7号道路 (环河小径)
+l	Ciudad Relieve	遥香市
+l	Ruta 8 (Muralla Costera)	8号道路 (岩壁海岸)
+l	Pueblo Petroglifo	古香镇
+l	Ruta 9 (Paso de Rhyhorn)	9号道路 (尖尖山道)
+l	Bastión Batalla	对战城塞
+l	Ruta 10 (Camino Menhires)	10号道路 (巨石之路)
+l	Pueblo Crómlech	石香镇
+l	Ruta 11 (Senda Reflejos)	11号道路 (明镜道路)
+l	Cueva Reflejos	镜穴
+l	Ciudad Yantra	娑罗市
+l	Torre Maestra	精练之塔
+l	Ruta 12 (Vereda del Heno)	12号道路 (牧场道路)
+l	Ciudad Témpera	比翼市
+l	Ruta 13 (Páramo de Luminalia)	13号道路 (密阿雷荒野)
+l	Ruta 14 (Arboleda Romantis)	14号道路 (香薰林道)
+l	Ciudad Romantis	香薰市
+l	Fábrica Poké Balls	精灵球工厂
+l	Ruta 15 (Sendero Hojarasca)	15号道路 (褐棕道路)
+l	Pueblo Fresco	风絮镇
+l	Ruta 16 (Senda Melancolía)	16号道路 (忧郁道路)
+l	Gruta Helada	冰结洞窟
+l	Ruta 17 (Sendero Mamoswine)	17号道路 (象牙猪路)
+l	Ciudad Fluxus	百刻市
+l	Ruta 18 (Senda Valle Angosto)	18号道路 (峡谷道路)
+l	Pueblo Mosaico	连理镇
+l	Ruta 19 (Senda del Gran Valle)	19号道路 (巨谷道路)
+l	Ciudad Fractal	映雪市
+l	Ruta 20 (Bosque Errantes)	20号道路 (迷幻之森)
+l	Villa Pokémon	宝可梦村
+l	Ruta 21 (Vía Ultimia)	21号道路 (最后道路)
+l	Ruta 22 (Vía Desvío)	22号道路 (绕行道路)
+l	Calle Victoria (X/Y)	冠军之路 (X/Y)
+l	Liga Pokémon (X/Y)	宝可梦乐园 (X/Y)
+l	Ciudad Batik	奇楠市
+l	Mansión Batalla	对战屋
+l	Bahía Azul	蔚蓝湾
+l	Acceso a Fresco	风絮闸口
+l	Acceso a Mosaico	连理闸口
+l	Acceso a Petroglifo	古香闸口
+l	Acceso a Luminalia	密阿雷闸口
+l	Acceso a Yantra	娑罗闸口
+l	Acceso a Témpera	比翼闸口
+l	Acceso a Romantis	香薰闸口
+l	Acceso a Fluxus	百刻闸口
+l	Acceso a Fractal	映雪闸口
+l	Cueva Brillante	闪耀洞窟
+l	Gruta Tierraunida (Escondrijo Zubat)	串连地洞 (超音蝠的巢穴)
+l	Gruta Tierraunida	串连地洞
+l	Central de Kalos	卡洛斯发电厂
+l	Guarida Team Flare	闪焰队秘密基地
+l	Cueva Desenlace	终结洞窟
+l	Hotel Desolación	荒废酒店
+l	Estancia Vacua	虚空之室
+l	Cueva Talasia	海神之穴
+l	Safari Amistad	朋友狩猎
+l	Sala de las Llamas	火炎之室
+l	Sala de la Esclusa	水门之室
+l	Sala del Metal	钢铁之室
+l	Sala del Draco	龙章之室
+l	Sala de la Luz	光芒之室
+l	Acceso Liga Pokémon	宝可梦联盟大门
+l	Estación Luminalia	密阿雷车站
+l	Estación Batik	奇楠车站
+l	Acuario Petroglifo	古香水族馆
+l	Mazmorra Rara	无名洞窟
+l	Villa Raíz	未白镇
+l	Liga Pokémon (OR/AS)	宝可梦联盟 (OR/AS)
+l	(?)	???
+l	Ruinas del Desierto	沙漠遗迹
+l	Calle Victoria (OR/AS)	冠军之路 (OR/AS)
+l	Malvamar	海紫堇
+l	Resort Batalla	对战度假地
+l	S.S. Marea	破浪号
+l	Bosque Espejismo	幻之森林
+l	Cueva Espejismo	幻之洞窟
+l	Monte Espejismo	幻之山脉
+l	Bosque Virgen	原始森林
+l	Llanura Sinnombre	无名平原
+l	Cueva Ignota	未知洞窟
+l	Cueva Incierta	朦胧洞窟
+l	Boquete Irregular	歪曲洞穴
+l	Isla Creciente	弓形岛
+l	Islote Secreto	秘密小岛
+l	Firmamento	高空
+l	Costa Secreta	秘密海滨
+l	Prado Secreto	秘密花圃
+l	Intercambio en conexión (Huevo)	连接交换 (蛋)
+l	Intercambio en conexión	连接交换
+l	Teselia	合众地区
+l	Kalos	卡洛斯地区
+l	Nexo Pokémon	宝可梦连接
+l	Película Pokémon 2013	宝可梦电影13
+l	Película Pokémon 2014	宝可梦电影14
+l	Película Pokémon 2015	宝可梦电影15
+l	Película Pokémon 2016	宝可梦电影16
+l	Película Pokémon 2017	宝可梦电影17
+l	Película Pokémon 2018	宝可梦电影18
+l	Serie de animación Pokémon	宝可梦动画片
+l	Centro Pokémon Tokio	东京PC
+l	Centro Pokémon Osaka	大阪PC
+l	Centro Pokémon Fukuoka	福冈PC
+l	Centro Pokémon Nagoya	名古屋PC
+l	Centro Pokémon Sapporo	札幌PC
+l	Centro Pokémon Yokohama	横滨PC
+l	Centro Pokémon Tohoku	东北PC
+l	Centro Pokémon Tokyo Bay	东京湾PC
+l	Pokémon Store	宝可梦商店
+l	Campeonato Mundial 2013	WCS2013
+l	Campeonato Mundial 2014	WCS2014
+l	Campeonato Mundial 2015	WCS2015
+l	Campeonato Mundial 2016	WCS2016
+l	Campeonato Mundial 2017	WCS2017
+l	Campeonato Mundial 2018	WCS2018
+l	Campeonato Mundial (-)	Worlds
+l	Campeonato Mundial 2013 (-)	Worlds2013
+l	Campeonato Mundial 2014 (-)	Worlds2014
+l	Campeonato Mundial 2015 (-)	Worlds2015
+l	Campeonato Mundial 2016 (-)	Worlds2016
+l	Campeonato Mundial 2017 (-)	Worlds2017
+l	Campeonato Mundial 2018 (-)	Worlds2018
+l	Evento de Videojuegos (-)	VGE
+l	Evento de Videojuegos	游戏活动
+l	Evento Videojuegos 2013	VGE2013
+l	Evento Videojuegos 2014	VGE2014
+l	Evento Videojuegos 2015	VGE2015
+l	Evento Videojuegos 2016	VGE2016
+l	Evento Videojuegos 2017	VGE2017
+l	Evento Videojuegos 2018	VGE2018
+l	Evento Pokémon	宝可梦活动
+l	Club de Fans de Pokémon	发烧友俱乐部
+l	Programa sobre Pokémon	宝可梦节目
+l	Regalo en línea	在线礼物
+l	Pokémon Global Link	PGL
+l	Evento Pokémon 2013	宝可梦活动13
+l	Evento Pokémon 2014	宝可梦活动14
+l	Evento Pokémon 2015	宝可梦活动15
+l	Evento Pokémon 2016	宝可梦活动16
+l	Evento Pokémon 2017	宝可梦活动17
+l	Evento Pokémon 2018	宝可梦活动18
+l	Pokémon Festa 2013	宝可梦庆典13
+l	Pokémon Festa 2014	宝可梦庆典14
+l	Pokémon Festa 2015	宝可梦庆典15
+l	Pokémon Festa 2016	宝可梦庆典16
+l	Pokémon Festa 2017	宝可梦庆典17
+l	Pokémon Festa 2018	宝可梦庆典18
+l	PokéPark (1)	宝可公园 (1)
+l	PokéPark	宝可公园
+l	PokéPark 2013 (2)	宝可公园13 (2)
+l	PokéPark 2013	宝可公园13
+l	PokéPark 2014 (3)	宝可公园14 (3)
+l	PokéPark 2014	宝可公园14
+l	PokéPark 2015 (4)	宝可公园15 (4)
+l	PokéPark 2015	宝可公园15
+l	PokéPark 2016 (5)	宝可公园16 (5)
+l	PokéPark 2016	宝可公园２０１６
+l	PokéPark 2017 (6)	宝可公园17 (6)
+l	PokéPark 2017	宝可公园２０１７
+l	PokéPark 2018 (7)	宝可公园18 (7)
+l	PokéPark 2018	宝可公园２０１８
+l	Evento	活动会场
+l	Estadio	体育场
+l	Camp. de Videojuegos	VGC
+l	Camp. de Videojuegos 2013	VGC2013
+l	Camp. de Videojuegos 2014	VGC2014
+l	Camp. de Videojuegos 2015	VGC2015
+l	Camp. de Videojuegos 2016	VGC2016
+l	Camp. de Videojuegos 2017	VGC2017
+l	Camp. de Videojuegos 2018	VGC2018
+l	Pareja de la Guardería	培育屋爷爷
+l	Buscatesoros	寻宝猎人
+l	Anciana del Balneario	温泉婆婆
+l	Ruta 1 (Afueras de Hauoli)	１号道路 (好奥乐市郊)
+l	Bahía Kalae	卡拉蔚湾
+l	Mar de Melemele	美乐美乐海
+l	Ciudad Hauoli (Paseo Marítimo)	好奥乐市 (海滩区)
+l	Ciudad Hauoli	好奥乐市
+l	Ciudad Hauoli (Zona Comercial)	好奥乐市 (商业区)
+l	Ciudad Hauoli (Puerto)	好奥乐市 (港口区)
+l	Pueblo Lilii	利利小镇
+l	Senda Mahalo	马哈罗山路
+l	Senda Mahalo (Puente Colgante)	马哈罗山路 (吊桥)
+l	Ruinas de la Guerra	战争遗迹
+l	Ruinas de la Guerra (2)	战争遗迹 (2)
+l	Colina Dequilate	十克拉山丘
+l	Colina Dequilate (Caldera Remota)	十克拉山丘 (最深处的空洞)
+l	Cementerio de Hauoli	好奥乐墓园
+l	Jardines de Melemele	美乐美乐花园
+l	Gruta Unemar	通海洞穴
+l	Huerto de Bayas	树果园
+l	Cueva Sotobosque (Sala de la Prueba)	葱郁洞窟 (考验之地)
+l	Cueva Sotobosque	葱郁洞窟
+l	Cueva Sotobosque (Sala del Dominante)	葱郁洞窟 (霸主居处)
+l	Resort Hanohano	豪诺豪诺度假地
+l	Playa de Hanohano	豪诺豪诺海滩
+l	Jardines de Akala	阿卡拉花园
+l	Pueblo Ohana	欧哈纳镇
+l	Ciudad Kantai	慷待市
+l	Ciudad Konikoni	可霓可市
+l	Avenida Royale	皇家大道
+l	Colina del Recuerdo	回忆之丘
+l	Rancho Ohana	欧哈纳牧场
+l	Área Volcánica Wela	维拉火山公园
+l	Área Volcánica Wela (Sala del Dominante)	维拉火山公园 (霸主居处)
+l	Colina Saltagua	潺潺之丘
+l	Colina Saltagua (Sala del Dominante)	潺潺之丘 (霸主居处)
+l	Jungla Umbría	树荫丛林
+l	Ruinas de la Vida	生命遗迹
+l	Afueras de Akala	阿卡拉岛郊外
+l	Túnel Diglett	地鼠隧道
+l	Resort Hanohano (2)	豪诺豪诺度假地 (2)
+l	Estadio Royale	皇家巨蛋
+l	Playa de Ula-Ula	乌拉乌拉海滩
+l	Aldea Tapu	卡璞村
+l	Desierto de Haina	哈伊纳沙漠
+l	Jardines de Ula-Ula	乌拉乌拉花园
+l	Pueblo Po	魄镇
+l	Ciudad Malíe	马利埃静市
+l	Parque de Malíe	马利埃庭园
+l	Pico Hokulani	辉克拉尼山
+l	Monte Rubor	火特力山
+l	Ruinas de la Cosecha	丰收遗迹
+l	Lago Corosol	日轮湖
+l	Lago Coroluna	月轮湖
+l	Monte Lanakila	拉纳基拉山
+l	Mansión Misteriosa	可疑宅邸
+l	Súper Ultraganga (Local Abandonado)	超值超市 (旧址)
+l	Súper Ultraganga	超值超市
+l	Observ. de Hokulani	辉克拉尼天文台
+l	Jardines de Poni	波尼花园
+l	Prado de Poni	波尼原野
+l	Antiguo Paso de Poni	波尼古道
+l	Arrecife de Poni	波尼鼓浪岩岸
+l	Bosque de Poni	波尼树林
+l	Llanura de Poni	波尼旷野
+l	Costa de Poni	波尼海岸
+l	Pendiente de Poni	波尼险路
+l	Aldea Marina	海洋居民之村
+l	Cañón de Poni	波尼大峡谷
+l	Altar del Sol	日轮祭坛
+l	Altar de la Luna	月轮祭坛
+l	Ruinas del Tránsito	彼岸遗迹
+l	Gruta Desenlace	终结洞窟
+l	Isla Exeggutor	椰蛋树岛
+l	Árbol de Combate	对战树
+l	Paraíso Æther	以太乐园
+l	Ultraabismo	究极深海
+l	Ciudad Malíe (Cabo de las Afueras)	马利埃静市 (市郊海角)
+l	Melemele	美乐美乐
+l	Akala	阿卡拉
+l	Ula-Ula	乌拉乌拉
+l	Poni	波尼
+l	Playa Big Wave	大浪海滩
+l	Cueva Costera	海滩洞穴
+l	Playa de Kantai	慷待海滩
+l	Playa de Poni	波尼海滩
+l	Ultrópolis	究极大都会
+l	Torre Ultrópolis	究极大都会塔
+l	Ultragenerador	究极发电厂
+l	Ultravalle	究极峡谷
+l	Ultradesierto	究极沙漠
+l	Ultrabosque	究极森林
+l	Ultrajungla	究极丛林
+l	Ultraurbe	究极大厦
+l	Ultraespacio Cero	究极空间零地带
+l	Castillo Team Rocket	火箭队城堡
+l	Gruta de la Llanura	旷野洞窟
+l	Valle de los Pikachu	皮卡丘山谷
+l	Ruta 1 (Escuela Entrenadores)	１号道路 (训练家学校)
+l	Túnel del Volcán	分隔岭隧道
+l	Intercambio en conexión (NPC)	连接交换 (NPC)
+l	Kanto (-)	关都地区 (-)
+l	Johto (-)	城都地区 (-)
+l	Hoenn (-)	丰缘地区 (-)
+l	Sinnoh (-)	神奥地区 (-)
+l	Alola	阿罗拉地区
+l	Poké Resort	宝可度假地
+l	Película Pokémon 2019	宝可梦电影１９
+l	Película Pokémon 2020	宝可梦电影２０
+l	Película Pokémon 2021	宝可梦电影２１
+l	Dibujos animados Pokémon	宝可梦动画片
+l	Pokémon Center MEGA TOKYO	超级东京ＰＣ
+l	Pokémon Center Osaka	大阪ＰＣ
+l	Pokémon Center Fukuoka	福冈ＰＣ
+l	Pokémon Center Nagoya	名古屋ＰＣ
+l	Pokémon Center Sapporo	札幌ＰＣ
+l	Pokémon Center Yokohama	横滨ＰＣ
+l	Pokémon Center Tohoku	东北ＰＣ
+l	Pokémon Center TOKYO-BAY	东京湾ＰＣ
+l	Pokémon Center Hiroshima	广岛ＰＣ
+l	Pokémon Center Kyoto	京都ＰＣ
+l	Pokémon Ctr. SKYTREE TOWN	晴空塔城ＰＣ
+l	WCS 2016	WCS２０１６
+l	WCS 2017	WCS２０１７
+l	WCS 2018	WCS２０１８
+l	WCS 2019	WCS２０１９
+l	WCS 2020	WCS２０２０
+l	WCS 2021	WCS２０２１
+l	Worlds	Ｗｏｒｌｄｓ
+l	Worlds 2016	Ｗｏｒｌｄｓ２０１６
+l	Worlds 2017	Ｗｏｒｌｄｓ２０１７
+l	Worlds 2018	Ｗｏｒｌｄｓ２０１８
+l	Worlds 2019	Ｗｏｒｌｄｓ２０１９
+l	Worlds 2020	Ｗｏｒｌｄｓ２０２０
+l	Worlds 2021	Ｗｏｒｌｄｓ２０２１
+l	Evento Videojuegos 2019	VGE２０１９
+l	Evento Videojuegos 2020	VGE２０２０
+l	Evento Videojuegos 2021	VGE２０２１
+l	Pokémon Daisuki Club	发烧友俱乐部
+l	Concierto	音乐会
+l	Evento Pokémon 2019	宝可梦活动１９
+l	Evento Pokémon 2020	宝可梦活动２０
+l	Evento Pokémon 2021	宝可梦活动２１
+l	Evento Pokémon (-)	宝可梦庆典 (-)
+l	Evento Pokémon 2016 (-)	宝可梦庆典１６ (-)
+l	Evento Pokémon 2017 (-)	宝可梦庆典１７ (-)
+l	Evento Pokémon 2018 (-)	宝可梦庆典１８ (-)
+l	Evento Pokémon 2019 (-)	宝可梦庆典１９ (-)
+l	Evento Pokémon 2020 (-)	宝可梦庆典２０ (-)
+l	Evento Pokémon 2021 (-)	宝可梦庆典２１ (-)
+l	PokéPark 2019	宝可公园２０１９
+l	PokéPark 2020	宝可公园２０２０
+l	PokéPark 2021	宝可公园２０２１
+l	VGC 2016	VGC２０１６
+l	VGC 2017	VGC２０１７
+l	VGC 2018	VGC２０１８
+l	VGC 2019	VGC２０１９
+l	VGC 2020	VGC２０２０
+l	VGC 2021	VGC２０２１
+l	Consola Virtual	Virtual Console
+l	Banco de Pokémon	宝可梦虚拟银行
+l	Establecimiento Pokémon	宝可梦的店
+l	versión de prueba	体验版
+l	Versión de prueba	体验版
+l	Club de Entrenadores Pokémon	宝可梦训练家俱乐部
+l	Cuidados Pokémon	寄放屋
+l	Monte Moon	月见山
+l	Central de Energía	无人发电厂
+l	S. S. Anne	圣特安努号
+l	Silph S. A.	西尔佛公司
+l	Película Pokémon 2022	宝可梦电影２２
+l	Película Pokémon 2023	宝可梦电影２３
+l	WCS 2022	WCS２０２２
+l	WCS 2023	WCS２０２３
+l	Worlds 2022	Ｗｏｒｌｄｓ２０２２
+l	Worlds 2023	Ｗｏｒｌｄｓ２０２３
+l	Evento Videojuegos 2022	VGE２０２２
+l	Evento Videojuegos 2023	VGE２０２３
+l	Evento Pokémon 2022	宝可梦活动２２
+l	Evento Pokémon 2023	宝可梦活动２３
+l	Evento Pokémon 2022 (-)	宝可梦庆典２２ (-)
+l	Evento Pokémon 2023 (-)	宝可梦庆典２３ (-)
+l	PokéPark 2022	宝可公园２０２２
+l	PokéPark 2023	宝可公园２０２３
+l	VGC 2022	VGC２０２２
+l	VGC 2023	VGC２０２３
+l	Poké Ball Plus	精灵球 Plus
+l	Pueblo Yarda	化朗镇
+l	Bosque Oniria	微寐森林
+l	Pueblo Par	木杆镇
+l	Estación de Par	木杆镇车站
+l	Ciudad Pistón	机擎市
+l	Estación de Pistón	机擎市车站
+l	Estadio de Pistón	机擎竞技场
+l	Mina de Galar	伽勒尔矿山
+l	Pueblo Hoyuelo	草路镇
+l	Estadio de Hoyuelo	草路竞技场
+l	Pueblo Amura	水舟镇
+l	Estación de Amura	水舟镇车站
+l	Estadio de Amura	水舟竞技场
+l	Afueras de Pistón	机擎市郊外
+l	Mina de Galar n.º 2	第二矿山
+l	Ciudad Artejo	拳关市
+l	Estación de Artejo	拳关市车站
+l	Estadio de Artejo	拳关竞技场
+l	Planta Eléctrica	能源工厂
+l	Corona de la Torre	塔顶
+l	Pueblo Ladera	溯传镇
+l	Estadio de Ladera	溯传竞技场
+l	Bosque Lumirinto	迷光森林
+l	Pueblo Plié	舞姿镇
+l	Estadio de Plié	舞姿竞技场
+l	Ruta 8 (Senda Vaporosa)	８号道路 (泉烟小路)
+l	Ruta 9 (Bahía de Auriga)	９号道路 (战竞湾)
+l	Ruta 9 (Afueras de Crampón)	９号道路 (尖钉镇郊外)
+l	Pueblo Auriga	战竞镇
+l	Estadio de Auriga	战竞竞技场
+l	Pueblo Crampón	尖钉镇
+l	Túnel de la Ruta 9	九路隧道
+l	Est. Colinablanca	白丘车站
+l	Ciudad Puntera	宫门市
+l	Estación de Puntera	宫门市车站
+l	Estadio de Puntera (Sede de la Liga)	宫门竞技场 (宝可梦联盟总部)
+l	Estadio de Puntera	宫门竞技场
+l	Estadio de Puntera (Antesala)	宫门竞技场 (选手休息室)
+l	Punto de Encuentro (Área Silvestre)	集汇空地 (旷野地带)
+l	Punto de Encuentro	集汇空地
+l	Pradera Radiante (Área Silvestre)	煦丽草原 (旷野地带)
+l	Pradera Radiante	煦丽草原
+l	Arboleda Claroscuro (Área Silvestre)	沐光森林 (旷野地带)
+l	Arboleda Claroscuro	沐光森林
+l	Antigua Atalaya (Área Silvestre)	瞭望塔旧址 (旷野地带)
+l	Antigua Atalaya	瞭望塔旧址
+l	Lago Axew (este) (Área Silvestre)	牙牙湖东岸 (旷野地带)
+l	Lago Axew	牙牙湖东岸
+l	Lago Axew (oeste) (Área Silvestre)	牙牙湖西岸 (旷野地带)
+l	Ojo de Axew (Área Silvestre)	牙牙湖之眼 (旷野地带)
+l	Ojo de Axew	牙牙湖之眼
+l	Lago Milotic (sur) (Área Silvestre)	美纳斯湖南岸 (旷野地带)
+l	Lago Milotic	美纳斯湖南岸
+l	Silla del Gigante (Área Silvestre)	巨人凳岩 (旷野地带)
+l	Silla del Gigante	巨人凳岩
+l	Lago Milotic (norte) (Área Silvestre)	美纳斯湖北岸 (旷野地带)
+l	Ribera de Pistón (Área Silvestre)	机擎河岸 (旷野地带)
+l	Ribera de Pistón	机擎河岸
+l	Valle Entrepuentes (Área Silvestre)	桥间空地 (旷野地带)
+l	Valle Entrepuentes	桥间空地
+l	Llanura Pétrea (Área Silvestre)	巨石原野 (旷野地带)
+l	Llanura Pétrea	巨石原野
+l	Cuenca Polvorienta (Área Silvestre)	沙尘洼地 (旷野地带)
+l	Cuenca Polvorienta	沙尘洼地
+l	Espejo del Gigante (Área Silvestre)	巨人镜池 (旷野地带)
+l	Espejo del Gigante	巨人镜池
+l	Cornisa de Artejo (Área Silvestre)	拳关丘陵 (旷野地带)
+l	Cornisa de Artejo	拳关丘陵
+l	Gorro del Gigante (Área Silvestre)	巨人帽岩 (旷野地带)
+l	Gorro del Gigante	巨人帽岩
+l	Lago del Enfado (Área Silvestre)	逆鳞湖 (旷野地带)
+l	Lago del Enfado	逆鳞湖
+l	Est. Área Silvestre	旷野地带车站
+l	Torre Rose	洛兹大厦
+l	Nido Pokémon	某处的巢穴
+l	Prado Reverencia (Isla de la Armadura)	揖礼原野 (铠岛)
+l	Prado Reverencia	揖礼原野
+l	Humedal Frescor (Isla de la Armadura)	清凉湿原 (铠岛)
+l	Humedal Frescor	清凉湿原
+l	Bosque Concentración (Isla de la Armadura)	专注森林 (铠岛)
+l	Bosque Concentración	专注森林
+l	Playa Desafío (Isla de la Armadura)	挑战海滩 (铠岛)
+l	Playa Desafío	挑战海滩
+l	Cueva Contienda (Isla de la Armadura)	战斗洞窟 (铠岛)
+l	Cueva Contienda	战斗洞窟
+l	Ruta Desafío (Isla de la Armadura)	挑战之路 (铠岛)
+l	Ruta Desafío	挑战之路
+l	Cueva Tenacidad (Isla de la Armadura)	斗志洞窟 (铠岛)
+l	Cueva Tenacidad	斗志洞窟
+l	Bahía Circular (Isla de la Armadura)	圆环海湾 (铠岛)
+l	Bahía Circular	圆环海湾
+l	Llano Entrenamiento (Isla de la Armadura)	锻炼平原 (铠岛)
+l	Llano Entrenamiento	锻炼平原
+l	Gruta Calentamiento (Isla de la Armadura)	热身洞穴 (铠岛)
+l	Gruta Calentamiento	热身洞穴
+l	Cuenca Arenosa (Isla de la Armadura)	锅底沙漠 (铠岛)
+l	Cuenca Arenosa	锅底沙漠
+l	Mar Gimnástico (Isla de la Armadura)	健身之海 (铠岛)
+l	Mar Gimnástico	健身之海
+l	Mar Andana (Isla de la Armadura)	列岛海域 (铠岛)
+l	Mar Andana	列岛海域
+l	Mar Islejos (Isla de la Armadura)	离岛海域 (铠岛)
+l	Mar Islejos	离岛海域
+l	Mar Meloso (Isla de la Armadura)	蜂巢海 (铠岛)
+l	Mar Meloso	蜂巢海
+l	Isla Melosa (Isla de la Armadura)	蜂巢岛 (铠岛)
+l	Isla Melosa	蜂巢岛
+l	Dojo Maestro	马师傅武馆
+l	Torre de las Sombras	恶之塔
+l	Torre de las Aguas	水之塔
+l	Estación Armadura	铠岛驿站
+l	Campo Deslizante (Nieves de la Corona)	起橇雪原 (王冠雪原)
+l	Campo Deslizante	起橇雪原
+l	Villa Helada (Nieves de la Corona)	冻凝村 (王冠雪原)
+l	Villa Helada	冻凝村
+l	Campo Bajocero (Nieves de la Corona)	冰点雪原 (王冠雪原)
+l	Campo Bajocero	冰点雪原
+l	Lecho del Gigante (Nieves de la Corona)	巨人睡榻 (王冠雪原)
+l	Lecho del Gigante	巨人睡榻
+l	Viejo Cementerio (Nieves de la Corona)	远古墓地 (王冠雪原)
+l	Viejo Cementerio	远古墓地
+l	Desfiladero Nevado (Nieves de la Corona)	雪中溪谷 (王冠雪原)
+l	Desfiladero Nevado	雪中溪谷
+l	Túnel Ascensión (Nieves de la Corona)	登顶隧道 (王冠雪原)
+l	Túnel Ascensión	登顶隧道
+l	Senda Blancacima (Nieves de la Corona)	通顶雪道 (王冠雪原)
+l	Senda Blancacima	通顶雪道
+l	Templo Corona (Nieves de la Corona)	王冠神殿 (王冠雪原)
+l	Templo Corona	王冠神殿
+l	Suela del Gigante (Nieves de la Corona)	巨人鞋底 (王冠雪原)
+l	Suela del Gigante	巨人鞋底
+l	Grutas Sonamar (Nieves de la Corona)	海鸣洞窟 (王冠雪原)
+l	Grutas Sonamar	海鸣洞窟
+l	Mar Gélido (Nieves de la Corona)	冻海 (王冠雪原)
+l	Mar Gélido	冻海
+l	Encrucijada Tresvías (Nieves de la Corona)	三岔平原 (王冠雪原)
+l	Encrucijada Tresvías	三岔平原
+l	Lago Bolaguna (Nieves de la Corona)	球湖湖畔 (王冠雪原)
+l	Lago Bolaguna	球湖湖畔
+l	Gruta del Lago (Nieves de la Corona)	湖畔洞窟 (王冠雪原)
+l	Gruta del Lago	湖畔洞窟
+l	Colina del Maxiárbol (Nieves de la Corona)	巨树丘陵 (王冠雪原)
+l	Colina del Maxiárbol	巨树丘陵
+l	Ruinas del Dilema	抉择遗迹
+l	Supernido Dinamax	极巨巢穴
+l	Estación Corona	王冠雪原车站
+l	Kanto (?)	关都地区 (?)
+l	Película Pokémon 2024	宝可梦电影２４
+l	WCS 2024	WCS２０２４
+l	Worlds 2024	Ｗｏｒｌｄｓ２０２４
+l	Evento Videojuegos 2024	VGE２０２４
+l	Evento Pokémon 2024	宝可梦活动２４
+l	Evento Pokémon 2024 (-)	宝可梦庆典２４ (-)
+l	PokéPark 2024	宝可公园２０２４
+l	VGC 2024	VGC２０２４
+l	Villa Jubileo	祝庆村
+l	Pradera Obsidiana	黑曜原野
+l	Pantanal Carmesí	红莲湿地
+l	Costa Cobalto	群青海岸
+l	Ladera Corona	天冠山麓
+l	Tundra Alba	纯白冻土
+l	Antigua Aldea Oculta	古昔隐居地
+l	Colina del Anhelo	大志坡
+l	Prado Herradura	蹄铁草原
+l	Senda del Venado	角鹿山道
+l	Loma del Venado	角鹿高岗
+l	Cascada Obsidiana	黑曜瀑布
+l	Gruta Pirita	黑金隧道
+l	Alacena del Bosque	森林膳房
+l	Bosque Recóndito	深幽森林
+l	Arena del Gran Árbol	巨木战场
+l	Foresta Funesta	险林
+l	Planicie Arena	真砂平原
+l	Presa del Estuario	河口堤堰
+l	Campo Aromaflor	荒园开垦地
+l	Isla Hansa	玫瑰岛
+l	base de la pradera	原野基地
+l	Base de la pradera	原野基地
+l	base de la loma	高岗基地
+l	Base de la loma	高岗基地
+l	Vereda del Viento	驰风道
+l	Campo Aromaflor (2)	荒园开垦地 (2)
+l	Puente Erosionado	削石桥
+l	Roca musgo	苔岩
+l	Pradera Áurea	金色平野
+l	Ciénaga Bocazas	大嘴沼泽
+l	Loma Lodosa	泥炭台地
+l	Ciénaga Bermeja	绯红沼
+l	Ladera Derrumbe	隆隆坡
+l	Poblado Diamante	金刚聚落
+l	Rellano Nebuloso	云海山道
+l	Ruinas de la Niebla	云雾遗迹
+l	Banco del Juicio	试炼沙洲
+l	Pradera Aleteo	羽音原野
+l	base del pantanal	湿地基地
+l	Base del pantanal	湿地基地
+l	base del páramo	荒地基地
+l	Base del páramo	荒地基地
+l	Paso Costanero	通海坡
+l	Playa Ginkgo	银杏沙滩
+l	Arboleda Tétrica	鬼枯原
+l	Cala Oculta	后浦
+l	Camino del Tómbolo	沙洲道
+l	Cabo Rocavelo	帷幕海角
+l	Vergel Marino	海草乐园
+l	Isla Escupefuego	吹火岛
+l	Casa de Erio	阿芒的家
+l	Guarida del Gran Pez	大鱼隐岩
+l	Costa Ínsola	望岛滩
+l	Bosque Rompeviento	迎风林
+l	Gruta Pasamar	潮路
+l	base de la playa	沙滩基地
+l	Base de la playa	沙滩基地
+l	base de la costa	海岸基地
+l	Base de la costa	海岸基地
+l	Altar Domo Lava	火山口祠
+l	base de la ladera	山麓基地
+l	Base de la ladera	山麓基地
+l	Loma Sagrada	神前高岗
+l	Bosque Extravío	迷失山林
+l	Cantera Ancestral	古代采石场
+l	Senda Celestial	神阖山道
+l	Manantial Solitario	离泉
+l	Fuente de las Hadas	妖精之泉
+l	Cordillera Derrumbe	隆隆山地
+l	Cañón Lítico	列石山道
+l	Caverna Inmemorial	太古洞穴
+l	Risco Riscoso	攀崖崖
+l	Ruinas Celestiales	神阖寺院遗址
+l	Arena de la Luna	迎月战场
+l	base de la cima	山顶基地
+l	Base de la cima	山顶基地
+l	Paso Píleo	笠云锥道
+l	Columnas Lanza	枪之柱
+l	base de las nieves	雪原基地
+l	Base de las nieves	雪原基地
+l	Valle Nevasca	雪涛谷
+l	Pasaje de la Grieta	冰隙小径
+l	Páramo Algente	酷寒荒地
+l	Témpano Avalugg	冰岩块
+l	Terraza Glaciar	冰河阶坡
+l	Caverna Hiberna	冬蛰洞穴
+l	Cascada Glaliar	冰鬼瀑
+l	Desfiladero Alud	雪崩坡
+l	Senda de la Arena	往战场的路
+l	Poblado Perla	珍珠聚落
+l	Peñasco Espíritu	心形岩山
+l	Cámara Carámbano	冰柱窟
+l	base del glaciar	冰山基地
+l	Base del glaciar	冰山基地
+l	Prado Erióforo	羊胡草原
+l	base de la montaña	山中基地
+l	Base de la montaña	山中基地
+l	Umbral Pétreo	岩门
+l	Templo de Sinnoh	神奥神殿
+l	Roca helada	冻石
+l	Gruta Glacial	冰山地道
+l	Pasaje Oculto	秘密小洞
+l	Sede Galaxia	银河队总部
+l	Bazar	杂货店
+l	Puesto de caramelos	糖果铺
+l	Taller	工艺店
+l	Compañía Ginkgo	银杏商会
+l	Puesto de trueque	易宝摊
+l	Redil	放牧场
+l	Sastrería	衣铺
+l	Salón de peluquería	理发店
+l	Estudio fotográfico	照相馆
+l	Huerta	农场
+l	Dojo	训练场
+l	Estatuilla sagrada	御护石
+l	Residencia	宿舍
+l	Playa del Errante	离散石滩
+l	Mano de Arena	沙手
+l	Senda del Peregrino	巡礼者之路
+l	Ágora de la Plegaria	祈祷广场
+l	Puerta principal	正门
+l	Puerta costera	滨海门
+l	Vía Canal	水脉道
+l	Vía Aromaflor	花苑道
+l	Playa del Albor	起始海滩
+l	Campo de Práctica	野外训练场
+l	Lugar desconocido	陌生的地方
+l	Arena del Escenario	舞台战场
+l	Arena del Magma	熔岩战场
+l	Arena del Glaciar	冰山战场
+l	Termas Nevavista	观雪温泉
+l	Planta baja	１楼
+l	Primera planta	２楼
+l	Segunda planta	３楼
+l	Sótano	地下１楼
+l	Palestra Ursa	熊的比武场
+l	Llanura Diamante	金刚后山
+l	Cerro Aipom	长尾怪手山
+l	Albuferas Chapuzón	戏水潟湖
+l	Bahía Silente	宁静湾
+l	Sede Galaxia (152)	总部前
+l	Puerta principal (153)	正门前
+l	Huerta (154)	农场前
+l	Dojo (155)	训练场前
+l	Galar	伽勒尔地区
+l	Hisui	洗翠地区
+l	Ciudad Jubileo (02)	祝庆市 (02)
+l	Ciudad Jubileo (03)	祝庆市 (03)
+l	Ciudad Jubileo (04)	祝庆市 (04)
+l	Ciudad Jubileo (05)	祝庆市 (05)
+l	Ciudad Jubileo (06)	祝庆市 (06)
+l	Ciudad Jubileo (07)	祝庆市 (07)
+l	Ciudad Jubileo (08)	祝庆市 (08)
+l	Ciudad Jubileo (09)	祝庆市 (09)
+l	Ciudad Jubileo (10)	祝庆市 (10)
+l	Ciudad Jubileo (11)	祝庆市 (11)
+l	Ciudad Jubileo (12)	祝庆市 (12)
+l	Ciudad Jubileo (13)	祝庆市 (13)
+l	Ciudad Jubileo (14)	祝庆市 (14)
+l	Ciudad Jubileo (15)	祝庆市 (15)
+l	Ciudad Jubileo (16)	祝庆市 (16)
+l	Ciudad Jubileo (17)	祝庆市 (17)
+l	Ciudad Jubileo (18)	祝庆市 (18)
+l	Ciudad Jubileo (19)	祝庆市 (19)
+l	Ciudad Jubileo (20)	祝庆市 (20)
+l	Ciudad Jubileo (21)	祝庆市 (21)
+l	Ciudad Jubileo (22)	祝庆市 (22)
+l	Ciudad Jubileo (23)	祝庆市 (23)
+l	Ciudad Jubileo (24)	祝庆市 (24)
+l	Ciudad Canal (02)	水脉市 (02)
+l	Gimnasio Canal	水脉道馆
+l	Ciudad Canal (03)	水脉市 (03)
+l	Ciudad Canal (04)	水脉市 (04)
+l	Ciudad Canal (05)	水脉市 (05)
+l	Ciudad Canal (06)	水脉市 (06)
+l	Ciudad Canal (07)	水脉市 (07)
+l	Ciudad Canal (08)	水脉市 (08)
+l	Ciudad Canal (09)	水脉市 (09)
+l	Ciudad Canal (10)	水脉市 (10)
+l	Ciudad Canal (11)	水脉市 (11)
+l	Ciudad Canal (12)	水脉市 (12)
+l	Ciudad Canal (13)	水脉市 (13)
+l	Ciudad Pirita (02)	黑金市 (02)
+l	Gimnasio Pirita	黑金道馆
+l	Ciudad Pirita (03)	黑金市 (03)
+l	Ciudad Pirita (04)	黑金市 (04)
+l	Ciudad Pirita (05)	黑金市 (05)
+l	Ciudad Pirita (06)	黑金市 (06)
+l	Ciudad Pirita (07)	黑金市 (07)
+l	Ciudad Pirita (08)	黑金市 (08)
+l	Ciudad Pirita (09)	黑金市 (09)
+l	Ciudad Pirita (10)	黑金市 (10)
+l	Ciudad Pirita (11)	黑金市 (11)
+l	Ciudad Pirita (12)	黑金市 (12)
+l	Ciudad Pirita (13)	黑金市 (13)
+l	Ciudad Pirita (14)	黑金市 (14)
+l	Ciudad Pirita (15)	黑金市 (15)
+l	Ciudad Vetusta (02)	百代市 (02)
+l	Gimnasio Vetusta	百代道馆
+l	Gimnasio Vetusta (2)	百代道馆 (2)
+l	Ciudad Vetusta (03)	百代市 (03)
+l	Ciudad Vetusta (04)	百代市 (04)
+l	Ciudad Vetusta (05)	百代市 (05)
+l	Ciudad Vetusta (06)	百代市 (06)
+l	Ciudad Vetusta (07)	百代市 (07)
+l	Ciudad Vetusta (08)	百代市 (08)
+l	Ciudad Vetusta (09)	百代市 (09)
+l	Ciudad Vetusta (10)	百代市 (10)
+l	Ciudad Vetusta (11)	百代市 (11)
+l	Ciudad Vetusta (12)	百代市 (12)
+l	Ciudad Vetusta (13)	百代市 (13)
+l	Ciudad Vetusta (14)	百代市 (14)
+l	Ciudad Vetusta (15)	百代市 (15)
+l	Ciudad Vetusta (16)	百代市 (16)
+l	Ciudad Vetusta (17)	百代市 (17)
+l	Ciudad Vetusta (18)	百代市 (18)
+l	Ciudad Corazón (02)	家缘市 (02)
+l	Gimnasio Corazón	家缘道馆
+l	Gimnasio Corazón (02)	家缘道馆 (02)
+l	Gimnasio Corazón (03)	家缘道馆 (03)
+l	Gimnasio Corazón (04)	家缘道馆 (04)
+l	Gimnasio Corazón (05)	家缘道馆 (05)
+l	Gimnasio Corazón (06)	家缘道馆 (06)
+l	Gimnasio Corazón (07)	家缘道馆 (07)
+l	Gimnasio Corazón (08)	家缘道馆 (08)
+l	Gimnasio Corazón (09)	家缘道馆 (09)
+l	Gimnasio Corazón (10)	家缘道馆 (10)
+l	Gimnasio Corazón (11)	家缘道馆 (11)
+l	Gimnasio Corazón (12)	家缘道馆 (12)
+l	Gimnasio Corazón (13)	家缘道馆 (13)
+l	Ciudad Corazón (03)	家缘市 (03)
+l	Ciudad Corazón (04)	家缘市 (04)
+l	Ciudad Corazón (05)	家缘市 (05)
+l	Ciudad Corazón (06)	家缘市 (06)
+l	Ciudad Corazón (07)	家缘市 (07)
+l	Ciudad Corazón (08)	家缘市 (08)
+l	Ciudad Corazón (09)	家缘市 (09)
+l	Ciudad Corazón (10)	家缘市 (10)
+l	Ciudad Corazón (11)	家缘市 (11)
+l	Ciudad Corazón (12)	家缘市 (12)
+l	Ciudad Corazón (13)	家缘市 (13)
+l	Ciudad Corazón (14)	家缘市 (14)
+l	Ciudad Corazón (15)	家缘市 (15)
+l	Ciudad Corazón (16)	家缘市 (16)
+l	Ciudad Corazón (17)	家缘市 (17)
+l	Ciudad Corazón (18)	家缘市 (18)
+l	Ciudad Corazón (19)	家缘市 (19)
+l	Ciudad Corazón (20)	家缘市 (20)
+l	Ciudad Corazón (21)	家缘市 (21)
+l	Ciudad Corazón (22)	家缘市 (22)
+l	Ciudad Corazón (23)	家缘市 (23)
+l	Ciudad Pradera (02)	野原市 (02)
+l	Gimnasio Pradera	野原道馆
+l	Ciudad Pradera (03)	野原市 (03)
+l	Ciudad Pradera (04)	野原市 (04)
+l	Ciudad Pradera (05)	野原市 (05)
+l	Ciudad Pradera (06)	野原市 (06)
+l	Ciudad Pradera (07)	野原市 (07)
+l	Ciudad Pradera (08)	野原市 (08)
+l	Ciudad Pradera (09)	野原市 (09)
+l	Ciudad Pradera (10)	野原市 (10)
+l	Ciudad Pradera (11)	野原市 (11)
+l	Ciudad Pradera (12)	野原市 (12)
+l	Gimnasio Rocavelo	帷幕道馆
+l	Ciudad Rocavelo (02)	帷幕市 (02)
+l	Ciudad Rocavelo (03)	帷幕市 (03)
+l	Ciudad Rocavelo (04)	帷幕市 (04)
+l	Ciudad Rocavelo (05)	帷幕市 (05)
+l	Ciudad Rocavelo (06)	帷幕市 (06)
+l	Ciudad Rocavelo (07)	帷幕市 (07)
+l	Ciudad Rocavelo (08)	帷幕市 (08)
+l	Ciudad Rocavelo (09)	帷幕市 (09)
+l	Ciudad Rocavelo (10)	帷幕市 (10)
+l	Ciudad Rocavelo (11)	帷幕市 (11)
+l	Ciudad Rocavelo (12)	帷幕市 (12)
+l	Ciudad Rocavelo (13)	帷幕市 (13)
+l	Ciudad Rocavelo (14)	帷幕市 (14)
+l	Ciudad Rocavelo (15)	帷幕市 (15)
+l	Ciudad Rocavelo (16)	帷幕市 (16)
+l	Ciudad Rocavelo (17)	帷幕市 (17)
+l	Ciudad Rocavelo (18)	帷幕市 (18)
+l	Ciudad Marina (02)	滨海市 (02)
+l	Gimnasio Marina	滨海道馆
+l	Gimnasio Marina (2)	滨海道馆 (2)
+l	Gimnasio Marina (3)	滨海道馆 (3)
+l	Ciudad Marina (03)	滨海市 (03)
+l	Ciudad Marina (04)	滨海市 (04)
+l	Ciudad Marina (05)	滨海市 (05)
+l	Ciudad Marina (06)	滨海市 (06)
+l	Ciudad Marina (07)	滨海市 (07)
+l	Ciudad Marina (08)	滨海市 (08)
+l	Ciudad Marina (09)	滨海市 (09)
+l	Ciudad Marina (10)	滨海市 (10)
+l	Ciudad Marina (11)	滨海市 (11)
+l	Ciudad Marina (12)	滨海市 (12)
+l	Ciudad Marina (13)	滨海市 (13)
+l	Ciudad Marina (14)	滨海市 (14)
+l	Ciudad Puntaneva (2)	雪峰市 (2)
+l	Gimnasio Puntaneva	雪峰道馆
+l	Ciudad Puntaneva (3)	雪峰市 (3)
+l	Ciudad Puntaneva (4)	雪峰市 (4)
+l	Ciudad Puntaneva (5)	雪峰市 (5)
+l	Ciudad Puntaneva (6)	雪峰市 (6)
+l	Ciudad Puntaneva (7)	雪峰市 (7)
+l	Liga Pokémon (02)	宝可梦联盟 (02)
+l	Liga Pokémon (03)	宝可梦联盟 (03)
+l	Liga Pokémon (04)	宝可梦联盟 (04)
+l	Liga Pokémon (05)	宝可梦联盟 (05)
+l	Liga Pokémon (06)	宝可梦联盟 (06)
+l	Liga Pokémon (07)	宝可梦联盟 (07)
+l	Liga Pokémon (08)	宝可梦联盟 (08)
+l	Liga Pokémon (09)	宝可梦联盟 (09)
+l	Liga Pokémon (10)	宝可梦联盟 (10)
+l	Liga Pokémon (11)	宝可梦联盟 (11)
+l	Liga Pokémon (12)	宝可梦联盟 (12)
+l	Liga Pokémon (13)	宝可梦联盟 (13)
+l	Liga Pokémon (14)	宝可梦联盟 (14)
+l	Liga Pokémon (15)	宝可梦联盟 (15)
+l	Liga Pokémon (16)	宝可梦联盟 (16)
+l	Liga Pokémon (17)	宝可梦联盟 (17)
+l	Liga Pokémon (18)	宝可梦联盟 (18)
+l	Liga Pokémon (19)	宝可梦联盟 (19)
+l	Zona Combate	战斗区
+l	Zona Combate (2)	战斗区 (2)
+l	Zona Combate (3)	战斗区 (3)
+l	Zona Combate (4)	战斗区 (4)
+l	Zona Combate (5)	战斗区 (5)
+l	Zona Combate (6)	战斗区 (6)
+l	Zona Combate (7)	战斗区 (7)
+l	Zona Combate (8)	战斗区 (8)
+l	Zona Combate (9)	战斗区 (9)
+l	Mina Pirita (2)	黑金炭坑 (2)
+l	Valle Eólico (2)	山谷发电厂 (2)
+l	Bosque Vetusto (2)	百代森林 (2)
+l	Forja Fuego (2)	多多罗钢铁厂 (2)
+l	Monte Corona (02)	天冠山 (02)
+l	Monte Corona (03)	天冠山 (03)
+l	Monte Corona (04)	天冠山 (04)
+l	Monte Corona (05)	天冠山 (05)
+l	Monte Corona (06)	天冠山 (06)
+l	Monte Corona (07)	天冠山 (07)
+l	Monte Corona (08)	天冠山 (08)
+l	Monte Corona (09)	天冠山 (09)
+l	Monte Corona (10)	天冠山 (10)
+l	Monte Corona (11)	天冠山 (11)
+l	Monte Corona (12)	天冠山 (12)
+l	Monte Corona (13)	天冠山 (13)
+l	Columnas Lanza (2)	枪之柱 (2)
+l	Gran Pantano (2)	大湿地 (2)
+l	Gran Pantano (3)	大湿地 (3)
+l	Gran Pantano (4)	大湿地 (4)
+l	Gran Pantano (5)	大湿地 (5)
+l	Gran Pantano (6)	大湿地 (6)
+l	Ruinas Sosiego (02)	随意遗迹 (02)
+l	Ruinas Sosiego (03)	随意遗迹 (03)
+l	Ruinas Sosiego (04)	随意遗迹 (04)
+l	Ruinas Sosiego (05)	随意遗迹 (05)
+l	Ruinas Sosiego (06)	随意遗迹 (06)
+l	Ruinas Sosiego (07)	随意遗迹 (07)
+l	Ruinas Sosiego (08)	随意遗迹 (08)
+l	Ruinas Sosiego (09)	随意遗迹 (09)
+l	Ruinas Sosiego (10)	随意遗迹 (10)
+l	Ruinas Sosiego (11)	随意遗迹 (11)
+l	Ruinas Sosiego (12)	随意遗迹 (12)
+l	Ruinas Sosiego (13)	随意遗迹 (13)
+l	Ruinas Sosiego (14)	随意遗迹 (14)
+l	Ruinas Sosiego (15)	随意遗迹 (15)
+l	Ruinas Sosiego (16)	随意遗迹 (16)
+l	Ruinas Sosiego (17)	随意遗迹 (17)
+l	Ruinas Sosiego (18)	随意遗迹 (18)
+l	Ruinas Sosiego (19)	随意遗迹 (19)
+l	Calle Victoria (2)	冠军之路 (2)
+l	Calle Victoria (3)	冠军之路 (3)
+l	Calle Victoria (4)	冠军之路 (4)
+l	Calle Victoria (5)	冠军之路 (5)
+l	Calle Victoria (6)	冠军之路 (6)
+l	Parque Hansa	玫瑰公园
+l	Prado Aromaflor (2)	花苑花田 (2)
+l	Puerta Pirita (2)	黑金闸口 (2)
+l	Isla Plenilunio (2)	满月岛 (2)
+l	Montaña Dura (2)	严酷山 (2)
+l	Montaña Dura (3)	严酷山 (3)
+l	Montaña Dura (4)	严酷山 (4)
+l	Cueva Retorno (02)	归途洞窟 (02)
+l	Cueva Retorno (03)	归途洞窟 (03)
+l	Cueva Retorno (04)	归途洞窟 (04)
+l	Cueva Retorno (05)	归途洞窟 (05)
+l	Cueva Retorno (06)	归途洞窟 (06)
+l	Cueva Retorno (07)	归途洞窟 (07)
+l	Cueva Retorno (08)	归途洞窟 (08)
+l	Cueva Retorno (09)	归途洞窟 (09)
+l	Cueva Retorno (10)	归途洞窟 (10)
+l	Cueva Retorno (11)	归途洞窟 (11)
+l	Cueva Retorno (12)	归途洞窟 (12)
+l	Cueva Retorno (13)	归途洞窟 (13)
+l	Cueva Retorno (14)	归途洞窟 (14)
+l	Cueva Retorno (15)	归途洞窟 (15)
+l	Cueva Retorno (16)	归途洞窟 (16)
+l	Cueva Retorno (17)	归途洞窟 (17)
+l	Cueva Retorno (18)	归途洞窟 (18)
+l	Cueva Retorno (19)	归途洞窟 (19)
+l	Cueva Retorno (20)	归途洞窟 (20)
+l	Cueva Retorno (21)	归途洞窟 (21)
+l	Templo Puntaneva (2)	雪峰神殿 (2)
+l	Templo Puntaneva (3)	雪峰神殿 (3)
+l	Templo Puntaneva (4)	雪峰神殿 (4)
+l	Templo Puntaneva (5)	雪峰神殿 (5)
+l	Templo Puntaneva (6)	雪峰神殿 (6)
+l	Cueva Extravío (2)	迷幻洞窟 (2)
+l	Mina Ruinamaníaco (Mina del Ruinamaníaco)	遗迹迷洞穴
+l	Mina Ruinamaníaco (Mina del Ruinamaníaco) (2)	遗迹迷洞穴 (2)
+l	Túnel Ruinamaníaco (Túnel del Ruinamaníaco)	遗迹迷隧道
+l	Túnel Ruinamaníaco	遗迹迷隧道
+l	Isla Hierro (2)	钢铁岛 (2)
+l	Isla Hierro (3)	钢铁岛 (3)
+l	Isla Hierro (4)	钢铁岛 (4)
+l	Isla Hierro (5)	钢铁岛 (5)
+l	Isla Hierro (6)	钢铁岛 (6)
+l	Isla Hierro (7)	钢铁岛 (7)
+l	Isla Hierro (8)	钢铁岛 (8)
+l	Vieja Mansión (2)	森之洋馆 (2)
+l	Vieja Mansión (3)	森之洋馆 (3)
+l	Vieja Mansión (4)	森之洋馆 (4)
+l	Vieja Mansión (5)	森之洋馆 (5)
+l	Vieja Mansión (6)	森之洋馆 (6)
+l	Vieja Mansión (7)	森之洋馆 (7)
+l	Vieja Mansión (8)	森之洋馆 (8)
+l	Vieja Mansión (9)	森之洋馆 (9)
+l	Base Galaxia (2)	银河队基地 (2)
+l	Base Galaxia (3)	银河队基地 (3)
+l	Base Galaxia (4)	银河队基地 (4)
+l	Base Galaxia (5)	银河队基地 (5)
+l	Base Galaxia (6)	银河队基地 (6)
+l	Base Galaxia (7)	银河队基地 (7)
+l	Base Galaxia (8)	银河队基地 (8)
+l	Lago Veraz (2)	心齐湖 (2)
+l	Lago Veraz (Caverna Veraz)	心齐湖 (心齐湖洞窟)
+l	Lago Valor (2)	立志湖 (2)
+l	Lago Valor (Caverna Valor)	立志湖 (立志湖洞窟)
+l	Lago Agudeza (2)	睿智湖 (2)
+l	Lago Agudeza (Caverna Agudeza)	睿智湖 (睿智湖洞窟)
+l	Isla Lunanueva (2)	新月岛 (2)
+l	Parque Batalla (2)	对战公园 (2)
+l	Parque Batalla (3)	对战公园 (3)
+l	Parque Batalla (4)	对战公园 (4)
+l	Parque Batalla (5)	对战公园 (5)
+l	Torre Batalla (2)	对战塔 (2)
+l	Torre Batalla (3)	对战塔 (3)
+l	Torre Batalla (4)	对战塔 (4)
+l	Torre Batalla (5)	对战塔 (5)
+l	Torre Batalla (6)	对战塔 (6)
+l	Orilla Valor (2)	立志湖畔 (2)
+l	Orilla Valor (3)	立志湖畔 (3)
+l	Orilla Valor (4)	立志湖畔 (4)
+l	Lugar misterioso (2)	神秘的地方 (2)
+l	Ruta 204 (2)	２０４号道路 (2)
+l	Ruta 205 (2)	２０５号道路 (2)
+l	Ruta 205 (3)	２０５号道路 (3)
+l	Ruta 206 (2)	２０６号道路 (2)
+l	Ruta 208 (2)	２０８号道路 (2)
+l	Ruta 209 (2)	２０９号道路 (2)
+l	Ruta 209 (3)	２０９号道路 (3)
+l	Ruta 209 (4)	２０９号道路 (4)
+l	Ruta 209 (5)	２０９号道路 (5)
+l	Ruta 209 (6)	２０９号道路 (6)
+l	Ruta 210 (2)	２１０号道路 (2)
+l	Ruta 210 (3)	２１０号道路 (3)
+l	Ruta 210 (4)	２１０号道路 (4)
+l	Ruta 211 (2)	２１１号道路 (2)
+l	Ruta 212 (2)	２１２号道路 (2)
+l	Ruta 212 (3)	２１２号道路 (3)
+l	Ruta 212 (4)	２１２号道路 (4)
+l	Ruta 212 (5)	２１２号道路 (5)
+l	Ruta 212 (6)	２１２号道路 (6)
+l	Ruta 213 (2)	２１３号道路 (2)
+l	Ruta 213 (3)	２１３号道路 (3)
+l	Ruta 213 (4)	２１３号道路 (4)
+l	Ruta 213 (5)	２１３号道路 (5)
+l	Ruta 213 (6)	２１３号道路 (6)
+l	Ruta 213 (7)	２１３号道路 (7)
+l	Ruta 214 (2)	２１４号道路 (2)
+l	Ruta 216 (2)	２１６号道路 (2)
+l	Ruta 217 (2)	２１７号道路 (2)
+l	Ruta 217 (3)	２１７号道路 (3)
+l	Ruta 218 (2)	２１８号道路 (2)
+l	Ruta 218 (3)	２１８号道路 (3)
+l	Ruta 221 (2)	２２１号道路 (2)
+l	Ruta 221 (3)	２２１号道路 (3)
+l	Ruta 222 (2)	２２２号道路 (2)
+l	Ruta 222 (3)	２２２号道路 (3)
+l	Ruta 222 (4)	２２２号道路 (4)
+l	Ruta 225 (2)	２２５号道路 (2)
+l	Ruta 227 (2)	２２７号道路 (2)
+l	Ruta 228 (2)	２２８号道路 (2)
+l	Ruta 228 (3)	２２８号道路 (3)
+l	Ruta 228 (4)	２２８号道路 (4)
+l	Lugar misterioso (3)	神秘的地方 (3)
+l	Pueblo Hojaverde (2)	双叶镇 (2)
+l	Pueblo Hojaverde (3)	双叶镇 (3)
+l	Pueblo Hojaverde (4)	双叶镇 (4)
+l	Pueblo Hojaverde (5)	双叶镇 (5)
+l	Pueblo Hojaverde (6)	双叶镇 (6)
+l	Pueblo Hojaverde (7)	双叶镇 (7)
+l	Pueblo Arena (2)	真砂镇 (2)
+l	Pueblo Arena (3)	真砂镇 (3)
+l	Pueblo Arena (4)	真砂镇 (4)
+l	Pueblo Arena (5)	真砂镇 (5)
+l	Pueblo Arena (6)	真砂镇 (6)
+l	Pueblo Arena (7)	真砂镇 (7)
+l	Pueblo Arena (8)	真砂镇 (8)
+l	Pueblo Arena (9)	真砂镇 (9)
+l	Pueblo Aromaflor (2)	花苑镇 (2)
+l	Pueblo Aromaflor (3)	花苑镇 (3)
+l	Pueblo Aromaflor (4)	花苑镇 (4)
+l	Pueblo Aromaflor (5)	花苑镇 (5)
+l	Pueblo Aromaflor (6)	花苑镇 (6)
+l	Pueblo Aromaflor (7)	花苑镇 (7)
+l	Pueblo Aromaflor (8)	花苑镇 (8)
+l	Pueblo Sosiego (02)	随意镇 (02)
+l	Pueblo Sosiego (03)	随意镇 (03)
+l	Pueblo Sosiego (04)	随意镇 (04)
+l	Pueblo Sosiego (05)	随意镇 (05)
+l	Pueblo Sosiego (06)	随意镇 (06)
+l	Pueblo Sosiego (07)	随意镇 (07)
+l	Pueblo Sosiego (08)	随意镇 (08)
+l	Pueblo Sosiego (09)	随意镇 (09)
+l	Pueblo Sosiego (10)	随意镇 (10)
+l	Pueblo Caelestis (2)	神和镇 (2)
+l	Pueblo Caelestis (3)	神和镇 (3)
+l	Pueblo Caelestis (4)	神和镇 (4)
+l	Pueblo Caelestis (5)	神和镇 (5)
+l	Pueblo Caelestis (6)	神和镇 (6)
+l	Pueblo Caelestis (7)	神和镇 (7)
+l	Pueblo Caelestis (8)	神和镇 (8)
+l	Pueblo Caelestis (9)	神和镇 (9)
+l	Zona Sobrevivir (2)	生存区 (2)
+l	Zona Sobrevivir (3)	生存区 (3)
+l	Zona Sobrevivir (4)	生存区 (4)
+l	Zona Sobrevivir (5)	生存区 (5)
+l	Zona Sobrevivir (6)	生存区 (6)
+l	Zona Sobrevivir (7)	生存区 (7)
+l	Zona Sobrevivir (8)	生存区 (8)
+l	Zona Descanso	名胜区
+l	Zona Descanso (02)	名胜区 (02)
+l	Zona Descanso (03)	名胜区 (03)
+l	Zona Descanso (04)	名胜区 (04)
+l	Zona Descanso (05)	名胜区 (05)
+l	Zona Descanso (06)	名胜区 (06)
+l	Zona Descanso (07)	名胜区 (07)
+l	Zona Descanso (08)	名胜区 (08)
+l	Zona Descanso (09)	名胜区 (09)
+l	Zona Descanso (10)	名胜区 (10)
+l	Lugar misterioso (4)	神秘的地方 (4)
+l	Lugar misterioso (5)	神秘的地方 (5)
+l	Ruta 226 (2)	２２６号水路 (2)
+l	Lugar misterioso (6)	神秘的地方 (6)
+l	Lugar misterioso (7)	神秘的地方 (7)
+l	Lugar misterioso (8)	神秘的地方 (8)
+l	Ciudad Vetusta (19)	百代市 (19)
+l	Parque Hansa (2)	玫瑰公园 (2)
+l	Parque Hansa (Sala del Inicio)	玫瑰公园 (引导之厅)
+l	Parque Hansa (Sala de Kanto)	玫瑰公园 (关都之厅)
+l	Parque Hansa (Sala de Johto)	玫瑰公园 (城都之厅)
+l	Parque Hansa (Sala de la Empatía)	玫瑰公园 (心之厅)
+l	Parque Hansa (Sala de la Tierra)	玫瑰公园 (大陆之厅)
+l	Parque Hansa (Sala del Mar)	玫瑰公园 (大海之厅)
+l	Parque Hansa (Sala del Cielo)	玫瑰公园 (天空之厅)
+l	Parque Hansa (Sala del Arcoíris)	玫瑰公园 (彩虹之厅)
+l	Parque Hansa (Sala de la Tormenta)	玫瑰公园 (暴风之厅)
+l	Parque Hansa (Sala de la Genética)	玫瑰公园 (基因之厅)
+l	Parque Hansa (Espacio Puro)	玫瑰公园 (美丽空间)
+l	Parque Hansa (Espacio Arcano)	玫瑰公园 (神秘空间)
+l	Grutas del Subsuelo	地下大洞窟
+l	Grutas del Subsuelo (02)	地下大洞窟 (02)
+l	Grutas del Subsuelo (03)	地下大洞窟 (03)
+l	Grutas del Subsuelo (04)	地下大洞窟 (04)
+l	Grutas del Subsuelo (05)	地下大洞窟 (05)
+l	Grutas del Subsuelo (06)	地下大洞窟 (06)
+l	Grutas del Subsuelo (07)	地下大洞窟 (07)
+l	Grutas del Subsuelo (08)	地下大洞窟 (08)
+l	Grutas del Subsuelo (09)	地下大洞窟 (09)
+l	Grutas del Subsuelo (10)	地下大洞窟 (10)
+l	Grutas del Subsuelo (11)	地下大洞窟 (11)
+l	Grutas del Subsuelo (12)	地下大洞窟 (12)
+l	Grutas del Subsuelo (13)	地下大洞窟 (13)
+l	Grutas del Subsuelo (14)	地下大洞窟 (14)
+l	Grutas del Subsuelo (15)	地下大洞窟 (15)
+l	Grutas del Subsuelo (16)	地下大洞窟 (16)
+l	Grutas del Subsuelo (17)	地下大洞窟 (17)
+l	Grutas del Subsuelo (18)	地下大洞窟 (18)
+l	Grutas del Subsuelo (19)	地下大洞窟 (19)
+l	Grutas del Subsuelo (20)	地下大洞窟 (20)
+l	Grutas del Subsuelo (21)	地下大洞窟 (21)
+l	Grutas del Subsuelo (22)	地下大洞窟 (22)
+l	Grutas del Subsuelo (23)	地下大洞窟 (23)
+l	Grutas del Subsuelo (24)	地下大洞窟 (24)
+l	Grutas del Subsuelo (25)	地下大洞窟 (25)
+l	Grutas del Subsuelo (26)	地下大洞窟 (26)
+l	Grutas del Subsuelo (27)	地下大洞窟 (27)
+l	Grutas del Subsuelo (28)	地下大洞窟 (28)
+l	Grutas del Subsuelo (29)	地下大洞窟 (29)
+l	Grutas del Subsuelo (30)	地下大洞窟 (30)
+l	Grutas del Subsuelo (31)	地下大洞窟 (31)
+l	Grutas del Subsuelo (32)	地下大洞窟 (32)
+l	Grutas del Subsuelo (33)	地下大洞窟 (33)
+l	Grutas del Subsuelo (34)	地下大洞窟 (34)
+l	Grutas del Subsuelo (35)	地下大洞窟 (35)
+l	Grutas del Subsuelo (Cueva Espaciosa)	地下大洞窟 (广阔空洞)
+l	Grutas del Subsuelo (Cueva Pradera)	地下大洞窟 (草原空洞)
+l	Grutas del Subsuelo (Cueva Ribera)	地下大洞窟 (河岸空洞)
+l	Grutas del Subsuelo (Cueva Espaciosa) (02)	地下大洞窟 (广阔空洞) (02)
+l	Grutas del Subsuelo (Cueva Espaciosa) (03)	地下大洞窟 (广阔空洞) (03)
+l	Grutas del Subsuelo (Cueva Pantanosa)	地下大洞窟 (湿地空洞)
+l	Grutas del Subsuelo (Cueva Pradera) (2)	地下大洞窟 (草原空洞) (2)
+l	Grutas del Subsuelo (Cueva Fluvial)	地下大洞窟 (地下水脉空洞)
+l	Grutas del Subsuelo (Cueva Espaciosa) (04)	地下大洞窟 (广阔空洞) (04)
+l	Grutas del Subsuelo (Cueva Fluvial) (2)	地下大洞窟 (地下水脉空洞) (2)
+l	Grutas del Subsuelo (Cueva Fluvial) (3)	地下大洞窟 (地下水脉空洞) (3)
+l	Grutas del Subsuelo (Cueva Espaciosa) (05)	地下大洞窟 (广阔空洞) (05)
+l	Grutas del Subsuelo (Cueva Espaciosa) (06)	地下大洞窟 (广阔空洞) (06)
+l	Grutas del Subsuelo (Cueva Rocosa)	地下大洞窟 (岩石空洞)
+l	Grutas del Subsuelo (Cueva Magma)	地下大洞窟 (熔岩空洞)
+l	Grutas del Subsuelo (Cueva Espaciosa) (07)	地下大洞窟 (广阔空洞) (07)
+l	Grutas del Subsuelo (Cueva Rocosa) (2)	地下大洞窟 (岩石空洞) (2)
+l	Grutas del Subsuelo (Cueva Magma) (2)	地下大洞窟 (熔岩空洞) (2)
+l	Grutas del Subsuelo (Cueva Centelleo)	地下大洞窟 (光辉空洞)
+l	Grutas del Subsuelo (Cueva Caldarena)	地下大洞窟 (热沙空洞)
+l	Grutas del Subsuelo (Cueva Espaciosa) (08)	地下大洞窟 (广阔空洞) (08)
+l	Grutas del Subsuelo (Cueva Espaciosa) (09)	地下大洞窟 (广阔空洞) (09)
+l	Grutas del Subsuelo (Cueva Rocosa) (3)	地下大洞窟 (岩石空洞) (3)
+l	Grutas del Subsuelo (Cueva Espaciosa) (10)	地下大洞窟 (广阔空洞) (10)
+l	Grutas del Subsuelo (Cueva Pradera) (3)	地下大洞窟 (草原空洞) (3)
+l	Grutas del Subsuelo (Cueva Ribera) (2)	地下大洞窟 (河岸空洞) (2)
+l	Grutas del Subsuelo (Cueva Espaciosa) (11)	地下大洞窟 (广阔空洞) (11)
+l	Grutas del Subsuelo (Cueva Pradera) (4)	地下大洞窟 (草原空洞) (4)
+l	Grutas del Subsuelo (Cueva Fluvial) (4)	地下大洞窟 (地下水脉空洞) (4)
+l	Grutas del Subsuelo (Cueva Pantanosa) (2)	地下大洞窟 (湿地空洞) (2)
+l	Grutas del Subsuelo (Cueva Espaciosa) (12)	地下大洞窟 (广阔空洞) (12)
+l	Grutas del Subsuelo (Cueva Espaciosa) (13)	地下大洞窟 (广阔空洞) (13)
+l	Grutas del Subsuelo (Cueva Espaciosa) (14)	地下大洞窟 (广阔空洞) (14)
+l	Grutas del Subsuelo (Cueva Pantanosa) (3)	地下大洞窟 (湿地空洞) (3)
+l	Grutas del Subsuelo (Cueva Ribera) (3)	地下大洞窟 (河岸空洞) (3)
+l	Grutas del Subsuelo (Cueva Carámbano)	地下大洞窟 (冰柱空洞)
+l	Grutas del Subsuelo (Cueva Centelleo) (2)	地下大洞窟 (光辉空洞) (2)
+l	Grutas del Subsuelo (Cueva Centelleo) (3)	地下大洞窟 (光辉空洞) (3)
+l	Grutas del Subsuelo (Cueva Carámbano) (2)	地下大洞窟 (冰柱空洞) (2)
+l	Grutas del Subsuelo (Cueva Carámbano) (3)	地下大洞窟 (冰柱空洞) (3)
+l	Grutas del Subsuelo (Cueva Carámbano) (4)	地下大洞窟 (冰柱空洞) (4)
+l	Grutas del Subsuelo (Cueva Espaciosa) (15)	地下大洞窟 (广阔空洞) (15)
+l	Grutas del Subsuelo (Cueva Espaciosa) (16)	地下大洞窟 (广阔空洞) (16)
+l	Grutas del Subsuelo (Cueva Ventisca)	地下大洞窟 (风雪空洞)
+l	Grutas del Subsuelo (Cueva Ventisca) (2)	地下大洞窟 (风雪空洞) (2)
+l	Grutas del Subsuelo (Cueva Ventisca) (3)	地下大洞窟 (风雪空洞) (3)
+l	Grutas del Subsuelo (Cueva Ventisca) (4)	地下大洞窟 (风雪空洞) (4)
+l	Grutas del Subsuelo (Cueva Pantanosa) (4)	地下大洞窟 (湿地空洞) (4)
+l	Grutas del Subsuelo (Cueva Fluvial) (5)	地下大洞窟 (地下水脉空洞) (5)
+l	Grutas del Subsuelo (Cueva Espaciosa) (17)	地下大洞窟 (广阔空洞) (17)
+l	Grutas del Subsuelo (Cueva Pantanosa) (5)	地下大洞窟 (湿地空洞) (5)
+l	Grutas del Subsuelo (Cueva Espaciosa) (18)	地下大洞窟 (广阔空洞) (18)
+l	Grutas del Subsuelo (Cueva Fluvial) (6)	地下大洞窟 (地下水脉空洞) (6)
+l	Grutas del Subsuelo (Cueva Rocosa) (4)	地下大洞窟 (岩石空洞) (4)
+l	Grutas del Subsuelo (Cueva Pantanosa) (6)	地下大洞窟 (湿地空洞) (6)
+l	Grutas del Subsuelo (Cueva Espaciosa) (19)	地下大洞窟 (广阔空洞) (19)
+l	Grutas del Subsuelo (Cueva Caldarena) (2)	地下大洞窟 (热沙空洞) (2)
+l	Grutas del Subsuelo (Cueva Magma) (3)	地下大洞窟 (熔岩空洞) (3)
+l	Grutas del Subsuelo (Cueva Centelleo) (4)	地下大洞窟 (光辉空洞) (4)
+l	Grutas del Subsuelo (Cueva Magma) (4)	地下大洞窟 (熔岩空洞) (4)
+l	Grutas del Subsuelo (Cueva Rocosa) (5)	地下大洞窟 (岩石空洞) (5)
+l	Grutas del Subsuelo (Cueva Fluvial) (7)	地下大洞窟 (地下水脉空洞) (7)
+l	Grutas del Subsuelo (Cueva Pradera) (5)	地下大洞窟 (草原空洞) (5)
+l	Grutas del Subsuelo (Cueva Espaciosa) (20)	地下大洞窟 (广阔空洞) (20)
+l	Grutas del Subsuelo (Cueva Pantanosa) (7)	地下大洞窟 (湿地空洞) (7)
+l	Grutas del Subsuelo (Cueva Rocosa) (6)	地下大洞窟 (岩石空洞) (6)
+l	Grutas del Subsuelo (Cueva Caldarena) (3)	地下大洞窟 (热沙空洞) (3)
+l	Grutas del Subsuelo (Cueva Magma) (5)	地下大洞窟 (熔岩空洞) (5)
+l	Grutas del Subsuelo (Caverna Reflelago)	地下大洞窟 (水镜大空洞)
+l	Grutas del Subsuelo (Caverna Peñasco)	地下大洞窟 (断崖大空洞)
+l	Grutas del Subsuelo (Caverna Solana)	地下大洞窟 (暖阳大空洞)
+l	Grutas del Subsuelo (Caverna Claroestela)	地下大洞窟 (星影大空洞)
+l	Grutas del Subsuelo (Caverna Glaciar)	地下大洞窟 (冰河大空洞)
+l	Grutas del Subsuelo (Caverna Insondable)	地下大洞窟 (无底沼泽大空洞)
+l	Grutas del Subsuelo (Caverna Typhlosion)	地下大洞窟 (火爆兽大空洞)
+l	Sala del Origen (2)	起始之殿 (2)
+l	Parque Hansa (Sala de la Distorsión)	玫瑰公园 (毁坏之厅)
+l	Grutas del Subsuelo (Base Secreta)	地下大洞窟 (秘密基地)
+l	Grutas del Subsuelo (Base Secreta) (02)	地下大洞窟 (秘密基地) (02)
+l	Grutas del Subsuelo (Base Secreta) (03)	地下大洞窟 (秘密基地) (03)
+l	Grutas del Subsuelo (Base Secreta) (04)	地下大洞窟 (秘密基地) (04)
+l	Parque Hansa (Sala de la Distorsión) (2)	玫瑰公园 (毁坏之厅) (2)
+l	Parque Hansa (3)	玫瑰公园 (3)
+l	Ciudad Jubileo (25)	祝庆市 (25)
+l	Grutas del Subsuelo (Base Secreta) (05)	地下大洞窟 (秘密基地) (05)
+l	Grutas del Subsuelo (Base Secreta) (06)	地下大洞窟 (秘密基地) (06)
+l	Grutas del Subsuelo (Base Secreta) (07)	地下大洞窟 (秘密基地) (07)
+l	Grutas del Subsuelo (Base Secreta) (08)	地下大洞窟 (秘密基地) (08)
+l	Grutas del Subsuelo (Base Secreta) (09)	地下大洞窟 (秘密基地) (09)
+l	Grutas del Subsuelo (Base Secreta) (10)	地下大洞窟 (秘密基地) (10)
+l	Grutas del Subsuelo (Base Secreta) (11)	地下大洞窟 (秘密基地) (11)
+l	Grutas del Subsuelo (Base Secreta) (12)	地下大洞窟 (秘密基地) (12)
+l	Grutas del Subsuelo (Base Secreta) (13)	地下大洞窟 (秘密基地) (13)
+l	Grutas del Subsuelo (Base Secreta) (14)	地下大洞窟 (秘密基地) (14)
+l	Grutas del Subsuelo (Base Secreta) (15)	地下大洞窟 (秘密基地) (15)
+l	Grutas del Subsuelo (Base Secreta) (16)	地下大洞窟 (秘密基地) (16)
+l	Grutas del Subsuelo (Base Secreta) (17)	地下大洞窟 (秘密基地) (17)
+l	Grutas del Subsuelo (Base Secreta) (18)	地下大洞窟 (秘密基地) (18)
+l	Grutas del Subsuelo (Base Secreta) (19)	地下大洞窟 (秘密基地) (19)
+l	Grutas del Subsuelo (Base Secreta) (20)	地下大洞窟 (秘密基地) (20)
+l	Grutas del Subsuelo (Base Secreta) (21)	地下大洞窟 (秘密基地) (21)
+l	Grutas del Subsuelo (Base Secreta) (22)	地下大洞窟 (秘密基地) (22)
+l	Grutas del Subsuelo (Base Secreta) (23)	地下大洞窟 (秘密基地) (23)
+l	Grutas del Subsuelo (Base Secreta) (24)	地下大洞窟 (秘密基地) (24)
+l	Grutas del Subsuelo (Base Secreta) (25)	地下大洞窟 (秘密基地) (25)
+l	Parque Hansa (Sala del Inicio) (2)	玫瑰公园 (引导之厅) (2)
+l	Parque Hansa (Sala de Kanto) (2)	玫瑰公园 (关都之厅) (2)
+l	Parque Hansa (Sala de Johto) (2)	玫瑰公园 (城都之厅) (2)
+l	Parque Hansa (Sala de la Empatía) (2)	玫瑰公园 (心之厅) (2)
+l	Parque Hansa (Sala de la Tierra) (2)	玫瑰公园 (大陆之厅) (2)
+l	Parque Hansa (Sala del Mar) (2)	玫瑰公园 (大海之厅) (2)
+l	Parque Hansa (Sala del Cielo) (2)	玫瑰公园 (天空之厅) (2)
+l	Parque Hansa (Sala del Arcoíris) (2)	玫瑰公园 (彩虹之厅) (2)
+l	Parque Hansa (Sala de la Tormenta) (2)	玫瑰公园 (暴风之厅) (2)
+l	Parque Hansa (Sala de la Genética) (2)	玫瑰公园 (基因之厅) (2)
+l	Kanto (2)	关都地区 (2)
+l	Hoenn (2)	丰缘地区 (2)
+l	Johto (2)	城都地区 (2)
+l	Kanto (3)	关都地区 (3)
+l	Sinnoh (2)	神奥地区 (2)
+l	Evento de Videojuegos (2)	游戏活动
+l	Evento Pokémon (2)	宝可梦庆典
+l	Evento Pokémon 2019 (2)	宝可梦庆典１９
+l	Evento Pokémon 2020 (2)	宝可梦庆典２０
+l	Evento Pokémon 2021 (2)	宝可梦庆典２１
+l	Evento Pokémon 2022 (2)	宝可梦庆典２２
+l	Evento Pokémon 2023 (2)	宝可梦庆典２３
+l	Evento Pokémon 2024 (2)	宝可梦庆典２４
+l	Cuidados Pokémon (2)	寄放屋夫妻
+l	Cuidados Pokémon (3)	寄放屋夫妻 (2)
+l	lugar misterioso	神秘的地方
+l	lugar lejano (-)	遥远的地方 (-)
+l	Área 1 (Sur)	南第１区
+l	Área 1	西第１区
+l	Ciudad Meseta (1)	桌台市 (1)
+l	Ciudad Meseta	桌台市
+l	Área 2 (Sur)	南第２区
+l	Área 2	北第２区
+l	Área 4 (Sur)	南第４区
+l	Área 4	南第４区
+l	Área 6 (Sur) (1)	南第６区 (1)
+l	Área 6	南第６区
+l	Área 5 (Sur)	南第５区
+l	Área 5	南第５区
+l	Área 3 (Sur)	南第３区
+l	Área 3	北第３区
+l	Área 1 (Oeste) (1)	西第１区 (1)
+l	Desierto Rostiz	烘烘沙漠
+l	Área 2 (Oeste)	西第２区
+l	Área 3 (Oeste)	西第３区
+l	Bosquejada (1)	印记树林 (1)
+l	Bosquejada	印记树林
+l	Área 3 (Este)	东第３区
+l	Área 1 (Este) (1)	东第１区 (1)
+l	Área 2 (Este)	东第２区
+l	Sierra Napada (1)	霜抹山 (1)
+l	Sierra Napada	霜抹山
+l	Lago Cazola (1)	大锅湖 (1)
+l	Lago Cazola	大锅湖
+l	Sierra Napada (2)	霜抹山 (2)
+l	Área 3 (Norte) (1)	北第３区 (1)
+l	Área 1 (Norte)	北第１区
+l	Área 2 (Norte)	北第２区
+l	foso de Paldea	帕底亚巨坑
+l	Foso de Paldea	帕底亚巨坑
+l	Puerta Cero (1)	零区闸口 (1)
+l	Puerta Cero	零区闸口
+l	Puerta Cero (2)	零区闸口 (2)
+l	Mar Meridional de Paldea	南帕底亚海
+l	Mar Occidental de Paldea	西帕底亚海
+l	Mar Oriental de Paldea	东帕底亚海
+l	Mar Septentrional de Paldea	北帕底亚海
+l	Gruta Caleta	海湾洞穴
+l	Área 6 (Sur) (2)	南第６区 (2)
+l	Sima de Alforno	焙固空洞
+l	Sierra Napada (3)	霜抹山 (3)
+l	Gruta Vestura	锦穴山道
+l	Sendero de Cahíz	小匙小径
+l	Ciudad Meseta (2)	桌台市 (2)
+l	Ciudad Meseta (3)	桌台市 (3)
+l	Ciudad Cántara	玻瓶市
+l	Ciudad Leudal	酿光市
+l	Pueblo Cahíz	小匙镇
+l	Pueblo Ataifor	平碟镇
+l	Pueblo Pirotín	圆模镇
+l	Pueblo Altamía	深钵镇
+l	Pueblo Marinada	渍沁镇
+l	Pueblo Mestura	锦汇镇
+l	Pueblo Veta	穴扎镇
+l	Pueblo Hozkailu	冰柜镇
+l	Pueblo Alforno	焙固镇
+l	Área 2 (Norte) (2)	北第２区 (2)
+l	Base del Escuadrón Caph	王良一小队基地
+l	Área 1 (Oeste) (2)	西第１区 (2)
+l	Base del Escuadrón Segin	阁道二小队基地
+l	Área 3 (Norte) (2)	北第３区 (2)
+l	Base del Escuadrón Ruchbah	阁道三小队基地
+l	Área 1 (Este) (2)	东第１区 (2)
+l	Base del Escuadrón Schedar	王良四小队基地
+l	Bosquejada (2)	印记树林 (2)
+l	Base del Escuadrón Tsih	策星小队基地
+l	Lago Cazola (2)	大锅湖 (2)
+l	Alameda Socarrada	锅巴林道
+l	Área Cero (1)	第零区 (1)
+l	Área Cero	第零区
+l	unidad de observación 1	第１观测站
+l	Unidad de observación 1	第１观测站
+l	Área Cero (2)	第零区 (2)
+l	unidad de observación 2	第２观测站
+l	Unidad de observación 2	第２观测站
+l	Área Cero (3)	第零区 (3)
+l	unidad de observación 3	第３观测站
+l	Unidad de observación 3	第３观测站
+l	Área Cero (4)	第零区 (4)
+l	unidad de observación 4	第４观测站
+l	Unidad de observación 4	第４观测站
+l	Laboratorio Cero (1)	零区研究所 (1)
+l	Laboratorio Cero	零区研究所
+l	Laboratorio Cero (2)	零区研究所 (2)
+l	Laboratorio Cero (3)	零区研究所 (3)
+l	Área Cero (5)	第零区 (5)
+l	Área Cero (6)	第零区 (6)
+l	Área Cero (7)	第零区 (7)
+l	Academia Naranja	橘子学院
+l	Academia Uva	葡萄学院
+l	Carretera de Noroteo	北上街道
+l	Villa Versui	翠绿镇
+l	Colina Manzanar	苹果之丘
+l	Parque de los compatrones	宝伴广场
+l	Senda Jarana	起舞山道
+l	centro cultural de Noroteo	北上中心
+l	Centro cultural de Noroteo	北上中心
+l	Monte Ogro (1)	鬼山 (1)
+l	Monte Ogro	鬼山
+l	Gruta del Pavor	恐洞
+l	Monte Ogro (2)	鬼山 (2)
+l	Fauces del Ogro	鬼齿洞
+l	Monte Ogro (3)	鬼山 (3)
+l	Monte Ogro (4)	鬼山 (4)
+l	Lago Cristalino (1)	晶光池 (1)
+l	Lago Cristalino	晶光池
+l	cima del Monte Ogro (1)	鬼山山顶 (1)
+l	Cima del Monte Ogro	鬼山山顶
+l	Lago Cristalino (2)	晶光池 (2)
+l	cima del Monte Ogro (2)	鬼山山顶 (2)
+l	Pradera Glicina	藤花原
+l	Ribera Confluencia	汇流河滩
+l	Desfiladero del Cuerno	鬼角峡谷
+l	Elíseo Baldío	乐土荒地
+l	Campos Prístinos de Noroteo (1)	北上原生区 (1)
+l	Campos Prístinos de Noroteo	北上原生区
+l	Soto Sempiterno	永久森林
+l	Campos Prístinos de Noroteo (2)	北上原生区 (2)
+l	Paso del Averno	地狱谷
+l	Monte Ogro (5)	鬼山 (5)
+l	Cueva Aguafría	冷水洞
+l	Academia Arándano	蓝莓学园
+l	Área Árida	草原区
+l	Área Costera	海岸区
+l	Área Escarpada	峡谷区
+l	Área Polar	极地区
+l	Plaza Cúbica	中心广场
+l	Plaza Árida	草原广场
+l	Plaza Costera	海岸广场
+l	Plaza Escarpada	峡谷广场
+l	Plaza Polar	极地广场
+l	Gruta Electrorroca	电气石岩窟
+l	Laberinto Lumbre	火光迷宫
+l	Caverna Abisal Cero (1)	零之大空洞 (1)
+l	Caverna Abisal Cero	零之大空洞
+l	Caverna Abisal Cero (2)	零之大空洞 (2)
+l	Biodomo	生态巨蛋
+l	Pícnic	野餐
+l	Cueva cristalina	结晶洞窟
+l	Película Pokémon 2025	宝可梦电影２５
+l	Película Pokémon 2026	宝可梦电影２６
+l	Película Pokémon 2027	宝可梦电影２７
+l	Película Pokémon 2028	宝可梦电影２８
+l	WCS 2025	WCS２０２５
+l	WCS 2026	WCS２０２６
+l	WCS 2027	WCS２０２７
+l	WCS 2028	WCS２０２８
+l	Worlds 2025	Ｗｏｒｌｄｓ２０２５
+l	Worlds 2026	Ｗｏｒｌｄｓ２０２６
+l	Worlds 2027	Ｗｏｒｌｄｓ２０２７
+l	Worlds 2028	Ｗｏｒｌｄｓ２０２８
+l	Evento de Videojuegos 2023	VGE２０２３
+l	Evento de Videojuegos 2024	VGE２０２４
+l	Evento de Videojuegos 2025	VGE２０２５
+l	Evento de Videojuegos 2026	VGE２０２６
+l	Evento de Videojuegos 2027	VGE２０２７
+l	Evento de Videojuegos 2028	VGE２０２８
+l	Evento Pokémon 2025	宝可梦活动２５
+l	Evento Pokémon 2026	宝可梦活动２６
+l	Evento Pokémon 2027	宝可梦活动２７
+l	Evento Pokémon 2028	宝可梦活动２８
+l	Evento Pokémon 2025 (-)	宝可梦庆典２５ (-)
+l	Evento Pokémon 2026 (-)	宝可梦庆典２６ (-)
+l	Evento Pokémon 2027 (-)	宝可梦庆典２７ (-)
+l	Evento Pokémon 2028 (-)	宝可梦庆典２８ (-)
+l	PokéPark 2025	宝可公园２０２５
+l	PokéPark 2026	宝可公园２０２６
+l	PokéPark 2027	宝可公园２０２７
+l	PokéPark 2028	宝可公园２０２８
+l	VGC 2025	VGC２０２５
+l	VGC 2026	VGC２０２６
+l	VGC 2027	VGC２０２７
+l	VGC 2028	VGC２０２８
+l	Cinio	吉尼亚
+l	Distrito Verde	翡绿区
+l	Distrito Azul	浦蓝区
+l	Distrito Rosa	蓉粉区
+l	Distrito Rojo	榴红区
+l	Distrito Amarillo	琼黄区
+l	Plaza Central	中央广场
+l	Avenida Primavera	春日大道
+l	Avenida Verano	夏日大道
+l	Avenida Otoño	秋日大道
+l	Avenida Invierno	冬日大道
+l	Canal Saison	四季运河
+l	Vía Verde (2)	翡绿大道 (2)
+l	Bulevar Sur	南侧大道
+l	Bulevar Sur (2)	南侧大道 (2)
+l	Distrito Verde: sector 1	翡绿１号街区
+l	Distrito Verde: sector 3	翡绿３号街区
+l	Canal Affluer	库流水路
+l	Distrito Verde: sector 6	翡绿６号街区
+l	Distrito Verde: sector 7	翡绿７号街区
+l	Estación Luminalia Sur	密阿雷南站前
+l	Distrito Verde: sector 2	翡绿２号街区
+l	Distrito Verde: sector 4	翡绿４号街区
+l	Distrito Verde: sector 5	翡绿５号街区
+l	Distrito Verde: sector 8	翡绿８号街区
+l	Distrito Verde: sector 9	翡绿９号街区
+l	Plaza Verde	绿色广场
+l	Vía Azul	浦蓝大道
+l	Vía Azul (2)	浦蓝大道 (2)
+l	Bulevar Sur (3)	南侧大道 (3)
+l	Bulevar Sur (4)	南侧大道 (4)
+l	Distrito Azul: sector 1	浦蓝１号街区
+l	Distrito Azul: sector 3	浦蓝３号街区
+l	Parque Embelese	发呆公园
+l	Distrito Azul: sector 5	浦蓝５号街区
+l	Distrito Azul: sector 7	浦蓝７号街区
+l	Distrito Azul: sector 2	浦蓝２号街区
+l	Distrito Azul: sector 4	浦蓝４号街区
+l	Rincón Nadená	空空空地
+l	Distrito Azul: sector 6	浦蓝６号街区
+l	Distrito Azul: sector 8	浦蓝８号街区
+l	Distrito Azul: sector 9	浦蓝９号街区
+l	Distrito Azul: sector 10	浦蓝１０号街区
+l	Plaza Azul	蓝色广场
+l	Vía Rosa	蓉粉大道
+l	Vía Rosa (2)	蓉粉大道 (2)
+l	Bulevar Sur (5)	南侧大道 (5)
+l	Bulevar Norte	北侧大道
+l	Distrito Rosa: sector 1	蓉粉１号街区
+l	Distrito Rosa: sector 3	蓉粉３号街区
+l	Distrito Rosa: sector 5	蓉粉５号街区
+l	Distrito Rosa: sector 6	蓉粉６号街区
+l	Subestación Eléctrica	密阿雷变电站
+l	Distrito Rosa: sector 2	蓉粉２号街区
+l	Distrito Rosa: sector 4	蓉粉４号街区
+l	Distrito Rosa: sector 7	蓉粉７号街区
+l	Quastelar S. A.	阔星公司
+l	Distrito Rosa: sector 8	蓉粉８号街区
+l	Distrito Rosa: sector 9	蓉粉９号街区
+l	Plaza Rosa	粉色广场
+l	Vía Roja	榴红大道
+l	Vía Roja (2)	榴红大道 (2)
+l	Bulevar Norte (2)	北侧大道 (2)
+l	Bulevar Norte (3)	北侧大道 (3)
+l	Distrito Rojo: sector 1	榴红１号街区
+l	Distrito Rojo: sector 3	榴红３号街区
+l	Distrito Rojo: sector 4	榴红４号街区
+l	Distrito Rojo: sector 5	榴红５号街区
+l	Distrito Rojo: sector 7	榴红７号街区
+l	Distrito Rojo: sector 2	榴红２号街区
+l	Escuela Perseida	艾特瓦鲁学校
+l	Distrito Rojo: sector 6	榴红６号街区
+l	Cementerio Bonnuit	安息墓地
+l	Distrito Rojo: sector 8	榴红８号街区
+l	Plaza Roja	红色广场
+l	Vía Amarilla	琼黄大道
+l	Vía Amarilla (2)	琼黄大道 (2)
+l	Bulevar Norte (4)	北侧大道 (4)
+l	Bulevar Norte (5)	北侧大道 (5)
+l	Distrito Amarillo: sector 1	琼黄１号街区
+l	Distrito Amarillo: sector 3	琼黄３号街区
+l	Distrito Amarillo: sector 4	琼黄４号街区
+l	Distrito Amarillo: sector 5	琼黄５号街区
+l	Distrito Amarillo: sector 7	琼黄７号街区
+l	Distrito Amarillo: sector 8	琼黄８号街区
+l	Distrito Amarillo: sector 2	琼黄２号街区
+l	Paseo Saison	四季运河沿岸
+l	Distrito Amarillo: sector 6	琼黄６号街区
+l	Distrito Amarillo: sector 9	琼黄９号街区
+l	Distrito Amarillo: sector 10	琼黄１０号街区
+l	Distrito Amarillo: sector 11	琼黄１１号街区
+l	Distrito Amarillo: sector 12	琼黄１２号街区
+l	Plaza Amarilla	黄色广场
+l	Bulevar del Viento	风之大道
+l	Museo de Arte de Luminalia	密阿雷美术馆
+l	Centro Pokémon del Distrito Verde	宝可梦中心：翡绿
+l	Hotel Z	旅馆Ｚ
+l	Handsome & Cía.	帅哥侦探事务所
+l	Quastelar S. A. (2)	阔星公司 (2)
+l	Construcciones Radix	木根工程
+l	Plaza Verde (2)	绿色广场 (2)
+l	Estación Luminalia Sur (2)	密阿雷南站
+l	Plaza Azul (2)	蓝色广场 (2)
+l	Sede del Clan Corrosión	锈蚀组事务所
+l	Centro Pokémon del Distrito Azul	宝可梦中心：浦蓝
+l	Centro Pokémon de la Avenida Primavera	宝可梦中心：春日大道
+l	Plaza Rosa (2)	粉色广场 (2)
+l	Café Lysson	弗拉达利咖啡店
+l	Centro Pokémon del Distrito Rosa	宝可梦中心：蓉粉
+l	Centro Pokémon de la Plaza Rosa	宝可梦中心：粉色广场
+l	Plaza Roja (2)	红色广场 (2)
+l	Gran Hotel Ricachilton	秀丽世大酒店
+l	Centro Pokémon del Distrito Rojo	宝可梦中心：榴红
+l	Centro Pokémon de la Plaza Central	宝可梦中心：中央
+l	Plaza Amarilla (2)	黄色广场 (2)
+l	Dojo del Círculo Justiciero	正义社道场
+l	Centro Pokémon del Distrito Amarillo	宝可梦中心：琼黄
+l	Centro Pokémon de la Avenida Invierno	宝可梦中心：冬日大道
+l	Peluquería	美发沙龙
+l	Boutique de la Piedra	石头馆
+l	Boutique Poké Ball	精灵球馆
+l	Gears	集而饰
+l	Boutique Très Chic	时尚服饰馆
+l	Restaurante Le Mindundi	谱通餐馆
+l	Café Vorágine	龙卷风咖啡馆
+l	Cafetería Prêt-à-Sorber	时髦咖啡馆
+l	Café Rubor	帕生咖啡店
+l	Empty Room (Abandoned Building)	空き部屋(廃ビル)
+l	Empty Room	空き部屋(廃ビル)
+l	Sewer Entrance	地下水道入口
+l	Dispar	极特潮
+l	Héros	BRAVELY
+l	PosTrès Bon	Dessert du jour
+l	Mercazul	浦蓝市集
+l	Internaria	唯我空间
+l	RitmiK	FORIA
+l	Triatlón Azul	铁三浦蓝店
+l	Óptica Defog	名镜眼镜
+l	Paramie	戴带屋
+l	Salón Camerino	包厢沙龙
+l	Café Can Can	汪汪咖啡馆
+l	Café Soleil	旭日咖啡馆
+l	Cafetería Enfoque	定焦咖啡馆
+l	Alcantarillas de Luminalia	密阿雷下水道
+l	Café Recreo	友友乐咖啡馆
+l	Café Sobre Ruedas	回旋咖啡馆
+l	Café Galanes	英俊咖啡馆
+l	Café Cuco	罗雀咖啡馆
+l	Decalle	每日卓衣
+l	Énergie	爱能极
+l	Passe-temps	昔日时光
+l	La Suertuda	小幸运
+l	ARTElier	Pinceau
+l	Somnus	NAPTIME
+l	Polvorosa	鞋踏实地
+l	El Marcadillo	玛尔卡珠
+l	Brillí Fabulosa	GinGin☆女孩
+l	Brillí Glamurosa	GinGin☆漂亮
+l	Brillí Sport	GinGin☆活泼
+l	Obscura	AND NIGHT
+l	De Buena Capa	COAT
+l	Rite Gothique	MINUIT RITE
+l	Maduraleza	尚・雅致
+l	Lucerna	晶火
+l	Corte Magnífico	尚・璀璨
+l	Muy Fan	BIG FAN
+l	Densoku Luminalia	电速密阿雷店
+l	Zapateau	好鞋家
+l	Taller Testa	头头工坊
+l	Brillí Cuqui	GinGin☆可爱
+l	Kikonashi	雅着
+l	Luxon	SUBATOMIC
+l	Luxon 4	SUBATOMIC 4
+l	Élégance	逸品
+l	Ropatrópolis	裳之国
+l	Triatlón Rojo	铁三榴红店
+l	País de Pisadas	履之国
+l	Tornade	炫风
+l	Restaurante Nifú Nifà	贰流餐馆
+l	Sushi Tres Delicias	回转梦想家高级餐厅
+l	Restaurante Le Postín	鼎极餐馆
+l	Alcantarillas de Luminalia (2)	密阿雷下水道 (2)
+l	Café Concordia	牵绊咖啡馆
+l	Café Quintaesencia	极训咖啡馆
+l	La Claqueta	开拍咖啡馆
+l	Café Contienda	对战迷咖啡馆
+l	Zona salvaje 17	１７号野生特区
+l	Zona salvaje 1	１号野生特区
+l	Zona salvaje 2	２号野生特区
+l	Zona salvaje 12	１２号野生特区
+l	Zona salvaje 10	１０号野生特区
+l	Zona salvaje 5	５号野生特区
+l	Zona salvaje 16	１６号野生特区
+l	Zona salvaje 14	１４号野生特区
+l	Zona salvaje 9	９号野生特区
+l	Zona salvaje 18	１８号野生特区
+l	Zona salvaje 7	７号野生特区
+l	Zona salvaje 13	１３号野生特区
+l	Zona salvaje 4	４号野生特区
+l	Zona salvaje 3	３号野生特区
+l	Zona salvaje 15	１５号野生特区
+l	Zona salvaje 19	１９号野生特区
+l	Zona salvaje 6	６号野生特区
+l	Zona salvaje 11	１１号野生特区
+l	Zona salvaje 8	８号野生特区
+l	Zona salvaje 20	２０号野生特区
+l	Zona de combate	对战特区
+l	Pasaje de la Alegría	幸福廊街
+l	Pasaje de la Sombra	幽影廊街
+l	Galería Claro de Luna	澄月廊街
+l	Pasaje del Palacio	宫廷廊街
+l	Dojo del Círculo Justiciero (2)	正义社道场 (2)
+l	Hotel Z (2)	旅馆Ｚ (2)
+l	Construcciones Radix (2)	木根工程 (2)
+l	Gran Hotel Ricachilton (2)	秀丽世大酒店 (2)
+l	Sede del Clan Corrosión (2)	锈蚀组事务所 (2)
+l	Estación Luminalia Sur (3)	密阿雷南站 (2)
+l	Quastelar S. A. (3)	阔星公司 (3)
+l	Restaurante Le Mindundi (2)	谱通餐馆 (2)
+l	Restaurante Nifú Nifà (2)	贰流餐馆 (2)
+l	Restaurante Le Postín (2)	鼎极餐馆 (2)
+l	Sushi Tres Delicias (2)	回转梦想家高级餐厅 (2)
+l	Handsome & Cía. (2)	帅哥侦探事务所 (2)
+l	Laboratorio Pokémon (2)	宝可梦研究所 (2)
+l	Local vacante	商住楼
+l	Museo de Arte de Luminalia (2)	密阿雷美术馆 (2)
+l	Café Lysson (2)	弗拉达利咖啡店 (2)
+l	Alcantarillas	下水道
+l	Habitación 201	２０１号客房
+l	Habitación 202	２０２号客房
+l	Habitación 203	２０３号客房
+l	Habitación 204	２０４号客房
+l	Luminalia Dimensional	异次元密阿雷
+l	Portal	异次元入口
+l	Paraje Catastrófico	异次元密阿雷：灾祸之地
+l	Coto Aislado	异次元密阿雷：孤高狩猎场
+l	Buffet de Sushi	异次元密阿雷：饱足寿司店
+l	Espacio de la Clarividencia	异次元密阿雷：千里眼之域
+l	Averno Abrasador	异次元密阿雷：火焰地狱
+l	Isla Lunanueva de Pesadilla	异次元密阿雷：噩梦新月岛
+l	Mar del Albor	异次元密阿雷：始源之海
+l	Tierra del Ocaso	异次元密阿雷：终结之地
+l	Gran Pilar Celeste	异次元密阿雷：长空之柱
+l	Intercambio en conexión (2)	连接交换 (2)
+l	Paldea	帕底亚地区
+l	Laboratorio Pokémon (-)	宝可梦研究所 (-)
+l	Zona salvaje 11 (-)	１１号野生特区 (-)
+l	Museo de Arte de Luminalia (-)	密阿雷美术馆 (-)
+l	Escuela Perseida (-)	艾特瓦鲁学校 (-)
+l	Distrito Rosa: sector 2 (-)	蓉粉２号街区 (-)
+l	Bulevar Norte (-)	北侧大道 (-)
+l	Distrito Rojo: sector 1 (-)	榴红１号街区 (-)
+l	Luminalia Dimensional (-)	异次元密阿雷 (-)
+l	Quastelar S. A. (-)	阔星公司 (-)
+l	Quastelar S. A.	阔星公司
+l	Evento Pokémon 2025 (2)	宝可梦庆典２５
+l	Evento Pokémon 2026 (2)	宝可梦庆典２６
+l	Evento Pokémon 2027 (2)	宝可梦庆典２７
+l	Evento Pokémon 2028 (2)	宝可梦庆典２８
+l	Ciudad Luminalia (-)	密阿雷市 (-)

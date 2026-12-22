@@ -39,6 +39,8 @@ import com.savedex.app.ui.theme.LocalReduceMotion
 import com.savedex.app.ui.theme.SaveDexColors
 import com.savedex.app.ui.theme.typeColor
 import com.savedex.app.ui.theme.typeContentColor
+import com.savedex.core.domain.Term
+import com.savedex.core.domain.tr
 
 @Composable
 fun TypeChip(
@@ -57,7 +59,7 @@ fun TypeChip(
             .background(Brush.verticalGradient(listOf(top, base)))
             .border(width = 1.dp, color = Color.White.copy(alpha = 0.45f), shape = shape)
             .padding(horizontal = if (compact) 8.dp else 10.dp, vertical = if (compact) 2.dp else 4.dp)
-            .semantics(mergeDescendants = true) { contentDescription = "Tipo $typeName" },
+            .semantics(mergeDescendants = true) { contentDescription = tr("Tipo {0}", Term.TYPE.of(typeName)) },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
@@ -73,7 +75,7 @@ fun TypeChip(
             }
         }
         Text(
-            text = typeName,
+            text = Term.TYPE.of(typeName),
             style = MaterialTheme.typography.labelMedium,
             color = content,
             maxLines = 1,
@@ -108,7 +110,7 @@ fun StatBar(
         modifier = modifier
             .fillMaxWidth()
             .semantics(mergeDescendants = true) {
-                contentDescription = "$label: $safeValue de $safeMax"
+                contentDescription = tr("{0}: {1} de {2}", label, safeValue, safeMax)
             },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),

@@ -21,7 +21,8 @@ class FakeBankRepository : BankRepository {
 
     override suspend fun get(id: String): BankEntry? = entries.value[id]
 
-    override suspend fun firstFreePosition(): Pair<Int, Int> = 0 to entries.value.size
+    override suspend fun firstFreePosition(): Pair<Int, Int> =
+        0 to generateSequence(0) { it + 1 }.first { slot -> entries.value.values.none { it.slot == slot } }
 
     override suspend fun upsert(entry: BankEntry) {
         if (failUpsert) throw IOException("bank full")

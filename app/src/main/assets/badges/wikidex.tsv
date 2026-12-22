@@ -122,10 +122,10 @@ SWSH|0|Medalla Planta|Medalla_Planta_EpEc.png
 SWSH|1|Medalla Agua|Medalla_Agua_EpEc.png
 SWSH|2|Medalla Fuego|Medalla_Fuego_EpEc.png
 SWSH|3|Medalla Lucha|Medalla_Lucha_EpEc.png
-SWSH|4|Medalla Roca|Medalla_Roca_EpEc.png
+SWSH|4|Medalla Roca (Galar)|Medalla_Roca_EpEc.png
 SWSH|5|Medalla Hielo|Medalla_Hielo_EpEc.png
 SWSH|6|Medalla Siniestro|Medalla_Siniestro_EpEc.png
-SWSH|7|Medalla Dragón|Medalla_Dragón_EpEc.png
+SWSH|7|Medalla Dragón (Galar)|Medalla_Dragón_EpEc.png
 BDSP|0|Medalla Lignito|Medalla_Lignito_DBPR.png
 BDSP|1|Medalla Bosque|Medalla_Bosque_DBPR.png
 BDSP|2|Medalla Adoquín|Medalla_Adoquín_DBPR.png
@@ -134,3 +134,35 @@ BDSP|4|Medalla Reliquia|Medalla_Reliquia_DBPR.png
 BDSP|5|Medalla Mina|Medalla_Mina_DBPR.png
 BDSP|6|Medalla Carámbano|Medalla_Carámbano_DBPR.png
 BDSP|7|Medalla Faro|Medalla_Faro_DBPR.png
+SM|0|Entrenador Pokémon oficial|pokewiki:SoMo_Stempel_(Pokémon-Trainer).png
+SM|1|Prueba de Melemele superada|pokewiki:SoMo_Stempel_(Mele-Mele-Prüfungen_bestanden).png
+SM|2|Prueba de Akala superada|pokewiki:SoMo_Stempel_(Akala-Prüfungen_bestanden).png
+SM|3|Prueba de Ula-Ula superada|pokewiki:SoMo_Stempel_(Ula-Ula-Prüfungen_bestanden).png
+SM|4|Prueba de Poni superada|pokewiki:SoMo_Stempel_(Poni-Prüfungen_bestanden).png
+SM|5|Recorrido insular superado|pokewiki:SoMo_Stempel_(Inselwanderschaft_abgeschlossen).png
+SM|6|Pokédex de Melemele completada|pokewiki:SoMo_Stempel_(Mele-Mele-Pokédex).png
+SM|7|Pokédex de Akala completada|pokewiki:SoMo_Stempel_(Akala-Pokédex).png
+SM|8|Pokédex de Ula-Ula completada|pokewiki:SoMo_Stempel_(Ula-Ula-Pokédex).png
+SM|9|Pokédex de Poni completada|pokewiki:SoMo_Stempel_(Poni-Pokédex).png
+SM|10|Pokédex de Alola completada|pokewiki:So_Stempel_(Alola-Pokédex).png
+SM|11|50 victorias seguidas en combates individuales|pokewiki:SoMo_Stempel_Super-Einzelkampf.png
+SM|12|50 victorias seguidas en combates dobles|pokewiki:SoMo_Stempel_Super-Doppelkampf.png
+SM|13|50 victorias seguidas en combates múltiples|pokewiki:SoMo_Stempel_Super-Multikampf.png
+SM|14|Dominio del Pokévisor|pokewiki:SoMo_Stempel_(Meisterhafter_Pokémon-Sucher).png
+MN|10|Pokédex de Alola completada|pokewiki:Mo_Stempel_(Alola-Pokédex).png
+USUM|0|Entrenador Pokémon oficial|pokewiki:SoMo_Stempel_(Pokémon-Trainer).png
+USUM|1|Prueba de Melemele superada|pokewiki:SoMo_Stempel_(Mele-Mele-Prüfungen_bestanden).png
+USUM|2|Prueba de Akala superada|pokewiki:SoMo_Stempel_(Akala-Prüfungen_bestanden).png
+USUM|3|Prueba de Ula-Ula superada|pokewiki:SoMo_Stempel_(Ula-Ula-Prüfungen_bestanden).png
+USUM|4|Prueba de Poni superada|pokewiki:SoMo_Stempel_(Poni-Prüfungen_bestanden).png
+USUM|5|Recorrido insular superado|pokewiki:SoMo_Stempel_(Inselwanderschaft_abgeschlossen).png
+USUM|6|Pokédex de Melemele completada|pokewiki:SoMo_Stempel_(Mele-Mele-Pokédex).png
+USUM|7|Pokédex de Akala completada|pokewiki:SoMo_Stempel_(Akala-Pokédex).png
+USUM|8|Pokédex de Ula-Ula completada|pokewiki:SoMo_Stempel_(Ula-Ula-Pokédex).png
+USUM|9|Pokédex de Poni completada|pokewiki:SoMo_Stempel_(Poni-Pokédex).png
+USUM|10|Pokédex de Alola completada|pokewiki:US_Stempel_(Alola-Pokédex).png
+USUM|11|50 victorias seguidas en combates individuales|pokewiki:SoMo_Stempel_Super-Einzelkampf.png
+USUM|12|50 victorias seguidas en combates dobles|pokewiki:SoMo_Stempel_Super-Doppelkampf.png
+USUM|13|50 victorias seguidas en combates múltiples|pokewiki:SoMo_Stempel_Super-Multikampf.png
+USUM|14|Dominio del Pokévisor|pokewiki:SoMo_Stempel_(Meisterhafter_Pokémon-Sucher).png
+UM|10|Pokédex de Alola completada|pokewiki:UM_Stempel_(Alola-Pokédex).png

@@ -2,6 +2,7 @@ package com.savedex.app
 
 import androidx.lifecycle.viewModelScope
 import com.savedex.app.audio.Sfx
+import com.savedex.app.tutorial.TutorialEvent
 import com.savedex.app.ui.screens.friendlyStorageError
 import com.savedex.core.domain.EditResult
 import com.savedex.core.domain.Game
@@ -10,8 +11,13 @@ import com.savedex.core.domain.SaveContents
 import com.savedex.core.domain.SaveEdit
 import com.savedex.core.domain.SaveSlot
 import com.savedex.core.domain.SlotRef
+import com.savedex.core.domain.boxLabel
+import com.savedex.core.domain.shownName
+import com.savedex.core.domain.slotLabel
+import com.savedex.core.domain.tr
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -38,7 +44,9 @@ abstract class GameViewModelLayer(
         lastSparkledKey = null
         mutableState.update { it.copy(gameScreen = GameScreenUiState(gameId = gameId, tab = tab)) }
         slotsJob = viewModelScope.launch {
-            deps.saveRepository.observeSlots(gameId).collect { slots ->
+            // The slots of every save of this title, the open one first.
+            val members = current.familyOf(gameId)?.members.orEmpty().map { it.id }.filter { it != gameId }
+            combine((listOf(gameId) + members).map { deps.saveRepository.observeSlots(it) }) { it.toList().flatten() }.collect { slots ->
                 mutableState.update {
                     if (it.gameScreen.gameId != gameId) return@update it
                     it.copy(gameScreen = it.gameScreen.copy(slots = slots))
@@ -52,11 +60,29 @@ abstract class GameViewModelLayer(
                 loadGameContents(game, silent = false)
             } else {
                 mutableState.update {
-                    it.copy(gameScreen = it.gameScreen.copy(loadError = "No se encontró el juego."))
+                    it.copy(gameScreen = it.gameScreen.copy(loadError = tr("No se encontró el juego.")))
                 }
             }
         }
     }
+
+    /** Goes on in another save of the open title: its boxes and party take the place of the current ones. */
+    fun openSibling(gameId: String) {
+        if (current.gameScreen.gameId == gameId || current.gameScreen.busy) return
+        prefer(gameId)
+        mutableState.update { state ->
+            state.copy(
+                navStack = state.navStack.map { if (it is AppRoute.GameDetail) AppRoute.GameDetail(gameId) else it },
+                highlightedGameId = gameId,
+            )
+        }
+        clearSelection()
+        emitSfx(Sfx.Open)
+        openGameScreen(gameId, GameTab.BOXES)
+    }
+
+    /** The save [slot] belongs to, which with several saves of a title may not be the open one. */
+    private fun gameOf(slot: SaveSlot): Game? = current.games.firstOrNull { it.id == slot.gameId }
 
     protected fun closeGameScreen() {
         slotsJob?.cancel()
@@ -82,7 +108,7 @@ abstract class GameViewModelLayer(
             val result = withContext(Dispatchers.IO) { runCatching { inspectAndRemember(game) } }
             val contents = result.getOrNull()
             val error = result.exceptionOrNull()?.let(::friendlyStorageError)
-                ?: if (contents == null) "SaveDex no reconoció este archivo como una partida válida." else null
+                ?: if (contents == null) tr("SaveDex no reconoció este archivo como una partida válida.") else null
             if (current.gameScreen.gameId != game.id) return@launch
             mutableState.update {
                 val lastBox = contents?.boxes?.lastIndex ?: -1
@@ -131,11 +157,20 @@ abstract class GameViewModelLayer(
     }
 
     fun selectGameTab(tab: GameTab) {
+        // What is held survives going from the boxes to the party and back: that is how it changes place.
+        val keepsHeld = tab != GameTab.SLOTS
         mutableState.update {
-            it.copy(gameScreen = it.gameScreen.copy(tab = tab, heldFrom = null, heldInfo = null))
+            it.copy(
+                gameScreen = it.gameScreen.copy(
+                    tab = tab,
+                    heldFrom = it.gameScreen.heldFrom.takeIf { keepsHeld },
+                    heldInfo = it.gameScreen.heldInfo.takeIf { keepsHeld },
+                ),
+            )
         }
         if (tab == GameTab.SLOTS) {
             clearSelection()
+            onTutorialEvent(TutorialEvent.SLOTS_OPENED)
             return
         }
         val game = current.currentGame ?: return
@@ -174,7 +209,7 @@ abstract class GameViewModelLayer(
             selectPokemon(
                 SelectedPokemon(
                     info = info,
-                    originLabel = box.name.ifBlank { "Caja ${box.index + 1}" },
+                    originLabel = boxLabel(box.name, box.index),
                     sourceGameId = screen.gameId,
                     slotRef = SlotRef(box.index, slotIndex),
                 ),
@@ -190,11 +225,20 @@ abstract class GameViewModelLayer(
         val box = screen.contents?.boxes?.getOrNull(screen.boxIndex) ?: return
         val held = screen.heldFrom
         if (held == null) {
-            onGameBoxCellFocused(slotIndex)
+            // A second tap on the same slot opens its menu: with touch alone there is no A or Y button.
+            if (slotIndex == screen.focusedBoxSlot && holdsSelection(SlotRef(box.index, slotIndex))) {
+                showInGameQuickActions(game)
+            } else {
+                onGameBoxCellFocused(slotIndex)
+            }
             return
         }
         dropOn(game, held, SlotRef(box.index, slotIndex))
     }
+
+    /** True when [ref] is what the actions would act on: the selected creature, or an empty slot with none selected. */
+    private fun holdsSelection(ref: SlotRef): Boolean =
+        current.selectedPokemon?.slotRef == ref.takeIf { pokemonAt(current.gameScreen.contents, it) != null }
 
     fun toggleGamePickup(ref: SlotRef) {
         val game = current.currentGame ?: return
@@ -225,7 +269,7 @@ abstract class GameViewModelLayer(
         selectPokemon(
             SelectedPokemon(
                 info = info,
-                originLabel = "Equipo · Posición ${index + 1}",
+                originLabel = tr("Equipo · Posición {0}", index + 1),
                 sourceGameId = screen.gameId,
                 slotRef = SlotRef(SlotRef.PARTY, index),
             ),
@@ -236,7 +280,7 @@ abstract class GameViewModelLayer(
         val game = current.currentGame ?: return
         val held = current.gameScreen.heldFrom
         if (held == null) {
-            onPartyFocused(index)
+            if (holdsSelection(SlotRef(SlotRef.PARTY, index))) showInGameQuickActions(game) else onPartyFocused(index)
             return
         }
         dropOn(game, held, SlotRef(SlotRef.PARTY, index))
@@ -282,9 +326,10 @@ abstract class GameViewModelLayer(
         withWriteWarning {
             if (current.gameScreen.busy) return@withWriteWarning
             mutableState.update { it.copy(gameScreen = it.gameScreen.copy(heldFrom = null, heldInfo = null)) }
-            runEdit(game, "Moviendo criatura…", "No se pudo mover", onSuccess = {
+            runEdit(game, tr("Moviendo Pokémon…"), tr("No se pudo mover"), onSuccess = {
                 emitSfx(Sfx.Drop)
-                showToast("Movimiento guardado")
+                showToast(tr("Movimiento guardado"))
+                onTutorialEvent(TutorialEvent.MOVED)
             }) { deps.editSave(game.id, listOf(SaveEdit.Move(from, to))) }
         }
     }
@@ -310,14 +355,16 @@ abstract class GameViewModelLayer(
                 }
                 val name = selected.info.shortName()
                 if (copy) {
-                    runEdit(game, "Copiando al banco…", "No se pudo copiar al banco", onSuccess = {
+                    runEdit(game, tr("Copiando al banco…"), tr("No se pudo copiar al banco"), onSuccess = {
                         emitSfx(Sfx.Success)
-                        showToast("$name copiado al banco")
+                        showToast(tr("{0} copiado al banco", name))
+                        onTutorialEvent(TutorialEvent.DEPOSITED)
                     }) { deps.deposit(game.id, slot, keepOriginal = true) }
                 } else {
-                    runEdit(game, "Enviando al banco…", "No se pudo enviar al banco", onSuccess = {
+                    runEdit(game, tr("Enviando al banco…"), tr("No se pudo enviar al banco"), onSuccess = {
                         emitSfx(Sfx.Success)
-                        showToast("$name enviado al banco")
+                        showToast(tr("{0} enviado al banco", name))
+                        onTutorialEvent(TutorialEvent.DEPOSITED)
                     }) { deps.deposit(game.id, slot) }
                 }
             }
@@ -363,9 +410,9 @@ abstract class GameViewModelLayer(
         dismissDialog()
         val game = current.games.firstOrNull { it.id == gameId } ?: return
         withWriteWarning {
-            runEdit(game, "Renombrando caja…", "No se pudo renombrar", onSuccess = {
+            runEdit(game, tr("Renombrando caja…"), tr("No se pudo renombrar"), onSuccess = {
                 emitSfx(Sfx.Success)
-                showToast("Caja renombrada")
+                showToast(tr("Caja renombrada"))
             }) { deps.editSave(game.id, listOf(SaveEdit.RenameBox(boxIndex, trimmed))) }
         }
     }
@@ -392,7 +439,7 @@ abstract class GameViewModelLayer(
         sendToBank = { dismissDialog(); requestDepositSelected() },
         copyToBank = { dismissDialog(); requestCopyToBank() },
         edit = { dismissDialog(); ref?.let { openEdit(game.id, it) } },
-        create = { dismissDialog(); openCreate(game.id) },
+        create = { dismissDialog(); openCreate(game.id, into = emptyBoxSlotInFocus()) },
         reload = { dismissDialog(); loadGameContents(game, silent = false) },
         goToBank = { dismissDialog(); navigateTo(AppRoute.Bank) },
         removeGame = { mutableState.update { it.copy(dialog = AppDialog.DeleteGame(game)) } },
@@ -403,7 +450,19 @@ abstract class GameViewModelLayer(
 
     /** With no creature selected the menu carries the game-level actions, so none is lost. */
     internal fun emptySlotQuickActions(game: Game, screen: GameScreenUiState): List<QuickActionItem> =
-        emptySlotMenu(current.settings.advancedMode, screen.tab != GameTab.SLOTS, menuHandlers(game, null))
+        emptySlotMenu(
+            current.settings.advancedMode,
+            screen.tab != GameTab.SLOTS,
+            menuHandlers(game, null),
+            onEmptySlot = emptyBoxSlotInFocus() != null,
+        )
+
+    private fun emptyBoxSlotInFocus(): SlotRef? {
+        val screen = current.gameScreen
+        val box = screen.contents?.boxes?.getOrNull(screen.boxIndex)?.takeIf { screen.tab == GameTab.BOXES } ?: return null
+        val slot = screen.focusedBoxSlot
+        return if (slot in box.slots.indices && box.slots[slot] == null) SlotRef(box.index, slot) else null
+    }
 
     // ---- Slots and versions ----
 
@@ -429,8 +488,8 @@ abstract class GameViewModelLayer(
                 }
             }.onSuccess {
                 emitSfx(Sfx.Success)
-                showToast("Partida creada")
-            }.onFailure { showError("No se pudo crear la partida", friendlyStorageError(it)) }
+                showToast(tr("Partida creada"))
+            }.onFailure { showError(tr("No se pudo crear la partida"), friendlyStorageError(it)) }
         }
     }
 
@@ -447,25 +506,25 @@ abstract class GameViewModelLayer(
             runCatching { withContext(Dispatchers.IO) { deps.renameSlot(slot.id, trimmed) } }
                 .onSuccess {
                     emitSfx(Sfx.Success)
-                    showToast("Nombre cambiado")
+                    showToast(tr("Nombre cambiado"))
                 }
-                .onFailure { showError("No se pudo cambiar el nombre", friendlyStorageError(it)) }
+                .onFailure { showError(tr("No se pudo cambiar el nombre"), friendlyStorageError(it)) }
         }
     }
 
     fun requestActivateSlot(slot: SaveSlot) {
-        val game = current.currentGame ?: return
+        val game = gameOf(slot) ?: return
         mutableState.update {
             it.copy(
                 dialog = AppDialog.Confirm(
-                    title = "Activar \"${slot.name}\"",
+                    title = tr("Activar \"{0}\"", slotLabel(slot.name)),
                     message = if (current.slotPreviews[slot.id]?.isNewGame == true) {
-                        "Esta partida está vacía: el juego empezará desde cero (Nueva partida). Antes de cambiar, " +
-                            "el estado actual del emulador se guarda en la partida activa."
+                        tr("Esta partida está vacía: el juego empezará desde cero (Nueva partida). Antes de cambiar, " +
+                            "el estado actual del emulador se guarda en la partida activa.")
                     } else {
-                        "Antes de cambiar, el estado actual del emulador se guarda en la partida activa."
+                        tr("Antes de cambiar, el estado actual del emulador se guarda en la partida activa.")
                     },
-                    confirmLabel = "Activar",
+                    confirmLabel = tr("Activar"),
                     onConfirm = {
                         dismissDialog()
                         withWriteWarning { performActivateSlot(game, slot.id) }
@@ -478,7 +537,7 @@ abstract class GameViewModelLayer(
 
     private fun performActivateSlot(game: Game, targetSlotId: String) {
         if (current.gameScreen.busy) return
-        setGameBusy("Activando partida…")
+        setGameBusy(tr("Activando partida…"))
         viewModelScope.launch {
             val result = withContext(Dispatchers.IO) {
                 runCatching { deps.activateSlot(game.id, targetSlotId, game.realPath) }
@@ -487,16 +546,15 @@ abstract class GameViewModelLayer(
             result.onSuccess {
                 emitSfx(Sfx.Success)
                 invalidateGameContents(game)
-                showToast("Partida activada")
-            }.onFailure { showError("No se pudo activar la partida", friendlyStorageError(it)) }
+                showToast(tr("Partida activada"))
+            }.onFailure { showError(tr("No se pudo activar la partida"), friendlyStorageError(it)) }
         }
     }
 
-    fun backupActiveSlot() {
-        val game = current.currentGame ?: return
-        val active = current.gameScreen.slots.firstOrNull { it.isActive } ?: return
+    fun backupActiveSlot(active: SaveSlot) {
+        val game = gameOf(active) ?: return
         if (current.gameScreen.busy) return
-        setGameBusy("Creando copia…")
+        setGameBusy(tr("Creando copia…"))
         viewModelScope.launch {
             val result = withContext(Dispatchers.IO) {
                 runCatching { deps.backupSave(active.id, game.realPath) }
@@ -504,8 +562,8 @@ abstract class GameViewModelLayer(
             setGameBusy(null)
             result.onSuccess {
                 emitSfx(Sfx.Success)
-                showToast("Copia de seguridad al día")
-            }.onFailure { showError("No se pudo hacer la copia", friendlyStorageError(it)) }
+                showToast(tr("Copia de seguridad al día"))
+            }.onFailure { showError(tr("No se pudo hacer la copia"), friendlyStorageError(it)) }
         }
     }
 
@@ -529,14 +587,14 @@ abstract class GameViewModelLayer(
         }
     }
 
-    fun requestRestoreVersion(slotId: String, versionId: String, formattedDate: String) {
-        val game = current.currentGame ?: return
+    fun requestRestoreVersion(slot: SaveSlot, versionId: String, formattedDate: String) {
+        val game = gameOf(slot) ?: return
         mutableState.update {
             it.copy(
                 dialog = AppDialog.Confirm(
-                    title = "Restaurar versión",
-                    message = "Se restaurará la copia del $formattedDate. El estado actual se guarda antes de sobrescribirlo.",
-                    confirmLabel = "Restaurar",
+                    title = tr("Restaurar versión"),
+                    message = tr("Se restaurará la copia del {0}. El estado actual se guarda antes de sobrescribirlo.", formattedDate),
+                    confirmLabel = tr("Restaurar"),
                     onConfirm = {
                         dismissDialog()
                         withWriteWarning { performRestoreVersion(game, versionId) }
@@ -549,7 +607,7 @@ abstract class GameViewModelLayer(
 
     private fun performRestoreVersion(game: Game, versionId: String) {
         if (current.gameScreen.busy) return
-        setGameBusy("Restaurando versión…")
+        setGameBusy(tr("Restaurando versión…"))
         viewModelScope.launch {
             val result = withContext(Dispatchers.IO) {
                 runCatching { deps.restoreVersion(versionId, game.realPath) }
@@ -558,10 +616,10 @@ abstract class GameViewModelLayer(
             result.onSuccess {
                 emitSfx(Sfx.Success)
                 invalidateGameContents(game)
-                showToast("Versión restaurada en el emulador")
-            }.onFailure { showError("No se pudo restaurar", friendlyStorageError(it)) }
+                showToast(tr("Versión restaurada en el emulador"))
+            }.onFailure { showError(tr("No se pudo restaurar"), friendlyStorageError(it)) }
         }
     }
 }
 
-internal fun PokemonInfo.shortName(): String = if (egg) "Huevo" else nickname.ifBlank { speciesName }
+internal fun PokemonInfo.shortName(): String = shownName

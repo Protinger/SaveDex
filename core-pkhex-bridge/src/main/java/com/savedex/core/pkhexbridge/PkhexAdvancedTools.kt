@@ -8,6 +8,7 @@ import com.savedex.core.domain.LegalityVerdict
 import com.savedex.core.domain.PokemonDraft
 import com.savedex.core.domain.SlotRef
 import com.savedex.core.domain.SpeciesOptions
+import com.savedex.core.domain.Texts
 import javax.inject.Inject
 import org.json.JSONObject
 
@@ -43,5 +44,12 @@ class PkhexAdvancedTools @Inject constructor() : AdvancedTools {
         request(save, { JSONObject().put("op", "legalize").put("draft", draft.toJson()) }, ::parseDraftResult)
 
     private suspend fun <T> request(save: ByteArray, body: () -> JSONObject, parse: (String) -> T): T? =
-        bridgeCall { NativeBridge.advanced(save, body().toString())?.let(parse) }
+        bridgeCall { NativeBridge.advanced(save, body().put("language", reportLanguage()).toString())?.let(parse) }
+}
+
+/** PKHeX has no Portuguese; its explanations are in English there. */
+private fun reportLanguage(): String = when (val language = Texts.language) {
+    "pt" -> "en"
+    "zh" -> "zh-Hans"
+    else -> language
 }

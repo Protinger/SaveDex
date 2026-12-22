@@ -2,6 +2,8 @@ package com.savedex.app
 
 import androidx.lifecycle.viewModelScope
 import com.savedex.app.audio.Sfx
+import com.savedex.app.i18n.gameTitle
+import com.savedex.app.tutorial.TutorialEvent
 import com.savedex.app.ui.screens.friendlyStorageError
 import com.savedex.core.domain.BankEntry
 import com.savedex.core.domain.BankRepository
@@ -12,6 +14,8 @@ import com.savedex.core.domain.PokemonDraft
 import com.savedex.core.domain.SaveContents
 import com.savedex.core.domain.SaveEdit
 import com.savedex.core.domain.SlotRef
+import com.savedex.core.domain.slotLabel
+import com.savedex.core.domain.tr
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.update
@@ -19,12 +23,17 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** Everything that moves creatures out of one place into another: bank, transfers and created creatures. */
+class CreatorShortcuts(val legalize: () -> Unit, val save: () -> Unit)
+
 abstract class TransferViewModelLayer(
     deps: AppDependencies,
     initialState: AppUiState,
 ) : GameViewModelLayer(deps, initialState) {
 
     private var transferSlotsJob: Job? = null
+
+    /** Bank positions taken by entries the screen is not showing: the user's own, during the guided tour. */
+    protected var hiddenBankPositions: Set<Pair<Int, Int>> = emptySet()
 
     // ---- Bank ----
 
@@ -52,7 +61,7 @@ abstract class TransferViewModelLayer(
             selectPokemon(
                 SelectedPokemon(
                     info = entry.info,
-                    originLabel = "Banco · Caja ${entry.box + 1} · ${entry.originGame}",
+                    originLabel = tr("Banco · Caja {0} · {1}", entry.box + 1, gameTitle(entry.originGame)),
                     bankEntryId = entry.id,
                 ),
             )
@@ -64,7 +73,13 @@ abstract class TransferViewModelLayer(
     fun onBankCellTapped(slotIndex: Int) {
         val heldId = current.bank.heldEntryId
         if (heldId == null) {
-            onBankCellFocused(slotIndex)
+            val entry = bankEntryAt(current.bank.boxIndex, slotIndex)
+            // A second tap opens the menu, as in a game's boxes.
+            if (entry != null && current.selectedPokemon?.bankEntryId == entry.id) {
+                showBankQuickActions()
+            } else {
+                onBankCellFocused(slotIndex)
+            }
             return
         }
         dropBankEntry(heldId, current.bank.boxIndex, slotIndex)
@@ -98,10 +113,14 @@ abstract class TransferViewModelLayer(
             return
         }
         mutableState.update { it.copy(bank = it.bank.copy(heldEntryId = null, heldInfo = null)) }
+        if (inTutorial && (box to slot) in hiddenBankPositions) {
+            showToast(tr("Ese hueco está ocupado. Prueba con otro."))
+            return
+        }
         viewModelScope.launch {
             runCatching { withContext(Dispatchers.IO) { deps.bankRepository.move(entryId, box, slot) } }
                 .onSuccess { emitSfx(Sfx.Drop) }
-                .onFailure { showError("Error en el banco", friendlyStorageError(it)) }
+                .onFailure { showError(tr("Error en el banco"), friendlyStorageError(it)) }
         }
     }
 
@@ -109,7 +128,7 @@ abstract class TransferViewModelLayer(
         val entryId = current.selectedPokemon?.bankEntryId ?: return
         val entry = current.bank.entries.firstOrNull { it.id == entryId } ?: return
         if (current.games.isEmpty()) {
-            showInfo("Sin partidas", "Añade primero una partida para enviar criaturas desde el banco.")
+            showInfo(tr("Sin partidas"), tr("Añade primero una partida para enviar Pokémon desde el banco."))
             return
         }
         mutableState.update { it.copy(dialog = AppDialog.WithdrawToGame(entry), detailSheetOpen = false) }
@@ -122,19 +141,32 @@ abstract class TransferViewModelLayer(
             val contents = result.getOrNull()
             if (contents == null) {
                 showError(
-                    "No se pudo leer",
+                    tr("No se pudo leer"),
                     result.exceptionOrNull()?.let(::friendlyStorageError)
-                        ?: "SaveDex no pudo leer la partida ${game.title}.",
+                        ?: tr("SaveDex no pudo leer la partida {0}.", game.title),
                 )
                 onResult(null)
                 return@launch
             }
             val free = firstFreeBoxSlot(contents)
             if (free == null) {
-                showError("Cajas llenas", "No quedan huecos libres en las cajas de ${game.title}.")
+                showError(tr("Cajas llenas"), tr("No quedan huecos libres en las cajas de {0}.", game.title))
             }
             onResult(free)
         }
+    }
+
+    private fun SaveContents.isFree(ref: SlotRef): Boolean {
+        val slots = boxes.firstOrNull { it.index == ref.box }?.slots ?: return false
+        return ref.slot in slots.indices && slots[ref.slot] == null
+    }
+
+    /** Moves the cursor of the open game to [ref], so the user sees where the new creature landed. */
+    private fun focusBoxSlot(gameId: String, ref: SlotRef) {
+        val screen = current.gameScreen
+        val page = screen.contents?.boxes?.indexOfFirst { it.index == ref.box } ?: -1
+        if (screen.gameId != gameId || page < 0) return
+        mutableState.update { it.copy(gameScreen = it.gameScreen.copy(boxIndex = page, focusedBoxSlot = ref.slot)) }
     }
 
     private fun firstFreeBoxSlot(contents: SaveContents): SlotRef? {
@@ -153,7 +185,7 @@ abstract class TransferViewModelLayer(
         dismissDialog()
         withWriteWarning {
             if (current.bank.busy) return@withWriteWarning
-            setBankBusy("Buscando hueco libre…")
+            setBankBusy(tr("Buscando hueco libre…"))
             findFirstFreeSlot(game) { slot ->
                 if (slot == null) setBankBusy(null) else executeWithdraw(entry, game, slot)
             }
@@ -168,7 +200,7 @@ abstract class TransferViewModelLayer(
     }
 
     private fun executeWithdraw(entry: BankEntry, game: Game, slotRef: SlotRef) {
-        setBankBusy("Enviando a ${game.title}…")
+        setBankBusy(tr("Enviando a {0}…", game.title))
         viewModelScope.launch {
             val result = withContext(Dispatchers.IO) {
                 runCatching { deps.withdraw(entry.id, game.id, slotRef) }
@@ -180,12 +212,13 @@ abstract class TransferViewModelLayer(
                         clearSelection()
                         afterWrite(game)
                         emitSfx(Sfx.Success)
-                        showToast("${entry.info.shortName()} enviado a ${game.title}")
+                        showToast(tr("{0} enviado a {1}", entry.info.shortName(), game.title))
+                        onTutorialEvent(TutorialEvent.WITHDRAWN)
                     }
                     is EditResult.Failure ->
-                        showError("No se pudo enviar", editErrorText(editResult))
+                        showError(tr("No se pudo enviar"), editErrorText(editResult))
                 }
-            }.onFailure { showError("No se pudo enviar", friendlyStorageError(it)) }
+            }.onFailure { showError(tr("No se pudo enviar"), friendlyStorageError(it)) }
         }
     }
 
@@ -194,30 +227,61 @@ abstract class TransferViewModelLayer(
         val entry = current.bank.entries.firstOrNull { it.id == entryId }
         val actions = buildList {
             if (entry != null) {
-                add(QuickActionItem("Ver detalles") {
+                add(QuickActionItem(tr("Ver detalles")) {
                     dismissDialog()
                     openDetailSheet()
                 })
-                add(QuickActionItem("Mover") {
+                add(QuickActionItem(tr("Mover")) {
                     dismissDialog()
                     toggleBankPickup(entry.box, entry.slot)
                 })
-                add(QuickActionItem("Enviar a una partida") {
+                add(QuickActionItem(tr("Enviar a una partida")) {
                     dismissDialog()
                     openWithdrawDialog()
                 })
+                add(QuickActionItem(tr("Liberar"), destructive = true) { requestReleaseFromBank(entry) })
+            } else {
+                add(QuickActionItem(tr("Caja anterior")) {
+                    dismissDialog()
+                    changeBankBox(-1)
+                })
+                add(QuickActionItem(tr("Caja siguiente")) {
+                    dismissDialog()
+                    changeBankBox(1)
+                })
             }
-            add(QuickActionItem("Caja anterior") {
-                dismissDialog()
-                changeBankBox(-1)
-            })
-            add(QuickActionItem("Caja siguiente") {
-                dismissDialog()
-                changeBankBox(1)
-            })
         }
         mutableState.update {
-            it.copy(dialog = AppDialog.QuickActions(entry?.info?.shortName() ?: "Banco SaveDex", actions))
+            it.copy(dialog = AppDialog.QuickActions(entry?.info?.shortName() ?: tr("Banco SaveDex"), actions))
+        }
+        emitSfx(Sfx.Open)
+    }
+
+    /** Deletes a creature from the bank for good; games are never touched. */
+    fun requestReleaseFromBank(entry: BankEntry) {
+        if (current.bank.busy) return
+        val name = entry.info.shortName()
+        mutableState.update {
+            it.copy(
+                dialog = AppDialog.Confirm(
+                    title = tr("¿Liberar a {0}?", name),
+                    message = tr("Se borrará del banco para siempre. No hay forma de recuperarlo."),
+                    confirmLabel = tr("Liberar"),
+                    destructive = true,
+                    onConfirm = {
+                        dismissDialog()
+                        viewModelScope.launch {
+                            runCatching { withContext(Dispatchers.IO) { deps.bankRepository.delete(entry.id) } }
+                                .onSuccess {
+                                    clearSelection()
+                                    emitSfx(Sfx.Drop)
+                                    showToast(tr("Adiós, {0}", name))
+                                }
+                                .onFailure { error -> showError(tr("No se pudo liberar"), friendlyStorageError(error)) }
+                        }
+                    },
+                ),
+            )
         }
         emitSfx(Sfx.Open)
     }
@@ -239,8 +303,8 @@ abstract class TransferViewModelLayer(
         val from = selected.slotRef ?: return
         if (!copy && current.games.none { it.id != gameId }) {
             showInfo(
-                "Falta otra partida",
-                "Añade una segunda partida para transferir entre juegos. Mientras tanto puedes usar el banco.",
+                tr("Falta otra partida"),
+                tr("Añade una segunda partida para transferir entre juegos. Mientras tanto puedes usar el banco."),
             )
             return
         }
@@ -294,10 +358,15 @@ abstract class TransferViewModelLayer(
         mutableState.update {
             it.copy(
                 dialog = AppDialog.Confirm(
-                    title = if (transfer.copy) "Activar y copiar" else "Activar y transferir",
-                    message = "\"${slot.name}\" no es la partida activa de ${game.title}. SaveDex guardará la " +
-                        "activa, activará \"${slot.name}\" y colocará allí ${if (transfer.copy) "una copia de " else "a "}${transfer.info.shortName()}.",
-                    confirmLabel = if (transfer.copy) "Activar y copiar" else "Activar y transferir",
+                    title = if (transfer.copy) tr("Activar y copiar") else tr("Activar y transferir"),
+                    message = if (transfer.copy) {
+                        tr("\"{0}\" no es la partida activa de {1}. SaveDex guardará la activa, activará \"{0}\" y " +
+                            "colocará allí una copia de {2}.", slotLabel(slot.name), game.title, transfer.info.shortName())
+                    } else {
+                        tr("\"{0}\" no es la partida activa de {1}. SaveDex guardará la activa, activará \"{0}\" y " +
+                            "colocará allí a {2}.", slotLabel(slot.name), game.title, transfer.info.shortName())
+                    },
+                    confirmLabel = if (transfer.copy) tr("Activar y copiar") else tr("Activar y transferir"),
                     onConfirm = {
                         dismissDialog()
                         withWriteWarning { performTransfer() }
@@ -327,25 +396,26 @@ abstract class TransferViewModelLayer(
                         if (!transfer.copy && from.id != to.id) afterWrite(from)
                         afterWrite(to)
                         emitSfx(Sfx.Success)
+                        onTutorialEvent(TutorialEvent.TRANSFERRED)
                         // The game screen plays a celebration that already says it.
                         if (current.currentRoute !is AppRoute.GameDetail) {
                             showToast(
                                 if (transfer.copy) {
-                                    "${transfer.info.shortName()} copiado a ${to.title}. El original sigue en ${from.title}."
+                                    tr("{0} copiado a {1}. El original sigue en {2}.", transfer.info.shortName(), to.title, from.title)
                                 } else {
-                                    "${transfer.info.shortName()} ya está en ${to.title}"
+                                    tr("{0} ya está en {1}", transfer.info.shortName(), to.title)
                                 },
                             )
                         }
                     }
                     is EditResult.Failure ->
                         showError(
-                            if (transfer.copy) "No se pudo copiar" else "No se pudo transferir",
+                            if (transfer.copy) tr("No se pudo copiar") else tr("No se pudo transferir"),
                             editErrorText(editResult, alsoDetailed = setOf("OCCUPIED", "UNSUPPORTED")),
                         )
                 }
             }.onFailure {
-                showError(if (transfer.copy) "No se pudo copiar" else "No se pudo transferir", friendlyStorageError(it))
+                showError(if (transfer.copy) tr("No se pudo copiar") else tr("No se pudo transferir"), friendlyStorageError(it))
             }
         }
     }
@@ -357,11 +427,14 @@ abstract class TransferViewModelLayer(
 
     // ---- Advanced mode ----
 
-    override fun openCreate(gameId: String) {
+    /** What X and Y do while the creator form is on screen; the form sets it and clears it. */
+    var creatorShortcuts: CreatorShortcuts? = null
+
+    override fun openCreate(gameId: String, into: SlotRef?) {
         if (!current.settings.advancedMode || current.games.none { it.id == gameId }) return
         mutableState.update { it.copy(dialog = null, detailSheetOpen = false) }
         emitSfx(Sfx.Open)
-        navigateTo(AppRoute.Create(gameId))
+        navigateTo(AppRoute.Create(gameId, into = into))
     }
 
     override fun openEdit(gameId: String, slot: SlotRef) {
@@ -393,12 +466,12 @@ abstract class TransferViewModelLayer(
                             if (current.currentRoute is AppRoute.Create) navigateBack()
                             afterWrite(game)
                             emitSfx(Sfx.Success)
-                            showToast("$name guardado con los cambios")
+                            showToast(tr("{0} guardado con los cambios", name))
                         }
                         is EditResult.Failure ->
-                            showError("No se pudo guardar", editErrorText(editResult, alsoDetailed = setOf("UNSUPPORTED")))
+                            showError(tr("No se pudo guardar"), editErrorText(editResult, alsoDetailed = setOf("UNSUPPORTED")))
                     }
-                }.onFailure { showError("No se pudo guardar", friendlyStorageError(it)) }
+                }.onFailure { showError(tr("No se pudo guardar"), friendlyStorageError(it)) }
             }
         }
     }
@@ -406,6 +479,7 @@ abstract class TransferViewModelLayer(
     fun putCreated(gameId: String, pokemon: ExportedPokemon) {
         if (!current.settings.advancedMode) return
         val game = current.games.firstOrNull { it.id == gameId } ?: return
+        val wanted = (current.currentRoute as? AppRoute.Create)?.into
         withWriteWarning {
             if (current.creating) return@withWriteWarning
             mutableState.update { it.copy(creating = true) }
@@ -417,10 +491,10 @@ abstract class TransferViewModelLayer(
                         if (contents == null) {
                             EditResult.Failure("UNRECOGNISED", "")
                         } else {
-                            val free = firstFreeBoxSlot(contents)
+                            val free = wanted?.takeIf { contents.isFree(it) } ?: firstFreeBoxSlot(contents)
                             target = free
                             if (free == null) {
-                                EditResult.Failure("BOXES_FULL", "No quedan huecos libres en las cajas de ${game.title}.")
+                                EditResult.Failure("BOXES_FULL", tr("No quedan huecos libres en las cajas de {0}.", game.title))
                             } else {
                                 deps.editSave(game.id, listOf(SaveEdit.Put(pokemon.pkm, pokemon.format, free)))
                             }
@@ -432,15 +506,17 @@ abstract class TransferViewModelLayer(
                     when (editResult) {
                         is EditResult.Success -> {
                             if (current.currentRoute is AppRoute.Create) navigateBack()
+                            target?.let { focusBoxSlot(game.id, it) }
                             afterWrite(game)
                             emitSfx(Sfx.Success)
-                            val box = target?.let { " (caja ${it.box + 1})" }.orEmpty()
-                            showToast("${pokemon.info.shortName()} ya está en ${game.title}$box")
+                            val box = target?.let { tr(" (caja {0})", it.box + 1) }.orEmpty()
+                            showToast(tr("{0} ya está en {1}{2}", pokemon.info.shortName(), game.title, box))
+                            onTutorialEvent(TutorialEvent.CREATED)
                         }
                         is EditResult.Failure ->
-                            showError("No se pudo guardar", editErrorText(editResult))
+                            showError(tr("No se pudo guardar"), editErrorText(editResult))
                     }
-                }.onFailure { showError("No se pudo guardar", friendlyStorageError(it)) }
+                }.onFailure { showError(tr("No se pudo guardar"), friendlyStorageError(it)) }
             }
         }
     }

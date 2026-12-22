@@ -2,7 +2,7 @@
 """Procedural audio synthesizer for SaveDex.
 
 Generates 13 UI/feedback SFX and 2 seamless background music loops at 48 kHz
-using only the Python standard library, encodes them to Ogg Vorbis (libvorbis)
+(the music is in music.py), encodes them to Ogg Vorbis (libvorbis)
 via ffmpeg into app/src/main/res/raw/, and prints verified loudness, peak,
 clipping, latency, loop-boundary, and size measurements.
 
@@ -26,6 +26,10 @@ import wave
 from pathlib import Path
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
+import numpy as np
+
+import music
+
 SAMPLE_RATE = 48000
 TWO_PI = 2.0 * math.pi
 SEED = 20261219
@@ -35,6 +39,9 @@ RAW_DIR = REPO_ROOT / "app" / "src" / "main" / "res" / "raw"
 
 MUSIC_TARGET_LUFS = -18.0
 SFX_PEAK_DBFS = -6.0
+
+# How long the room rings after each effect; the ones played in bursts stay short.
+ROOM_SECONDS = {"sfx_focus": 0.05, "sfx_tap": 0.09, "sfx_success": 0.45, "sfx_sparkle": 0.45, "sfx_boot": 0.6}
 
 
 def midi_to_hz(midi: float) -> float:
@@ -401,86 +408,6 @@ def synth_soft_bell(
     return out
 
 
-def synth_pluck(
-    freq: float, duration_s: float, vel: float = 1.0, warmth: float = 0.65, seed: int = 0
-) -> array.array:
-    """Silky plucked string / kalimba hybrid (fundamental + filtered harmonics)."""
-    ns = max(1, int(round(duration_s * SAMPLE_RATE)))
-    out = array.array("f", [0.0]) * ns
-    rng = random.Random(seed)
-    w1 = TWO_PI * freq / SAMPLE_RATE
-    w2 = TWO_PI * freq * 2.0 / SAMPLE_RATE
-    w3 = TWO_PI * freq * 3.0 / SAMPLE_RATE
-    w4 = TWO_PI * freq * 4.0 / SAMPLE_RATE
-    atk = 0.004
-    d1 = math.exp(-1.0 / max(1.0, duration_s * 0.44 * SAMPLE_RATE))
-    d2 = math.exp(-1.0 / max(1.0, duration_s * 0.22 * SAMPLE_RATE))
-    d3 = math.exp(-1.0 / max(1.0, 0.14 * SAMPLE_RATE))
-    d4 = math.exp(-1.0 / max(1.0, 0.06 * SAMPLE_RATE))
-    e1 = 0.80
-    e2 = 0.28 * (1.15 - warmth * 0.5)
-    e3 = 0.11 * (1.1 - warmth * 0.6)
-    e4 = 0.05 * (1.0 - warmth * 0.5)
-    fade_out_n = max(1, min(ns // 3, int(0.025 * SAMPLE_RATE)))
-    fade_start = ns - fade_out_n
-    lp = 0.0
-    pluck_n = int(0.006 * SAMPLE_RATE)
-
-    for i in range(ns):
-        t = i / SAMPLE_RATE
-        a = _cosine_attack(t, atk)
-        s = (
-            e1 * math.sin(w1 * i)
-            + e2 * math.sin(w2 * i)
-            + e3 * math.sin(w3 * i)
-            + e4 * math.sin(w4 * i)
-        )
-        if i < pluck_n:
-            lp = 0.72 * lp + 0.28 * (rng.random() * 2.0 - 1.0)
-            s += lp * 0.08 * math.exp(-i / max(1.0, pluck_n * 0.5))
-        env = a * vel
-        if i >= fade_start:
-            env *= 0.5 + 0.5 * math.cos(math.pi * (i - fade_start) / fade_out_n)
-        out[i] = s * env
-        e1 *= d1
-        e2 *= d2
-        e3 *= d3
-        e4 *= d4
-    return out
-
-
-def synth_bass(freq: float, duration_s: float, vel: float = 1.0, bounce: float = 0.0) -> array.array:
-    """Round, soft sub-friendly bass with gentle upper warmth."""
-    ns = max(1, int(round(duration_s * SAMPLE_RATE)))
-    out = array.array("f", [0.0]) * ns
-    w1 = TWO_PI * freq / SAMPLE_RATE
-    w2 = TWO_PI * freq * 2.0 / SAMPLE_RATE
-    w3 = TWO_PI * freq * 3.0 / SAMPLE_RATE
-    atk = 0.010 if bounce < 0.5 else 0.006
-    tau1 = duration_s * (0.72 if bounce < 0.5 else 0.45)
-    d1 = math.exp(-1.0 / max(1.0, tau1 * SAMPLE_RATE))
-    d2 = math.exp(-1.0 / max(1.0, duration_s * 0.28 * SAMPLE_RATE))
-    d3 = math.exp(-1.0 / max(1.0, 0.09 * SAMPLE_RATE))
-    e1 = 0.86
-    e2 = 0.22 + 0.08 * bounce
-    e3 = 0.06 + 0.04 * bounce
-    fade_out_n = max(1, min(ns // 3, int(0.04 * SAMPLE_RATE)))
-    fade_start = ns - fade_out_n
-
-    for i in range(ns):
-        t = i / SAMPLE_RATE
-        a = _cosine_attack(t, atk)
-        s = e1 * math.sin(w1 * i) + e2 * math.sin(w2 * i) + e3 * math.sin(w3 * i)
-        env = a * vel
-        if i >= fade_start:
-            env *= 0.5 + 0.5 * math.cos(math.pi * (i - fade_start) / fade_out_n)
-        out[i] = s * env
-        e1 *= d1
-        e2 *= d2
-        e3 *= d3
-    return out
-
-
 def synth_pad_voice(
     freq: float,
     duration_s: float,
@@ -519,233 +446,6 @@ def synth_pad_voice(
         )
         out[i] = s * env * breath * vel
     return out
-
-
-def synth_shaker(duration_s: float, vel: float = 1.0, seed: int = 1, bright: float = 0.5) -> array.array:
-    """Whisper-light brushed shaker (band-passed noise grain)."""
-    ns = max(1, int(round(duration_s * SAMPLE_RATE)))
-    out = array.array("f", [0.0]) * ns
-    rng = random.Random(seed)
-    prev = 0.0
-    lp = 0.0
-    hp_c = 0.80 - 0.10 * bright
-    lp_c = 0.35 + 0.20 * bright
-    atk_n = max(1, int(0.008 * SAMPLE_RATE))
-    fade_out_n = max(1, ns - atk_n)
-
-    for i in range(ns):
-        x = rng.random() * 2.0 - 1.0
-        hp = x - hp_c * prev
-        prev = x
-        lp = (1.0 - lp_c) * lp + lp_c * hp
-        if i < atk_n:
-            env = 0.5 - 0.5 * math.cos(math.pi * i / atk_n)
-        else:
-            u = (i - atk_n) / fade_out_n
-            env = (1.0 - u) ** 2.2
-        out[i] = lp * env * vel
-    return out
-
-
-def synth_wood_tick(freq: float = 1150.0, duration_s: float = 0.05, vel: float = 1.0) -> array.array:
-    """Soft muted wooden rim/block tick for gentle playful groove."""
-    ns = max(1, int(round(duration_s * SAMPLE_RATE)))
-    out = array.array("f", [0.0]) * ns
-    w1 = TWO_PI * freq / SAMPLE_RATE
-    w2 = TWO_PI * (freq * 1.54) / SAMPLE_RATE
-    d1 = math.exp(-1.0 / (0.011 * SAMPLE_RATE))
-    d2 = math.exp(-1.0 / (0.006 * SAMPLE_RATE))
-    e1 = 0.85
-    e2 = 0.30
-    fade_out_n = max(1, min(ns // 2, int(0.008 * SAMPLE_RATE)))
-    fade_start = ns - fade_out_n
-    for i in range(ns):
-        t = i / SAMPLE_RATE
-        a = _cosine_attack(t, 0.0012)
-        s = e1 * math.sin(w1 * i) + e2 * math.sin(w2 * i)
-        env = a * vel
-        if i >= fade_start:
-            env *= 0.5 + 0.5 * math.cos(math.pi * (i - fade_start) / fade_out_n)
-        out[i] = s * env
-        e1 *= d1
-        e2 *= d2
-    return out
-
-
-# ---------------------------------------------------------------------------
-# Wrapped stereo delay & lush half-rate circular reverb
-# ---------------------------------------------------------------------------
-
-
-def apply_ping_pong_delay_wrapped(
-    buf: StereoBuffer, delay_s: float, feedback: float, wet: float, damp: float = 0.42
-) -> None:
-    """Circular stereo ping-pong delay whose echoes wrap cleanly around the loop."""
-    length = buf.length
-    d_samples = max(1, min(length - 1, int(round(delay_s * SAMPLE_RATE))))
-    dl = array.array("d", [0.0]) * d_samples
-    dr = array.array("d", [0.0]) * d_samples
-    dry_l = buf.left
-    dry_r = buf.right
-    wet_l = array.array("d", [0.0]) * length
-    wet_r = array.array("d", [0.0]) * length
-    lp_l = 0.0
-    lp_r = 0.0
-    pos = 0
-    inv_d = 1.0 - damp
-
-    # Two full passes: first pass warms delay lines from end of track, second records output
-    for pass_idx in range(2):
-        for i in range(length):
-            in_l = dry_l[i]
-            in_r = dry_r[i]
-            out_l = dl[pos]
-            out_r = dr[pos]
-            lp_l = lp_l * damp + out_l * inv_d
-            lp_r = lp_r * damp + out_r * inv_d
-            # Cross-feed L <-> R for spacious ping-pong width
-            dl[pos] = in_l * 0.72 + in_r * 0.14 + lp_r * feedback
-            dr[pos] = in_r * 0.72 + in_l * 0.14 + lp_l * feedback
-            pos += 1
-            if pos >= d_samples:
-                pos = 0
-            if pass_idx == 1:
-                wet_l[i] = lp_l
-                wet_r[i] = lp_r
-
-    for i in range(length):
-        dry_l[i] += wet_l[i] * wet
-        dry_r[i] += wet_r[i] * wet
-
-
-class _Comb:
-    __slots__ = ("buf", "size", "idx", "feedback", "damp1", "damp2", "store")
-
-    def __init__(self, size: int, feedback: float, damp: float) -> None:
-        self.buf = [0.0] * size
-        self.size = size
-        self.idx = 0
-        self.feedback = feedback
-        self.damp1 = damp
-        self.damp2 = 1.0 - damp
-        self.store = 0.0
-
-
-class _Allpass:
-    __slots__ = ("buf", "size", "idx", "gain")
-
-    def __init__(self, size: int, gain: float = 0.5) -> None:
-        self.buf = [0.0] * size
-        self.size = size
-        self.idx = 0
-        self.gain = gain
-
-
-def _process_reverb_channel(
-    in_sig: Sequence[float],
-    comb_sizes: Sequence[int],
-    ap_sizes: Sequence[int],
-    room: float,
-    damp: float,
-    warm_samples: int,
-) -> List[float]:
-    n_len = len(in_sig)
-    combs = [_Comb(s, room, damp) for s in comb_sizes]
-    aps = [_Allpass(s, 0.5) for s in ap_sizes]
-    out = [0.0] * n_len
-
-    def step(x: float) -> float:
-        acc = 0.0
-        for c in combs:
-            y = c.buf[c.idx]
-            st = y * c.damp2 + c.store * c.damp1
-            c.store = st
-            c.buf[c.idx] = x + st * c.feedback
-            ni = c.idx + 1
-            c.idx = 0 if ni >= c.size else ni
-            acc += y
-        s = acc * 0.25
-        for a in aps:
-            b = a.buf[a.idx]
-            y = -s + b
-            a.buf[a.idx] = s + b * a.gain
-            ni = a.idx + 1
-            a.idx = 0 if ni >= a.size else ni
-            s = y
-        return s
-
-    # Warm up from the tail of the loop so reverb decay from the end rings at sample 0
-    w = min(n_len, warm_samples)
-    start = n_len - w
-    for i in range(start, n_len):
-        step(in_sig[i])
-    for i in range(n_len):
-        out[i] = step(in_sig[i])
-    return out
-
-
-def apply_reverb_wrapped(
-    buf: StereoBuffer, wet: float = 0.24, room: float = 0.78, damp: float = 0.42
-) -> None:
-    """Lush half-rate (24 kHz) stereo Freeverb-style hall with wrapped tail.
-
-    Operating the wet reverb bus at 24 kHz yields silky warm tails with zero
-    loop discontinuity while running quickly in pure Python.
-    """
-    length = buf.length
-    half_len = length // 2
-    dry_l = buf.left
-    dry_r = buf.right
-
-    # Downsample mono/stereo send 2:1 (with gentle mid/side width feed)
-    send_l = [0.0] * half_len
-    send_r = [0.0] * half_len
-    for i in range(half_len):
-        j = i * 2
-        ll = 0.5 * (dry_l[j] + dry_l[j + 1])
-        rr = 0.5 * (dry_r[j] + dry_r[j + 1])
-        send_l[i] = ll * 0.85 + rr * 0.15
-        send_r[i] = rr * 0.85 + ll * 0.15
-
-    # Tuned comb/allpass delay lengths for 24 kHz (stereo spread +13 samples on R)
-    base_combs = (671, 719, 773, 839)
-    base_aps = (139, 197)
-    warm = int(4.5 * (SAMPLE_RATE // 2))
-
-    wet_l_24 = _process_reverb_channel(send_l, base_combs, base_aps, room, damp, warm)
-    wet_r_24 = _process_reverb_channel(
-        send_r, [s + 13 for s in base_combs], [s + 9 for s in base_aps], room, damp, warm
-    )
-
-    # Linearly upsample 1:2 wrapping smoothly back to sample 0
-    for i in range(half_len):
-        ni = i + 1 if i + 1 < half_len else 0
-        j = i * 2
-        wl0 = wet_l_24[i]
-        wl1 = 0.5 * (wl0 + wet_l_24[ni])
-        wr0 = wet_r_24[i]
-        wr1 = 0.5 * (wr0 + wet_r_24[ni])
-        dry_l[j] += wl0 * wet
-        dry_l[j + 1] += wl1 * wet
-        dry_r[j] += wr0 * wet
-        dry_r[j + 1] += wr1 * wet
-
-
-# ---------------------------------------------------------------------------
-# Note cache for fast music synthesis
-# ---------------------------------------------------------------------------
-
-
-class NoteCache:
-    def __init__(self) -> None:
-        self._cache: Dict[tuple, array.array] = {}
-
-    def get(self, key: tuple, builder: Callable[[], array.array]) -> array.array:
-        buf = self._cache.get(key)
-        if buf is None:
-            buf = builder()
-            self._cache[key] = buf
-        return buf
 
 
 # ---------------------------------------------------------------------------
@@ -1061,354 +761,16 @@ SFX_SPECS: List[Tuple[str, Callable[[], StereoBuffer], float, bool]] = [
 ]
 
 
-# ---------------------------------------------------------------------------
-# Original Seamless Music Loop 1: Home (92 BPM, 24 bars = 62.61 s, D major)
-# ---------------------------------------------------------------------------
+def finished(buf: StereoBuffer, room_s: float) -> StereoBuffer:
+    """Adds the short room the music lives in."""
+    left, right = music.finish_effect(np.array(buf.left), np.array(buf.right), room_s)
+    return from_numpy(left, right)
 
 
-def build_music_home() -> StereoBuffer:
-    bpm = 92.0
-    beat_s = 60.0 / bpm
-    bar_s = 4.0 * beat_s
-    bars = 24
-    total_samples = int(round(bars * bar_s * SAMPLE_RATE))
-    buf = StereoBuffer(total_samples)
-    cache = NoteCache()
-
-    def bpos(bar: int, beat: float = 0.0) -> int:
-        return int(round((bar * 4.0 + beat) * beat_s * SAMPLE_RATE))
-
-    # 24-bar A (0..7) / B (8..15) / A' (16..23) progression in D major
-    chords = [
-        # A: calm sunlit opening
-        ("D2", ["F#3", "A3", "C#4", "E4"]),
-        ("B1", ["F#3", "A3", "D4", "E4"]),
-        ("G2", ["F#3", "B3", "D4", "A4"]),
-        ("A1", ["E3", "F#3", "B3", "D4"]),
-        ("F#2", ["E3", "A3", "C#4", "E4"]),
-        ("G2", ["F#3", "A3", "B3", "D4"]),
-        ("E2", ["D3", "F#3", "G3", "B3"]),
-        ("A1", ["E3", "G3", "B3", "C#4"]),
-        # B: slightly brighter, lifting
-        ("G2", ["F#3", "B3", "D4", "F#4"]),
-        ("G2", ["E3", "A3", "C#4", "E4"]),
-        ("F#2", ["E3", "A3", "C#4", "F#4"]),
-        ("B1", ["A3", "C#4", "D4", "F#4"]),
-        ("E2", ["D3", "G3", "B3", "D4"]),
-        ("F#2", ["E3", "A3", "C#4", "E4"]),
-        ("G2", ["F#3", "A3", "B3", "D4"]),
-        ("A1", ["G3", "B3", "D4", "E4"]),
-        # A': warm reprise resolving smoothly into Bar 1 Dmaj9
-        ("D2", ["F#3", "A3", "C#4", "E4"]),
-        ("F#2", ["E3", "A3", "D4", "E4"]),
-        ("G2", ["F#3", "B3", "D4", "A4"]),
-        ("E2", ["D3", "G3", "B3", "D4"]),
-        ("B1", ["F#3", "A3", "C#4", "D4"]),
-        ("G2", ["F#3", "A3", "B3", "D4"]),
-        ("E2", ["D3", "F#3", "G3", "B3"]),
-        ("A1", ["E3", "F#3", "B3", "D4"]),
-    ]
-
-    # Airy pads + soft bass
-    for bar_idx, (bass_nm, upper) in enumerate(chords):
-        start = bpos(bar_idx, 0.0)
-        in_b = 8 <= bar_idx < 16
-        pad_vel = 0.145 if in_b else 0.125
-        for vi, nm in enumerate(upper):
-            pan = -0.62 + (1.24 * vi / max(1, len(upper) - 1))
-            det = 4.2 if vi % 2 == 0 else -3.8
-            p = cache.get(
-                ("pad_h", nm, round(pad_vel, 3), det),
-                lambda nm=nm, pv=pad_vel, det=det: synth_pad_voice(
-                    midi_to_hz(n(nm)), bar_s, vel=pv, atk_s=0.62, rel_s=0.95, detune_cents=det
-                ),
-            )
-            buf.add_mono_wrapped(start, p, gain=0.48, pan=pan)
-
-        # Warm soft bass (beat 0, gentle fifth/pickup on beat 2.5 in B & A')
-        b_hz = midi_to_hz(n(bass_nm) + 12)  # D3..B2 comfortable handheld speaker register
-        b_sub = midi_to_hz(n(bass_nm))
-        b_main = cache.get(
-            ("bass_h1", bass_nm),
-            lambda h=b_hz: synth_bass(h, beat_s * 3.1, vel=0.58, bounce=0.1),
-        )
-        b_low = cache.get(
-            ("bass_hsub", bass_nm),
-            lambda h=b_sub: synth_bass(h, beat_s * 3.0, vel=0.34, bounce=0.0),
-        )
-        buf.add_mono_wrapped(start, b_main, gain=0.48, pan=0.0)
-        buf.add_mono_wrapped(start, b_low, gain=0.36, pan=0.0)
-        if bar_idx >= 8 and bar_idx % 2 == 1:
-            fifth_nm = upper[1]
-            f_hz = midi_to_hz(n(fifth_nm) - 12)
-            b_pick = cache.get(
-                ("bass_hp", fifth_nm),
-                lambda h=f_hz: synth_bass(h, beat_s * 1.4, vel=0.36, bounce=0.15),
-            )
-            buf.add_mono_wrapped(bpos(bar_idx, 2.5), b_pick, gain=0.42, pan=0.0)
-
-    # Gentle arpeggiated background pluck texture (very soft, stereo)
-    arp_pattern = [0.5, 1.5, 2.5, 3.5]
-    for bar_idx, (_, upper) in enumerate(chords):
-        for step_i, beat in enumerate(arp_pattern):
-            nm = upper[(step_i + bar_idx) % len(upper)]
-            hz = midi_to_hz(n(nm) + 12)
-            vel = 0.14 if bar_idx < 8 else (0.19 if bar_idx < 16 else 0.16)
-            pan = -0.48 if step_i % 2 == 0 else 0.48
-            pl = cache.get(
-                ("arp_h", nm, round(vel, 2)),
-                lambda h=hz, v=vel, si=step_i: synth_pluck(h, beat_s * 1.35, vel=v, warmth=0.72, seed=500 + si),
-            )
-            buf.add_mono_wrapped(bpos(bar_idx, beat), pl, gain=0.52, pan=pan)
-
-    # Original plucked melody: (bar, beat, note, dur_beats, vel)
-    melody = [
-        # A (bars 0..7)
-        (0, 0.0, "F#5", 1.2, 0.85), (0, 1.0, "A5", 0.8, 0.78), (0, 1.5, "E5", 1.2, 0.82), (0, 2.5, "D5", 1.6, 0.76),
-        (1, 0.5, "D5", 0.7, 0.72), (1, 1.0, "F#5", 1.1, 0.86), (1, 2.0, "E5", 0.9, 0.75), (1, 2.75, "B4", 1.4, 0.70),
-        (2, 0.0, "A4", 0.7, 0.70), (2, 0.5, "B4", 0.7, 0.74), (2, 1.0, "D5", 1.1, 0.84), (2, 2.0, "F#5", 1.2, 0.88), (2, 3.0, "E5", 1.2, 0.74),
-        (3, 0.0, "D5", 1.7, 0.82), (3, 1.5, "E5", 0.8, 0.72), (3, 2.0, "A4", 2.0, 0.68),
-        (4, 0.0, "C#5", 1.2, 0.80), (4, 1.0, "E5", 0.8, 0.76), (4, 1.5, "F#5", 1.2, 0.85), (4, 2.5, "A5", 1.6, 0.84),
-        (5, 0.0, "B5", 0.7, 0.82), (5, 0.5, "A5", 0.8, 0.78), (5, 1.0, "F#5", 1.2, 0.84), (5, 2.0, "E5", 0.8, 0.72), (5, 2.5, "D5", 1.5, 0.76),
-        (6, 0.0, "G5", 1.2, 0.82), (6, 1.0, "F#5", 0.8, 0.76), (6, 1.5, "D5", 1.2, 0.78), (6, 2.5, "B4", 1.5, 0.68),
-        (7, 0.5, "D5", 0.7, 0.72), (7, 1.0, "E5", 1.2, 0.80), (7, 2.0, "C#5", 1.1, 0.74), (7, 3.0, "E5", 1.1, 0.76),
-        # B (bars 8..15)
-        (8, 0.0, "D5", 0.7, 0.76), (8, 0.5, "F#5", 0.8, 0.84), (8, 1.0, "B5", 1.6, 0.90), (8, 2.5, "A5", 0.8, 0.78), (8, 3.0, "F#5", 1.1, 0.74),
-        (9, 0.0, "E5", 1.2, 0.82), (9, 1.0, "A5", 1.2, 0.86), (9, 2.0, "G5", 0.8, 0.74), (9, 2.5, "E5", 1.5, 0.76),
-        (10, 0.0, "F#5", 0.7, 0.78), (10, 0.5, "A5", 0.8, 0.84), (10, 1.0, "C#6", 1.2, 0.88), (10, 2.0, "B5", 0.8, 0.76), (10, 2.5, "A5", 1.5, 0.80),
-        (11, 0.0, "F#5", 1.6, 0.84), (11, 1.5, "E5", 0.8, 0.76), (11, 2.0, "D5", 1.2, 0.80), (11, 3.0, "C#5", 1.2, 0.74),
-        (12, 0.0, "B4", 0.7, 0.74), (12, 0.5, "D5", 0.8, 0.80), (12, 1.0, "G5", 1.2, 0.86), (12, 2.0, "F#5", 1.2, 0.82), (12, 3.0, "E5", 1.1, 0.76),
-        (13, 0.0, "A5", 1.2, 0.86), (13, 1.0, "F#5", 0.8, 0.78), (13, 1.5, "E5", 1.2, 0.80), (13, 2.5, "C#5", 1.5, 0.72),
-        (14, 0.0, "D5", 0.7, 0.76), (14, 0.5, "E5", 0.7, 0.78), (14, 1.0, "F#5", 1.2, 0.86), (14, 2.0, "A5", 1.2, 0.88), (14, 3.0, "B5", 1.2, 0.86),
-        (15, 0.0, "A5", 1.6, 0.86), (15, 1.5, "E5", 1.1, 0.78), (15, 2.5, "D5", 0.7, 0.72), (15, 3.0, "E5", 1.1, 0.76),
-        # A' (bars 16..23)
-        (16, 0.0, "F#5", 1.2, 0.84), (16, 1.0, "E5", 0.8, 0.76), (16, 1.5, "D5", 1.2, 0.80), (16, 2.5, "A4", 1.5, 0.72),
-        (17, 0.0, "D5", 0.7, 0.76), (17, 0.5, "F#5", 0.8, 0.82), (17, 1.0, "A5", 1.6, 0.88), (17, 2.5, "E5", 1.5, 0.74),
-        (18, 0.0, "B5", 1.2, 0.84), (18, 1.0, "A5", 0.8, 0.78), (18, 1.5, "F#5", 1.2, 0.82), (18, 2.5, "D5", 1.5, 0.76),
-        (19, 0.5, "B4", 0.7, 0.72), (19, 1.0, "D5", 1.1, 0.80), (19, 2.0, "G5", 1.1, 0.82), (19, 3.0, "E5", 1.2, 0.74),
-        (20, 0.0, "F#5", 1.2, 0.82), (20, 1.0, "D5", 0.8, 0.74), (20, 1.5, "B4", 1.2, 0.76), (20, 2.5, "A4", 1.5, 0.68),
-        (21, 0.0, "B4", 0.7, 0.72), (21, 0.5, "D5", 0.8, 0.78), (21, 1.0, "F#5", 1.1, 0.84), (21, 2.0, "A5", 1.1, 0.86), (21, 3.0, "F#5", 1.1, 0.76),
-        (22, 0.0, "G5", 1.2, 0.80), (22, 1.0, "E5", 0.8, 0.74), (22, 1.5, "D5", 1.2, 0.76), (22, 2.5, "B4", 1.5, 0.68),
-        (23, 0.0, "D5", 1.2, 0.78), (23, 1.0, "E5", 1.1, 0.80), (23, 2.0, "F#5", 0.8, 0.74), (23, 2.5, "E5", 1.5, 0.76),
-    ]
-    for idx, (bar, beat, nm, dur_b, vel) in enumerate(melody):
-        hz = midi_to_hz(n(nm))
-        dur_s = beat_s * dur_b * 1.12
-        pl = cache.get(
-            ("mel_h", nm, round(dur_b, 1), round(vel, 2)),
-            lambda h=hz, ds=dur_s, v=vel, i=idx: synth_pluck(h, ds, vel=v, warmth=0.58, seed=700 + (i % 7)),
-        )
-        pan = -0.18 + 0.36 * ((idx % 3) / 2.0)
-        buf.add_mono_wrapped(bpos(bar, beat), pl, gain=0.62, pan=pan)
-
-    # Glass bell counter-melody weaving through B (8..15) and tail of A' (16..23)
-    counter = [
-        (8, 2.0, "D6", 0.42), (9, 2.0, "C#6", 0.38), (10, 3.0, "E6", 0.36), (11, 1.5, "A5", 0.40),
-        (12, 2.0, "B5", 0.40), (13, 2.5, "A5", 0.36), (14, 2.0, "D6", 0.44), (15, 2.0, "B5", 0.34),
-        (16, 2.5, "A5", 0.34), (18, 2.5, "F#5", 0.36), (20, 2.5, "D6", 0.32), (21, 2.5, "E6", 0.32),
-        (22, 2.0, "A5", 0.30), (23, 3.0, "A5", 0.32),
-    ]
-    for idx, (bar, beat, nm, vel) in enumerate(counter):
-        hz = midi_to_hz(n(nm))
-        gl = cache.get(
-            ("cnt_h", nm, round(vel, 2)),
-            lambda h=hz, v=vel: synth_soft_bell(h, beat_s * 2.2, vel=v, sparkle=0.72),
-        )
-        pan = 0.45 if idx % 2 == 0 else -0.45
-        buf.add_mono_wrapped(bpos(bar, beat), gl, gain=0.38, pan=pan)
-
-    # Whisper-light brushed shaker groove
-    sh_soft = cache.get("sh_h_s", lambda: synth_shaker(0.085, vel=0.22, seed=901, bright=0.38))
-    sh_acc = cache.get("sh_h_a", lambda: synth_shaker(0.095, vel=0.32, seed=902, bright=0.52))
-    for bar_idx in range(bars):
-        gain_mul = 0.55 if bar_idx < 8 else (0.95 if bar_idx < 16 else 0.72)
-        for beat in (0.5, 1.0, 1.5, 2.5, 3.0, 3.5):
-            is_acc = beat in (1.0, 3.0)
-            sh = sh_acc if is_acc else sh_soft
-            pan = 0.28 if (beat * 2) % 2 == 0 else -0.22
-            buf.add_mono_wrapped(bpos(bar_idx, beat), sh, gain=0.38 * gain_mul, pan=pan)
-
-    # Circular stereo delay (dotted 8th feel) & lush wrapped reverb
-    apply_ping_pong_delay_wrapped(buf, delay_s=beat_s * 0.75, feedback=0.28, wet=0.16, damp=0.50)
-    apply_reverb_wrapped(buf, wet=0.26, room=0.80, damp=0.44)
-    buf.apply_dc_blocker(28.0)
-    return buf
-
-
-# ---------------------------------------------------------------------------
-# Original Seamless Music Loop 2: Boxes (104 BPM, 28 bars = 64.62 s, D major)
-# ---------------------------------------------------------------------------
-
-
-def build_music_boxes() -> StereoBuffer:
-    bpm = 104.0
-    beat_s = 60.0 / bpm
-    bar_s = 4.0 * beat_s
-    bars = 28
-    total_samples = int(round(bars * bar_s * SAMPLE_RATE))
-    buf = StereoBuffer(total_samples)
-    cache = NoteCache()
-
-    def bpos(bar: int, beat: float = 0.0) -> int:
-        return int(round((bar * 4.0 + beat) * beat_s * SAMPLE_RATE))
-
-    # 28-bar A (0..7) / B (8..15) / A' (16..23) / Turnaround (24..27) in D major
-    chords = [
-        # A
-        ("D3", ["F#3", "A3", "E4"]),
-        ("B2", ["F#3", "A3", "D4"]),
-        ("E3", ["G3", "B3", "F#4"]),
-        ("A2", ["E3", "F#3", "C#4"]),
-        ("D3", ["F#3", "A3", "E4"]),
-        ("B2", ["F#3", "A3", "D4"]),
-        ("E3", ["G3", "B3", "D4"]),
-        ("A2", ["E3", "G3", "C#4"]),
-        # B
-        ("G2", ["F#3", "B3", "D4"]),
-        ("A2", ["E3", "F#3", "C#4"]),
-        ("F#2", ["E3", "A3", "C#4"]),
-        ("B2", ["F#3", "A3", "D4"]),
-        ("E3", ["G3", "B3", "D4"]),
-        ("F#2", ["E3", "A3", "C#4"]),
-        ("G2", ["F#3", "A3", "D4"]),
-        ("A2", ["D3", "E3", "G3"]),
-        # A'
-        ("D3", ["F#3", "A3", "C#4"]),
-        ("C#3", ["E3", "A3", "C#4"]),
-        ("B2", ["A3", "C#4", "F#4"]),
-        ("G2", ["F#3", "B3", "D4"]),
-        ("E3", ["G3", "B3", "D4"]),
-        ("A2", ["G3", "B3", "D4"]),
-        ("D3", ["F#3", "A3", "E4"]),
-        ("B2", ["F#3", "A3", "D4"]),
-        # Turnaround
-        ("G2", ["F#3", "B3", "D4"]),
-        ("F#2", ["E3", "A3", "C#4"]),
-        ("E3", ["G3", "B3", "F#4"]),
-        ("A2", ["G3", "B3", "E4"]),
-    ]
-
-    # Very light warm pad cushion tucked behind the playful mallets
-    for bar_idx, (_, upper) in enumerate(chords):
-        start = bpos(bar_idx, 0.0)
-        for vi, nm in enumerate(upper):
-            pan = -0.60 + 0.60 * vi
-            p = cache.get(
-                ("pad_b", nm),
-                lambda nm=nm: synth_pad_voice(
-                    midi_to_hz(n(nm)), bar_s, vel=0.075, atk_s=0.35, rel_s=0.55, detune_cents=3.5
-                ),
-            )
-            buf.add_mono_wrapped(start, p, gain=0.45, pan=pan)
-
-    # Bouncy plucked bass (root on 0, gentle syncopated fifth/octave on 1.5 and 3.0)
-    for bar_idx, (bass_nm, upper) in enumerate(chords):
-        root_hz = midi_to_hz(n(bass_nm))
-        fifth_hz = midi_to_hz(n(bass_nm) + 7)
-        b_r = cache.get(("bb_r", bass_nm), lambda h=root_hz: synth_bass(h, beat_s * 1.35, vel=0.62, bounce=0.55))
-        b_5 = cache.get(("bb_5", bass_nm), lambda h=fifth_hz: synth_bass(h, beat_s * 0.85, vel=0.42, bounce=0.65))
-        buf.add_mono_wrapped(bpos(bar_idx, 0.0), b_r, gain=0.52, pan=0.0)
-        buf.add_mono_wrapped(bpos(bar_idx, 1.5), b_5, gain=0.38, pan=0.0)
-        buf.add_mono_wrapped(bpos(bar_idx, 2.5), b_r, gain=0.34, pan=0.0)
-        if bar_idx % 2 == 1:
-            oct_hz = midi_to_hz(n(upper[0]))
-            b_o = cache.get(("bb_o", upper[0]), lambda h=oct_hz: synth_bass(h, beat_s * 0.65, vel=0.32, bounce=0.7))
-            buf.add_mono_wrapped(bpos(bar_idx, 3.5), b_o, gain=0.32, pan=0.0)
-
-    # Playful syncopated main mallet motif (original melody)
-    mallet = [
-        # A (0..7)
-        (0, 0.0, "A4", 0.72), (0, 0.5, "D5", 0.84), (0, 1.0, "F#5", 0.88), (0, 1.75, "E5", 0.76), (0, 2.5, "D5", 0.82), (0, 3.5, "E5", 0.74),
-        (1, 0.0, "F#5", 0.86), (1, 0.75, "D5", 0.78), (1, 1.5, "B4", 0.80), (1, 2.5, "D5", 0.76), (1, 3.0, "E5", 0.74),
-        (2, 0.0, "G5", 0.88), (2, 0.5, "F#5", 0.78), (2, 1.25, "D5", 0.82), (2, 2.0, "B4", 0.76), (2, 2.5, "D5", 0.80), (2, 3.5, "F#5", 0.76),
-        (3, 0.0, "E5", 0.86), (3, 0.75, "C#5", 0.78), (3, 1.5, "A4", 0.74), (3, 2.5, "C#5", 0.78), (3, 3.0, "E5", 0.80),
-        (4, 0.0, "F#5", 0.88), (4, 0.5, "A5", 0.90), (4, 1.25, "F#5", 0.82), (4, 2.0, "E5", 0.78), (4, 2.5, "D5", 0.84), (4, 3.5, "F#5", 0.78),
-        (5, 0.0, "A5", 0.90), (5, 0.75, "F#5", 0.80), (5, 1.5, "D5", 0.84), (5, 2.5, "B4", 0.78), (5, 3.5, "D5", 0.74),
-        (6, 0.0, "E5", 0.84), (6, 0.5, "G5", 0.86), (6, 1.25, "F#5", 0.80), (6, 2.0, "D5", 0.78), (6, 3.0, "B4", 0.76),
-        (7, 0.0, "C#5", 0.80), (7, 0.5, "E5", 0.84), (7, 1.5, "A5", 0.86), (7, 2.5, "E5", 0.78), (7, 3.5, "F#5", 0.74),
-        # B (8..15)
-        (8, 0.0, "G5", 0.86), (8, 0.5, "B5", 0.90), (8, 1.0, "A5", 0.82), (8, 1.75, "F#5", 0.80), (8, 2.5, "D5", 0.78), (8, 3.5, "E5", 0.76),
-        (9, 0.0, "F#5", 0.84), (9, 0.75, "E5", 0.80), (9, 1.5, "C#5", 0.78), (9, 2.5, "A4", 0.74), (9, 3.0, "C#5", 0.78),
-        (10, 0.0, "E5", 0.84), (10, 0.5, "F#5", 0.86), (10, 1.25, "A5", 0.90), (10, 2.0, "C#6", 0.88), (10, 3.0, "A5", 0.82),
-        (11, 0.0, "B5", 0.88), (11, 0.75, "F#5", 0.82), (11, 1.5, "D5", 0.80), (11, 2.5, "F#5", 0.82), (11, 3.5, "A5", 0.78),
-        (12, 0.0, "G5", 0.88), (12, 0.5, "E5", 0.80), (12, 1.25, "B4", 0.76), (12, 2.0, "D5", 0.82), (12, 2.5, "G5", 0.84), (12, 3.5, "F#5", 0.78),
-        (13, 0.0, "A5", 0.90), (13, 0.75, "F#5", 0.82), (13, 1.5, "C#5", 0.78), (13, 2.5, "E5", 0.82), (13, 3.0, "F#5", 0.80),
-        (14, 0.0, "G5", 0.86), (14, 0.5, "A5", 0.88), (14, 1.25, "B5", 0.90), (14, 2.0, "D6", 0.92), (14, 3.0, "B5", 0.82),
-        (15, 0.0, "A5", 0.88), (15, 1.0, "G5", 0.78), (15, 1.5, "E5", 0.80), (15, 2.5, "D5", 0.76), (15, 3.5, "E5", 0.78),
-        # A' (16..23)
-        (16, 0.0, "F#5", 0.88), (16, 0.5, "D5", 0.80), (16, 1.0, "A5", 0.92), (16, 1.75, "F#5", 0.82), (16, 2.5, "E5", 0.80), (16, 3.5, "D5", 0.76),
-        (17, 0.0, "E5", 0.84), (17, 0.75, "C#5", 0.78), (17, 1.5, "A5", 0.86), (17, 2.5, "E5", 0.80), (17, 3.5, "F#5", 0.78),
-        (18, 0.0, "D5", 0.82), (18, 0.5, "F#5", 0.86), (18, 1.25, "B5", 0.90), (18, 2.0, "A5", 0.84), (18, 3.0, "F#5", 0.80),
-        (19, 0.0, "G5", 0.86), (19, 0.75, "D5", 0.80), (19, 1.5, "B4", 0.78), (19, 2.5, "D5", 0.80), (19, 3.5, "E5", 0.78),
-        (20, 0.0, "F#5", 0.86), (20, 0.5, "G5", 0.84), (20, 1.25, "E5", 0.80), (20, 2.0, "B4", 0.76), (20, 3.0, "D5", 0.80),
-        (21, 0.0, "E5", 0.84), (21, 0.75, "G5", 0.86), (21, 1.5, "A5", 0.88), (21, 2.5, "F#5", 0.82), (21, 3.5, "E5", 0.78),
-        (22, 0.0, "D5", 0.86), (22, 0.5, "F#5", 0.88), (22, 1.25, "A5", 0.90), (22, 2.0, "F#5", 0.82), (22, 3.0, "D5", 0.78),
-        (23, 0.0, "F#5", 0.84), (23, 0.75, "D5", 0.78), (23, 1.5, "B4", 0.76), (23, 2.5, "A4", 0.74), (23, 3.5, "B4", 0.76),
-        # Turnaround (24..27)
-        (24, 0.0, "D5", 0.82), (24, 0.5, "G5", 0.86), (24, 1.25, "B5", 0.88), (24, 2.5, "A5", 0.82), (24, 3.5, "F#5", 0.78),
-        (25, 0.0, "E5", 0.82), (25, 0.75, "A5", 0.86), (25, 1.5, "F#5", 0.80), (25, 2.5, "C#5", 0.76), (25, 3.5, "E5", 0.78),
-        (26, 0.0, "G5", 0.86), (26, 0.5, "F#5", 0.82), (26, 1.5, "D5", 0.80), (26, 2.5, "B4", 0.76), (26, 3.5, "D5", 0.78),
-        (27, 0.0, "E5", 0.84), (27, 0.75, "G5", 0.82), (27, 1.5, "A5", 0.88), (27, 2.5, "E5", 0.78), (27, 3.5, "G5", 0.80),
-    ]
-    for idx, (bar, beat, nm, vel) in enumerate(mallet):
-        hz = midi_to_hz(n(nm))
-        mr = cache.get(
-            ("mal_b", nm, round(vel, 2)),
-            lambda h=hz, v=vel, i=idx: synth_marimba(h, beat_s * 0.92, vel=v, brightness=0.88, seed=1200 + (i % 9)),
-        )
-        pan = -0.32 if idx % 2 == 0 else 0.32
-        buf.add_mono_wrapped(bpos(bar, beat), mr, gain=0.64, pan=pan)
-        # Subtle octave shimmer accent in A' on downbeats
-        if 16 <= bar < 24 and beat == 0.0:
-            gl = cache.get(
-                ("mal_bo", nm),
-                lambda h=hz: synth_glass(h * 2.0, beat_s * 0.85, vel=0.22, shimmer=0.85),
-            )
-            buf.add_mono_wrapped(bpos(bar, beat), gl, gain=0.45, pan=-pan)
-
-    # Playful stereo counter-mallets / celesta call-and-response in B & turnaround
-    for bar_idx, (_, upper) in enumerate(chords):
-        if (8 <= bar_idx < 16) or (24 <= bar_idx < 28):
-            for step_i, beat in enumerate((1.0, 2.0, 3.0)):
-                nm = upper[(step_i + 1) % len(upper)]
-                hz = midi_to_hz(n(nm) + 12)
-                gl = cache.get(
-                    ("cel_b", nm),
-                    lambda h=hz: synth_glass(h, beat_s * 0.78, vel=0.26, shimmer=0.92),
-                )
-                pan = 0.55 if step_i % 2 == 0 else -0.55
-                buf.add_mono_wrapped(bpos(bar_idx, beat), gl, gain=0.48, pan=pan)
-        else:
-            # Gentle light offbeat chord taps in A / A'
-            for step_i, beat in enumerate((1.0, 3.0)):
-                nm = upper[step_i % len(upper)]
-                hz = midi_to_hz(n(nm) + 12)
-                mr2 = cache.get(
-                    ("tap_b", nm),
-                    lambda h=hz: synth_marimba(h, beat_s * 0.48, vel=0.22, brightness=0.70, seed=1300 + step_i),
-                )
-                pan = 0.50 if step_i == 0 else -0.50
-                buf.add_mono_wrapped(bpos(bar_idx, beat), mr2, gain=0.44, pan=pan)
-
-    # Light tactile shaker + soft woodblock rim groove
-    sh_s = cache.get("sh_b_s", lambda: synth_shaker(0.068, vel=0.22, seed=1401, bright=0.58))
-    sh_a = cache.get("sh_b_a", lambda: synth_shaker(0.075, vel=0.33, seed=1402, bright=0.68))
-    tick = cache.get("tk_b", lambda: synth_wood_tick(1180.0, 0.044, vel=0.24))
-    tick2 = cache.get("tk_b2", lambda: synth_wood_tick(1460.0, 0.038, vel=0.16))
-    for bar_idx in range(bars):
-        for beat in (0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5):
-            sh = sh_a if beat in (1.0, 2.5, 3.0) else sh_s
-            pan = 0.30 if int(beat * 2) % 2 == 0 else -0.26
-            buf.add_mono_wrapped(bpos(bar_idx, beat), sh, gain=0.36, pan=pan)
-        buf.add_mono_wrapped(bpos(bar_idx, 1.0), tick, gain=0.44, pan=-0.28)
-        buf.add_mono_wrapped(bpos(bar_idx, 2.75), tick2, gain=0.36, pan=0.34)
-        if bar_idx % 2 == 1:
-            buf.add_mono_wrapped(bpos(bar_idx, 3.5), tick2, gain=0.30, pan=0.22)
-
-    # Bouncy wrapped eighth-note ping-pong delay + bright small-room reverb
-    apply_ping_pong_delay_wrapped(buf, delay_s=beat_s * 0.5, feedback=0.24, wet=0.14, damp=0.46)
-    apply_reverb_wrapped(buf, wet=0.20, room=0.72, damp=0.40)
-    buf.apply_dc_blocker(28.0)
+def from_numpy(left: np.ndarray, right: np.ndarray) -> StereoBuffer:
+    buf = StereoBuffer(len(left))
+    buf.left = array.array(buf.left.typecode, left.tolist())
+    buf.right = array.array(buf.right.typecode, right.tolist())
     return buf
 
 
@@ -1436,34 +798,6 @@ def measure_ebur128(path: Path) -> Tuple[float, float]:
     lufs = float(m_i[-1]) if m_i else -120.0
     tp = float(m_p[-1]) if m_p else 0.0
     return lufs, tp
-
-
-def measure_astats(path: Path) -> Dict[str, float]:
-    proc = subprocess.run(
-        ["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-af", "astats=measure_overall=all", "-f", "null", "-"],
-        capture_output=True,
-        text=True,
-        check=True,
-    )
-    txt = proc.stderr
-    # Grab overall block (last occurrence of each metric)
-    def grab(pattern: str, default: float = 0.0) -> float:
-        m = re.findall(pattern, txt)
-        if not m:
-            return default
-        val = m[-1]
-        if val.lower() in ("-inf", "inf", "nan"):
-            return -120.0 if val.startswith("-") else 0.0
-        return float(val)
-
-    return {
-        "peak_dbfs": grab(r"Peak level dB:\s*(-?\d+(?:\.\d+)?|-inf)"),
-        "rms_dbfs": grab(r"RMS level dB:\s*(-?\d+(?:\.\d+)?|-inf)"),
-        "dc_offset": grab(r"DC offset:\s*(-?\d+(?:\.\d+)?)"),
-        "clip_count": grab(r"Number of samples:\s*(\d+)"),  # overridden below
-        "flat_factor": grab(r"Flat factor:\s*(-?\d+(?:\.\d+)?)"),
-        "crest_db": grab(r"Crest factor:\s*(-?\d+(?:\.\d+)?)"),
-    }
 
 
 def decode_ogg_to_float_stereo(path: Path) -> Tuple[array.array, array.array, int]:
@@ -1604,7 +938,7 @@ def main() -> int:
 
         print(f"Synthesizing 13 SFX into {RAW_DIR} ...")
         for name, builder, target_peak_db, stereo in SFX_SPECS:
-            buf = builder()
+            buf = finished(builder(), ROOM_SECONDS.get(name, 0.16))
             p = buf.peak()
             if p > 1e-8:
                 buf.scale(db_to_lin(target_peak_db) / p)
@@ -1615,13 +949,12 @@ def main() -> int:
             results.append(check_audio_stats(ogg_path, is_music=False))
 
         music_specs = [
-            ("music_home", build_music_home, 4.0),
-            ("music_boxes", build_music_boxes, 4.0),
+            ("music", music.shop_song, 5.0),
         ]
         for name, builder, quality in music_specs:
             t0 = time.time()
             print(f"Synthesizing {name} ...")
-            buf = builder()
+            buf = from_numpy(*builder())
             master_music_to_lufs(buf, tmp, name, MUSIC_TARGET_LUFS)
             wav_path = tmp / f"{name}.wav"
             ogg_path = RAW_DIR / f"{name}.ogg"

@@ -25,6 +25,8 @@ class FakeSaveRepository : SaveRepository {
 
     override fun observeSlots(gameId: String) = slots.map { map -> map.values.filter { it.gameId == gameId } }
 
+    override fun observeSlotCounts() = slots.map { map -> map.values.groupingBy { it.gameId }.eachCount() }
+
     override fun observeVersions(slotId: String) = versions.map { list -> list.filter { it.slotId == slotId } }
 
     override suspend fun getGame(gameId: String): Game? = games.value[gameId]

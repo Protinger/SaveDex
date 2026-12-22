@@ -4,7 +4,9 @@ import android.content.Context
 import com.savedex.app.settings.SettingsStore
 import com.savedex.app.sprites.SpriteRepository
 import com.savedex.core.data.access.StorageAccessManager
+import com.savedex.core.data.archive.LibraryFiles
 import com.savedex.core.data.backup.BackupScheduler
+import com.savedex.core.data.backup.CloudBackup
 import com.savedex.app.launch.EmulatorLauncher
 import com.savedex.app.launch.RomLocator
 import com.savedex.core.data.preview.SlotPreviewStore
@@ -26,6 +28,7 @@ import com.savedex.core.domain.usecase.EditPokemonUseCase
 import com.savedex.core.domain.usecase.EditSaveUseCase
 import com.savedex.core.domain.usecase.InspectSaveUseCase
 import com.savedex.core.domain.usecase.ListSaveVersionsUseCase
+import com.savedex.core.domain.usecase.MergeDuplicateGamesUseCase
 import com.savedex.core.domain.usecase.RenameSaveSlotUseCase
 import com.savedex.core.domain.usecase.RestoreSaveVersionUseCase
 import com.savedex.core.domain.usecase.TransferPokemonUseCase
@@ -62,7 +65,10 @@ class AppDependencies @Inject constructor(
     val sprites: SpriteRepository,
     val deleteSlot: DeleteSaveSlotUseCase,
     val autoBackup: AutoBackupUseCase,
+    val mergeDuplicates: MergeDuplicateGamesUseCase,
     val slotPreviews: SlotPreviewStore,
     val launcher: EmulatorLauncher,
     val roms: RomLocator,
+    val libraryFiles: LibraryFiles,
+    val cloud: CloudBackup,
 )

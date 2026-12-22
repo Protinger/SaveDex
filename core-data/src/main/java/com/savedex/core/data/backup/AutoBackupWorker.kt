@@ -15,12 +15,14 @@ class AutoBackupWorker @AssistedInject constructor(
     @Assisted context: Context,
     @Assisted params: WorkerParameters,
     private val autoBackup: AutoBackupUseCase,
+    private val cloud: CloudBackup,
 ) : CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result =
         try {
             // Unreadable games are retried at the next period, not in a tight loop.
             autoBackup()
+            cloud.request()
             Result.success()
         } catch (e: CancellationException) {
             throw e

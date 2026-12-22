@@ -17,10 +17,13 @@ import com.savedex.core.domain.usecase.DeleteSaveSlotUseCase
 import com.savedex.core.domain.usecase.DepositPokemonUseCase
 import com.savedex.core.domain.usecase.EditPokemonUseCase
 import com.savedex.core.domain.usecase.EditSaveUseCase
+import com.savedex.core.domain.usecase.ImportLibraryUseCase
 import com.savedex.core.domain.usecase.InspectSaveUseCase
 import com.savedex.core.domain.usecase.ListSaveVersionsUseCase
+import com.savedex.core.domain.usecase.MergeDuplicateGamesUseCase
 import com.savedex.core.domain.usecase.RenameSaveSlotUseCase
 import com.savedex.core.domain.usecase.RestoreSaveVersionUseCase
+import com.savedex.core.domain.usecase.SnapshotLibraryUseCase
 import com.savedex.core.domain.usecase.TransferPokemonUseCase
 import com.savedex.core.domain.usecase.WithdrawPokemonUseCase
 import dagger.Module
@@ -36,6 +39,25 @@ import dagger.hilt.components.SingletonComponent
 @Module
 @InstallIn(SingletonComponent::class)
 object UseCaseModule {
+
+    @Provides
+    fun provideSnapshotLibraryUseCase(
+        repository: SaveRepository,
+        bankRepository: BankRepository,
+    ): SnapshotLibraryUseCase = SnapshotLibraryUseCase(repository, bankRepository)
+
+    @Provides
+    fun provideImportLibraryUseCase(
+        repository: SaveRepository,
+        backupStore: SaveBackupStore,
+        bankRepository: BankRepository,
+    ): ImportLibraryUseCase = ImportLibraryUseCase(repository, backupStore, bankRepository)
+
+    @Provides
+    fun provideMergeDuplicateGamesUseCase(
+        repository: SaveRepository,
+        realSaveAccess: RealSaveAccess,
+    ): MergeDuplicateGamesUseCase = MergeDuplicateGamesUseCase(repository, realSaveAccess)
 
     @Provides
     fun provideCreateGameUseCase(

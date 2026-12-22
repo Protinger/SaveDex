@@ -69,6 +69,8 @@ import com.savedex.app.ui.theme.rememberAmbientSeconds
 import com.savedex.core.domain.LegalityReport
 import com.savedex.core.domain.PokemonInfo
 import com.savedex.core.domain.SlotRef
+import com.savedex.core.domain.Term
+import com.savedex.core.domain.tr
 
 /**
  * Everything about one creature. [wide] is the top display or a side panel, otherwise the portrait sheet.
@@ -164,14 +166,14 @@ private fun HeroCard(selected: SelectedPokemon, state: AppUiState, spriteSize: D
             )
             if (info.shiny) ShinyMark(Modifier.size(18.dp))
         }
-        val species = if (!info.egg && info.nickname.isNotBlank() && info.nickname != info.speciesName) {
-            "${info.speciesName} · "
+        val species = if (!info.egg && info.nickname.isNotBlank() && !info.nickname.equals(info.speciesName, ignoreCase = true)) {
+            "${Term.SPECIES.of(info.speciesName)} · "
         } else {
             ""
         }
         Text(
-            text = "${species}Nv. ${info.level} · ${genderSymbol(info.gender)} ${genderLabel(info.gender)}" +
-                if (info.shiny) " · Variocolor" else "",
+            text = tr("{0}Nv. {1} · {2} {3}", species, info.level, genderSymbol(info.gender), genderLabel(info.gender)) +
+                if (info.shiny) tr(" · Variocolor") else "",
             style = MaterialTheme.typography.bodyMedium,
             color = SaveDexColors.Ink,
             textAlign = TextAlign.Center,
@@ -271,17 +273,17 @@ private fun DetailSections(selected: SelectedPokemon, state: AppUiState, moveCol
     val info = selected.info
     val gameId = selected.sourceGameId
 
-    DetailCard("Datos") {
-        DetailLine("Naturaleza", info.nature)
-        DetailLine("Habilidad", info.ability)
-        DetailLine("Objeto", info.heldItem, emptyText = "Ninguno")
+    DetailCard(tr("Datos")) {
+        DetailLine(tr("Naturaleza"), Term.NATURE.of(info.nature))
+        DetailLine(tr("Habilidad"), Term.ABILITY.of(info.ability))
+        DetailLine(tr("Objeto"), Term.ITEM.of(info.heldItem), emptyText = tr("Ninguno"))
     }
 
-    DetailCard("Movimientos") {
+    DetailCard(tr("Movimientos")) {
         val moves = info.moves.filter { it.isNotBlank() }
         val generation = GameGroup.of(battleGameCode(selected, state))?.generation
         if (moves.isEmpty()) {
-            Text("Sin movimientos", style = MaterialTheme.typography.bodyMedium, color = SaveDexColors.Ink)
+            Text(tr("Sin movimientos"), style = MaterialTheme.typography.bodyMedium, color = SaveDexColors.Ink)
         }
         moves.chunked(moveColumns).forEach { row ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -300,7 +302,7 @@ private fun DetailSections(selected: SelectedPokemon, state: AppUiState, moveCol
         }
     }
 
-    DetailCard("Estadísticas") {
+    DetailCard(tr("Estadísticas")) {
         val highest = maxOf(250, info.stats.maxOrNull() ?: 0)
         StatLabels.forEachIndexed { index, label ->
             StatBar(label, info.stats.getOrElse(index) { 0 }, highest, Modifier.padding(vertical = 2.dp))
@@ -310,26 +312,26 @@ private fun DetailSections(selected: SelectedPokemon, state: AppUiState, moveCol
     // Generations 1 and 2 use 0–15 genes and 16-bit effort values.
     val bankFormat = selected.bankEntryId?.let { id -> state.bank.entries.firstOrNull { it.id == id }?.format }
     val generation = gameId?.let { state.gameSummaries[it]?.contents?.generation }
-    val oldScale = bankFormat == "PK1" || bankFormat == "PK2" || generation == 1 || generation == 2
+    val oldScale = bankFormat == tr("PK1") || bankFormat == tr("PK2") || generation == 1 || generation == 2
 
-    DetailCard("Valores individuales (IV)") {
+    DetailCard(tr("Valores individuales (IV)")) {
         StatLabels.forEachIndexed { index, label ->
             StatBar(label, info.ivs.getOrElse(index) { 0 }, if (oldScale) 15 else 31, Modifier.padding(vertical = 2.dp))
         }
     }
 
-    DetailCard("Puntos de esfuerzo (EV)") {
+    DetailCard(tr("Puntos de esfuerzo (EV)")) {
         StatLabels.forEachIndexed { index, label ->
             StatBar(label, info.evs.getOrElse(index) { 0 }, if (oldScale) 65535 else 252, Modifier.padding(vertical = 2.dp))
         }
     }
 
-    DetailCard("Entrenador y origen") {
-        DetailLine("Entrenador", info.originalTrainer)
-        DetailLine("ID", info.trainerId)
-        DetailLine("Encontrado en", info.metLocation, emptyText = "Desconocido")
-        DetailLine("Al nivel", if (info.metLevel > 0) info.metLevel.toString() else "", emptyText = "Desconocido")
-        StatBar("Amistad", info.friendship, 255, Modifier.padding(top = 6.dp))
+    DetailCard(tr("Entrenador y origen")) {
+        DetailLine(tr("Entrenador"), info.originalTrainer)
+        DetailLine(tr("ID"), info.trainerId)
+        DetailLine(tr("Encontrado en"), Term.PLACE.of(info.metLocation), emptyText = tr("Desconocido"))
+        DetailLine(tr("Al nivel"), if (info.metLevel > 0) info.metLevel.toString() else "", emptyText = tr("Desconocido"))
+        StatBar(tr("Amistad"), info.friendship, 255, Modifier.padding(top = 6.dp))
     }
 }
 
@@ -400,12 +402,12 @@ private fun LegalityStatus(gameId: String, slot: SlotRef, revision: Long) {
         when {
             report != null -> LegalityStatusRow(report, expanded) { expanded = !expanded }
             current?.failed == true -> Text(
-                text = "No se pudo comprobar esta criatura.",
+                text = tr("No se pudo comprobar este Pokémon."),
                 style = MaterialTheme.typography.bodyMedium,
                 color = SaveDexColors.Ink,
             )
             else -> Text(
-                text = "Comprobando…",
+                text = tr("Comprobando…"),
                 style = MaterialTheme.typography.bodyMedium,
                 color = SaveDexColors.Ink,
             )
@@ -433,7 +435,7 @@ private fun LegalityStatusRow(report: LegalityReport, expanded: Boolean, onToggl
         )
         if (hasReasons) {
             Text(
-                text = if (expanded) "Ocultar" else if (report.issues.size == 1) "1 motivo" else "${report.issues.size} motivos",
+                text = if (expanded) tr("Ocultar") else if (report.issues.size == 1) tr("1 motivo") else tr("{0} motivos", report.issues.size),
                 style = MaterialTheme.typography.labelMedium,
                 color = SaveDexColors.Ink,
             )

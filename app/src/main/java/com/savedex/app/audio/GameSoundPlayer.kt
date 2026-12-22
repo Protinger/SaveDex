@@ -16,6 +16,7 @@ import javax.inject.Singleton
 import kotlin.concurrent.thread
 
 private const val MUSIC_RETRY_MILLIS = 1_000L
+private val FOCUS_RATES = floatArrayOf(1f, 1.025f, 0.985f, 1.012f, 0.975f)
 
 /** Main-thread API. Effects go through [SoundPool]; music loops sample-accurately in [MusicVoice]. */
 @Singleton
@@ -37,14 +38,14 @@ class GameSoundPlayer @Inject constructor(
 
     private var sfxVolume = 0.8f
     private var musicVolume = 0.5f
-    private var wanted = MusicTrack.None
+    private var wanted = false
     private var foreground = false
     private var hasFocus = false
     private var interrupted = false
     private var ducked = false
     private var lastFocusSound = 0L
+    private var focusStep = 0
     private var voice: MusicVoice? = null
-    private var voiceTrack = MusicTrack.None
 
     private val handler = Handler(Looper.getMainLooper())
     private val focusListener = AudioManager.OnAudioFocusChangeListener { change ->
@@ -83,11 +84,13 @@ class GameSoundPlayer @Inject constructor(
             if (now - lastFocusSound < 45) return
             lastFocusSound = now
         }
-        pool.play(id, sfxVolume, sfxVolume, if (sfx == Sfx.Focus) 0 else 1, 0, 1f)
+        // Walking a list repeats the same tick many times; a hair of pitch keeps it from sounding like a machine.
+        val rate = if (sfx == Sfx.Focus) FOCUS_RATES[focusStep++ % FOCUS_RATES.size] else 1f
+        pool.play(id, sfxVolume, sfxVolume, if (sfx == Sfx.Focus) 0 else 1, 0, rate)
     }
 
-    override fun music(track: MusicTrack) {
-        wanted = track
+    override fun music(on: Boolean) {
+        wanted = on
         refreshMusic()
     }
 
@@ -117,11 +120,10 @@ class GameSoundPlayer @Inject constructor(
 
     private fun refreshMusic() {
         handler.removeCallbacks(retryMusic)
-        val enabled = wanted != MusicTrack.None && musicVolume > 0.01f
+        val enabled = wanted && musicVolume > 0.01f
         if (!enabled) {
             voice?.stop()
             voice = null
-            voiceTrack = MusicTrack.None
             return
         }
         if (!foreground || interrupted || !ensureFocus()) {
@@ -130,14 +132,13 @@ class GameSoundPlayer @Inject constructor(
             if (foreground && !interrupted) handler.postDelayed(retryMusic, MUSIC_RETRY_MILLIS)
             return
         }
-        if (voiceTrack != wanted) {
-            voice?.stop()
-            voice = MusicVoice(context, wanted.resource(), musicAttributes).also { it.start() }
-            voiceTrack = wanted
+        val playing = voice ?: MusicVoice(context, R.raw.music, musicAttributes).also {
+            it.start()
+            voice = it
         }
-        voice?.setPaused(false)
+        playing.setPaused(false)
         // Perceived loudness is roughly quadratic.
-        voice?.setTarget(musicVolume * musicVolume * if (ducked) 0.25f else 1f)
+        playing.setTarget(musicVolume * musicVolume * if (ducked) 0.25f else 1f)
     }
 
     /** Never interrupts music the user already has playing in another app. */
@@ -147,8 +148,6 @@ class GameSoundPlayer @Inject constructor(
         hasFocus = audioManager.requestAudioFocus(focusRequest) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
         return hasFocus
     }
-
-    private fun MusicTrack.resource(): Int = if (this == MusicTrack.Boxes) R.raw.music_boxes else R.raw.music_home
 
     private fun Sfx.resource(): Int = when (this) {
         Sfx.Tap -> R.raw.sfx_tap

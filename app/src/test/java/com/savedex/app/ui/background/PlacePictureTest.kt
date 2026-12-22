@@ -66,6 +66,16 @@ class PlacePictureTest {
     }
 
     @Test
+    fun unknownPlacesShowTheRegion() {
+        val table = PlaceNames.parseTable(File("src/main/assets/places/wikidex.tsv").readText(Charsets.UTF_8))
+        com.savedex.app.sprites.GameGroup.entries.forEach { group ->
+            assertEquals(table["${group.name}|@region"], PlacePictures.fileFor(group.name, "Un sitio sin imagen", table))
+            assertEquals(false, table["${group.name}|@region"].isNullOrBlank())
+        }
+        assertEquals("Pueblo_Par_EpEc.png", PlacePictures.fileFor("SWSH", "Galar", table))
+    }
+
+    @Test
     fun bundledTableHasOnlyWellFormedRows() {
         val text = File("src/main/assets/places/wikidex.tsv").readText(Charsets.UTF_8)
         val lines = text.lines().filter { it.isNotBlank() }

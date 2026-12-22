@@ -149,4 +149,28 @@ class BattleSpritesTest {
         assertEquals(2, gif.frameAt(300))
         assertEquals(0, gif.frameAt(400))
     }
+
+    @Test
+    fun everyGenerationFillsTheSameBoxAlike() {
+        // The same creature filling its canvas: 56 px art of Gen 1, 96 px of Gen 5 and 512 px of HOME.
+        val heights = listOf(56, 80, 96, 512).map { side -> BattlePixels.scaleFor(side, side, side, 300f, 300f) * side }
+        heights.forEach { assertEquals(heights.first(), it, 0.01f) }
+    }
+
+    @Test
+    fun smallCreaturesStaySmallerButNeverLost() {
+        val big = BattlePixels.scaleFor(96, 96, 96, 300f, 300f) * 96
+        val tiny = BattlePixels.scaleFor(20, 20, 96, 300f, 300f) * 20
+        assertTrue(tiny < big)
+        assertTrue(tiny > 0.7f * 300f)
+    }
+
+    @Test
+    fun wideAndTallCreaturesNeverLeaveTheBox() {
+        listOf(96 to 30, 20 to 96, 1 to 1).forEach { (w, h) ->
+            val scale = BattlePixels.scaleFor(w, h, 96, 200f, 120f)
+            assertTrue(w * scale <= 200f && h * scale <= 120f)
+        }
+        assertEquals(0f, BattlePixels.scaleFor(0, 10, 96, 200f, 120f), 0f)
+    }
 }

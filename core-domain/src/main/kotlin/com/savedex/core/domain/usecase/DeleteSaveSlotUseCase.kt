@@ -2,6 +2,7 @@ package com.savedex.core.domain.usecase
 
 import com.savedex.core.domain.SaveBackupStore
 import com.savedex.core.domain.SaveRepository
+import com.savedex.core.domain.tr
 import kotlinx.coroutines.flow.first
 
 /**
@@ -16,9 +17,9 @@ class DeleteSaveSlotUseCase(
 ) {
     suspend operator fun invoke(slotId: String) {
         writeLock.withLock {
-            val slot = checkNotNull(repository.getSlot(slotId)) { "No se encontró la partida." }
+            val slot = checkNotNull(repository.getSlot(slotId)) { tr("No se encontró la partida.") }
             check(!slot.isActive) {
-                "No puedes borrar la partida activa. Activa otra partida primero y vuelve a intentarlo."
+                tr("No puedes borrar la partida activa. Activa otra partida primero y vuelve a intentarlo.")
             }
             val versions = repository.observeVersions(slotId).first()
             // Versions first, then the slot; backup files last (a leftover file is harmless).

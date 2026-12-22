@@ -124,6 +124,21 @@ internal object BattleSprites {
 
 /** Pixel clean-up for static battle sprites. Pure arrays, so it runs in unit tests. */
 internal object BattlePixels {
+    private const val SMALLEST_SHARE = 0.74f
+    private const val LARGEST_SHARE = 0.94f
+
+    /**
+     * Scale for a creature of [width]x[height] pixels (without margins) so that all generations show alike in the same
+     * box, whatever the resolution of their art. A creature that filled its [canvasSide] takes nearly the whole box;
+     * a tiny one stays a little smaller, never lost in the middle.
+     */
+    fun scaleFor(width: Int, height: Int, canvasSide: Int, boxWidth: Float, boxHeight: Float): Float {
+        if (width <= 0 || height <= 0 || boxWidth <= 0f || boxHeight <= 0f) return 0f
+        val presence = (maxOf(width, height).toFloat() / canvasSide.coerceAtLeast(1)).coerceIn(0f, 1f)
+        val share = SMALLEST_SHARE + (LARGEST_SHARE - SMALLEST_SHARE) * presence
+        return minOf(boxWidth / width, boxHeight / height) * share
+    }
+
     /**
      * Some files (the Gen 2 shiny ones) come with a solid backdrop. When the corner is opaque, every pixel of that
      * colour reachable from the edges is made transparent; the same colour inside the creature stays.

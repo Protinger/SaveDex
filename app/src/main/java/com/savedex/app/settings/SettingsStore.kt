@@ -2,6 +2,7 @@ package com.savedex.app.settings
 
 import android.content.Context
 import android.content.SharedPreferences
+import com.savedex.app.i18n.AppLanguage
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -52,6 +53,7 @@ class SettingsStore @Inject constructor(
             advancedMode = readBoolean(KEY_ADVANCED_MODE, defaults.advancedMode),
             autoBackupHours = runCatching { prefs.getInt(KEY_AUTO_BACKUP_HOURS, defaults.autoBackupHours) }
                 .getOrDefault(defaults.autoBackupHours),
+            language = runCatching { AppLanguage.ofTag(prefs.getString(KEY_LANGUAGE, null)) }.getOrNull(),
         ).clamped()
     }
 
@@ -65,6 +67,7 @@ class SettingsStore @Inject constructor(
             .putBoolean(KEY_ONLINE_SPRITES, value.onlineSprites)
             .putBoolean(KEY_ADVANCED_MODE, value.advancedMode)
             .putInt(KEY_AUTO_BACKUP_HOURS, value.autoBackupHours)
+            .putString(KEY_LANGUAGE, value.language?.tag)
             .apply()
     }
 
@@ -84,5 +87,6 @@ class SettingsStore @Inject constructor(
         const val KEY_ONLINE_SPRITES = "online_sprites"
         const val KEY_ADVANCED_MODE = "advanced_mode"
         const val KEY_AUTO_BACKUP_HOURS = "auto_backup_hours"
+        const val KEY_LANGUAGE = "language"
     }
 }

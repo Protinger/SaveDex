@@ -19,6 +19,7 @@ local.properties
 # Keystore files
 *.jks
 *.keystore
+keystore.properties
 
 # Log files
 *.log
@@ -30,3 +31,4 @@ local.properties
 dotnet-bridge/**/bin/
 dotnet-bridge/**/obj/
 dotnet-bridge/**/*.sav
+__pycache__/

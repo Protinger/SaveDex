@@ -7,6 +7,7 @@ import com.savedex.core.domain.SaveEdit
 import com.savedex.core.domain.SaveEditor
 import com.savedex.core.domain.SaveRepository
 import com.savedex.core.domain.SaveSummaryStore
+import com.savedex.core.domain.tr
 import kotlinx.coroutines.CancellationException
 
 // Shared by the operations that report an EditResult.
@@ -23,7 +24,7 @@ internal suspend fun editOperation(block: suspend () -> EditResult): EditResult 
     } catch (e: EditAbort) {
         EditResult.Failure(e.code, e.message)
     } catch (e: Exception) {
-        EditResult.Failure("INTERNAL", "Error inesperado: ${e.reason()}")
+        EditResult.Failure("INTERNAL", tr("Error inesperado: {0}", e.reason()))
     }
 
 internal suspend fun <T> step(code: String, what: String, block: suspend () -> T): T =
@@ -38,11 +39,11 @@ internal suspend fun <T> step(code: String, what: String, block: suspend () -> T
     }
 
 internal suspend fun requireLiveSave(realSaveAccess: RealSaveAccess, realPath: String): ByteArray =
-    step("IO", "No se pudo leer el archivo de guardado") { realSaveAccess.read(realPath) }
-        ?: abort("IO", "No se encontró el archivo de guardado.")
+    step("IO", tr("No se pudo leer el archivo de guardado")) { realSaveAccess.read(realPath) }
+        ?: abort("IO", tr("No se encontró el archivo de guardado."))
 
 internal suspend fun applyEdits(saveEditor: SaveEditor, save: ByteArray, edits: List<SaveEdit>): ByteArray =
-    when (val result = step("INTERNAL", "Error al editar el guardado") { saveEditor.edit(save, edits) }) {
+    when (val result = step("INTERNAL", tr("Error al editar el guardado")) { saveEditor.edit(save, edits) }) {
         is EditResult.Success -> result.save
         is EditResult.Failure -> abort(result.code, result.message)
     }
@@ -54,7 +55,7 @@ internal suspend fun safetyBackup(
     bytes: ByteArray,
     clock: () -> Long,
 ) {
-    step("IO", "No se pudo crear la copia de seguridad previa; no se ha modificado nada") {
+    step("IO", tr("No se pudo crear la copia de seguridad previa; no se ha modificado nada")) {
         backupBytesIfChanged(repository, backupStore, slotId, bytes, clock)
     }
 }

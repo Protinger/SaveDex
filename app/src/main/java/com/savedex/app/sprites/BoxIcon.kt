@@ -75,7 +75,7 @@ internal fun BoxIcon(
     Canvas(modifier) {
         val frame = ticking?.let { (it.floatValue / FRAME_SECONDS).toInt().mod(loaded.frames.size) } ?: 0
         val scale = if (smooth) {
-            minOf(size.width / loaded.width, size.height / loaded.height)
+            minOf(size.width / loaded.width, size.height / loaded.height) * if (isEgg) EGG_SHARE else 1f
         } else {
             BoxIconPixels.fitScale(loaded.width, loaded.height, size.width, size.height)
         }

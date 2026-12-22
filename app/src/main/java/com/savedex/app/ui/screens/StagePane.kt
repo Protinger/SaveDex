@@ -42,9 +42,11 @@ import com.savedex.app.AppRoute
 import com.savedex.app.AppUiState
 import com.savedex.app.AppViewModel
 import com.savedex.app.SelectedPokemon
+import com.savedex.app.i18n.gameTitle
 import com.savedex.app.slotContents
 import com.savedex.app.display.DisplayLayout
 import com.savedex.app.sprites.TrainerWalker
+import com.savedex.app.sprites.hasStamps
 import com.savedex.app.ui.background.PlaceBackdrop
 import com.savedex.app.ui.components.GlassDefaults
 import com.savedex.app.ui.components.GlassRoot
@@ -61,6 +63,9 @@ import com.savedex.app.ui.theme.rememberAmbientSeconds
 import com.savedex.core.domain.Game
 import com.savedex.core.domain.PokemonInfo
 import com.savedex.core.domain.SaveContents
+import com.savedex.core.domain.Term
+import com.savedex.core.domain.slotLabel
+import com.savedex.core.domain.tr
 import kotlin.math.PI
 import kotlin.math.sin
 import kotlinx.coroutines.delay
@@ -87,7 +92,7 @@ internal fun StagePane(
     fun showcaseOf(game: Game, contents: SaveContents?) = Showcase(
         key = game.id,
         title = game.title,
-        subtitle = "Gen. ${game.generation} · ${game.sourceEmulator.displayName}",
+        subtitle = tr("Gen. {0} · {1}", game.generation, game.sourceEmulator.displayName),
         contents = contents,
     )
 
@@ -101,20 +106,20 @@ internal fun StagePane(
         else -> null
     }
     val previewGame = state.games.firstOrNull {
-        it.id == (picker?.gameId ?: (route as? AppRoute.GameDetail)?.gameId)
+        it.id == (previewSlot?.gameId ?: picker?.gameId ?: (route as? AppRoute.GameDetail)?.gameId)
     }
     val previewPreview = previewSlot?.let { state.slotPreviews[it.id] }
     val previewContents = previewSlot?.let { state.slotContents(it) }
     val newGameMessage: Pair<String, String>? = when {
         picker != null && previewSlot == null ->
-            "Nueva partida" to "Elige este perfil para empezar una partida desde cero en ${previewGame?.title.orEmpty()}."
+            tr("Nueva partida") to tr("Elige este perfil para empezar una partida desde cero en {0}.", previewGame?.title.orEmpty())
         previewSlot != null && previewPreview?.isNewGame == true ->
-            "Nueva partida" to "\"${previewSlot.name}\": guarda en el juego para empezar."
+            tr("Nueva partida") to tr("\"{0}\": guarda en el juego para empezar.", slotLabel(previewSlot.name))
         previewSlot == null && route == AppRoute.Home &&
             state.highlightedGameId != null && state.highlightedGameId in state.newGameIds ->
-            "Nueva partida" to "Guarda en el juego para empezar."
+            tr("Nueva partida") to tr("Guarda en el juego para empezar.")
         previewSlot != null && previewContents == null ->
-            previewSlot.name to if (previewPreview == null) "Leyendo la partida…" else "No se pudo leer esta copia."
+            slotLabel(previewSlot.name) to if (previewPreview == null) tr("Leyendo la partida…") else tr("No se pudo leer esta copia.")
         else -> null
     }
 
@@ -124,8 +129,8 @@ internal fun StagePane(
             key = "slot:${previewSlot.id}:${previewPreview?.versionHash}:${previewContents.playTime}",
             title = previewGame.title,
             subtitle = listOfNotNull(
-                previewSlot.name,
-                previewPreview?.savedAtMillis?.let { "guardada el ${formatDateTime(it)}" },
+                slotLabel(previewSlot.name),
+                previewPreview?.savedAtMillis?.let { tr("guardada el {0}", formatDateTime(it)) },
             ).joinToString(" · "),
             contents = previewContents,
         )
@@ -169,7 +174,7 @@ private fun showcaseForRoute(
                 ?.let { save ->
                     Showcase(
                         key = save.realPath,
-                        title = save.contents.gameName.ifBlank { save.fileName },
+                        title = gameTitle(save.contents.gameName).ifBlank { save.fileName },
                         subtitle = "${save.emulator.displayName} · ${save.fileName} · ${formatBytes(save.sizeBytes)}",
                         contents = save.contents,
                     )
@@ -193,7 +198,7 @@ private fun StageFallback(
     ) {
         when (route) {
             AppRoute.Home ->
-                MessageShowcase("SaveDex", "Tus partidas, sus copias y tus criaturas, a salvo en tu consola.")
+                MessageShowcase("SaveDex", tr("Tus partidas, sus copias y tus Pokémon, a salvo en tu dispositivo."))
             AppRoute.AddGame -> DetectedShowcase(state)
             is AppRoute.GameDetail -> if (selected != null) {
                 PokemonDetail(selected, state, vm, wide = true, modifier = Modifier.fillMaxSize())
@@ -204,11 +209,11 @@ private fun StageFallback(
                 } else {
                     val count = state.bank.entries.size
                     MessageShowcase(
-                        "Banco SaveDex",
+                        tr("Banco SaveDex"),
                         when (count) {
-                            0 -> "Aún no hay criaturas guardadas. Envía alguna desde una de tus partidas."
-                            1 -> "1 criatura guardada a buen recaudo."
-                            else -> "$count criaturas guardadas a buen recaudo."
+                            0 -> tr("Aún no hay Pokémon guardados. Envía alguno desde una de tus partidas.")
+                            1 -> tr("1 Pokémon guardado a buen recaudo.")
+                            else -> tr("{0} Pokémon guardados a buen recaudo.", count)
                         },
                     )
                 }
@@ -312,7 +317,7 @@ private fun GameShowcase(showcase: Showcase) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         SdIconImage(SdIcon.Pin, Modifier.size(18.dp), tint = SaveDexColors.Ink)
                         Text(
-                            text = place.name,
+                            text = Term.PLACE.of(place.name),
                             style = MaterialTheme.typography.titleMedium,
                             color = SaveDexColors.Ink,
                             maxLines = 1,
@@ -329,7 +334,7 @@ private fun GameShowcase(showcase: Showcase) {
                 )
                 if (contents == null) {
                     Text(
-                        text = "Ábrela para leer los datos del entrenador y del equipo.",
+                        text = tr("Ábrela para leer los datos del entrenador y del equipo."),
                         style = MaterialTheme.typography.bodyMedium,
                         color = SaveDexColors.Ink,
                         modifier = Modifier.padding(top = 6.dp),
@@ -363,7 +368,14 @@ private fun TrainerCard(contents: SaveContents, modifier: Modifier = Modifier) {
             PixelStars(stars, contents.maxStars ?: 5, Modifier.padding(top = 10.dp))
         }
         if (contents.badges.isNotEmpty()) {
-            BadgeGrid(contents.gameCode, contents.badges, gem = 24.dp, modifier = Modifier.padding(top = 12.dp))
+            val stamps = hasStamps(contents.gameCode)
+            BadgeGrid(
+                contents.gameCode,
+                contents.badges,
+                gem = if (stamps) 38.dp else 24.dp,
+                modifier = Modifier.padding(top = 12.dp),
+                perRow = if (stamps) 5 else 8,
+            )
         }
     }
 }
@@ -378,17 +390,17 @@ internal fun TrainerFacts(contents: SaveContents) {
         maxItemsInEachRow = 2,
     ) {
         val width = Modifier.weight(1f)
-        Fact("Entrenador", contents.trainerName.ifBlank { "—" }, width)
-        Fact("ID", contents.trainerId.ifBlank { "—" }, width)
-        Fact("Tiempo", contents.playTime.ifBlank { "—" }, width)
-        Fact("Dinero", "%,d".format(contents.money), width)
-        Fact("Vistos", contents.seenCount.toString(), width)
-        Fact("Capturados", contents.caughtCount.toString(), width)
+        Fact(tr("Entrenador"), contents.trainerName.ifBlank { "—" }, width)
+        Fact(tr("ID"), contents.trainerId.ifBlank { "—" }, width)
+        Fact(tr("Tiempo"), contents.playTime.ifBlank { "—" }, width)
+        Fact(tr("Dinero"), "%,d".format(contents.money), width, unit = { PokeDollar() })
+        Fact(tr("Vistos"), contents.seenCount.toString(), width)
+        Fact(tr("Capturados"), contents.caughtCount.toString(), width)
     }
 }
 
 @Composable
-private fun Fact(label: String, value: String, modifier: Modifier = Modifier) {
+private fun Fact(label: String, value: String, modifier: Modifier = Modifier, unit: (@Composable () -> Unit)? = null) {
     Column(modifier) {
         Text(
             text = label,
@@ -396,13 +408,16 @@ private fun Fact(label: String, value: String, modifier: Modifier = Modifier) {
             color = SaveDexColors.Ink,
             maxLines = 1,
         )
-        Text(
-            text = value,
-            style = MaterialTheme.typography.titleMedium,
-            color = SaveDexColors.Ink,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-        )
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+            unit?.invoke()
+            Text(
+                text = value,
+                style = MaterialTheme.typography.titleMedium,
+                color = SaveDexColors.Ink,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
     }
 }
 
@@ -438,7 +453,7 @@ private fun FloatingMember(info: PokemonInfo, index: Int, phase: State<Float>, g
             contentDescription = info.displayName(),
         )
         Text(
-            text = if (info.egg) "Huevo" else "Nv. ${info.level}",
+            text = if (info.egg) tr("Huevo") else tr("Nv. {0}", info.level),
             style = MaterialTheme.typography.labelMedium,
             color = SaveDexColors.Ink,
             maxLines = 1,
@@ -449,11 +464,11 @@ private fun FloatingMember(info: PokemonInfo, index: Int, phase: State<Float>, g
 @Composable
 private fun DetectedShowcase(state: AppUiState) {
     if (state.addGame.scanning) {
-        SdLoading(text = "Buscando partidas…")
+        SdLoading(text = tr("Buscando partidas…"))
     } else {
         MessageShowcase(
-            "Añadir partidas",
-            "SaveDex busca los guardados que tus emuladores escriben en la consola. Nada sale del dispositivo.",
+            tr("Añadir partidas"),
+            tr("SaveDex busca los guardados que tus emuladores escriben en el dispositivo. Nada sale de él."),
         )
     }
 }
@@ -495,9 +510,9 @@ private fun TransferShowcase(state: AppUiState) {
                 )
                 SdIconImage(SdIcon.Right, Modifier.size(28.dp), tint = SaveDexColors.Primary)
                 Text(
-                    text = to?.title ?: "Elige destino",
+                    text = to?.title ?: tr("Elige destino"),
                     style = MaterialTheme.typography.titleMedium,
-                    color = if (to == null) SaveDexColors.Ink else SaveDexColors.Ink,
+                    color = SaveDexColors.Ink,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.weight(1f),
                 )
@@ -514,12 +529,12 @@ private fun DisplaysShowcase(layout: DisplayLayout) {
         verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterVertically),
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            ScreenGlyph("Escaparate", 180.dp, 102.dp, active = true)
-            ScreenGlyph("Controles", 130.dp, 112.dp, active = layout.dual)
+            ScreenGlyph(tr("Escaparate"), 180.dp, 102.dp, active = true)
+            ScreenGlyph(tr("Controles"), 130.dp, 112.dp, active = layout.dual)
         }
         MessageShowcase(
-            title = if (layout.secondaryAvailable) "Dos pantallas detectadas" else "Una pantalla detectada",
-            body = "Cruceta para moverte · A elegir · B atrás · X coger y soltar · Y acciones · L y R cambian de caja.",
+            title = if (layout.secondaryAvailable) tr("Dos pantallas detectadas") else tr("Una pantalla detectada"),
+            body = tr("Cruceta para moverte · A elegir · B atrás · Y opciones · Select medallas. X juega en la biblioteca y coge o suelta en las cajas; L y R cambian de caja."),
         )
     }
 }

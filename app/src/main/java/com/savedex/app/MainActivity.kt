@@ -51,6 +51,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onStop() {
         soundPlayer.onBackground()
+        viewModel.onLeave()
         super.onStop()
     }
 

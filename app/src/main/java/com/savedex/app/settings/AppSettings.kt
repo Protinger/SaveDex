@@ -1,5 +1,7 @@
 package com.savedex.app.settings
 
+import com.savedex.app.i18n.AppLanguage
+
 enum class ScreenMode {
     AUTO,
     SINGLE,
@@ -16,6 +18,8 @@ data class AppSettings(
     val advancedMode: Boolean = false,
     /** 0 turns automatic backups off. */
     val autoBackupHours: Int = 12,
+    /** Null follows the device. */
+    val language: AppLanguage? = null,
 ) {
     fun clamped(): AppSettings = copy(
         sfxVolume = sfxVolume.clampUnit(DEFAULT_SFX_VOLUME),

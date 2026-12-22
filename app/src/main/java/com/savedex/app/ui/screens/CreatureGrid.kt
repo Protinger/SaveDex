@@ -76,6 +76,8 @@ import com.savedex.app.ui.theme.pingPong
 import com.savedex.app.ui.theme.rememberAmbientSeconds
 import com.savedex.core.domain.LegalityVerdict
 import com.savedex.core.domain.PokemonInfo
+import com.savedex.core.domain.shownName
+import com.savedex.core.domain.tr
 import kotlin.math.abs
 
 /** Version code of the save [gameId] (the open one first), or null for the bank and unknown games (HOME art). */
@@ -86,7 +88,7 @@ internal fun AppUiState.gameCodeOf(gameId: String?): String? {
 }
 
 internal fun PokemonInfo.displayName(): String =
-    if (egg) "Huevo" else nickname.ifBlank { speciesName }
+    shownName
 
 /**
  * A small creature picture. Tied to a save ([gameCode] given) it is that game's box icon or egg; without a game
@@ -253,7 +255,8 @@ internal fun CreatureGrid(
         val availableHeight = if (constraints.hasBoundedHeight) maxHeight else maxWidth * rows / columns
         val rawWidth = (maxWidth - gap * (columns - 1)) / columns
         val rawHeight = (availableHeight - gap * (rows - 1)) / rows
-        val cellWidth = minOf(rawWidth, rawHeight * 1.4f).coerceAtLeast(1.dp)
+        // On a phone on its side the rows are low: wider cells keep the marks off the creature.
+        val cellWidth = minOf(rawWidth, rawHeight * if (rawHeight < 48.dp) 2.4f else 1.4f).coerceAtLeast(1.dp)
         val cellHeight = minOf(rawHeight, rawWidth * 1.15f).coerceAtLeast(1.dp)
         val gridWidth = cellWidth * columns + gap * (columns - 1)
         val gridHeight = cellHeight * rows + gap * (rows - 1)
@@ -264,19 +267,23 @@ internal fun CreatureGrid(
         val pitchX = with(density) { (cellWidth + gap).toPx() }
         val pitchY = with(density) { (cellHeight + gap).toPx() }
 
+        // Read through state: the gesture must survive the grid changing size while a creature is being dragged.
+        val currentPitchX by rememberUpdatedState(pitchX)
+        val currentPitchY by rememberUpdatedState(pitchY)
+
         fun topLeftOf(index: Int) = Offset((index % columns) * pitchX, (index / columns) * pitchY)
 
         Box(
             modifier = Modifier
                 .size(gridWidth, gridHeight)
                 .onFocusChanged { gridHasFocus = it.hasFocus }
-                .pointerInput(columns, rows, count, pitchX, pitchY) {
+                .pointerInput(count) {
                     val swipeThreshold = 48.dp.toPx()
 
                     fun indexAt(position: Offset): Int? {
                         if (position.x < 0f || position.y < 0f) return null
-                        val column = (position.x / pitchX).toInt()
-                        val row = (position.y / pitchY).toInt()
+                        val column = (position.x / currentPitchX).toInt()
+                        val row = (position.y / currentPitchY).toInt()
                         if (column >= columns || row >= rows) return null
                         return (row * columns + column).takeIf { it < count }
                     }
@@ -286,6 +293,7 @@ internal fun CreatureGrid(
                         if (!currentActive) return@awaitEachGesture
                         val start = indexAt(down.position)
                         var position = down.position
+                        var flicked = false
                         // A null outcome means the finger stayed put until the long-press timeout.
                         val outcome: PressOutcome? = withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) {
                             var result: PressOutcome? = null
@@ -295,11 +303,14 @@ internal fun CreatureGrid(
                                     result = PressOutcome.Cancelled
                                 } else {
                                     position = change.position
-                                    if (change.changedToUpIgnoreConsumed()) {
-                                        change.consume()
-                                        result = PressOutcome.Tap
-                                    } else if ((position - down.position).getDistance() > viewConfiguration.touchSlop) {
+                                    val up = change.changedToUpIgnoreConsumed()
+                                    if (up) change.consume()
+                                    // A quick flick can lift the finger in the same event that first moves it.
+                                    if ((position - down.position).getDistance() > viewConfiguration.touchSlop) {
+                                        flicked = up
                                         result = PressOutcome.Moved
+                                    } else if (up) {
+                                        result = PressOutcome.Tap
                                     }
                                 }
                             }
@@ -313,7 +324,7 @@ internal fun CreatureGrid(
                                 runCatching { requesters[start].requestFocus() }
                             }
                             PressOutcome.Moved -> {
-                                var lifted = false
+                                var lifted = flicked
                                 while (!lifted) {
                                     val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
                                     position = change.position
@@ -472,10 +483,10 @@ private fun GridCell(
     val shape = RoundedCornerShape(12.dp)
     val armed = remember { booleanArrayOf(false) }
     val description = when {
-        info == null -> "Casilla ${index + 1}, vacía"
-        info.egg -> "Casilla ${index + 1}, huevo"
-        else -> "Casilla ${index + 1}, ${info.displayName()}, nivel ${info.level}" +
-            (if (info.shiny) ", variocolor" else "") +
+        info == null -> tr("Casilla {0}, vacía", index + 1)
+        info.egg -> tr("Casilla {0}, huevo", index + 1)
+        else -> tr("Casilla {0}, {1}, nivel {2}", index + 1, info.displayName(), info.level) +
+            (if (info.shiny) tr(", variocolor") else "") +
             (if (verdict != null) ", ${verdict.label().lowercase()}" else "")
     }
 

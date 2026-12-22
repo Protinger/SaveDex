@@ -1,0 +1,816 @@
+Cajas	Caixas
+Equipo	Equipe
+Partidas	Saves
+Todos	Todos
+Tengo	Tenho
+Vistos	Vistos
+Faltan	Faltam
+General	Geral
+Por juego	Por jogo
+Confirmar	Confirmar
+Copiando…	Copiando…
+Transfiriendo…	Transferindo…
+Guardando el Pokémon…	Salvando o Pokémon…
+Trabajando…	Processando…
+Añadiendo partidas…	Adicionando saves…
+Preparando la partida…	Preparando o save…
+Preparando el ejemplo…	Preparando o exemplo…
+Recogiendo el ejemplo…	Guardando o exemplo…
+Automático	Automático
+Idioma	Idioma
+Al terminar el tutorial te enseño a añadir las tuyas.	No fim do tutorial eu ensino a adicionar os seus.
+¿Descartar los cambios?	Descartar alterações?
+Has modificado este Pokémon y todavía no has guardado. Si sales, los cambios se pierden.	Você mudou este Pokémon e ainda não salvou. Se sair, as alterações serão perdidas.
+Descartar	Descartar
+Jugar	Jogar
+Abrir	Abrir
+Partidas y copias	Saves e cópias
+Crear Pokémon	Criar Pokémon
+Quitar de SaveDex	Tirar do SaveDex
+Las partidas de ejemplo se borran solas al terminar.	Os saves de exemplo são apagados sozinhos no final.
+Quitado de SaveDex. El archivo del emulador sigue en su sitio.	Removido do SaveDex. O arquivo do emulador continua no lugar.
+No se pudo quitar el juego	Não deu para remover o jogo
+Carpeta añadida	Pasta adicionada
+Error de permisos	Erro de permissão
+Buscando partidas de tus emuladores…	Procurando saves dos seus emuladores…
+Error al buscar	Erro na busca
+1 partida añadida	1 save adicionado
+{0} partidas añadidas	{0} saves adicionados
+No se pudieron añadir todas	Não deu para adicionar todos
+No se pudo abrir el archivo elegido.	Não deu para abrir o arquivo escolhido.
+SaveDex no reconoce este archivo como una partida.	O SaveDex não reconhece este arquivo como um save.
+Partida ya añadida	Save já adicionado
+Ese archivo ya está en tu biblioteca.	Esse arquivo já está na sua biblioteca.
+{0} añadida	{0}: adicionado
+Solo lectura	Somente leitura
+Este origen no deja escribir en el archivo: podrás ver la partida y copiarla, pero no modificarla. Para editarla, cópiala a la memoria del dispositivo y añádela desde allí.	Esta origem não permite gravar no arquivo: você pode ver o save e copiá-lo, mas não mudá-lo. Para editar, copie-o para a memória do aparelho e adicione a partir de lá.
+No se pudo añadir el archivo	Não deu para adicionar o arquivo
+Iconos borrados	Ícones apagados
+No se encontró el juego.	Jogo não encontrado.
+SaveDex no reconoció este archivo como una partida válida.	O SaveDex não reconheceu este arquivo como um save válido.
+Equipo · Posición {0}	Equipe · Posição {0}
+Moviendo Pokémon…	Movendo Pokémon…
+No se pudo mover	Não deu para mover
+Movimiento guardado	Movimentação salva
+Copiando al banco…	Copiando para o banco…
+No se pudo copiar al banco	Não deu para copiar para o banco
+{0} copiado al banco	Cópia de {0} no banco
+Enviando al banco…	Enviando para o banco…
+No se pudo enviar al banco	Não deu para enviar ao banco
+{0} enviado al banco	{0} foi para o banco
+Renombrando caja…	Renomeando caixa…
+No se pudo renombrar	Não deu para renomear
+Caja renombrada	Caixa renomeada
+Partida creada	Save criado
+No se pudo crear la partida	Não deu para criar o save
+Nombre cambiado	Nome alterado
+No se pudo cambiar el nombre	Não deu para mudar o nome
+Activar "{0}"	Ativar "{0}"
+Esta partida está vacía: el juego empezará desde cero (Nueva partida). Antes de cambiar, el estado actual del emulador se guarda en la partida activa.	Este save está vazio: o jogo vai começar do zero (Novo jogo). Antes de trocar, o estado atual do emulador é salvo no save ativo.
+Antes de cambiar, el estado actual del emulador se guarda en la partida activa.	Antes de trocar, o estado atual do emulador é salvo no save ativo.
+Activar	Ativar
+Activando partida…	Ativando save…
+Partida activada	Save ativado
+No se pudo activar la partida	Não deu para ativar o save
+Creando copia…	Criando cópia…
+Copia de seguridad al día	Cópia de segurança em dia
+No se pudo hacer la copia	Não deu para fazer a cópia
+Restaurar versión	Restaurar versão
+Se restaurará la copia del {0}. El estado actual se guarda antes de sobrescribirlo.	A cópia de {0} será restaurada. O estado atual é salvo antes de ser sobrescrito.
+Restaurar	Restaurar
+Restaurando versión…	Restaurando versão…
+Versión restaurada en el emulador	Versão restaurada no emulador
+No se pudo restaurar	Não deu para restaurar
+Ver detalles	Ver detalhes
+Mover	Mover
+Transferir a otra partida	Transferir para outro save
+Copiar a otra partida	Copiar para outro save
+Enviar al banco	Enviar ao banco
+Copiar al banco	Copiar ao banco
+Editar Pokémon	Editar Pokémon
+Crear Pokémon aquí	Criar Pokémon aqui
+Recargar partida	Recarregar save
+Ir al banco	Ir ao banco
+No se puede borrar la partida activa	Não dá para apagar o save ativo
+"{0}" es la partida que usa el emulador ahora. Activa otra partida primero y después podrás borrarla.	"{0}" é o save que o emulador usa agora. Ative outro save primeiro e depois você poderá apagá-lo.
+¿Borrar "{0}"?	Apagar "{0}"?
+Se borran la partida y todas sus copias guardadas en SaveDex. No se puede deshacer. El archivo del emulador no se toca.	O save e todas as cópias guardadas no SaveDex serão apagados. Não dá para desfazer. O arquivo do emulador não é alterado.
+Borrar	Apagar
+Partida borrada	Save apagado
+No se pudo borrar la partida	Não deu para apagar o save
+Partida {0}	Save {0}
+Con tus partidas, aquí se abriría el juego.	Com os seus saves, o jogo abriria aqui.
+No se puede abrir el juego	Não dá para abrir o jogo
+No se pudo abrir el emulador	Não deu para abrir o emulador
+La partida está lista, pero el emulador no respondió. Comprueba que sigue instalado o ábrelo a mano.	O save está pronto, mas o emulador não respondeu. Veja se ele continua instalado ou abra manualmente.
+No encuentro la ROM de {0}. Elígela una vez y SaveDex la recordará.	Não achei a ROM de {0}. Escolha uma vez e o SaveDex vai lembrar.
+Banco · Caja {0} · {1}	Banco · Caixa {0} · {1}
+Ese hueco está ocupado. Prueba con otro.	Esse espaço está ocupado. Tente outro.
+Error en el banco	Erro no banco
+Sin partidas	Sem saves
+Añade primero una partida para enviar Pokémon desde el banco.	Adicione um save antes de enviar Pokémon do banco.
+No se pudo leer	Não deu para ler
+SaveDex no pudo leer la partida {0}.	O SaveDex não conseguiu ler o save {0}.
+Cajas llenas	Caixas cheias
+No quedan huecos libres en las cajas de {0}.	Não há espaços livres nas caixas de {0}.
+Buscando hueco libre…	Procurando espaço livre…
+Enviando a {0}…	Enviando para {0}…
+{0} enviado a {1}	{0} foi enviado para {1}
+No se pudo enviar	Não deu para enviar
+Enviar a una partida	Enviar a um save
+Liberar	Soltar
+Caja anterior	Caixa anterior
+Caja siguiente	Próxima caixa
+Banco SaveDex	Banco SaveDex
+¿Liberar a {0}?	Soltar {0}?
+Se borrará del banco para siempre. No hay forma de recuperarlo.	Será apagado do banco para sempre. Não há como recuperar.
+Adiós, {0}	Tchau, {0}
+No se pudo liberar	Não deu para soltar
+Falta otra partida	Falta outro save
+Añade una segunda partida para transferir entre juegos. Mientras tanto puedes usar el banco.	Adicione um segundo save para transferir entre jogos. Enquanto isso, você pode usar o banco.
+Activar y copiar	Ativar e copiar
+Activar y transferir	Ativar e transferir
+"{0}" no es la partida activa de {1}. SaveDex guardará la activa, activará "{0}" y colocará allí una copia de {2}.	"{0}" não é o save ativo de {1}. O SaveDex vai salvar o ativo, ativar "{0}" e colocar ali uma cópia de {2}.
+"{0}" no es la partida activa de {1}. SaveDex guardará la activa, activará "{0}" y colocará allí a {2}.	"{0}" não é o save ativo de {1}. O SaveDex vai salvar o ativo, ativar "{0}" e colocar ali {2}.
+{0} copiado a {1}. El original sigue en {2}.	{0} foi copiado para {1}. O original continua em {2}.
+{0} ya está en {1}	{0} já está em {1}
+No se pudo copiar	Não deu para copiar
+No se pudo transferir	Não deu para transferir
+{0} guardado con los cambios	{0}: alterações salvas
+No se pudo guardar	Não deu para salvar
+ (caja {0})	 (caixa {0})
+{0} ya está en {1}{2}	{0} já está em {1}{2}
+Cuando quieras, lo tienes en Ajustes.	Quando quiser, ele está nos Ajustes.
+No se pudo preparar el tutorial	Não deu para preparar o tutorial
+Puedes volver a intentarlo desde Ajustes.	Você pode tentar de novo nos Ajustes.
+Seguir con el tutorial	Continuar o tutorial
+Saltar este paso	Pular este passo
+Terminar el tutorial	Encerrar o tutorial
+Tutorial	Tutorial
+¿Salir de SaveDex?	Sair do SaveDex?
+Cierra la aplicación. Tus partidas y copias guardadas no se modifican.	O app será fechado. Seus saves e cópias não são alterados.
+Salir	Sair
+No se pudo leer la partida. Comprueba que el archivo sigue en su sitio.	Não deu para ler o save. Veja se o arquivo continua no lugar.
+Este juego todavía no permite crear Pokémon.	Este jogo ainda não permite criar Pokémon.
+No se puede editar este Pokémon.	Não dá para editar este Pokémon.
+Ajustado para que sea legal. Revisa los cambios antes de guardar.	Ajustado para ficar legal. Revise as mudanças antes de salvar.
+No hay ninguna forma legal de conseguir este Pokémon en este juego.	Não há nenhuma forma legal de obter este Pokémon neste jogo.
+Esa combinación no se puede crear en este juego.	Essa combinação não pode ser criada neste jogo.
+No hay ningún emulador de {0} instalado ({1}).	Nenhum emulador de {0} está instalado ({1}).
+{0} necesita la ruta del archivo de la ROM y la que hay es de otro tipo. Coloca la ROM junto al guardado o elígela de nuevo.	{0} precisa do caminho do arquivo da ROM, e o atual é de outro tipo. Coloque a ROM junto do save ou escolha de novo.
+Terminar	Encerrar
+Opciones	Opções
+Siguiente	Próximo
+Platino (ejemplo)	Platinum (exemplo)
+HeartGold (ejemplo)	HeartGold (exemplo)
+Tu biblioteca	Sua biblioteca
+Cada tarjeta es un juego: dónde guardaste, tu personaje, tus medallas y tu equipo. Estas dos son de ejemplo, así que toca lo que quieras.	Cada cartão é um jogo: onde você salvou, seu personagem, suas insígnias e sua equipe. Estes dois são de exemplo, então toque à vontade.
+Muévete entre las dos tarjetas.	Alterne entre os dois cartões.
+Echa un vistazo y toca Siguiente.	Dê uma olhada e toque em Próximo.
+Medallas	Insígnias
+La ficha con el número abre todas las medallas del juego. Las que te faltan salen en silueta.	A ficha com o número abre todas as insígnias do jogo. As que faltam aparecem em silhueta.
+Pulsa Select o toca la ficha de medallas.	Aperte Select ou toque na ficha de insígnias.
+Toca la ficha de medallas.	Toque na ficha de insígnias.
+Entra en una partida	Entre em um save
+Dentro verás las cajas, el equipo y las copias guardadas de ese juego.	Lá dentro estão as caixas, a equipe e as cópias salvas desse jogo.
+Elige Platino y pulsa A, o tócalo.	Escolha Platinum e aperte A, ou toque nele.
+Toca la tarjeta de Platino.	Toque no cartão de Platinum.
+Mueve un Pokémon	Mova um Pokémon
+X coge al Pokémon y X otra vez lo suelta; si hay otro, se cambian el sitio. L y R pasan de caja. Con el dedo, mantén pulsado y arrastra.	X pega o Pokémon e X de novo solta; se houver outro, eles trocam de lugar. L e R mudam de caixa. Com o dedo, segure e arraste.
+Coge un Pokémon con X y suéltalo en otro hueco.	Pegue um Pokémon com X e solte em outro espaço.
+Mantén pulsado un Pokémon y arrástralo a otro hueco.	Segure um Pokémon e arraste até outro espaço.
+Mantén pulsado y arrastra; si en el hueco hay otro, se cambian el sitio. Con las flechas, o deslizando el dedo, pasas de caja.	Segure e arraste; se houver outro no espaço, eles trocam de lugar. Use as setas ou deslize o dedo para mudar de caixa.
+Crea un Pokémon	Crie um Pokémon
+Puedes fabricar uno desde cero: especie, nivel, movimientos, naturaleza… SaveDex te dice si es legal.	Dá para montar um do zero: espécie, nível, golpes, natureza… O SaveDex diz se ele é legal.
+Toca el botón +, o ponte en un hueco vacío, pulsa Y y elige «Crear Pokémon aquí».	Toque no botão +, ou vá a um espaço vazio, aperte Y e escolha "Criar Pokémon aqui".
+Toca el botón +, o toca dos veces un hueco vacío y elige «Crear Pokémon aquí».	Toque no botão +, ou toque duas vezes em um espaço vazio e escolha "Criar Pokémon aqui".
+Dale forma	Dê forma a ele
+Empieza por la especie. «Legalizar» ajusta lo que no podría existir en el juego. Al guardar aparece en la caja.	Comece pela espécie. "Legalizar" ajusta o que não poderia existir no jogo. Ao salvar, ele aparece na caixa.
+Elige una especie, pulsa Legalizar (X) y después Guardar (Y).	Escolha uma espécie, aperte Legalizar (X) e depois Salvar (Y).
+Elige una especie, toca Legalizar y después Guardar.	Escolha uma espécie, toque em Legalizar e depois em Salvar.
+Mándalo al banco	Mande-o para o banco
+El banco es de SaveDex, no de un juego: guarda Pokémon de todas tus partidas en un mismo sitio.	O banco é do SaveDex, não de um jogo: guarda Pokémon de todos os seus saves em um só lugar.
+Pulsa A sobre un Pokémon y elige «Enviar al banco».	Aperte A em um Pokémon e escolha "Enviar ao banco".
+Toca dos veces un Pokémon y elige «Enviar al banco».	Toque duas vezes em um Pokémon e escolha "Enviar ao banco".
+Abre el banco	Abra o banco
+Con B vuelves atrás en cualquier pantalla.	Com B você volta em qualquer tela.
+Vuelve a la biblioteca con B y entra en Banco.	Volte à biblioteca com B e entre em Banco.
+Vuelve a la biblioteca y entra en Banco.	Volte à biblioteca e entre em Banco.
+Con la flecha de arriba a la izquierda vuelves atrás en cualquier pantalla.	Com a seta no canto superior esquerdo você volta em qualquer tela.
+Del banco a otra partida	Do banco para outro save
+Lo que está en el banco puede ir a cualquier juego que lo admita. SaveDex lo adapta al formato de cada uno.	O que está no banco pode ir para qualquer jogo que aceite. O SaveDex adapta ao formato de cada um.
+Pulsa A sobre el Pokémon, «Enviar a una partida» y elige HeartGold.	Aperte A no Pokémon, "Enviar a um save" e escolha HeartGold.
+Toca dos veces el Pokémon, «Enviar a una partida» y elige HeartGold.	Toque duas vezes no Pokémon, "Enviar a um save" e escolha HeartGold.
+De partida a partida	De save para save
+También puedes saltarte el banco. «Copiar a otra partida» hace lo mismo, pero dejando el original en su sitio.	Você também pode pular o banco. "Copiar para outro save" faz o mesmo, mas deixa o original no lugar.
+Vuelve con B, entra en un juego y, con A sobre un Pokémon, elige «Transferir a otra partida».	Volte com B, entre em um jogo e, com A em um Pokémon, escolha "Transferir para outro save".
+Vuelve atrás, entra en un juego, toca dos veces un Pokémon y elige «Transferir a otra partida».	Volte, entre em um jogo, toque duas vezes em um Pokémon e escolha "Transferir para outro save".
+Varias partidas de un juego	Vários saves de um jogo
+Un mismo juego puede tener varias partidas: la principal, un reto, la de otra persona… El emulador usa la activa.	Um jogo pode ter vários saves: o principal, um desafio, o de outra pessoa… O emulador usa o ativo.
+Dentro de un juego, abre la pestaña Partidas.	Dentro de um jogo, abra a aba Saves.
+Copias de seguridad	Cópias de segurança
+Antes de cada cambio SaveDex guarda una copia, y también lo hace solo cada cierto tiempo. En «Historial» puedes volver a cualquiera de ellas.	Antes de cada mudança o SaveDex guarda uma cópia, e também faz isso sozinho de tempos em tempos. Em "Histórico" você pode voltar a qualquer uma.
+Mira el historial si quieres y sigue.	Veja o histórico se quiser e continue.
+A jugar	Hora de jogar
+Desde aquí se abre el emulador directamente en tu partida.	Daqui o emulador abre direto no seu save.
+Pulsa X en la biblioteca, o toca el botón de jugar.	Aperte X na biblioteca, ou toque no botão de jogar.
+En la biblioteca, toca el botón de jugar.	Na biblioteca, toque no botão de jogar.
+¿Quién juega?	Quem vai jogar?
+Elige un perfil y SaveDex prepara esa partida antes de abrir el juego. «Nueva partida» empieza de cero sin perder ninguna de las que tienes.	Escolha um perfil e o SaveDex prepara esse save antes de abrir o jogo. "Novo jogo" começa do zero sem perder nenhum dos que você tem.
+Ahora es solo una demostración: no se abre nada.	Por enquanto é só uma demonstração: nada é aberto.
+Tu Pokédex	Sua Pokédex
+Junta lo que has visto y capturado en todas tus partidas, o te enseña la de un juego concreto.	Junta o que você viu e capturou em todos os saves, ou mostra a de um jogo específico.
+Vuelve a la biblioteca y entra en Pokédex.	Volte à biblioteca e entre em Pokédex.
+Ahora, las tuyas	Agora, os seus
+Eso es todo. Al seguir se borran las partidas de ejemplo y te enseño a añadir las de tus emuladores.	Isso é tudo. Ao continuar, os saves de exemplo são apagados e eu ensino a adicionar os dos seus emuladores.
+Pulsa Siguiente para terminar con el ejemplo.	Aperte Próximo para terminar o exemplo.
+Añade tus partidas	Adicione seus saves
+Da permiso para leer los archivos (o elige solo una carpeta), marca las partidas que encuentre y pulsa Añadir. Tiene que haber al menos un guardado hecho dentro del juego. Para crear o editar Pokémon en ellas, activa el Modo avanzado en Ajustes.	Dê permissão para ler os arquivos (ou escolha só uma pasta), marque os saves encontrados e aperte Adicionar. É preciso ter pelo menos um save feito dentro do jogo. Para criar ou editar Pokémon neles, ative o Modo avançado nos Ajustes.
+Da permiso, marca tus partidas y pulsa Añadir.	Dê permissão, marque seus saves e aperte Adicionar.
+{0}, tipo {1}	{0}, tipo {1}
+Cerrar	Fechar
+Volver	Voltar
+Tipo {0}	Tipo {0}
+{0}: {1} de {2}	{0}: {1} de {2}
+Añadir partidas	Adicionar saves
+Buscando partidas…	Procurando saves…
+Android no deja leer la carpeta privada de otra app (Android/data). Si tu emulador guarda ahí, cambia en sus ajustes la carpeta de partidas a una normal, como Roms, y vuelve a buscar.	O Android não deixa ler a pasta privada de outro app (Android/data). Se o seu emulador salva lá, mude nos ajustes dele a pasta de saves para uma comum, como Roms, e procure de novo.
+¿Dónde están tus partidas?	Onde estão seus saves?
+Para encontrar los guardados de tus emuladores, SaveDex necesita permiso para leerlos. Elige cuánto quieres abrirle. Nada sale del dispositivo.	Para achar os saves dos seus emuladores, o SaveDex precisa de permissão para lê-los. Escolha quanto quer liberar. Nada sai do aparelho.
+Permitir acceso a los archivos	Permitir acesso aos arquivos
+Elegir solo una carpeta	Escolher só uma pasta
+No se ha encontrado ninguna partida	Nenhum save encontrado
+En la carpeta elegida no hay guardados reconocibles. Guarda dentro del juego, comprueba que es la carpeta del emulador o elige otra.	Não há saves reconhecíveis na pasta escolhida. Salve dentro do jogo, veja se é a pasta do emulador ou escolha outra.
+Guarda al menos una vez dentro del juego (no solo un estado rápido del emulador) y vuelve a buscar. Si tu emulador usa otra carpeta, elígela o añade el archivo suelto.	Salve pelo menos uma vez dentro do jogo (não só um estado rápido do emulador) e procure de novo. Se o emulador usa outra pasta, escolha-a ou adicione o arquivo avulso.
+Buscar otra vez	Procurar de novo
+Elegir una carpeta	Escolher uma pasta
+O añade un archivo suelto. ¿De qué emulador es?	Ou adicione um arquivo avulso. De qual emulador ele é?
+Elegir archivo	Escolher arquivo
+¿Falta alguna?	Faltou algum?
+Elegir otra carpeta	Escolher outra pasta
+Añadir un archivo suelto	Adicionar arquivo avulso
+Marca alguna partida	Marque algum save
+Añadir 1 partida	Adicionar 1 save
+Añadir {0} partidas	Adicionar {0} saves
+Añadida	Adicionado
+Elige un Pokémon para ver su ficha.	Escolha um Pokémon para ver a ficha.
+Hueco vacío. Tócalo otra vez para ver las opciones.	Espaço vazio. Toque de novo para ver as opções.
+Nv. {0} · {1}	Nv. {0} · {1}
+Cerrar ficha	Fechar ficha
+Cancelar	Cancelar
+Enviar	Enviar
+Caja anterior (L)	Caixa anterior (L)
+Caja {0} de {1}	Caixa {0} de {1}
+Moviendo a {0}	Movendo {0}
+{0}/{1} · {2} en total	{0}/{1} · {2} no total
+Caja siguiente (R)	Próxima caixa (R)
+El banco está vacío. Envía Pokémon desde las cajas de un juego para guardarlos aquí.	O banco está vazio. Envie Pokémon das caixas de um jogo para guardá-los aqui.
+{0} · Nv. {1} · llegó de {2} el {3}	{0} · Nv. {1} · veio de {2} em {3}
+Elige un Pokémon para ver de dónde vino.	Escolha um Pokémon para ver de onde veio.
+Tus partidas, siempre a salvo	Seus saves, sempre seguros
+Casilla {0}, vacía	Espaço {0}, vazio
+Casilla {0}, huevo	Espaço {0}, ovo
+Casilla {0}, {1}, nivel {2}	Espaço {0}, {1}, nível {2}
+, variocolor	, shiny
+{0}Nv. {1} · {2} {3}	{0}Nv. {1} · {2} {3}
+ · Variocolor	 · Shiny
+Datos	Dados
+Naturaleza	Natureza
+Habilidad	Habilidade
+Objeto	Item
+Ninguno	Nenhum
+Movimientos	Golpes
+Sin movimientos	Sem golpes
+Estadísticas	Atributos
+PK1	PK1
+PK2	PK2
+Valores individuales (IV)	Valores individuais (IV)
+Puntos de esfuerzo (EV)	Pontos de esforço (EV)
+Entrenador y origen	Treinador e origem
+Entrenador	Treinador
+ID	ID
+Encontrado en	Achado em
+Desconocido	Desconhecido
+Al nivel	No nível
+Amistad	Amizade
+No se pudo comprobar este Pokémon.	Não deu para verificar este Pokémon.
+Comprobando…	Verificando…
+Ocultar	Ocultar
+1 motivo	1 motivo
+{0} motivos	{0} motivos
+Cierra el emulador antes de modificar la partida	Feche o emulador antes de modificar o save
+Si el juego sigue abierto en el emulador, puede sobrescribir los cambios al guardar. SaveDex hace una copia antes de escribir, pero cierra el emulador primero.	Se o jogo continuar aberto no emulador, ele pode sobrescrever as mudanças ao salvar. O SaveDex faz uma cópia antes de gravar, mas feche o emulador primeiro.
+Ya está cerrado	Já fechei
+Nueva partida	Novo jogo
+Nombre de la partida	Nome do save
+Cambiar nombre	Mudar nome
+Renombrar caja	Renomear caixa
+Nombre de la caja	Nome da caixa
+¿Quitar {0}?	Remover {0}?
+SaveDex olvidará este juego, sus partidas y sus copias guardadas. El archivo del emulador no se toca.	O SaveDex vai esquecer este jogo, seus saves e cópias guardadas. O arquivo do emulador não é alterado.
+Quitar	Remover
+¿A qué partida?	Para qual save?
+{0} irá al primer hueco libre de las cajas.	{0} irá para o primeiro espaço livre das caixas.
+Te damos la bienvenida	Boas-vindas
+SaveDex reúne tus partidas de Pokémon: guarda copias, mueve Pokémon entre juegos y abre el emulador donde lo dejaste.\n\n¿Hacemos un recorrido de unos minutos? Usa dos partidas de ejemplo que se borran al terminar.	O SaveDex reúne seus saves de Pokémon: guarda cópias, move Pokémon entre jogos e abre o emulador de onde você parou.\n\nVamos fazer um tour de alguns minutos? Ele usa dois saves de exemplo, apagados no final.
+Empezar el tutorial	Começar o tutorial
+Ahora no	Agora não
+¿Borrar los iconos?	Apagar os ícones?
+Se volverán a descargar cuando hagan falta, si las imágenes en línea están activadas.	Eles serão baixados de novo quando preciso, se as imagens online estiverem ativadas.
+Entendido	Entendi
+Nombre (por ejemplo, Reto o Segunda vuelta)	Nome (por exemplo, Desafio ou Segunda jornada)
+Empezar con la partida actual	Começar com o save atual
+Sin copia es una partida nueva: al activarla, el juego empieza desde cero.	Sem cópia é um jogo novo: ao ativá-lo, o jogo começa do zero.
+Crear	Criar
+Guardar	Salvar
+PS	PS
+Ataque	Ataque
+Defensa	Defesa
+At. Esp.	Atq. Esp.
+Def. Esp.	Def. Esp.
+Velocidad	Velocidade
+Atq	Atq
+Def	Def
+AtE	AtE
+DfE	DfE
+Vel	Vel
+Sin fecha	Sem data
+Macho	Macho
+Hembra	Fêmea
+Sin género	Sem gênero
+SaveDex no pudo reconocer el formato de esta partida.	O SaveDex não reconheceu o formato deste save.
+La casilla de origen está vacía.	O espaço de origem está vazio.
+No se puede usar la casilla de destino. Elige un hueco libre.	Não dá para usar o espaço de destino. Escolha um livre.
+La casilla seleccionada está fuera del rango válido de la caja.	O espaço selecionado está fora do limite válido da caixa.
+No puedes sacar al último Pokémon del equipo.	Você não pode tirar o último Pokémon da equipe.
+Este Pokémon no existe en ese juego o no se puede adaptar a su formato.	Este Pokémon não existe nesse jogo ou não pode ser adaptado ao formato dele.
+Esta operación aún no es compatible con esta generación de guardado.	Esta operação ainda não é compatível com esta geração de save.
+No se pudo leer o escribir el archivo de la partida. Comprueba los permisos de almacenamiento.	Não deu para ler ou gravar o arquivo do save. Verifique as permissões de armazenamento.
+La verificación tras escribir falló. Se conservó una copia de seguridad automática.	A verificação após gravar falhou. Uma cópia de segurança automática foi mantida.
+Algo falló al procesar la partida. El archivo no se ha cambiado; inténtalo de nuevo.	Algo deu errado ao processar o save. O arquivo não foi alterado; tente de novo.
+No se pudo completar la operación ({0}).	Não deu para concluir a operação ({0}).
+No queda espacio en el dispositivo. Libera un poco y vuelve a intentarlo.	Não há espaço no aparelho. Libere um pouco e tente de novo.
+No hay permiso para acceder a esta carpeta o archivo.	Sem permissão para acessar esta pasta ou arquivo.
+No se encontró el archivo de la partida. Puede que se haya movido o que falten permisos de almacenamiento.	Arquivo do save não encontrado. Talvez tenha sido movido ou faltem permissões de armazenamento.
+Falta el archivo de copia de seguridad para esta versión.	Falta o arquivo de cópia de segurança desta versão.
+Ocurrió un error inesperado. Inténtalo de nuevo.	Ocorreu um erro inesperado. Tente de novo.
+Abriendo la partida…	Abrindo o save…
+Leyendo la partida…	Lendo o save…
+No se pudo leer la partida	Não deu para ler o save
+Reintentar	Tentar de novo
+Ver copias guardadas	Ver cópias salvas
+Esta partida no tiene cajas de almacenamiento.	Este save não tem caixas de armazenamento.
+Transferir	Transferir
+Copiar	Copiar
+Banco	Banco
+Editar	Editar
+Equipo de {0}	Equipe de {0}
+{0} de 6	{0} de 6
+El equipo está vacío.	A equipe está vazia.
+Añadir al equipo	Pôr na equipe
+Legal	Legal
+Dudoso	Suspeito
+Ilegal	Ilegal
+{0} de {1} estrellas	{0} de {1} estrelas
+Medallas: {0} de {1}	Insígnias: {0} de {1}
+Añadir	Adicionar
+Ajustes	Ajustes
+Abriendo tu biblioteca…	Abrindo sua biblioteca…
+Nueva partida · guarda en el juego para empezar	Novo jogo · salve no jogo para começar
+Ábrela para leer su equipo	Abra para ler a equipe
+Jugar a {0}	Jogar {0}
+Medallas: {0} de {1}. 	Insígnias: {0} de {1}. 
+Toca para cerrar.	Toque para fechar.
+Toca para ver.	Toque para ver.
+Tu biblioteca está vacía	Sua biblioteca está vazia
+Añade tus partidas de emulador para ver tus cajas, guardar versiones y llevar Pokémon al banco.	Adicione seus saves de emulador para ver suas caixas, guardar versões e levar Pokémon ao banco.
+Añadir mis partidas	Adicionar meus saves
+Tiempo {0}	Tempo {0}
+Activa	Ativo
+Automático: {0}	Automático: {0}
+En automático SaveDex usa el idioma de tu dispositivo.	No automático, o SaveDex usa o idioma do seu aparelho.
+Los nombres de Pokémon, movimientos y lugares salen en inglés: los juegos no están en portugués.	Os nomes de Pokémon, golpes e lugares aparecem em inglês: os jogos não têm versão em português.
+Pantallas	Telas
+Una	Uma
+Dos	Duas
+Se detecta una sola pantalla. "Dos pantallas" se usará en cuanto haya una segunda.	Só uma tela foi detectada. "Duas telas" será usado assim que houver uma segunda.
+Segunda pantalla detectada: se están usando las dos.	Segunda tela detectada: as duas estão em uso.
+Segunda pantalla detectada, ahora mismo sin usar.	Segunda tela detectada, sem uso no momento.
+Intercambiar pantallas	Inverter telas
+Cambia de sitio el escaparate y los controles.	Troca a vitrine e os controles de lugar.
+Sonido	Som
+Efectos	Efeitos
+Música	Música
+La música calla si ya tienes otra sonando en el dispositivo.	A música para se já houver outra tocando no aparelho.
+Movimiento	Animação
+Reducir movimiento	Reduzir animações
+Fondo quieto, sin rebotes ni entradas animadas.	Fundo parado, sem quiques nem entradas animadas.
+Imágenes	Imagens
+Imágenes en línea	Imagens online
+Pokémon, personajes, lugares y medallas. Se descargan cuando hacen falta y se guardan en el dispositivo.	Pokémon, personagens, lugares e insígnias. São baixados quando preciso e ficam no aparelho.
+Descargando: {0} de {1}	Baixando: {0} de {1}
+Cancelar descarga	Cancelar download
+Descargar todos los iconos	Baixar todos os ícones
+Activa "Imágenes en línea" para poder descargarlos.	Ative "Imagens online" para poder baixá-los.
+No se pudieron descargar {0}. Puedes volver a intentarlo más tarde.	Não deu para baixar {0}. Tente de novo mais tarde.
+Guardados en el dispositivo: {0}	Salvos no aparelho: {0}
+Borrar iconos guardados	Apagar ícones salvos
+Copias automáticas	Cópias automáticas
+Nunca	Nunca
+Cada cierto tiempo SaveDex guarda una copia de las partidas que hayan cambiado. Se hace en el dispositivo, sin conexión y sin gastar batería cuando está baja.	De tempos em tempos o SaveDex copia os saves que mudaram. Tudo no aparelho, sem conexão e sem gastar bateria quando ela está baixa.
+Avanzado	Avançado
+Modo avanzado	Modo avançado
+Editar Pokémon, ver si son legales y corregirlos.	Editar Pokémon, ver se são legais e corrigi-los.
+Los Pokémon creados o modificados pueden no ser admitidos en juegos en línea ni en intercambios. Hazlo sabiendo lo que haces.	Pokémon criados ou modificados podem não ser aceitos em jogos online nem em trocas. Faça isso sabendo dos riscos.
+Acceso al almacenamiento	Acesso aos arquivos
+Concedido: SaveDex puede leer y escribir las partidas del dispositivo.	Liberado: o SaveDex pode ler e gravar os saves do aparelho.
+Limitado a la carpeta que elegiste.	Limitado à pasta que você escolheu.
+Sin acceso todavía. Puedes añadir archivos sueltos igualmente.	Sem acesso ainda. Mesmo assim, dá para adicionar arquivos avulsos.
+Elegir carpeta	Escolher pasta
+Un recorrido por todo lo que hace SaveDex, con partidas de ejemplo. Las tuyas no se tocan.	Um tour por tudo o que o SaveDex faz, com saves de exemplo. Os seus não são tocados.
+Ver el tutorial	Ver o tutorial
+Acerca de	Sobre
+SaveDex {0}. Software libre con licencia GPLv3.	SaveDex {0}. Software livre com licença GPLv3.
+Ver el código fuente	Ver o código-fonte
+La lectura y escritura de partidas usa PKHeX.Core, de kwsch (GPLv3).	A leitura e gravação de saves usa o PKHeX.Core, de kwsch (GPLv3).
+Las imágenes no vienen con la app. Se descargan de PokeAPI, los proyectos pret, Pokémon Showdown, Pokémon Database, WikiDex, PokéWiki y Serebii, y pertenecen a sus dueños.	As imagens não vêm com o app. São baixadas da PokeAPI, dos projetos pret, Pokémon Showdown, Pokémon Database, WikiDex, PokéWiki e Serebii, e pertencem aos seus donos.
+La tipografía SaveDex Pixel deriva de Press Start 2P y Fusion Pixel (licencia SIL OFL 1.1). Música y sonidos propios.	A fonte SaveDex Pixel deriva da Press Start 2P e Fusion Pixel (licença SIL OFL 1.1). Música e sons próprios.
+Herramienta no oficial. No está afiliada, respaldada ni patrocinada por Nintendo, The Pokémon Company, Game Freak ni Creatures.	Ferramenta não oficial. Não é afiliada, endossada nem patrocinada por Nintendo, The Pokémon Company, Game Freak ou Creatures.
+Aquí puedes tener varias partidas de este juego. El emulador usa la activa; al pulsar Jugar en otra, pasa a ser la activa.	Aqui você pode ter vários saves deste jogo. O emulador usa o ativo; ao apertar Jogar em outro, ele passa a ser o ativo.
+Todavía no hay partidas de este juego.	Ainda não há saves deste jogo.
+Cargando el historial…	Carregando o histórico…
+Esta partida aún no tiene copias.	Este save ainda não tem cópias.
+Copia del {0}	Cópia de {0}
+Copiar ahora	Copiar agora
+Ocultar historial	Ocultar histórico
+Historial	Histórico
+Renombrar	Renomear
+Gen. {0} · {1}	Gen. {0} · {1}
+Elige este perfil para empezar una partida desde cero en {0}.	Escolha este perfil para começar do zero em {0}.
+"{0}": guarda en el juego para empezar.	"{0}": salve no jogo para começar.
+Guarda en el juego para empezar.	Salve no jogo para começar.
+No se pudo leer esta copia.	Não deu para ler esta cópia.
+guardada el {0}	salvo em {0}
+Tus partidas, sus copias y tus Pokémon, a salvo en tu dispositivo.	Seus saves, suas cópias e seus Pokémon, seguros no seu aparelho.
+Aún no hay Pokémon guardados. Envía alguno desde una de tus partidas.	Ainda não há Pokémon guardados. Envie algum de um dos seus saves.
+1 Pokémon guardado a buen recaudo.	1 Pokémon guardado em segurança.
+{0} Pokémon guardados a buen recaudo.	{0} Pokémon guardados em segurança.
+Ábrela para leer los datos del entrenador y del equipo.	Abra para ler os dados do treinador e da equipe.
+Tiempo	Tempo
+Dinero	Dinheiro
+Capturados	Capturados
+Huevo	Ovo
+Nv. {0}	Nv. {0}
+SaveDex busca los guardados que tus emuladores escriben en el dispositivo. Nada sale de él.	O SaveDex procura os saves que seus emuladores gravam no aparelho. Nada sai dele.
+Elige destino	Escolha o destino
+Escaparate	Vitrine
+Controles	Controles
+Dos pantallas detectadas	Duas telas detectadas
+Una pantalla detectada	Uma tela detectada
+Cruceta para moverte · A elegir · B atrás · Y opciones · Select medallas. X juega en la biblioteca y coge o suelta en las cajas; L y R cambian de caja.	Direcional para mover · A escolhe · B volta · Y opções · Select insígnias. X joga na biblioteca e pega ou solta nas caixas; L e R mudam de caixa.
+¡Copiado!	Copiado!
+¡Transferido!	Transferido!
+{0} ya está en {1}. El original sigue en su sitio.	{0} já está em {1}. O original continua no lugar.
+Elige primero un Pokémon en las cajas de un juego.	Primeiro escolha um Pokémon nas caixas de um jogo.
+Equipo, posición {0}	Equipe, posição {0}
+Caja {0}, casilla {1}	Caixa {0}, espaço {1}
+Se queda en {0}	Fica em {0}
+Sale de {0}	Sai de {0}
+¿A qué juego se copia?	Copiar para qual jogo?
+¿A qué juego va?	Vai para qual jogo?
+No hay ninguna partida a la que copiar.	Não há nenhum save para onde copiar.
+No hay otra partida a la que enviar. Añade una desde el inicio.	Não há outro save para onde enviar. Adicione um pelo início.
+¿En cuál de sus partidas?	Em qual save dele?
+Se activará	Será ativado
+Elige el juego de destino.	Escolha o jogo de destino.
+, en «{0}»	, em "{0}"
+ Antes se activará esa partida.	 Antes, esse save será ativado.
+Se copiará {0} a {1}{2}. El original se queda en {3}.{4} Primero se guarda una copia de seguridad.	{0} será copiado para {1}{2}. O original fica em {3}.{4} Primeiro é guardada uma cópia de segurança.
+{0} saldrá de {1} y llegará a {2}{3}.{4} Primero se guarda una copia de las dos partidas.	{0} sairá de {1} e chegará a {2}{3}.{4} Primeiro é guardada uma cópia dos dois saves.
+No se pudo copiar: {0}	Não deu para copiar: {0}
+No se pudo transferir: {0}	Não deu para transferir: {0}
+Ojo: al no pasar por HOME, en {0} saldrá como ilegal en la revisión de legalidad.	Atenção: sem passar pelo HOME, em {0} aparecerá como ilegal na verificação de legalidade.
+Generación {0} · Entrenador {1}	Geração {0} · Treinador {1}
+Generación {0}	Geração {0}
+Preparando el taller…	Preparando a oficina…
+No se pudieron cargar las opciones de este juego.	Não deu para carregar as opções deste jogo.
+Normal	Normal
+Forma {0}	Forma {0}
+Especie	Espécie
+Elegir…	Escolher…
+Forma	Forma
+Apodo (opcional)	Apelido (opcional)
+Nivel	Nível
+Movimiento {0}	Golpe {0}
+Variocolor	Shiny
+Legalizar	Legalizar
+Guardar cambios	Salvar alterações
+Elige una especie para empezar.	Escolha uma espécie para começar.
+Legalizando…	Legalizando…
+Valores individuales (IV, máx. {0})	Valores individuais (IV, máx. {0})
+Puntos de esfuerzo (EV): {0} de {1}	Pontos de esforço (EV): {0} de {1}
+{0}: {1}, de {2} a {3}	{0}: {1}, de {2} a {3}
+Buscar: {0}	Buscar: {0}
+Buscar	Buscar
+No hay resultados.	Nenhum resultado.
+Añade una partida para ver su Pokédex.	Adicione um save para ver a Pokédex dele.
+Leyendo su Pokédex…	Lendo a Pokédex dele…
+Capturado	Capturado
+Vistos {0}/{1} · Capturados {2}/{1} · {3}%	Vistos {0}/{1} · Capturados {2}/{1} · {3}%
+sin registrar	sem registro
+Visto, aún sin capturar	Visto, ainda não capturado
+Aún no lo has visto en ninguna partida.	Você ainda não o viu em nenhum save.
+Registrado en	Registrado em
+Solo visto	Só visto
+en el equipo: {0}	na equipe: {0}
+Abriendo la Pokédex…	Abrindo a Pokédex…
+Esta partida aún no tiene Pokédex.	Este save ainda não tem Pokédex.
+Ningún Pokémon cumple este filtro.	Nenhum Pokémon passa neste filtro.
+Ficha	Ficha
+Página	Página
+Filtro	Filtro
+Ese hueco del banco ya está ocupado.	Esse espaço do banco já está ocupado.
+El banco está lleno ({0} criaturas).	O banco está cheio ({0} Pokémon).
+Caja del banco fuera de rango: {0}	Caixa do banco fora do limite: {0}
+Hueco del banco fuera de rango: {0}	Espaço do banco fora do limite: {0}
+Este juego no tiene ninguna ruta de guardado.	Este jogo não tem caminho de save.
+No se pudo abrir el archivo de guardado.	Não deu para abrir o arquivo de save.
+No hay permiso para leer este guardado. Vuelve a importarlo.	Sem permissão para ler este save. Importe-o de novo.
+No se pudo abrir el guardado para escribir.	Não deu para abrir o save para gravar.
+No hay permiso para escribir este guardado (solo se puede leer).	Sem permissão para gravar este save (somente leitura).
+Este proveedor de archivos no permite escribir el guardado.	Este provedor de arquivos não permite gravar o save.
+La ruta del guardado no es un archivo.	O caminho do save não é um arquivo.
+El archivo es demasiado grande para ser un guardado.	O arquivo é grande demais para ser um save.
+Ruta de guardado no válida.	Caminho de save inválido.
+No se pudo acceder a la carpeta del guardado.	Não deu para acessar a pasta do save.
+No se puede conservar el acceso a este archivo. Cópialo a la memoria del dispositivo e impórtalo desde allí.	Não dá para manter o acesso a este arquivo. Copie-o para a memória do aparelho e importe de lá.
+Centro Pokémon	Centro Pokémon
+Tienda	Poké Mart
+Gimnasio	Ginásio
+Caja {0}	Caixa {0}
+Partida principal	Save principal
+Partida anterior	Save anterior
+No se encontró el slot de guardado.	Slot de save não encontrado.
+El slot indicado no pertenece a este juego.	O slot indicado não pertence a este jogo.
+No se encontró ningún archivo de guardado en {0}	Nenhum arquivo de save encontrado em {0}
+El archivo de guardado está vacío (partida nueva sin guardar todavía); no se ha copiado.	O arquivo de save está vazio (jogo novo ainda sem salvar); não foi copiado.
+El archivo de guardado está vacío.	O arquivo de save está vazio.
+No se encontró la partida.	Save não encontrado.
+No puedes borrar la partida activa. Activa otra partida primero y vuelve a intentarlo.	Você não pode apagar o save ativo. Ative outro primeiro e tente de novo.
+El juego no tiene ningún slot activo.	O jogo não tem nenhum slot ativo.
+No se pudo exportar la criatura	Não deu para exportar o Pokémon
+No hay ninguna criatura en ese hueco.	Não há nenhum Pokémon nesse espaço.
+No se pudo vaciar el hueco del guardado.	Não deu para esvaziar o espaço do save.
+No hay espacio en el banco	Não há espaço no banco
+No se pudo verificar la copia en el banco. No se ha modificado el guardado.	Não deu para verificar a cópia no banco. O save não foi alterado.
+{0} La criatura se mantiene a salvo en el banco.	{0} O Pokémon continua seguro no banco.
+ Ha quedado una copia de la criatura en el banco.	 Uma cópia do Pokémon ficou no banco.
+No se pudo preparar el cambio	Não deu para preparar a mudança
+No se puede aplicar ese cambio: el hueco está vacío o los datos no valen para este juego.	Não dá para aplicar essa mudança: o espaço está vazio ou os dados não valem para este jogo.
+Error inesperado: {0}	Erro inesperado: {0}
+No se pudo leer el archivo de guardado	Não deu para ler o arquivo de save
+No se encontró el archivo de guardado.	Arquivo de save não encontrado.
+Error al editar el guardado	Erro ao editar o save
+No se pudo crear la copia de seguridad previa; no se ha modificado nada	Não deu para criar a cópia de segurança antes; nada foi alterado
+El nombre del slot no puede estar vacío.	O nome do slot não pode ficar vazio.
+No se encontró la versión de guardado.	Versão do save não encontrada.
+error desconocido	erro desconhecido
+La copia de seguridad no se pudo verificar.	Não deu para verificar a cópia de segurança.
+Falta el archivo de copia de seguridad de esta versión. No se ha modificado el guardado real.	Falta o arquivo de cópia de segurança desta versão. O save real não foi alterado.
+La copia de seguridad está dañada (el hash no coincide). No se ha modificado el guardado real.	A cópia de segurança está corrompida (o hash não confere). O save real não foi alterado.
+No se pudo leer el guardado antes de escribir: {0}. No se ha modificado.	Não deu para ler o save antes de gravar: {0}. Ele não foi alterado.
+El guardado cambió mientras se procesaba (¿está abierto el emulador?). No se ha modificado; vuelve a intentarlo.	O save mudou durante o processo (o emulador está aberto?). Ele não foi alterado; tente de novo.
+No se pudo escribir el archivo de guardado: {0}. 	Não deu para gravar o arquivo de save: {0}. 
+La verificación de integridad tras escribir falló. 	A verificação de integridade após gravar falhou. 
+No había archivo previo que restaurar.	Não havia arquivo anterior para restaurar.
+El archivo original está intacto.	O arquivo original está intacto.
+No se pudo restaurar el archivo original automáticamente, pero la copia previa está a salvo en SaveDex.	Não deu para restaurar o original automaticamente, mas a cópia anterior está segura no SaveDex.
+No se encontró el juego de origen.	Jogo de origem não encontrado.
+El juego de origen no tiene ningún slot activo.	O jogo de origem não tem nenhum slot ativo.
+No se encontró el juego de destino.	Jogo de destino não encontrado.
+El juego de destino no tiene ningún slot activo.	O jogo de destino não tem nenhum slot ativo.
+El slot de destino no pertenece a ese juego.	O slot de destino não pertence a esse jogo.
+El origen y el destino son la misma partida. Elige otro slot u otro juego.	Origem e destino são o mesmo save. Escolha outro slot ou outro jogo.
+Los dos juegos usan el mismo archivo de guardado. No se puede transferir.	Os dois jogos usam o mesmo arquivo de save. Não dá para transferir.
+El slot de destino no tiene ninguna versión guardada todavía.	O slot de destino ainda não tem nenhuma versão salva.
+No se pudo abrir el slot de destino	Não deu para abrir o slot de destino
+No se pudo vaciar el hueco de origen.	Não deu para esvaziar o espaço de origem.
+No se pudo leer la partida de destino	Não deu para ler o save de destino
+No se reconoce la partida de destino.	Save de destino não reconhecido.
+No hay ningún hueco libre en las cajas de destino.	Não há espaço livre nas caixas de destino.
+No se pudo colocar la criatura en el destino.	Não deu para colocar o Pokémon no destino.
+{0} La criatura sigue en la partida de origen.	{0} O Pokémon continua no save de origem.
+No se pudo activar el slot de destino: {0}.	Não deu para ativar o slot de destino: {0}.
+{0} La criatura está a salvo en el destino; revisa la partida de origen.	{0} O Pokémon está seguro no destino; confira o save de origem.
+la versión vaciada no quedó registrada	a versão esvaziada não foi registrada
+No se pudo vaciar el slot de origen: {0}.	Não deu para esvaziar o slot de origem: {0}.
+{0} No se ha transferido nada.	{0} Nada foi transferido.
+{0} No se pudo deshacer el destino: la criatura puede estar en las dos partidas.	{0} Não deu para desfazer no destino: o Pokémon pode estar nos dois saves.
+No se encontró la criatura en el banco.	Pokémon não encontrado no banco.
+No se pudo colocar la criatura en el guardado.	Não deu para colocar o Pokémon no save.
+ La criatura sigue en el banco: revisa la partida antes de volver a sacarla.	 O Pokémon continua no banco: confira o save antes de tirá-lo de novo.
+No se pudo retirar la criatura del banco ({0}). Se ha deshecho el cambio.	Não deu para retirar o Pokémon do banco ({0}). A mudança foi desfeita.
+La criatura llegó a la partida, pero sigue también en el banco: {0}	O Pokémon chegou ao save, mas também continua no banco: {0}
+No hay forma oficial de pasar un {0} a este juego ({1}).	Não há forma oficial de passar {0} para este jogo ({1}).
+Error inesperado al editar el guardado.	Erro inesperado ao editar o save.
+El archivo no es un guardado reconocido.	O arquivo não é um save reconhecido.
+La lista de cambios está vacía.	A lista de mudanças está vazia.
+Lista de cambios no válida: {0}	Lista de mudanças inválida: {0}
+La lista de cambios no es válida.	A lista de mudanças não é válida.
+El cambio {0} no es válido.	A mudança {0} não é válida.
+El cambio {0} no indica la operación.	A mudança {0} não indica a operação.
+No se pudo generar el guardado: {0}	Não deu para gerar o save: {0}
+El guardado generado no tiene el tamaño original.	O save gerado não tem o tamanho original.
+El guardado generado no se puede volver a leer.	Não dá para ler de novo o save gerado.
+Hueco de origen no válido.	Espaço de origem inválido.
+Hueco de destino no válido.	Espaço de destino inválido.
+El equipo de este juego no se puede modificar.	A equipe deste jogo não pode ser modificada.
+El hueco de origen está vacío.	O espaço de origem está vazio.
+Ese hueco del equipo no existe todavía.	Esse espaço da equipe ainda não existe.
+El equipo no puede tener huecos vacíos.	A equipe não pode ter espaços vazios.
+El equipo no puede quedarse sin ningún Pokémon que no sea un huevo.	A equipe precisa ter pelo menos um Pokémon que não seja um ovo.
+Hueco no válido.	Espaço inválido.
+El hueco ya está vacío.	O espaço já está vazio.
+Faltan los datos de la criatura.	Faltam os dados do Pokémon.
+Falta el formato de la criatura.	Falta o formato do Pokémon.
+Ese hueco del equipo está ocupado.	Esse espaço da equipe está ocupado.
+El hueco de destino está ocupado.	O espaço de destino está ocupado.
+Los datos de la criatura están dañados.	Os dados do Pokémon estão corrompidos.
+Los datos de la criatura no se pueden leer.	Não dá para ler os dados do Pokémon.
+No se puede pasar entre una edición japonesa y una internacional.	Não dá para passar entre uma edição japonesa e uma internacional.
+Un huevo no se puede pasar a un juego de otro formato.	Um ovo não pode ir para um jogo de outro formato.
+Esa especie o forma no existe en el juego de destino.	Essa espécie ou forma não existe no jogo de destino.
+El hueco está vacío; no hay nada que sustituir.	O espaço está vazio; não há nada para substituir.
+La criatura no es del formato de este guardado.	O Pokémon não é do formato deste save.
+Esa especie o forma no existe en este juego.	Essa espécie ou forma não existe neste jogo.
+Este juego no permite renombrar cajas.	Este jogo não permite renomear caixas.
+Número de caja no válido.	Número de caixa inválido.
+Nombre de caja no válido.	Nome de caixa inválido.
+La caja {0} no existe.	A caixa {0} não existe.
+Este guardado no tiene equipo.	Este save não tem equipe.
+Ese hueco del equipo no existe.	Esse espaço da equipe não existe.
+Este guardado no tiene cajas.	Este save não tem caixas.
+Ese hueco no existe.	Esse espaço não existe.
+Ese hueco está bloqueado por el juego.	Esse espaço está bloqueado pelo jogo.
+El componente de guardados no ha respondido.	O componente de saves não respondeu.
+El emulador guarda una región de consola distinta de la del país de origen de este Pokémon. Una consola real no lo hace, pero no indica que el Pokémon esté manipulado.	O emulador salva uma região de console diferente da do país de origem deste Pokémon. Um console real não faz isso, mas não indica que o Pokémon foi adulterado.
+Medalla Roca	Insígnia da Rocha
+Medalla Cascada	Insígnia da Cascata
+Medalla Trueno	Insígnia do Trovão
+Medalla Arcoíris	Insígnia do Arco-Íris
+Medalla Alma	Insígnia da Alma
+Medalla Pantano	Insígnia do Pântano
+Medalla Volcán	Insígnia do Vulcão
+Medalla Tierra	Insígnia da Terra
+Medalla Céfiro	Insígnia do Zéfiro
+Medalla Colmena	Insígnia da Colmeia
+Medalla Planicie	Insígnia da Planície
+Medalla Niebla	Insígnia da Névoa
+Medalla Tormenta	Insígnia da Tempestade
+Medalla Mineral	Insígnia Mineral
+Medalla Glaciar	Insígnia da Geleira
+Medalla Dragón	Insígnia da Ascensão
+Medalla Piedra	Insígnia da Pedra
+Medalla Puño	Insígnia do Punho
+Medalla Dinamo	Insígnia do Dínamo
+Medalla Calor	Insígnia do Calor
+Medalla Equilibrio	Insígnia do Equilíbrio
+Medalla Pluma	Insígnia da Pena
+Medalla Mente	Insígnia da Mente
+Medalla Lluvia	Insígnia da Chuva
+Medalla Lignito	Insígnia do Carvão
+Medalla Bosque	Insígnia da Floresta
+Medalla Adoquín	Insígnia do Cascalho
+Medalla Ciénaga	Insígnia do Brejo
+Medalla Reliquia	Insígnia da Relíquia
+Medalla Mina	Insígnia da Mina
+Medalla Carámbano	Insígnia do Sincelo
+Medalla Faro	Insígnia do Farol
+Medalla Trío	Insígnia Trio
+Medalla Base	Insígnia Básica
+Medalla Élitro	Insígnia do Inseto
+Medalla Voltio	Insígnia do Raio
+Medalla Temblor	Insígnia do Tremor
+Medalla Jet	Insígnia do Jato
+Medalla Candelizo	Insígnia do Congelamento
+Medalla Leyenda	Insígnia da Lenda
+Medalla Ponzoña	Insígnia Tóxica
+Medalla Ola	Insígnia da Onda
+Medalla Insecto	Insígnia do Inseto
+Medalla Muro	Insígnia do Penhasco
+Medalla Lid	Insígnia da Luta
+Medalla Hoja	Insígnia da Planta
+Medalla Voltaje	Insígnia da Voltagem
+Medalla Hada	Insígnia da Fada
+Medalla Psique	Insígnia Psíquica
+Medalla Iceberg	Insígnia do Iceberg
+Medalla Planta	Insígnia de Planta
+Medalla Agua	Insígnia de Água
+Medalla Fuego	Insígnia de Fogo
+Medalla Lucha	Insígnia de Lutador
+Medalla Hielo	Insígnia de Gelo
+Medalla Siniestro	Insígnia Sombria
+Kanto	Kanto
+Johto	Johto
+Johto (HeartGold y SoulSilver)	Johto (HeartGold e SoulSilver)
+Hoenn	Hoenn
+Hoenn (Rubí Omega y Zafiro Alfa)	Hoenn (Omega Ruby e Alpha Sapphire)
+Sinnoh	Sinnoh
+Sinnoh (Platino)	Sinnoh (Platinum)
+Teselia	Unova
+Teselia (Negro 2 y Blanco 2)	Unova (Black 2 e White 2)
+Kalos Central	Kalos Central
+Kalos Costera	Kalos Costeira
+Kalos Montañosa	Kalos Montanhosa
+Alola	Alola
+Alola (Ultrasol y Ultraluna)	Alola (Ultra Sun e Ultra Moon)
+Kanto (Let's Go)	Kanto (Let's Go)
+Galar	Galar
+Isla de la Armadura	Ilha da Armadura
+Nevada Corona	Tundra da Coroa
+Hisui	Hisui
+Paldea	Paldea
+Kitakami	Kitakami
+Academia Arándano	Academia Mirtilo
+Medalla Roca (Galar)	Insígnia de Pedra
+Medalla Dragón (Galar)	Insígnia de Dragão
+Abierta	Aberto
+{0} partidas	{0} jogos salvos
+ROM guardada	ROM guardada
+Elegir la ROM	Escolher a ROM
+Copiar y jugar	Copiar e jogar
+¿Llevar la partida a {0}?	Levar o jogo salvo para {0}?
+SaveDex olvidará esta partida y sus copias guardadas. El archivo del emulador no se toca.	O SaveDex vai esquecer este jogo salvo e suas cópias. O arquivo do emulador não é alterado.
+Está en una carpeta que {0} no lee. SaveDex puede copiarla como una partida más y jugarla. La que hay ahora se guarda antes y no se pierde.	Ele está em uma pasta que {0} não lê. O SaveDex pode copiá-lo como mais um jogo salvo e abri-lo. O atual é guardado antes e não se perde.
+Ningún emulador de la consola lee la carpeta de esta partida. Copia el guardado a la carpeta de tu emulador y añádelo desde allí.	Nenhum emulador deste console lê a pasta deste jogo salvo. Copie o arquivo para a pasta do seu emulador e adicione-o a partir dali.
+Sellos	Carimbos
+Sellos: {0} de {1}	Carimbos: {0} de {1}
+Entrenador Pokémon oficial	Treinador Pokémon oficial
+Prueba de Melemele superada	Prova de Melemele superada
+Prueba de Akala superada	Prova de Akala superada
+Prueba de Ula-Ula superada	Prova de Ula'ula superada
+Prueba de Poni superada	Prova de Poni superada
+Recorrido insular superado	Desafio das ilhas superado
+Pokédex de Melemele completada	Pokédex de Melemele completa
+Pokédex de Akala completada	Pokédex de Akala completa
+Pokédex de Ula-Ula completada	Pokédex de Ula'ula completa
+Pokédex de Poni completada	Pokédex de Poni completa
+Pokédex de Alola completada	Pokédex de Alola completa
+50 victorias seguidas en combates individuales	50 vitórias seguidas em batalhas individuais
+50 victorias seguidas en combates dobles	50 vitórias seguidas em batalhas em dupla
+50 victorias seguidas en combates múltiples	50 vitórias seguidas em batalhas múltiplas
+Dominio del Pokévisor	Mestre do Poké Finder
+Este archivo no es una copia de SaveDex o está dañado.	Este arquivo não é uma cópia do SaveDex ou está danificado.
+Esta copia es de una versión más nueva de SaveDex. Actualiza la app para abrirla.	Esta cópia é de uma versão mais nova do SaveDex. Atualize o app para abri-la.
+La copia no se ha escrito bien. Vuelve a intentarlo.	A cópia não foi gravada direito. Tente de novo.
+Todavía no hay nada que guardar. Añade antes alguna partida.	Ainda não há nada para guardar. Adicione um save antes.
+{0} no deja que otras apps guarden en él. Usa «Enviar a otra app».	{0} não deixa outros apps salvarem nele. Use “Enviar para outro app”.
+Esa nube	Essa nuvem
+Guardando todas las partidas…	Guardando todos os saves…
+No se pudo guardar el ZIP	Não foi possível salvar o ZIP
+ZIP guardado	ZIP salvo
+Leyendo la copia…	Lendo a cópia…
+No se pudo abrir la copia	Não foi possível abrir a cópia
+Recuperar esta copia	Recuperar esta cópia
+Es del {0} y tiene {1} partidas, {2} versiones y {3} Pokémon en el banco. Se añadirá lo que te falte. No se borra nada ni se tocan los archivos de los emuladores.	De {0}. Saves: {1}, versões: {2}, Pokémon no banco: {3}. O que faltar será adicionado. Nada é apagado e os arquivos dos emuladores não são alterados.
+Recuperar	Recuperar
+Recuperando la copia…	Recuperando a cópia…
+No se pudo recuperar la copia	Não foi possível recuperar a cópia
+Copia recuperada	Cópia recuperada
+Conectando…	Conectando…
+No se pudo conectar	Não foi possível conectar
+No se pudo hacer la primera copia. Se intentará otra vez en cuanto se pueda.	Não foi possível fazer a primeira cópia. Uma nova tentativa será feita assim que possível.
+La primera copia ya está hecha. Desde ahora se actualiza sola cuando algo cambie.	A primeira cópia está feita. A partir de agora ela se atualiza sozinha quando algo mudar.
+Todavía no hay nada que guardar. La primera copia se hará cuando añadas alguna partida.	Ainda não há nada para guardar. A primeira cópia será feita quando você adicionar um save.
+Conectado: {0}	Conectado: {0}
+Copiando a la nube…	Copiando para a nuvem…
+No se pudo copiar a la nube	Não foi possível copiar para a nuvem
+Copia en la nube al día	Cópia na nuvem em dia
+Desconectar la nube	Desconectar a nuvem
+SaveDex dejará de actualizar la copia. El archivo que ya está en la nube no se borra.	O SaveDex vai parar de atualizar a cópia. O arquivo que já está na nuvem não é apagado.
+Desconectar	Desconectar
+Están todas tus partidas, con {0} versiones, y el banco.	Estão todos os seus saves, {0} versões no total, e o banco.
+{0} versiones antiguas no se han podido leer y no están.	Versões antigas que não puderam ser lidas e não estão incluídas: {0}.
+Ya lo tenías todo: no hacía falta añadir nada.	Você já tinha tudo: não havia nada para adicionar.
+Añadido: {0} partidas, {1} versiones y {2} Pokémon del banco.	Adicionado. Saves: {0}, versões: {1}, Pokémon do banco: {2}.
+{0} elementos estaban dañados y no se han podido recuperar.	Itens danificados que não puderam ser recuperados: {0}.
+Termina antes el tutorial.	Termine o tutorial antes.
+No se pudo abrir ese archivo. Comprueba la conexión y vuelve a intentarlo.	Não foi possível abrir esse arquivo. Verifique a conexão e tente de novo.
+{0} ya no deja escribir en ese archivo, o se ha borrado. Desconecta y vuelve a conectar.	{0} não permite mais gravar nesse arquivo, ou ele foi apagado. Desconecte e conecte de novo.
+La última copia no se pudo hacer. Se intentará otra vez cuando haya conexión.	A última cópia não pôde ser feita. Uma nova tentativa será feita quando houver conexão.
+Todo en un ZIP	Tudo em um ZIP
+Un solo archivo con todas tus partidas, sus versiones y el banco. Sirve para cambiar de dispositivo o reinstalar SaveDex sin perder nada.	Um único arquivo com todos os seus saves, suas versões e o banco. Serve para trocar de aparelho ou reinstalar o SaveDex sem perder nada.
+Guardar en un ZIP	Salvar em um ZIP
+Enviar a otra app	Enviar para outro app
+Recuperar de un ZIP	Recuperar de um ZIP
+Copia en la nube	Cópia na nuvem
+Elige dónde crear la copia: Google Drive o cualquier otra nube que aparezca en el selector de archivos. SaveDex la pondrá al día sola, con Wi-Fi, cada vez que cambie algo.	Escolha onde criar a cópia: Google Drive ou qualquer outra nuvem que apareça no seletor de arquivos. O SaveDex a atualizará sozinho, com Wi-Fi, sempre que algo mudar.
+Conectar una nube	Conectar uma nuvem
+Usar una copia que ya tengo	Usar uma cópia que já tenho
+Si tu nube no aparece, como Proton Drive, que no deja escribir a otras apps, usa «Enviar a otra app» cuando quieras subir una copia.	Se a sua nuvem não aparecer, como o Proton Drive, que não deixa outros apps gravarem, use “Enviar para outro app” quando quiser subir uma cópia.
+Todavía no se ha hecho ninguna copia.	Nenhuma cópia foi feita ainda.
+Última copia: {0} ({1})	Última cópia: {0} ({1})
+{0} la ha recibido, pero no ha dejado comprobarla.	{0} a recebeu, mas não deixou verificá-la.
+Este archivo está en el propio dispositivo: si lo pierdes o se estropea, la copia se va con él.	Este arquivo está no próprio aparelho: se você o perder ou ele estragar, a cópia vai junto.
+Van todas las versiones que guardaste tú y las {0} últimas automáticas de cada partida.	Vão todas as versões que você salvou e as {0} últimas automáticas de cada save.
+Privacidad: sin cuentas, anuncios ni estadísticas. Tus partidas no salen del dispositivo, salvo que conectes tu propia nube. Lo demás que usa internet son las imágenes, y puedes apagarlas arriba.	Privacidade: sem contas, anúncios nem estatísticas. Seus saves não saem do aparelho, a não ser que você conecte sua própria nuvem. Fora isso, a internet só é usada para imagens, e você pode desligá-las acima.

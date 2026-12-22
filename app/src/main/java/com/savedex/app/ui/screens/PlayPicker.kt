@@ -39,16 +39,22 @@ import androidx.compose.ui.unit.dp
 import com.savedex.app.AppUiState
 import com.savedex.app.AppViewModel
 import com.savedex.app.slotContents
+import com.savedex.app.whereLabel
 import com.savedex.app.sprites.TrainerWalker
+import com.savedex.app.ui.components.ButtonHints
+import com.savedex.app.ui.components.FitText
 import com.savedex.app.ui.components.GlassTint
 import com.savedex.app.ui.components.SdIcon
 import com.savedex.app.ui.components.SdIconImage
 import com.savedex.app.ui.components.glass
+import com.savedex.app.ui.components.scrim
 import com.savedex.app.ui.components.sdClickable
 import com.savedex.app.ui.components.usingGamepad
 import com.savedex.app.ui.theme.LocalReduceMotion
 import com.savedex.app.ui.theme.SaveDexColors
 import com.savedex.core.domain.SaveSlot
+import com.savedex.core.domain.slotLabel
+import com.savedex.core.domain.tr
 
 private val AvatarSize = 112.dp
 private val TileWidth = 168.dp
@@ -66,7 +72,7 @@ internal fun PlayPickerOverlay(state: AppUiState, vm: AppViewModel) {
     val gamepad = usingGamepad()
     val tileCount = picker.slots.size + 1
 
-    LaunchedEffect(tileCount, state.dialog == null, gamepad) {
+    LaunchedEffect(tileCount, picker.focusedIndex, state.dialog == null, gamepad) {
         if (state.dialog == null && picker.slots.isNotEmpty()) {
             withFrameNanos { }
             runCatching { focusTarget.requestFocus() }
@@ -79,7 +85,7 @@ internal fun PlayPickerOverlay(state: AppUiState, vm: AppViewModel) {
     Box(
         Modifier
             .fillMaxSize()
-            .background(SaveDexColors.ShadowTint.copy(alpha = 0.94f))
+            .scrim(SaveDexColors.ShadowTint.copy(alpha = 0.94f))
             .pointerInput(Unit) { detectTapGestures { vm.onActionB() } },
     ) {
         Column(
@@ -88,7 +94,7 @@ internal fun PlayPickerOverlay(state: AppUiState, vm: AppViewModel) {
             verticalArrangement = Arrangement.spacedBy(18.dp),
         ) {
             Text(
-                text = "¿Quién juega?",
+                text = tr("¿Quién juega?"),
                 style = MaterialTheme.typography.displaySmall,
                 color = SaveDexColors.GlassMint,
                 textAlign = TextAlign.Center,
@@ -129,12 +135,7 @@ internal fun PlayPickerOverlay(state: AppUiState, vm: AppViewModel) {
                     )
                 }
             }
-            Text(
-                text = "A jugar · B cancelar · ◄ ► elegir",
-                style = MaterialTheme.typography.labelLarge,
-                color = SaveDexColors.GlassMint,
-                textAlign = TextAlign.Center,
-            )
+            ButtonHints("A" to tr("Jugar"), "B" to tr("Cancelar"))
         }
     }
 }
@@ -162,6 +163,8 @@ private fun ProfileTile(
     val contents = state.slotContents(slot)
     val preview = state.slotPreviews[slot.id]
     val scale = focusScale(focused)
+    val several = (state.familyOf(slot.gameId)?.members?.size ?: 1) > 1
+    val where = state.games.firstOrNull { several && it.id == slot.gameId }?.whereLabel()
     Column(
         modifier = modifier
             .width(TileWidth)
@@ -184,19 +187,17 @@ private fun ProfileTile(
                 else -> Text("…", style = MaterialTheme.typography.headlineMedium, color = SaveDexColors.Ink)
             }
         }
-        Text(
-            text = slot.name,
-            style = MaterialTheme.typography.titleMedium,
+        FitText(
+            text = slotLabel(slot.name),
+            styles = with(MaterialTheme.typography) { listOf(titleMedium, titleSmall) },
             color = SaveDexColors.GlassMint,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = (scale * 8).dp),
+            textAlign = TextAlign.Center,
         )
         Text(
             text = when {
-                preview?.isNewGame == true -> "Nueva partida"
-                contents != null -> contents.playTime.ifBlank { "—" }.let { "Tiempo $it" }
+                preview?.isNewGame == true -> tr("Nueva partida")
+                contents != null -> contents.playTime.ifBlank { "—" }.let { tr("Tiempo {0}", it) }
                 else -> " "
             },
             style = MaterialTheme.typography.labelMedium,
@@ -204,9 +205,20 @@ private fun ProfileTile(
             maxLines = 1,
             textAlign = TextAlign.Center,
         )
-        if (slot.isActive) {
+        if (where != null) {
             Text(
-                text = "Activa",
+                text = where,
+                style = MaterialTheme.typography.labelSmall,
+                color = SaveDexColors.GlassMint,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                textAlign = TextAlign.Center,
+            )
+        }
+        // With several saves each has an active slot: saying so of all of them would tell nothing.
+        if (slot.isActive && !several) {
+            Text(
+                text = tr("Activa"),
                 style = MaterialTheme.typography.labelMedium,
                 color = SaveDexColors.InkOnBright,
                 modifier = Modifier
@@ -231,7 +243,7 @@ private fun NewTile(focused: Boolean, onFocus: () -> Unit, onChoose: () -> Unit,
     ) {
         Avatar(focused, scale) { SdIconImage(SdIcon.Add, Modifier.size(44.dp), tint = SaveDexColors.Ink) }
         Text(
-            text = "+ Nueva partida",
+            text = tr("Nueva partida"),
             style = MaterialTheme.typography.titleMedium,
             color = SaveDexColors.GlassMint,
             maxLines = 2,

@@ -5,6 +5,7 @@ import com.savedex.core.domain.RealSaveAccess
 import com.savedex.core.domain.SaveBackupStore
 import com.savedex.core.domain.SaveRepository
 import com.savedex.core.domain.SaveVersion
+import com.savedex.core.domain.tr
 
 /** Manually snapshots whatever's currently at `realPath` as a new [SaveVersion] of `slotId`. Never pruned. */
 class BackupSaveUseCase(
@@ -17,10 +18,10 @@ class BackupSaveUseCase(
     suspend operator fun invoke(slotId: String, realPath: String): SaveVersion =
         writeLock.withLock {
             val bytes = checkNotNull(realSaveAccess.read(realPath)) {
-                "No se encontró ningún archivo de guardado en $realPath"
+                tr("No se encontró ningún archivo de guardado en {0}", realPath)
             }
             check(!BlankSave.isBlank(bytes)) {
-                "El archivo de guardado está vacío (partida nueva sin guardar todavía); no se ha copiado."
+                tr("El archivo de guardado está vacío (partida nueva sin guardar todavía); no se ha copiado.")
             }
             storeVersion(repository, backupStore, slotId, bytes, clock, automatic = false)
         }

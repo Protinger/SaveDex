@@ -1,6 +1,5 @@
 package com.savedex.app.ui.screens.pokedex
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -49,7 +48,7 @@ import com.savedex.app.DexFilter
 import com.savedex.app.PokedexTab
 import com.savedex.app.PokedexUiState
 import com.savedex.app.display.DisplayLayout
-import com.savedex.app.ui.components.GlassCapsule
+import com.savedex.app.ui.components.ButtonHints
 import com.savedex.app.ui.components.GlassDefaults
 import com.savedex.app.ui.components.GlassTint
 import com.savedex.app.ui.components.SdIcon
@@ -60,17 +59,25 @@ import com.savedex.app.ui.components.SdTabs
 import com.savedex.app.ui.components.SdTopBar
 import com.savedex.app.ui.components.glass
 import com.savedex.app.ui.components.glassCell
+import com.savedex.app.ui.components.scrim
 import com.savedex.app.ui.components.sdClickable
 import com.savedex.app.ui.components.usingGamepad
 import com.savedex.app.ui.theme.SaveDexColors
 import com.savedex.core.domain.DexFlags
 import com.savedex.core.domain.DexState
 import com.savedex.core.domain.Game
+import com.savedex.core.domain.Term
+import com.savedex.core.domain.tr
 
 private val CellMinWidth = 96.dp
 private val CellHeight = 112.dp
 private val SidePanelMinWidth = 700.dp
 private val SidePanelWidth = 330.dp
+private val TabsWidth = 264.dp
+
+/** Below it the title and the tabs do not fit in one bar. */
+private val NarrowWidth = 440.dp
+private val BackButtonRoom = 80.dp
 
 /**
  * The Pokédex, drawn over the library. The general one merges every save; "Por juego" lists the saves and opens
@@ -89,23 +96,27 @@ internal fun PokedexScreen(state: AppUiState, vm: AppViewModel, layout: DisplayL
         Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 val game = dex.gameId?.let { id -> state.games.firstOrNull { it.id == id } }
-                SdTopBar(title = game?.title ?: "Pokédex", onBack = { vm.navigateBack() })
-                if (game == null) {
-                    SdTabs(
-                        options = PokedexTab.entries.map { it.label },
-                        selected = dex.tab.ordinal,
-                        onSelect = { vm.setPokedexTab(PokedexTab.entries[it]) },
-                    )
+                // On a phone the tabs take the title's place.
+                val narrow = this@BoxWithConstraints.maxWidth < NarrowWidth
+                SdTopBar(title = game?.title ?: if (narrow) "" else "Pokédex", onBack = { vm.navigateBack() }) {
+                    if (game == null) {
+                        SdTabs(
+                            options = PokedexTab.entries.map { it.label },
+                            selected = dex.tab.ordinal,
+                            onSelect = { vm.setPokedexTab(PokedexTab.entries[it]) },
+                            modifier = Modifier.width(if (narrow) this@BoxWithConstraints.maxWidth - BackButtonRoom else TabsWidth),
+                        )
+                    }
                 }
                 val body = Modifier.fillMaxWidth().weight(1f)
                 when {
-                    catalog == null -> Box(body, contentAlignment = Alignment.Center) { SdLoading(text = "Abriendo la Pokédex…") }
+                    catalog == null -> Box(body, contentAlignment = Alignment.Center) { SdLoading(text = tr("Abriendo la Pokédex…")) }
                     game != null -> GameDex(state, vm, dex, game, catalog, sheet, body)
                     dex.tab == PokedexTab.GENERAL -> {
                         val cells = remember(catalog) { nationalCells(catalog.species.size) }
                         DexView(
                             cells = cells, flags = combined, catalog = catalog, dex = dex, vm = vm,
-                            sheet = sheet, regionalTabs = emptyList(), modifier = body,
+                            sheet = sheet, regionalTabs = emptyList(), modifier = body, hints = state.tutorial == null,
                         )
                     }
                     else -> GamePicker(state, vm, catalog, body)
@@ -136,7 +147,7 @@ internal fun PokedexStage(state: AppUiState, modifier: Modifier = Modifier) {
     val combined = remember(state.games, state.gameSummaries) { combinedFlags(state.games, state.gameSummaries) }
     Box(modifier.safeDrawingPadding().padding(16.dp), contentAlignment = Alignment.Center) {
         if (catalog == null) {
-            SdLoading(text = "Abriendo la Pokédex…")
+            SdLoading(text = tr("Abriendo la Pokédex…"))
         } else {
             SpeciesDetail(
                 species = dex.focusedSpecies,
@@ -165,7 +176,7 @@ private fun DetailSheet(
         Box(
             Modifier
                 .fillMaxSize()
-                .background(SaveDexColors.ShadowTint.copy(alpha = 0.62f))
+                .scrim(SaveDexColors.ShadowTint.copy(alpha = 0.62f))
                 .pointerInput(Unit) { detectTapGestures { vm.closePokedexDetail() } },
         )
         Column(
@@ -181,7 +192,7 @@ private fun DetailSheet(
         ) {
             SdIconButton(
                 icon = SdIcon.Close,
-                contentDescription = "Cerrar ficha",
+                contentDescription = tr("Cerrar ficha"),
                 onClick = vm::closePokedexDetail,
                 modifier = Modifier.align(Alignment.End).focusRequester(close),
             )
@@ -217,10 +228,10 @@ private fun GameDex(
     val cells = remember(regionals, index, flags.size, catalog) {
         regionals.getOrNull(index)?.let(::regionalCells) ?: cellsOfSave(flags, catalog)
     }
-    val tabs = if (regionals.size > 1) regionals.map { it.title } else emptyList()
+    val tabs = if (regionals.size > 1) regionals.map { tr(it.title) } else emptyList()
     DexView(
         cells = cells, flags = flags, catalog = catalog, dex = dex.copy(regionalIndex = index), vm = vm,
-        sheet = sheet, regionalTabs = tabs, modifier = modifier,
+        sheet = sheet, regionalTabs = tabs, modifier = modifier, hints = state.tutorial == null,
         scopeKey = game.id + index,
     )
 }
@@ -236,6 +247,7 @@ private fun DexView(
     sheet: Boolean,
     regionalTabs: List<String>,
     modifier: Modifier,
+    hints: Boolean,
     scopeKey: String = "general",
 ) {
     val progress = remember(cells, flags) { progressOf(cells, flags) }
@@ -264,7 +276,7 @@ private fun DexView(
         Box(Modifier.fillMaxWidth().weight(1f)) {
             if (shown.isEmpty()) {
                 Text(
-                    text = if (cells.isEmpty()) "Esta partida aún no tiene Pokédex." else "Ninguna criatura cumple este filtro.",
+                    text = if (cells.isEmpty()) tr("Esta partida aún no tiene Pokédex.") else tr("Ningún Pokémon cumple este filtro."),
                     style = MaterialTheme.typography.bodyMedium,
                     color = SaveDexColors.Ink,
                     textAlign = TextAlign.Center,
@@ -277,16 +289,15 @@ private fun DexView(
                 DexGrid(shown, flags, catalog, dex, vm, sheet, scopeKey)
             }
         }
-        if (usingGamepad()) {
-            Text(
-                text = "A: ficha · L/R: página · Y: filtro · X: general / por juego",
-                style = MaterialTheme.typography.labelMedium,
-                color = SaveDexColors.Ink,
-                textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .align(Alignment.CenterHorizontally)
-                    .glass(cornerRadius = GlassCapsule, tint = GlassTint.Regular)
-                    .padding(horizontal = 18.dp, vertical = 6.dp),
+        if (hints) {
+            ButtonHints(
+                *listOfNotNull(
+                    ("A" to tr("Ficha")).takeIf { sheet },
+                    "L R" to tr("Página"),
+                    "Y" to tr("Filtro"),
+                    ("X" to tr("Por juego")).takeIf { dex.gameId == null },
+                ).toTypedArray(),
+                modifier = Modifier.align(Alignment.CenterHorizontally),
             )
         }
     }
@@ -335,7 +346,7 @@ private fun DexGrid(
             DexCellView(
                 number = cell.number,
                 species = cell.species,
-                name = entry?.name ?: "???",
+                name = entry?.name?.let(Term.SPECIES::of) ?: "???",
                 state = cellState,
                 modifier = Modifier
                     .then(if (focused) Modifier.focusRequester(target) else Modifier)

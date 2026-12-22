@@ -144,8 +144,8 @@ private fun roundedHexagon(center: Offset, radius: Float): Path {
 private fun DrawScope.drawEgg() {
     val side = min(size.width, size.height)
     if (side <= 0f) return
-    val w = side * 0.58f
-    val h = side * 0.74f
+    val w = side * 0.46f
+    val h = side * 0.59f
     val left = center.x - w / 2f
     val top = center.y - h / 2f
     val widest = top + h * 0.6f

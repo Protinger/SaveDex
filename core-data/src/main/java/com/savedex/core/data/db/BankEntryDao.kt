@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Upsert
+import com.savedex.core.domain.tr
 import kotlinx.coroutines.flow.Flow
 
 data class BoxSlot(val box: Int, val slot: Int)
@@ -32,7 +33,7 @@ interface BankEntryDao {
     @Transaction
     suspend fun upsertAtFreePosition(entry: BankEntryEntity) {
         val occupant = getByPosition(entry.box, entry.slot)
-        check(occupant == null || occupant.id == entry.id) { "Ese hueco del banco ya está ocupado." }
+        check(occupant == null || occupant.id == entry.id) { tr("Ese hueco del banco ya está ocupado.") }
         upsert(entry)
     }
 

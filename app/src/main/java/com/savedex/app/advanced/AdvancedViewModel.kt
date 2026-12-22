@@ -13,6 +13,8 @@ import com.savedex.core.domain.RealSaveAccess
 import com.savedex.core.domain.SaveRepository
 import com.savedex.core.domain.SlotRef
 import com.savedex.core.domain.SpeciesOptions
+import com.savedex.core.domain.Texts
+import com.savedex.core.domain.tr
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -77,6 +79,7 @@ class AdvancedViewModel @Inject constructor(
     val autoCheck: StateFlow<LegalityCheck> = _autoCheck.asStateFlow()
 
     private var cacheOwner: String? = null
+    private var cacheLanguage: String? = null
     private val verdictCache = mutableMapOf<Int, Map<Int, LegalityVerdict>>()
     private val reportCache = mutableMapOf<String, LegalityReport>()
     private var cachedSave: Pair<String, ByteArray>? = null
@@ -155,8 +158,10 @@ class AdvancedViewModel @Inject constructor(
         "$gameId|${slot.box}|${slot.slot}|$revision"
 
     private fun claimCache(owner: String) {
-        if (cacheOwner == owner) return
+        if (cacheOwner == owner && cacheLanguage == Texts.language) return
         cacheOwner = owner
+        // The reports are written in the language of the moment.
+        cacheLanguage = Texts.language
         verdictCache.clear()
         reportCache.clear()
         cachedSave = null
@@ -207,9 +212,9 @@ class AdvancedViewModel @Inject constructor(
                         loading = false,
                         options = null,
                         error = if (bytes == null) {
-                            "No se pudo leer la partida. Comprueba que el archivo sigue en su sitio."
+                            tr("No se pudo leer la partida. Comprueba que el archivo sigue en su sitio.")
                         } else {
-                            "Este juego todavía no permite crear criaturas."
+                            tr("Este juego todavía no permite crear Pokémon.")
                         },
                     )
                 }
@@ -249,9 +254,9 @@ class AdvancedViewModel @Inject constructor(
                         loading = false,
                         options = null,
                         error = if (bytes == null) {
-                            "No se pudo leer la partida. Comprueba que el archivo sigue en su sitio."
+                            tr("No se pudo leer la partida. Comprueba que el archivo sigue en su sitio.")
                         } else {
-                            "No se puede editar este Pokémon."
+                            tr("No se puede editar este Pokémon.")
                         },
                     )
                 }
@@ -318,7 +323,7 @@ class AdvancedViewModel @Inject constructor(
                         draft = it.mirroring(legal.pokemon.info),
                         preview = legal,
                         legalizing = false,
-                        notice = "Ajustada para que sea legal. Revisa los cambios antes de guardar.",
+                        notice = tr("Ajustado para que sea legal. Revisa los cambios antes de guardar."),
                     )
                 }
             } else {
@@ -327,7 +332,7 @@ class AdvancedViewModel @Inject constructor(
                     it.copy(
                         preview = asDrafted,
                         legalizing = false,
-                        notice = "No hay ninguna forma legal de conseguir esta criatura en este juego.",
+                        notice = tr("No hay ninguna forma legal de conseguir este Pokémon en este juego."),
                     )
                 }
             }
@@ -348,7 +353,7 @@ class AdvancedViewModel @Inject constructor(
                 it.copy(
                     preview = result,
                     checking = false,
-                    notice = if (result == null) "Esa combinación no se puede crear en este juego." else it.notice,
+                    notice = if (result == null) tr("Esa combinación no se puede crear en este juego.") else it.notice,
                 )
             }
         }

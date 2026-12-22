@@ -151,12 +151,17 @@ class RemoteFiles private constructor(context: Context) {
 
 /** WikiDex serves every file at a path derived from the MD5 of its name, so no API call is needed. */
 object WikiDex {
-    private const val CDN = "https://images.wikidexcdn.net/mwuploads/wikidex/"
+    fun url(fileName: String): String = mediaWikiUrl("https://images.wikidexcdn.net/mwuploads/wikidex/", fileName)
+}
 
-    fun url(fileName: String): String {
-        val name = fileName.trim().replace(' ', '_')
-        val hash = MessageDigest.getInstance("MD5").digest(name.toByteArray()).joinToString("") { "%02x".format(it) }
-        return CDN + hash[0] + "/" + hash.substring(0, 2) + "/" + java.net.URLEncoder.encode(name, "UTF-8")
-            .replace("+", "%20").replace("%2F", "/")
-    }
+/** PokéWiki (German) files, at the same kind of address. */
+object PokeWiki {
+    fun url(fileName: String): String = mediaWikiUrl("https://www.pokewiki.de/images/", fileName)
+}
+
+private fun mediaWikiUrl(root: String, fileName: String): String {
+    val name = fileName.trim().replace(' ', '_')
+    val hash = MessageDigest.getInstance("MD5").digest(name.toByteArray()).joinToString("") { "%02x".format(it) }
+    return root + hash[0] + "/" + hash.substring(0, 2) + "/" + java.net.URLEncoder.encode(name, "UTF-8")
+        .replace("+", "%20").replace("%2F", "/")
 }

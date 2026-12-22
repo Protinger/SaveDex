@@ -4,7 +4,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.layout.offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.TransformOrigin
@@ -17,11 +17,16 @@ import com.savedex.app.audio.LocalSoundPlayer
 import com.savedex.app.audio.Sfx
 import com.savedex.app.sprites.TrainerWalker
 import com.savedex.app.ui.background.PlaceBackdrop
+import com.savedex.app.ui.components.FitText
 import com.savedex.app.ui.components.GlassCapsule
 import com.savedex.app.ui.components.GlassDefaults
 import com.savedex.app.ui.components.GlassRoot
 import com.savedex.app.ui.components.GlassTint
+import com.savedex.app.sprites.hasStamps
+import com.savedex.app.ui.components.ButtonHints
 import com.savedex.app.ui.components.SdIconImage
+import com.savedex.app.tutorial.TutorialTarget
+import com.savedex.app.tutorial.tutorialTarget
 import com.savedex.app.ui.components.glass
 import com.savedex.app.ui.components.glassFrame
 import com.savedex.app.ui.theme.LocalReduceMotion
@@ -46,6 +51,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -72,14 +78,12 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.savedex.app.AppRoute
 import com.savedex.app.AppUiState
 import com.savedex.app.AppViewModel
-import com.savedex.app.R
 import com.savedex.app.ui.components.SdButton
 import com.savedex.app.ui.components.SdButtonStyle
 import com.savedex.app.ui.components.SdIcon
@@ -92,6 +96,8 @@ import com.savedex.app.ui.components.usingGamepad
 import com.savedex.app.ui.theme.SaveDexColors
 import com.savedex.core.domain.Game
 import com.savedex.core.domain.SaveContents
+import com.savedex.core.domain.Term
+import com.savedex.core.domain.tr
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -99,6 +105,12 @@ import kotlin.math.sin
 private val CompactWidth = 480.dp
 private val CardMinWidth = 250.dp
 private val CardHeight = 208.dp
+
+/** In a single column two whole cards fill the window, as long as they stay between these heights. */
+private val CardHeightRange = 184.dp..236.dp
+private val GridInset = 6.dp
+private val CardGap = 12.dp
+private val CardInset = 8.dp
 private val PartySprite = 30.dp
 
 /** The library. It only shows what was remembered from earlier reads, so it never loads a save. */
@@ -107,34 +119,36 @@ internal fun HomeScreen(state: AppUiState, vm: AppViewModel, modifier: Modifier 
     BoxWithConstraints(modifier.padding(8.dp)) {
         val compact = maxWidth < CompactWidth
         Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            SdTopBar(title = "SaveDex") {
+            SdTopBar(title = "SaveDex", titleOptional = true) {
                 if (compact) {
-                    SdIconButton(SdIcon.Star, "Pokédex", vm::openPokedex)
-                    SdIconButton(SdIcon.Bank, "Banco", { vm.navigateTo(AppRoute.Bank) })
-                    SdIconButton(SdIcon.Add, "Añadir partidas", { vm.navigateTo(AppRoute.AddGame) })
+                    SdIconButton(SdIcon.Star, "Pokédex", vm::openPokedex, Modifier.tutorialTarget(TutorialTarget.Pokedex))
+                    SdIconButton(SdIcon.Bank, tr("Banco"), { vm.navigateTo(AppRoute.Bank) }, Modifier.tutorialTarget(TutorialTarget.Bank))
+                    SdIconButton(SdIcon.Add, tr("Añadir partidas"), { vm.navigateTo(AppRoute.AddGame) })
                 } else {
                     SdButton(
                         text = "Pokédex",
                         onClick = vm::openPokedex,
+                        modifier = Modifier.tutorialTarget(TutorialTarget.Pokedex),
                         style = SdButtonStyle.Secondary,
                         icon = SdIcon.Star,
                     )
                     SdButton(
-                        text = "Banco",
+                        text = tr("Banco"),
                         onClick = { vm.navigateTo(AppRoute.Bank) },
+                        modifier = Modifier.tutorialTarget(TutorialTarget.Bank),
                         style = SdButtonStyle.Secondary,
                         icon = SdIcon.Bank,
                     )
-                    SdButton(text = "Añadir", onClick = { vm.navigateTo(AppRoute.AddGame) }, icon = SdIcon.Add)
+                    SdButton(text = tr("Añadir"), onClick = { vm.navigateTo(AppRoute.AddGame) }, icon = SdIcon.Add)
                 }
-                SdIconButton(SdIcon.Settings, "Ajustes", { vm.navigateTo(AppRoute.Settings) })
+                SdIconButton(SdIcon.Settings, tr("Ajustes"), { vm.navigateTo(AppRoute.Settings) })
             }
             val body = Modifier.fillMaxWidth().weight(1f)
             when {
                 !state.gamesLoaded -> Box(body, contentAlignment = Alignment.Center) {
-                    SdLoading(text = "Abriendo tu biblioteca…")
+                    SdLoading(text = tr("Abriendo tu biblioteca…"))
                 }
-                state.games.isEmpty() -> EmptyLibrary(vm, body)
+                state.library.isEmpty() -> EmptyLibrary(vm, body)
                 else -> Library(state, vm, body)
             }
         }
@@ -144,7 +158,7 @@ internal fun HomeScreen(state: AppUiState, vm: AppViewModel, modifier: Modifier 
 @Composable
 private fun Library(state: AppUiState, vm: AppViewModel, modifier: Modifier) {
     val focusTarget = remember { FocusRequester() }
-    val initialIndex = remember { state.games.indexOfFirst { it.id == state.highlightedGameId }.coerceAtLeast(0) }
+    val initialIndex = remember { state.library.indexOfFirst { it.id == state.highlightedGameId }.coerceAtLeast(0) }
     val gridState = rememberLazyGridState(initialFirstVisibleItemIndex = initialIndex)
     val targetId = state.highlightedGameId
 
@@ -157,38 +171,42 @@ private fun Library(state: AppUiState, vm: AppViewModel, modifier: Modifier) {
         }
     }
 
-    Box(modifier) {
-        LazyVerticalGrid(
-            columns = GridCells.Adaptive(CardMinWidth),
-            state = gridState,
-            contentPadding = PaddingValues(start = 8.dp, top = 8.dp, end = 8.dp, bottom = 40.dp),
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-            modifier = Modifier.fillMaxSize(),
-        ) {
-            itemsIndexed(state.games, key = { _, game -> game.id }) { index, game ->
-                val isNew = game.id in state.newGameIds
-                GameCard(
-                    game = game,
-                    contents = if (isNew) null else state.gameSummaries[game.id]?.contents,
-                    isNew = isNew,
-                    vm = vm,
-                    modifier = Modifier
-                        .staggerIn(index)
-                        .then(if (game.id == targetId) Modifier.focusRequester(focusTarget) else Modifier),
-                )
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
+            val oneColumn = maxWidth < CardMinWidth * 2 + CardGap + GridInset * 2
+            val cardHeight = if (oneColumn) {
+                ((maxHeight - GridInset * 2 - CardGap) / 2).coerceIn(CardHeightRange.start, CardHeightRange.endInclusive)
+            } else {
+                CardHeight
+            }
+            LazyVerticalGrid(
+                columns = GridCells.Adaptive(CardMinWidth),
+                state = gridState,
+                contentPadding = PaddingValues(GridInset),
+                horizontalArrangement = Arrangement.spacedBy(CardGap),
+                verticalArrangement = Arrangement.spacedBy(CardGap),
+                modifier = Modifier.fillMaxSize(),
+            ) {
+                itemsIndexed(state.families, key = { _, family -> family.members.minOf { it.id } }) { index, family ->
+                    val game = family.lead
+                    val isNew = game.id in state.newGameIds
+                    GameCard(
+                        game = game,
+                        contents = if (isNew) null else state.gameSummaries[game.id]?.contents,
+                        isNew = isNew,
+                        saves = family.members.sumOf { state.slotCounts[it.id] ?: 1 },
+                        vm = vm,
+                        first = index == 0,
+                        modifier = Modifier
+                            .height(cardHeight)
+                            .staggerIn(index)
+                            .then(if (game.id == targetId) Modifier.focusRequester(focusTarget) else Modifier),
+                    )
+                }
             }
         }
-        Text(
-            text = "X: jugar · Mantén pulsado o Y: opciones · Select: medallas",
-            style = MaterialTheme.typography.labelMedium,
-            color = SaveDexColors.Ink,
-            textAlign = TextAlign.Center,
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .glass(cornerRadius = GlassCapsule, tint = GlassTint.Regular)
-                .padding(horizontal = 18.dp, vertical = 6.dp),
-        )
+        // The tour already says which button to press, and its bar needs the room.
+        if (state.tutorial == null) ButtonHints("A" to tr("Abrir"), "X" to tr("Jugar"), "Y" to tr("Opciones"), "Select" to tr("Medallas"))
     }
 }
 
@@ -201,7 +219,9 @@ private fun GameCard(
     game: Game,
     contents: SaveContents?,
     isNew: Boolean,
+    saves: Int,
     vm: AppViewModel,
+    first: Boolean,
     modifier: Modifier,
 ) {
     val place = contents?.place
@@ -228,15 +248,22 @@ private fun GameCard(
                 onClick = { vm.openGame(game.id) },
             )
             .fillMaxWidth()
-            .height(CardHeight)
+            .then(if (first) Modifier.tutorialTarget(TutorialTarget.Card, GlassDefaults.CardCorner) else Modifier)
             .glassFrame(GlassDefaults.CardCorner),
     ) {
         Box(Modifier.fillMaxSize()) {
-            Column(Modifier.fillMaxSize().padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                CardHeader(game, contents)
+            // Top to bottom on the left: the title, the place, the player and the badges.
+            Column(
+                modifier = Modifier.fillMaxSize().padding(CardInset),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                CardHeader(game, contents, first) {
+                    vm.highlightGame(game.id)
+                    vm.openPlayPicker(game.id)
+                }
                 if (contents == null) {
                     Text(
-                        text = if (isNew) "Nueva partida · guarda en el juego para empezar" else "Ábrela para leer su equipo",
+                        text = if (isNew) tr("Nueva partida · guarda en el juego para empezar") else tr("Ábrela para leer su equipo"),
                         style = MaterialTheme.typography.labelMedium,
                         color = SaveDexColors.Ink,
                         modifier = Modifier
@@ -245,91 +272,101 @@ private fun GameCard(
                     )
                 } else {
                     CardPlace(place, contents)
-                }
-            }
-
-            if (contents != null) {
-                TrainerWalker(
-                    gameVersion = contents.gameCode,
-                    generation = contents.generation,
-                    gender = contents.trainerGender,
-                    modifier = Modifier
-                        .align(Alignment.BottomStart)
-                        .padding(start = 76.dp, bottom = 8.dp)
-                        .size(width = 64.dp, height = 72.dp),
-                )
-                if (contents.party.isNotEmpty()) {
-                    PartyStrip(
-                        party = contents.party,
-                        gameCode = contents.gameCode,
-                        modifier = Modifier.align(Alignment.BottomEnd).padding(10.dp),
+                    TrainerWalker(
+                        gameVersion = contents.gameCode,
+                        generation = contents.generation,
+                        gender = contents.trainerGender,
+                        modifier = Modifier.padding(start = 12.dp).weight(1f).width(WalkerWidth),
                     )
+                    if (badges.isNotEmpty() || saves > 1) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            if (badges.isNotEmpty()) BadgeChip(game.id, badges, open, vm)
+                            if (saves > 1) SavesChip(saves) { vm.openGameSlots(game.id) }
+                        }
+                    }
                 }
             }
 
-            SdIconButton(
-                icon = SdIcon.Play,
-                contentDescription = "Jugar",
-                onClick = { vm.highlightGame(game.id); vm.openPlayPicker(game.id) },
-                modifier = Modifier.align(Alignment.TopEnd).padding(6.dp).focusProperties { canFocus = false },
-            )
-
+            if (contents != null && contents.party.isNotEmpty()) {
+                PartyStrip(
+                    party = contents.party,
+                    gameCode = contents.gameCode,
+                    modifier = Modifier.align(Alignment.BottomEnd).padding(CardInset),
+                )
+            }
             if (badges.isNotEmpty()) {
-                BadgeTab(game.id, badges, open, vm, Modifier.align(Alignment.BottomStart))
                 BadgePanel(game.id, contents?.gameCode, badges, open, panel, Modifier.align(Alignment.BottomCenter))
             }
         }
     }
 }
 
+private val WalkerWidth = 66.dp
+private val PlayButtonSide = 40.dp
+
+/** Title plate; the play button is part of it, concentric with its rounded end. */
 @Composable
-private fun CardHeader(game: Game, contents: SaveContents?) {
-    Column(
+private fun CardHeader(game: Game, contents: SaveContents?, first: Boolean, onPlay: () -> Unit) {
+    Row(
         modifier = Modifier
             .fillMaxWidth()
-            .glass(cornerRadius = concentricRadius(GlassDefaults.CardCorner, 6.dp), tint = GlassTint.Regular)
-            .padding(horizontal = 14.dp, vertical = 8.dp),
+            .glass(cornerRadius = concentricRadius(GlassDefaults.CardCorner, CardInset), tint = GlassTint.Regular)
+            .padding(start = 14.dp, top = 5.dp, end = 5.dp, bottom = 5.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Text(
-            text = game.title,
-            style = MaterialTheme.typography.titleMedium,
-            color = SaveDexColors.Ink,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-        )
-        Text(
-            text = listOfNotNull(
-                contents?.trainerName?.takeIf { it.isNotBlank() },
-                contents?.playTime?.takeIf { it.isNotBlank() },
-            ).joinToString(" · ").ifBlank { game.sourceEmulator.displayName },
-            style = MaterialTheme.typography.bodySmall,
-            color = SaveDexColors.Ink,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
+        Column(Modifier.weight(1f)) {
+            FitText(game.title, with(MaterialTheme.typography) { listOf(titleMedium, bodySmall) }, SaveDexColors.Ink)
+            Text(
+                text = listOfNotNull(
+                    contents?.trainerName?.takeIf { it.isNotBlank() },
+                    contents?.playTime?.takeIf { it.isNotBlank() },
+                ).joinToString(" · ").ifBlank { game.sourceEmulator.displayName },
+                style = MaterialTheme.typography.bodySmall,
+                color = SaveDexColors.Ink,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        // Touch only: with the gamepad X plays, so the d-pad goes from card to card.
+        val corner = concentricRadius(concentricRadius(GlassDefaults.CardCorner, CardInset), 5.dp)
+        Box(
+            modifier = Modifier
+                .then(if (first) Modifier.tutorialTarget(TutorialTarget.Play, corner) else Modifier)
+                .size(width = 52.dp, height = PlayButtonSide)
+                .focusProperties { canFocus = false }
+                .sdClickable(focusCorner = corner, onClick = onPlay)
+                .semantics { contentDescription = tr("Jugar a {0}", game.title) }
+                .glass(cornerRadius = corner, tint = GlassTint.Accent, interactive = true),
+            contentAlignment = Alignment.Center,
+        ) {
+            SdIconImage(SdIcon.Play, Modifier.size(20.dp), tint = Color.White)
+        }
     }
 }
 
 /** Where the game was saved, with the trainer card stars when the game has them. */
+private val PillHeight = 28.dp
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun CardPlace(place: SavePlace?, contents: SaveContents) {
     val stars = contents.stars
     if (place == null && stars == null) return
-    val pill = Modifier.glass(cornerRadius = GlassCapsule, tint = GlassTint.Regular)
+    val pill = Modifier.glass(cornerRadius = GlassCapsule, tint = GlassTint.Regular).height(PillHeight)
     FlowRow(
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalArrangement = Arrangement.spacedBy(5.dp),
     ) {
         if (place != null) {
             Row(
-                modifier = pill.padding(horizontal = 12.dp, vertical = 5.dp),
+                modifier = pill.padding(horizontal = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 SdIconImage(SdIcon.Pin, Modifier.size(14.dp), tint = SaveDexColors.Ink)
                 Text(
-                    text = place.name,
+                    text = Term.PLACE.of(place.name),
                     style = MaterialTheme.typography.labelMedium,
                     color = SaveDexColors.Ink,
                     maxLines = 1,
@@ -338,7 +375,7 @@ private fun CardPlace(place: SavePlace?, contents: SaveContents) {
             }
         }
         if (stars != null) {
-            Box(pill.height(25.dp).padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {
+            Box(pill.padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {
                 PixelStars(stars, contents.maxStars ?: 5)
             }
         }
@@ -350,36 +387,50 @@ private fun CardPlace(place: SavePlace?, contents: SaveContents) {
 private fun PartyStrip(party: List<PokemonInfo>, gameCode: String, modifier: Modifier) {
     Column(
         modifier = modifier
-            .glass(cornerRadius = 18.dp, tint = GlassTint.Regular)
-            .padding(6.dp),
-        verticalArrangement = Arrangement.spacedBy(2.dp),
+            .glass(cornerRadius = concentricRadius(GlassDefaults.CardCorner, CardInset), tint = GlassTint.Regular)
+            .padding(horizontal = 9.dp, vertical = 7.dp),
+        verticalArrangement = Arrangement.spacedBy(3.dp),
     ) {
-        repeat(2) { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-                repeat(3) { column ->
-                    val info = party.getOrNull(row * 3 + column)
-                    Box(Modifier.size(PartySprite)) {
-                        if (info != null) {
-                            CreatureSprite(info, Modifier.fillMaxSize(), contentDescription = info.displayName(), gameCode = gameCode)
-                        }
-                    }
+        // Four make a square instead of leaving one alone on its own row.
+        party.chunked(if (party.size == 4) 2 else 3).forEach { row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                row.forEach { info ->
+                    CreatureSprite(info, Modifier.size(PartySprite), contentDescription = info.displayName(), gameCode = gameCode)
                 }
             }
         }
     }
 }
 
-/** Sticks out of the bottom edge. Touch only: the gamepad uses Select. */
+/** How many playthroughs the title has, over all its saves, opening the list. Touch only: with the gamepad they are in the play menu. */
 @Composable
-private fun BadgeTab(gameId: String, badges: List<Boolean>, open: Boolean, vm: AppViewModel, modifier: Modifier) {
+private fun SavesChip(count: Int, onOpen: () -> Unit) {
+    val description = tr("{0} partidas", count)
+    Row(
+        modifier = Modifier
+            .focusProperties { canFocus = false }
+            .sdClickable(focusCorner = PillHeight / 2, onClick = onOpen)
+            .semantics { contentDescription = description }
+            .glass(cornerRadius = GlassCapsule, tint = GlassTint.Regular)
+            .height(PillHeight)
+            .padding(horizontal = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        SdIconImage(SdIcon.Save, Modifier.size(16.dp), tint = SaveDexColors.Ink)
+        Text("$count", style = MaterialTheme.typography.labelMedium, color = SaveDexColors.Ink, maxLines = 1)
+    }
+}
+
+/** How many badges, opening the panel with all of them. Touch only: the gamepad uses Select. */
+@Composable
+private fun BadgeChip(gameId: String, badges: List<Boolean>, open: Boolean, vm: AppViewModel, modifier: Modifier = Modifier) {
     val panel = LocalBadgePanel.current
     val sound = LocalSoundPlayer.current
     val earned = badges.count { it }
-    val description = "Medallas: $earned de ${badges.size}. " + if (open) "Toca para cerrar." else "Toca para ver."
+    val description = tr("Medallas: {0} de {1}. ", earned, badges.size) + if (open) tr("Toca para cerrar.") else tr("Toca para ver.")
     Row(
         modifier = modifier
-            .padding(start = 12.dp)
-            .offset(y = 12.dp)
             .semantics {
                 contentDescription = description
                 onClick {
@@ -394,13 +445,14 @@ private fun BadgeTab(gameId: String, badges: List<Boolean>, open: Boolean, vm: A
                     panel.toggle(gameId)
                 }
             }
-            .glass(cornerRadius = 18.dp, tint = GlassTint.Regular)
-            .height(38.dp)
-            .padding(start = 12.dp, end = 12.dp, bottom = 12.dp),
+            .tutorialTarget(TutorialTarget.Badges, PillHeight / 2)
+            .glass(cornerRadius = GlassCapsule, tint = GlassTint.Regular)
+            .height(PillHeight)
+            .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        SdIconImage(SdIcon.Medal, Modifier.size(18.dp), tint = SaveDexColors.Ink)
+        SdIconImage(SdIcon.Medal, Modifier.size(16.dp), tint = SaveDexColors.Ink)
         Text(
             text = "$earned/${badges.size}",
             style = MaterialTheme.typography.labelMedium,
@@ -410,7 +462,7 @@ private fun BadgeTab(gameId: String, badges: List<Boolean>, open: Boolean, vm: A
     }
 }
 
-/** The badges, unfolding from the tab with a spring. Earned ones are gems, missing ones dark silhouettes. */
+/** The badges, unfolding from the tab with a spring. Earned ones in colour, missing ones dark silhouettes. */
 @Composable
 private fun BadgePanel(
     gameId: String,
@@ -436,7 +488,7 @@ private fun BadgePanel(
     val earned = badges.count { it }
     BoxWithConstraints(
         modifier = modifier
-            .padding(start = 10.dp, end = 10.dp, bottom = 36.dp)
+            .padding(start = CardInset, end = CardInset, bottom = CardInset + PillHeight + 6.dp)
             .fillMaxWidth()
             .graphicsLayer {
                 val p = progress.value
@@ -451,7 +503,7 @@ private fun BadgePanel(
             .padding(horizontal = 12.dp, vertical = 10.dp),
     ) {
         val gap = 4.dp
-        val gem = ((maxWidth - gap * 7) / 8).coerceIn(12.dp, 28.dp)
+        val gem = ((maxWidth - gap * 7) / 8).coerceIn(12.dp, if (hasStamps(gameCode)) 40.dp else 28.dp)
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -459,7 +511,7 @@ private fun BadgePanel(
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 Text(
-                    text = "Medallas",
+                    text = if (hasStamps(gameCode)) tr("Sellos") else tr("Medallas"),
                     style = MaterialTheme.typography.labelMedium,
                     color = SaveDexColors.Ink,
                 )
@@ -490,19 +542,19 @@ private fun EmptyLibrary(vm: AppViewModel, modifier: Modifier) {
             ) {
                 HexNest(Modifier.size(width = 132.dp, height = 84.dp))
                 Text(
-                    text = stringResource(R.string.home_empty_title),
+                    text = tr("Tu biblioteca está vacía"),
                     style = MaterialTheme.typography.headlineMedium,
                     color = SaveDexColors.Ink,
                     textAlign = TextAlign.Center,
                 )
                 Text(
-                    text = stringResource(R.string.home_empty_body),
+                    text = tr("Añade tus partidas de emulador para ver tus cajas, guardar versiones y llevar Pokémon al banco."),
                     style = MaterialTheme.typography.bodyMedium,
                     color = SaveDexColors.Ink,
                     textAlign = TextAlign.Center,
                 )
                 SdButton(
-                    text = "Añadir mis partidas",
+                    text = tr("Añadir mis partidas"),
                     onClick = { vm.navigateTo(AppRoute.AddGame) },
                     icon = SdIcon.Add,
                     modifier = Modifier.focusRequester(focus),

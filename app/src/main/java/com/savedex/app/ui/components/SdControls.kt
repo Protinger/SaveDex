@@ -14,6 +14,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -60,10 +61,14 @@ import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.savedex.app.audio.LocalSoundPlayer
@@ -95,6 +100,8 @@ fun SdButton(
     style: SdButtonStyle = SdButtonStyle.Primary,
     enabled: Boolean = true,
     icon: SdIcon? = null,
+    /** Gamepad button that does the same from anywhere on the screen; takes the icon's place when there is one. */
+    shortcut: String? = null,
 ) {
     val soundPlayer = LocalSoundPlayer.current
     val inputModeManager = LocalInputModeManager.current
@@ -160,27 +167,23 @@ fun SdButton(
                     },
                 )
                 .sdFocusRing(focused = isFocused && enabled, cornerRadius = CapsuleRing, outset = 2.dp)
-                .padding(horizontal = 24.dp, vertical = 12.dp),
+                .padding(horizontal = 18.dp, vertical = 12.dp),
             contentAlignment = Alignment.Center,
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
             ) {
-                if (icon != null) {
+                if (shortcut != null && rememberHasGamepad()) {
+                    ButtonGlyph(shortcut)
+                } else if (icon != null) {
                     SdIconImage(
                         icon = icon,
                         tint = contentColor,
                         modifier = Modifier.size(18.dp),
                     )
                 }
-                Text(
-                    text = text,
-                    style = MaterialTheme.typography.labelLarge,
-                    color = contentColor,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
+                FitText(text, labelStyles(), contentColor, Modifier.weight(1f, fill = false), TextAlign.Center)
             }
         }
     }
@@ -255,92 +258,117 @@ fun SdTabs(
     val soundPlayer = LocalSoundPlayer.current
     val inputModeManager = LocalInputModeManager.current
     val trackInset = 5.dp
+    // All the labels shrink together when one of them does not fit.
+    val styles = labelStyles()
+    val measurer = rememberTextMeasurer()
 
-    Row(
+    BoxWithConstraints(
         modifier = modifier
             .fillMaxWidth()
             .glass(cornerRadius = GlassCapsule, tint = GlassTint.Regular)
             .padding(trackInset),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-        verticalAlignment = Alignment.CenterVertically,
     ) {
-        options.forEachIndexed { index, label ->
-            val isSelected = index == selected
-            var isFocused by remember { mutableStateOf(false) }
-            val interactionSource = remember { MutableInteractionSource() }
-            val isPressed by interactionSource.collectIsPressedAsState()
+        val inset = with(LocalDensity.current) { (TabInset * 2).toPx() }
+        val room = with(LocalDensity.current) { (maxWidth - TabGap * (options.size - 1)).toPx() }
+        // Equal tabs while the labels allow it; otherwise a long label takes room from the short ones.
+        val (style, weights) = remember(options, styles, room, inset) {
+            fun widths(style: TextStyle) = options.map { measurer.measure(it, style, maxLines = 1).size.width + inset }
+            val equal = styles.firstOrNull { style -> widths(style).all { it <= room / options.size } }
+            if (equal != null) {
+                equal to options.map { 1f }
+            } else {
+                val style = styles.firstOrNull { widths(it).sum() <= room } ?: styles.last()
+                style to widths(style)
+            }
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(TabGap),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            options.forEachIndexed { index, label ->
+                val isSelected = index == selected
+                var isFocused by remember { mutableStateOf(false) }
+                val interactionSource = remember { MutableInteractionSource() }
+                val isPressed by interactionSource.collectIsPressedAsState()
 
-            val bgColor by animateColorAsState(
-                targetValue = when {
-                    isSelected -> SaveDexColors.Primary
-                    isPressed -> Color.White.copy(alpha = 0.55f)
-                    isFocused -> Color.White.copy(alpha = 0.30f)
-                    else -> Color.Transparent
-                },
-                animationSpec = tween(durationMillis = 180),
-                label = "sd_tab_bg",
-            )
-            val textColor by animateColorAsState(
-                targetValue = if (isSelected) Color.White else InkColor,
-                animationSpec = tween(durationMillis = 180),
-                label = "sd_tab_fg",
-            )
-            val scale by animateFloatAsState(
-                targetValue = if (isPressed) 0.96f else 1f,
-                animationSpec = TactileSpring,
-                label = "sd_tab_scale",
-            )
-
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .defaultMinSize(minHeight = 48.dp)
-                    .graphicsLayer {
-                        scaleX = scale
-                        scaleY = scale
-                    }
-                    .sdFocusRing(focused = isFocused, cornerRadius = CapsuleRing, outset = 1.dp)
-                    .clip(CircleShape)
-                    .background(bgColor)
-                    .then(
-                        if (isSelected) {
-                            Modifier.border(width = 1.dp, color = Color.White.copy(alpha = 0.40f), shape = CircleShape)
-                        } else {
-                            Modifier
-                        },
-                    )
-                    .onFocusChanged { state ->
-                        if (state.isFocused && !isFocused && inputModeManager.inputMode == InputMode.Keyboard) {
-                            soundPlayer.play(Sfx.Focus)
-                        }
-                        isFocused = state.isFocused
-                    }
-                    .selectable(
-                        selected = isSelected,
-                        interactionSource = interactionSource,
-                        indication = null,
-                        role = Role.Tab,
-                        onClick = {
-                            if (!isSelected) {
-                                soundPlayer.play(Sfx.Page)
-                                onSelect(index)
-                            }
-                        },
-                    )
-                    .padding(horizontal = 14.dp, vertical = 10.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = label,
-                    style = MaterialTheme.typography.labelLarge,
-                    color = textColor,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                val bgColor by animateColorAsState(
+                    targetValue = when {
+                        isSelected -> SaveDexColors.Primary
+                        isPressed -> Color.White.copy(alpha = 0.55f)
+                        isFocused -> Color.White.copy(alpha = 0.30f)
+                        else -> Color.Transparent
+                    },
+                    animationSpec = tween(durationMillis = 180),
+                    label = "sd_tab_bg",
                 )
+                val textColor by animateColorAsState(
+                    targetValue = if (isSelected) Color.White else InkColor,
+                    animationSpec = tween(durationMillis = 180),
+                    label = "sd_tab_fg",
+                )
+                val scale by animateFloatAsState(
+                    targetValue = if (isPressed) 0.96f else 1f,
+                    animationSpec = TactileSpring,
+                    label = "sd_tab_scale",
+                )
+
+                Box(
+                    modifier = Modifier
+                        .weight(weights[index])
+                        .defaultMinSize(minHeight = 48.dp)
+                        .graphicsLayer {
+                            scaleX = scale
+                            scaleY = scale
+                        }
+                        .sdFocusRing(focused = isFocused, cornerRadius = CapsuleRing, outset = 1.dp)
+                        .clip(CircleShape)
+                        .background(bgColor)
+                        .then(
+                            if (isSelected) {
+                                Modifier.border(width = 1.dp, color = Color.White.copy(alpha = 0.40f), shape = CircleShape)
+                            } else {
+                                Modifier
+                            },
+                        )
+                        .onFocusChanged { state ->
+                            if (state.isFocused && !isFocused && inputModeManager.inputMode == InputMode.Keyboard) {
+                                soundPlayer.play(Sfx.Focus)
+                            }
+                            isFocused = state.isFocused
+                        }
+                        .selectable(
+                            selected = isSelected,
+                            interactionSource = interactionSource,
+                            indication = null,
+                            role = Role.Tab,
+                            onClick = {
+                                if (!isSelected) {
+                                    soundPlayer.play(Sfx.Page)
+                                    onSelect(index)
+                                }
+                            },
+                        )
+                        .padding(horizontal = TabInset, vertical = 10.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text = label,
+                        style = style,
+                        color = textColor,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
         }
     }
 }
+
+private val TabGap = 4.dp
+
+/** On each side of a tab's label. */
+private val TabInset = 6.dp
 
 @Composable
 fun SdToggle(

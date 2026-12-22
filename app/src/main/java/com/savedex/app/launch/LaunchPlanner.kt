@@ -1,6 +1,7 @@
 package com.savedex.app.launch
 
 import com.savedex.core.domain.Emulator
+import com.savedex.core.domain.tr
 import java.net.URLEncoder
 import java.text.Normalizer
 import java.util.Locale
@@ -55,6 +56,11 @@ data class LaunchSpec(
      * on, or ask, over a save SaveDex has just swapped.
      */
     val clearTask: Boolean = true,
+    /**
+     * Opens the emulator's own window for an instant before the game. Citra and its forks, started cold straight
+     * into a game, restart their screen while it loads and stop responding for some ten seconds.
+     */
+    val opensMainFirst: Boolean = false,
 )
 
 sealed interface LaunchPlan {
@@ -119,12 +125,12 @@ object LaunchPlanner {
         if (documentUri != null && available.isEmpty()) return LaunchPlan.Generic(documentUri)
         if (available.isEmpty()) {
             return LaunchPlan.Failed(
-                "No hay ningún emulador de ${system.label} instalado (${candidates.joinToString { it.displayName }}).",
+                tr("No hay ningún emulador de {0} instalado ({1}).", system.label, candidates.joinToString { it.displayName }),
             )
         }
         return LaunchPlan.Failed(
-            "${problems.joinToString()} necesita la ruta del archivo de la ROM y la que hay es de otro tipo. " +
-                "Coloca la ROM junto al guardado o elígela de nuevo.",
+            tr("{0} necesita la ruta del archivo de la ROM y la que hay es de otro tipo. " +
+                "Coloca la ROM junto al guardado o elígela de nuevo.", problems.joinToString()),
         )
     }
 
@@ -166,14 +172,14 @@ object LaunchPlanner {
         Emulator.LIME3DS -> documentUri?.let {
             LaunchSpec(
                 emulator, packageName, "io.github.lime3ds.android.activities.EmulationActivity",
-                dataUri = it, clearTask = true,
+                dataUri = it, opensMainFirst = true,
             )
         }
         // Source: ES-DE find rules (Azahar activity) and "Azahar (Standalone)".
         Emulator.AZAHAR -> documentUri?.let {
             LaunchSpec(
                 emulator, packageName, "org.citra.citra_emu.activities.EmulationActivity",
-                dataUri = it, clearTask = true,
+                dataUri = it, opensMainFirst = true,
             )
         }
         // Source: ES-DE "Eden (Standalone)"; Sudachi is a yuzu fork and is assumed to behave the same.
@@ -191,6 +197,12 @@ object LaunchPlanner {
         }
         Emulator.RYUJINX -> null
     }
+
+    /** [wanted] if the app has it, else its activity of the same simple name, else [wanted] all the same. */
+    fun matchActivity(wanted: String, exported: List<String>): String =
+        wanted.takeIf { it in exported }
+            ?: exported.firstOrNull { it.substringAfterLast('.') == wanted.substringAfterLast('.') }
+            ?: wanted
 
     const val ACTION_VIEW = "android.intent.action.VIEW"
 
@@ -228,6 +240,20 @@ object LaunchPlanner {
     fun documentUriForPath(path: String): String? {
         val (volume, relative) = splitVolume(path) ?: return null
         return "content://com.android.externalstorage.documents/document/" + encode("$volume:$relative")
+    }
+
+    /**
+     * The same file as seen through each folder above it, the nearest first: an emulator that was given one of
+     * those folders can read the matching URI, and knows the game by it, but not by the plain document URI.
+     */
+    fun treeUrisForPath(path: String): List<String> {
+        val (volume, relative) = splitVolume(path) ?: return emptyList()
+        val document = encode("$volume:$relative")
+        return generateSequence(relative.substringBeforeLast('/', "")) { folder ->
+            if (folder.isEmpty()) null else folder.substringBeforeLast('/', "")
+        }.map { folder ->
+            "content://com.android.externalstorage.documents/tree/${encode("$volume:$folder")}/document/$document"
+        }.toList()
     }
 
     private fun splitVolume(path: String): Pair<String, String>? {

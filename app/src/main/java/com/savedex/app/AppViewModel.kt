@@ -5,19 +5,28 @@ import android.content.Intent
 import android.net.Uri
 import androidx.lifecycle.viewModelScope
 import com.savedex.app.audio.Sfx
+import com.savedex.app.i18n.AppLanguage
+import com.savedex.app.i18n.Languages
+import com.savedex.app.i18n.gameTitle
+import com.savedex.app.tutorial.TutorialEvent
 import com.savedex.app.settings.AppSettings
 import com.savedex.app.ui.screens.friendlyStorageError
 import com.savedex.core.data.access.StorageAccess
 import com.savedex.core.domain.Emulator
 import com.savedex.core.domain.Game
 import com.savedex.core.domain.Hashing
+import com.savedex.core.domain.RealPaths
 import com.savedex.core.domain.SaveContents
 import com.savedex.core.domain.SlotRef
+import com.savedex.core.domain.tr
 import dagger.hilt.android.lifecycle.HiltViewModel
+import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -39,7 +48,7 @@ internal fun SaveContents.lacksNewFields(): Boolean =
 @HiltViewModel
 class AppViewModel @Inject constructor(
     dependencies: AppDependencies,
-) : PlayViewModelLayer(
+) : ArchiveViewModelLayer(
     dependencies,
     AppUiState(
         bootDone = bootShownInProcess,
@@ -60,7 +69,10 @@ class AppViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            deps.settings.settings.collect { settings -> mutableState.update { it.copy(settings = settings) } }
+            // The tour teaches the creator, so its example games always have it.
+            deps.settings.settings.combine(showExamples) { settings, examples ->
+                if (examples) settings.copy(advancedMode = true) else settings
+            }.collect { settings -> mutableState.update { it.copy(settings = settings) } }
         }
         viewModelScope.launch {
             deps.settings.settings.map { it.autoBackupHours }.distinctUntilChanged().collect { hours ->
@@ -73,13 +85,25 @@ class AppViewModel @Inject constructor(
             }
         }
         viewModelScope.launch {
-            deps.saveRepository.observeGames().collect { games ->
+            combine(deps.saveRepository.observeGames(), showExamples, Languages.current, preferredSaves) { games, examples, _, preferred ->
+                val shown = games.visible(examples).map { it.copy(title = gameTitle(it.title)) }
+                val played = shown.associate { it.id to File(RealPaths.identity(it.realPath)).lastModified() }
+                familiesOf(shown, preferred) { played[it.id] ?: 0L }
+            }.flowOn(Dispatchers.IO).collect { families ->
                 mutableState.update { state ->
-                    val highlighted = state.highlightedGameId?.takeIf { id -> games.any { it.id == id } }
-                        ?: games.firstOrNull()?.id
-                    state.copy(games = games, gamesLoaded = true, highlightedGameId = highlighted)
+                    val highlighted = families.firstOrNull { family -> family.members.any { it.id == state.highlightedGameId } }
+                        ?: families.firstOrNull()
+                    state.copy(
+                        games = families.flatMap { it.members },
+                        families = families,
+                        gamesLoaded = true,
+                        highlightedGameId = highlighted?.lead?.id,
+                    )
                 }
             }
+        }
+        viewModelScope.launch {
+            deps.saveRepository.observeSlotCounts().collect { counts -> mutableState.update { it.copy(slotCounts = counts) } }
         }
         viewModelScope.launch {
             deps.summaryStore.observeAll().collect { stored ->
@@ -94,7 +118,11 @@ class AppViewModel @Inject constructor(
             refreshStaleSummaries(deps.saveRepository.observeGames().first { it.isNotEmpty() })
         }
         viewModelScope.launch {
-            deps.bankRepository.observeEntries().collect { entries ->
+            deps.bankRepository.observeEntries().combine(showExamples) { all, examples ->
+                val shown = all.visibleEntries(examples)
+                shown to (all - shown.toSet()).map { it.box to it.slot }.toSet()
+            }.collect { (entries, hidden) ->
+                hiddenBankPositions = hidden
                 mutableState.update { state ->
                     val held = state.bank.heldEntryId?.takeIf { id -> entries.any { it.id == id } }
                     state.copy(
@@ -107,6 +135,27 @@ class AppViewModel @Inject constructor(
                 }
             }
         }
+    }
+
+    /** One file reached in two ways was registered twice: leaves it once, with all its slots and copies. */
+    private suspend fun mergeDuplicateGames() = withContext(Dispatchers.IO) {
+        runCatching { deps.mergeDuplicates() }.getOrDefault(emptyMap()).forEach { (gone, kept) -> deps.roms.move(gone, kept) }
+    }
+
+    init {
+        viewModelScope.launch { mergeDuplicateGames() }
+        offerTutorialOnFirstRun()
+    }
+
+    fun chooseLanguage() {
+        val actions = listOf(null, *AppLanguage.entries.toTypedArray()).map { language ->
+            QuickActionItem(language?.endonym ?: tr("Automático")) {
+                dismissDialog()
+                deps.settings.update { it.copy(language = language) }
+                viewModelScope.launch(Dispatchers.IO) { Languages.apply(deps.context, language) }
+            }
+        }
+        mutableState.update { it.copy(dialog = AppDialog.QuickActions(tr("Idioma"), actions)) }
     }
 
     fun finishBoot() {
@@ -155,6 +204,15 @@ class AppViewModel @Inject constructor(
         }
     }
 
+    /** Waits for the new games to reach the library, then reads the ones whose save is on this device. */
+    override fun onLibraryImported() {
+        viewModelScope.launch {
+            mergeDuplicateGames()
+            refreshNewGameFlags()
+            refreshStaleSummaries(deps.saveRepository.observeGames().first())
+        }
+    }
+
     fun refreshStorageAccess() {
         val access = runCatching { deps.storageAccess.currentAccess() }.getOrDefault(StorageAccess.Unavailable)
         mutableState.update { it.copy(storageAccess = access) }
@@ -184,6 +242,10 @@ class AppViewModel @Inject constructor(
 
     override fun navigateTo(route: AppRoute) {
         if (current.currentRoute == route) return
+        if (route == AppRoute.AddGame && inTutorial && !current.tutorialBusy) {
+            showToast(tr("Al terminar el tutorial te enseño a añadir las tuyas."))
+            return
+        }
         mutableState.update {
             val keepsSelection = route == AppRoute.Transfer || route is AppRoute.Create ||
                 route == AppRoute.Settings
@@ -194,8 +256,10 @@ class AppViewModel @Inject constructor(
             )
         }
         when (route) {
-            is AppRoute.GameDetail -> if (current.gameScreen.gameId != route.gameId) {
-                openGameScreen(route.gameId, GameTab.BOXES)
+            is AppRoute.GameDetail -> {
+                if (current.gameScreen.gameId != route.gameId) openGameScreen(route.gameId, GameTab.BOXES)
+                onTutorialEvent(TutorialEvent.GAME_OPENED)
+                if (current.gameScreen.tab == GameTab.SLOTS) onTutorialEvent(TutorialEvent.SLOTS_OPENED)
             }
             AppRoute.AddGame -> {
                 refreshStorageAccess()
@@ -205,18 +269,27 @@ class AppViewModel @Inject constructor(
             AppRoute.Settings -> refreshStorageAccess()
             AppRoute.Bank -> {
                 lastSparkledKey = null
+                if (inTutorial) {
+                    // Straight to the creature just sent, wherever the bank had room for it.
+                    current.bank.entries.firstOrNull()?.let { entry ->
+                        mutableState.update { it.copy(bank = it.bank.copy(boxIndex = entry.box, focusedSlot = entry.slot)) }
+                    }
+                }
                 onBankCellFocused(current.bank.focusedSlot)
+                onTutorialEvent(TutorialEvent.BANK_OPENED)
             }
             AppRoute.Home -> {
                 closeGameScreen()
                 closeTransfer()
                 mutableState.update { it.copy(navStack = listOf(AppRoute.Home)) }
             }
-            AppRoute.Transfer, is AppRoute.Create -> Unit
+            is AppRoute.Create -> if (route.editSlot == null) onTutorialEvent(TutorialEvent.CREATOR_OPENED)
+            AppRoute.Transfer -> Unit
         }
     }
 
     override fun navigateBack(): Boolean {
+        if (current.dialog == AppDialog.TutorialWelcome) return true
         if (current.dialog != null) {
             dismissDialog()
             emitSfx(Sfx.Back)
@@ -241,9 +314,9 @@ class AppViewModel @Inject constructor(
             mutableState.update {
                 it.copy(
                     dialog = AppDialog.Confirm(
-                        title = "¿Descartar los cambios?",
-                        message = "Has modificado este Pokémon y todavía no has guardado. Si sales, los cambios se pierden.",
-                        confirmLabel = "Descartar",
+                        title = tr("¿Descartar los cambios?"),
+                        message = tr("Has modificado este Pokémon y todavía no has guardado. Si sales, los cambios se pierden."),
+                        confirmLabel = tr("Descartar"),
                         destructive = true,
                         onConfirm = {
                             mutableState.update { it.copy(creatorDirty = false) }
@@ -383,6 +456,7 @@ class AppViewModel @Inject constructor(
                 toggleBankPickup(bank.boxIndex, bank.focusedSlot)
                 true
             }
+            is AppRoute.Create -> creatorShortcuts?.let { it.legalize(); true } ?: false
             else -> false
         }
     }
@@ -443,6 +517,7 @@ class AppViewModel @Inject constructor(
                 showBankQuickActions()
                 true
             }
+            is AppRoute.Create -> creatorShortcuts?.let { it.save(); true } ?: false
             else -> false
         }
     }
@@ -474,6 +549,7 @@ class AppViewModel @Inject constructor(
         if (current.pokedex != null) return
         mutableState.update { it.copy(pokedex = PokedexUiState(), selectedPokemon = null, detailSheetOpen = false) }
         emitSfx(Sfx.Open)
+        onTutorialEvent(TutorialEvent.POKEDEX_OPENED)
     }
 
     fun closePokedex() {
@@ -561,25 +637,31 @@ class AppViewModel @Inject constructor(
 
     fun showGameQuickActions(game: Game) {
         val actions = buildList {
-            add(QuickActionItem("Jugar") {
+            add(QuickActionItem(tr("Jugar")) {
                 dismissDialog()
                 openPlayPicker(game.id)
             })
-            add(QuickActionItem("Abrir") {
+            add(QuickActionItem(tr("Abrir")) {
                 dismissDialog()
                 openGame(game.id)
             })
-            add(QuickActionItem("Partidas y copias") {
+            add(QuickActionItem(tr("Partidas y copias")) {
                 dismissDialog()
                 openGameSlots(game.id)
             })
             if (current.settings.advancedMode) {
-                add(QuickActionItem("Crear criatura") {
+                add(QuickActionItem(tr("Crear Pokémon")) {
                     dismissDialog()
                     openCreate(game.id)
                 })
             }
-            add(QuickActionItem("Quitar de SaveDex", destructive = true) {
+            if (!inTutorial) {
+                add(QuickActionItem(tr("Elegir la ROM")) {
+                    dismissDialog()
+                    requestRom(game, slotId = null, missing = false)
+                })
+            }
+            add(QuickActionItem(tr("Quitar de SaveDex"), destructive = true) {
                 mutableState.update { it.copy(dialog = AppDialog.DeleteGame(game)) }
             })
         }
@@ -589,19 +671,25 @@ class AppViewModel @Inject constructor(
 
     fun confirmDeleteGame(game: Game) {
         dismissDialog()
+        if (inTutorial) {
+            showToast(tr("Las partidas de ejemplo se borran solas al terminar."))
+            return
+        }
         viewModelScope.launch {
-            runCatching { withContext(Dispatchers.IO) { deps.deleteGame(game.id) } }
+            // The card stands for every save of the title.
+            val gone = current.familyOf(game.id)?.members?.map { it.id } ?: listOf(game.id)
+            runCatching { withContext(Dispatchers.IO) { gone.forEach { deps.deleteGame(it) } } }
                 .onSuccess {
-                    if (current.gameScreen.gameId == game.id) {
+                    if (current.gameScreen.gameId in gone) {
                         closeGameScreen()
                         closeTransfer()
                         clearSelection()
                         mutableState.update { it.copy(navStack = listOf(AppRoute.Home)) }
                     }
                     emitSfx(Sfx.Success)
-                    showToast("Quitado de SaveDex. El archivo del emulador sigue en su sitio.")
+                    showToast(tr("Quitado de SaveDex. El archivo del emulador sigue en su sitio."))
                 }
-                .onFailure { showError("No se pudo quitar el juego", friendlyStorageError(it)) }
+                .onFailure { showError(tr("No se pudo quitar el juego"), friendlyStorageError(it)) }
         }
     }
 
@@ -615,10 +703,10 @@ class AppViewModel @Inject constructor(
         runCatching { deps.storageAccess.onDocumentTreeGranted(uri) }
             .onSuccess {
                 refreshStorageAccess()
-                showToast("Carpeta añadida")
+                showToast(tr("Carpeta añadida"))
                 if (current.currentRoute == AppRoute.AddGame) scanForSaves()
             }
-            .onFailure { showError("Error de permisos", friendlyStorageError(it)) }
+            .onFailure { showError(tr("Error de permisos"), friendlyStorageError(it)) }
     }
 
     fun setManualEmulator(emulator: Emulator) {
@@ -633,21 +721,23 @@ class AppViewModel @Inject constructor(
                 addGame = it.addGame.copy(
                     scanning = true,
                     scanAttempted = true,
-                    scanProgressText = "Buscando partidas de tus emuladores…",
+                    scanProgressText = tr("Buscando partidas de tus emuladores…"),
                 ),
             )
         }
         viewModelScope.launch {
+            // The games themselves are looked for along with the saves, so playing never has to ask for them.
+            launch(Dispatchers.IO) { runCatching { deps.roms.searchDevice() } }
             val result = withContext(Dispatchers.IO) { runCatching { deps.scanner.scan() } }
             result.onSuccess { detected ->
-                val known = current.games.map { it.realPath }.toSet()
+                val known = current.games.map { RealPaths.identity(it.realPath) }.toSet()
                 mutableState.update {
                     it.copy(
                         addGame = it.addGame.copy(
                             scanning = false,
                             scanProgressText = null,
                             detectedSaves = detected,
-                            selectedPaths = detected.map { save -> save.realPath }.filterNot { p -> p in known }.toSet(),
+                            selectedPaths = detected.map { save -> save.realPath }.filterNot { p -> RealPaths.identity(p) in known }.toSet(),
                             highlightedPath = detected.firstOrNull()?.realPath,
                         ),
                     )
@@ -657,13 +747,13 @@ class AppViewModel @Inject constructor(
                 mutableState.update {
                     it.copy(addGame = it.addGame.copy(scanning = false, scanProgressText = null))
                 }
-                showError("Error al buscar", friendlyStorageError(error))
+                showError(tr("Error al buscar"), friendlyStorageError(error))
             }
         }
     }
 
     fun toggleDetectedSelection(realPath: String) {
-        if (current.games.any { it.realPath == realPath }) return
+        if (current.games.any { RealPaths.identity(it.realPath) == RealPaths.identity(realPath) }) return
         mutableState.update {
             val selected = it.addGame.selectedPaths
             it.copy(
@@ -682,8 +772,8 @@ class AppViewModel @Inject constructor(
     fun addSelectedDetectedSaves() {
         val addGame = current.addGame
         if (addGame.adding) return
-        val known = current.games.map { it.realPath }.toSet()
-        val toAdd = addGame.detectedSaves.filter { it.realPath in addGame.selectedPaths && it.realPath !in known }
+        val known = current.games.map { RealPaths.identity(it.realPath) }.toSet()
+        val toAdd = addGame.detectedSaves.filter { it.realPath in addGame.selectedPaths && RealPaths.identity(it.realPath) !in known }
         if (toAdd.isEmpty()) return
 
         mutableState.update { it.copy(addGame = it.addGame.copy(adding = true)) }
@@ -708,9 +798,9 @@ class AppViewModel @Inject constructor(
             if (added > 0) {
                 if (current.currentRoute == AppRoute.AddGame) navigateBack()
                 emitSfx(Sfx.Success)
-                showToast(if (added == 1) "1 partida añadida" else "$added partidas añadidas")
+                showToast(if (added == 1) tr("1 partida añadida") else tr("{0} partidas añadidas", added))
             }
-            firstError?.let { showError("No se pudieron añadir todas", friendlyStorageError(it)) }
+            firstError?.let { showError(tr("No se pudieron añadir todas"), friendlyStorageError(it)) }
         }
     }
 
@@ -723,11 +813,11 @@ class AppViewModel @Inject constructor(
             val result = withContext(Dispatchers.IO) {
                 runCatching {
                     val file = checkNotNull(deps.emulatorSaves.importManualSave(uri, emulator)) {
-                        "No se pudo abrir el archivo elegido."
+                        tr("No se pudo abrir el archivo elegido.")
                     }
-                    if (current.games.any { it.realPath == file.path }) return@runCatching null
+                    if (current.games.any { RealPaths.identity(it.realPath) == RealPaths.identity(file.path) }) return@runCatching null
                     val contents = checkNotNull(deps.inspectSave(file.path)) {
-                        "SaveDex no reconoce este archivo como una partida."
+                        tr("SaveDex no reconoce este archivo como una partida.")
                     }
                     val game = deps.createGame(
                         title = contents.gameName.ifBlank { file.fileName },
@@ -743,21 +833,21 @@ class AppViewModel @Inject constructor(
             mutableState.update { it.copy(addGame = it.addGame.copy(adding = false)) }
             result.onSuccess { game ->
                 if (game == null) {
-                    showInfo("Partida ya añadida", "Ese archivo ya está en tu biblioteca.")
+                    showInfo(tr("Partida ya añadida"), tr("Ese archivo ya está en tu biblioteca."))
                 } else {
                     highlightGame(game.id)
                     if (current.currentRoute == AppRoute.AddGame) navigateBack()
                     emitSfx(Sfx.Success)
-                    showToast("${game.title} añadida")
+                    showToast(tr("{0} añadida", game.title))
                     if (readOnly) {
                         showInfo(
-                            "Solo lectura",
-                            "Este origen no deja escribir en el archivo: podrás ver la partida y copiarla, pero " +
-                                "no modificarla. Para editarla, cópiala a la memoria del dispositivo y añádela desde allí.",
+                            tr("Solo lectura"),
+                            tr("Este origen no deja escribir en el archivo: podrás ver la partida y copiarla, pero " +
+                                "no modificarla. Para editarla, cópiala a la memoria del dispositivo y añádela desde allí."),
                         )
                     }
                 }
-            }.onFailure { showError("No se pudo añadir el archivo", friendlyStorageError(it)) }
+            }.onFailure { showError(tr("No se pudo añadir el archivo"), friendlyStorageError(it)) }
         }
     }
 
@@ -784,6 +874,6 @@ class AppViewModel @Inject constructor(
         dismissDialog()
         deps.sprites.clearCache()
         emitSfx(Sfx.Success)
-        showToast("Iconos borrados")
+        showToast(tr("Iconos borrados"))
     }
 }

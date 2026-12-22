@@ -6,6 +6,7 @@ import android.net.Uri
 import androidx.documentfile.provider.DocumentFile
 import com.savedex.core.domain.Emulator
 import com.savedex.core.domain.SaveFile
+import com.savedex.core.domain.tr
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.IOException
 import javax.inject.Inject
@@ -58,8 +59,8 @@ class ManualSaveFileImporter @Inject constructor(
                 return false
             } catch (denied: SecurityException) {
                 throw IOException(
-                    "No se puede conservar el acceso a este archivo. Cópialo a la memoria del dispositivo e " +
-                        "impórtalo desde allí.",
+                    tr("No se puede conservar el acceso a este archivo. Cópialo a la memoria del dispositivo e " +
+                        "impórtalo desde allí."),
                     denied,
                 )
             }

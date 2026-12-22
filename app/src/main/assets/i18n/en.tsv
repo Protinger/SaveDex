@@ -1,0 +1,816 @@
+Cajas	Boxes
+Equipo	Party
+Partidas	Saves
+Todos	All
+Tengo	Owned
+Vistos	Seen
+Faltan	Missing
+General	General
+Por juego	By game
+Confirmar	Confirm
+Copiando…	Copying…
+Transfiriendo…	Transferring…
+Guardando el Pokémon…	Saving Pokémon…
+Trabajando…	Working…
+Añadiendo partidas…	Adding saves…
+Preparando la partida…	Preparing the save…
+Preparando el ejemplo…	Setting up the demo…
+Recogiendo el ejemplo…	Cleaning up the demo…
+Automático	Auto
+Idioma	Language
+Al terminar el tutorial te enseño a añadir las tuyas.	When the tutorial ends, I'll show you how to add yours.
+¿Descartar los cambios?	Discard changes?
+Has modificado este Pokémon y todavía no has guardado. Si sales, los cambios se pierden.	You've changed this Pokémon and haven't saved yet. If you leave, the changes are lost.
+Descartar	Discard
+Jugar	Play
+Abrir	Open
+Partidas y copias	Saves and backups
+Crear Pokémon	Create Pokémon
+Quitar de SaveDex	Remove from SaveDex
+Las partidas de ejemplo se borran solas al terminar.	The demo saves are deleted automatically when you finish.
+Quitado de SaveDex. El archivo del emulador sigue en su sitio.	Removed from SaveDex. The emulator's file is still where it was.
+No se pudo quitar el juego	Couldn't remove the game
+Carpeta añadida	Folder added
+Error de permisos	Permission error
+Buscando partidas de tus emuladores…	Looking for your emulator saves…
+Error al buscar	Search failed
+1 partida añadida	1 save added
+{0} partidas añadidas	{0} saves added
+No se pudieron añadir todas	Couldn't add them all
+No se pudo abrir el archivo elegido.	Couldn't open the chosen file.
+SaveDex no reconoce este archivo como una partida.	SaveDex doesn't recognize this file as a save.
+Partida ya añadida	Save already added
+Ese archivo ya está en tu biblioteca.	That file is already in your library.
+{0} añadida	{0} added
+Solo lectura	Read only
+Este origen no deja escribir en el archivo: podrás ver la partida y copiarla, pero no modificarla. Para editarla, cópiala a la memoria del dispositivo y añádela desde allí.	This source doesn't allow writing to the file: you can view and copy the save, but not change it. To edit it, copy it to your device's storage and add it from there.
+No se pudo añadir el archivo	Couldn't add the file
+Iconos borrados	Icons deleted
+No se encontró el juego.	Game not found.
+SaveDex no reconoció este archivo como una partida válida.	SaveDex didn't recognize this file as a valid save.
+Equipo · Posición {0}	Party · Position {0}
+Moviendo Pokémon…	Moving Pokémon…
+No se pudo mover	Couldn't move
+Movimiento guardado	Move saved
+Copiando al banco…	Copying to the Bank…
+No se pudo copiar al banco	Couldn't copy to the Bank
+{0} copiado al banco	{0} copied to the Bank
+Enviando al banco…	Sending to the Bank…
+No se pudo enviar al banco	Couldn't send to the Bank
+{0} enviado al banco	{0} sent to the Bank
+Renombrando caja…	Renaming Box…
+No se pudo renombrar	Couldn't rename
+Caja renombrada	Box renamed
+Partida creada	Save created
+No se pudo crear la partida	Couldn't create the save
+Nombre cambiado	Name changed
+No se pudo cambiar el nombre	Couldn't change the name
+Activar "{0}"	Activate "{0}"
+Esta partida está vacía: el juego empezará desde cero (Nueva partida). Antes de cambiar, el estado actual del emulador se guarda en la partida activa.	This save is empty: the game will start from scratch (New Game). Before switching, the emulator's current state is stored in the active save.
+Antes de cambiar, el estado actual del emulador se guarda en la partida activa.	Before switching, the emulator's current state is stored in the active save.
+Activar	Activate
+Activando partida…	Activating save…
+Partida activada	Save activated
+No se pudo activar la partida	Couldn't activate the save
+Creando copia…	Backing up…
+Copia de seguridad al día	Backup is up to date
+No se pudo hacer la copia	Couldn't back up
+Restaurar versión	Restore version
+Se restaurará la copia del {0}. El estado actual se guarda antes de sobrescribirlo.	The backup from {0} will be restored. The current state is saved before it's overwritten.
+Restaurar	Restore
+Restaurando versión…	Restoring version…
+Versión restaurada en el emulador	Version restored to the emulator
+No se pudo restaurar	Couldn't restore
+Ver detalles	View details
+Mover	Move
+Transferir a otra partida	Transfer to another save
+Copiar a otra partida	Copy to another save
+Enviar al banco	Send to Bank
+Copiar al banco	Copy to Bank
+Editar Pokémon	Edit Pokémon
+Crear Pokémon aquí	Create Pokémon here
+Recargar partida	Reload save
+Ir al banco	Go to Bank
+No se puede borrar la partida activa	Can't delete the active save
+"{0}" es la partida que usa el emulador ahora. Activa otra partida primero y después podrás borrarla.	"{0}" is the save the emulator is using now. Activate another save first, then you can delete it.
+¿Borrar "{0}"?	Delete "{0}"?
+Se borran la partida y todas sus copias guardadas en SaveDex. No se puede deshacer. El archivo del emulador no se toca.	The save and all its backups in SaveDex will be deleted. This can't be undone. The emulator's file isn't touched.
+Borrar	Delete
+Partida borrada	Save deleted
+No se pudo borrar la partida	Couldn't delete the save
+Partida {0}	Save {0}
+Con tus partidas, aquí se abriría el juego.	With your own saves, the game would open here.
+No se puede abrir el juego	Can't open the game
+No se pudo abrir el emulador	Couldn't open the emulator
+La partida está lista, pero el emulador no respondió. Comprueba que sigue instalado o ábrelo a mano.	The save is ready, but the emulator didn't respond. Check that it's still installed or open it yourself.
+No encuentro la ROM de {0}. Elígela una vez y SaveDex la recordará.	I can't find the ROM for {0}. Pick it once and SaveDex will remember it.
+Banco · Caja {0} · {1}	Bank · Box {0} · {1}
+Ese hueco está ocupado. Prueba con otro.	That slot is taken. Try another one.
+Error en el banco	Bank error
+Sin partidas	No saves
+Añade primero una partida para enviar Pokémon desde el banco.	Add a save first to send Pokémon from the Bank.
+No se pudo leer	Couldn't read
+SaveDex no pudo leer la partida {0}.	SaveDex couldn't read the save {0}.
+Cajas llenas	Boxes full
+No quedan huecos libres en las cajas de {0}.	There are no free slots left in the Boxes of {0}.
+Buscando hueco libre…	Looking for a free slot…
+Enviando a {0}…	Sending to {0}…
+{0} enviado a {1}	{0} sent to {1}
+No se pudo enviar	Couldn't send
+Enviar a una partida	Send to a save
+Liberar	Release
+Caja anterior	Previous Box
+Caja siguiente	Next Box
+Banco SaveDex	SaveDex Bank
+¿Liberar a {0}?	Release {0}?
+Se borrará del banco para siempre. No hay forma de recuperarlo.	It will be deleted from the Bank forever. There's no way to get it back.
+Adiós, {0}	Bye-bye, {0}
+No se pudo liberar	Couldn't release
+Falta otra partida	Another save needed
+Añade una segunda partida para transferir entre juegos. Mientras tanto puedes usar el banco.	Add a second save to transfer between games. In the meantime you can use the Bank.
+Activar y copiar	Activate and copy
+Activar y transferir	Activate and transfer
+"{0}" no es la partida activa de {1}. SaveDex guardará la activa, activará "{0}" y colocará allí una copia de {2}.	"{0}" isn't the active save for {1}. SaveDex will store the active one, activate "{0}" and place a copy of {2} there.
+"{0}" no es la partida activa de {1}. SaveDex guardará la activa, activará "{0}" y colocará allí a {2}.	"{0}" isn't the active save for {1}. SaveDex will store the active one, activate "{0}" and place {2} there.
+{0} copiado a {1}. El original sigue en {2}.	{0} copied to {1}. The original is still in {2}.
+{0} ya está en {1}	{0} is now in {1}
+No se pudo copiar	Couldn't copy
+No se pudo transferir	Couldn't transfer
+{0} guardado con los cambios	{0} saved with your changes
+No se pudo guardar	Couldn't save
+ (caja {0})	 (Box {0})
+{0} ya está en {1}{2}	{0} is now in {1}{2}
+Cuando quieras, lo tienes en Ajustes.	You'll find it in Settings whenever you like.
+No se pudo preparar el tutorial	Couldn't set up the tutorial
+Puedes volver a intentarlo desde Ajustes.	You can try again from Settings.
+Seguir con el tutorial	Continue tutorial
+Saltar este paso	Skip this step
+Terminar el tutorial	End tutorial
+Tutorial	Tutorial
+¿Salir de SaveDex?	Exit SaveDex?
+Cierra la aplicación. Tus partidas y copias guardadas no se modifican.	This closes the app. Your saves and backups stay unchanged.
+Salir	Exit
+No se pudo leer la partida. Comprueba que el archivo sigue en su sitio.	Couldn't read the save. Check that the file is still there.
+Este juego todavía no permite crear Pokémon.	Creating Pokémon isn't supported for this game yet.
+No se puede editar este Pokémon.	This Pokémon can't be edited.
+Ajustado para que sea legal. Revisa los cambios antes de guardar.	Adjusted to be legal. Check the changes before saving.
+No hay ninguna forma legal de conseguir este Pokémon en este juego.	There's no legal way to get this Pokémon in this game.
+Esa combinación no se puede crear en este juego.	That combination can't be created in this game.
+No hay ningún emulador de {0} instalado ({1}).	No {0} emulator is installed ({1}).
+{0} necesita la ruta del archivo de la ROM y la que hay es de otro tipo. Coloca la ROM junto al guardado o elígela de nuevo.	{0} needs the ROM's file path, and the current one is a different type. Put the ROM next to the save file or pick it again.
+Terminar	Finish
+Opciones	Options
+Siguiente	Next
+Platino (ejemplo)	Platinum (demo)
+HeartGold (ejemplo)	HeartGold (demo)
+Tu biblioteca	Your library
+Cada tarjeta es un juego: dónde guardaste, tu personaje, tus medallas y tu equipo. Estas dos son de ejemplo, así que toca lo que quieras.	Each card is a game: where you saved, your character, your Badges and your party. These two are demos, so tap anything you like.
+Muévete entre las dos tarjetas.	Move between the two cards.
+Echa un vistazo y toca Siguiente.	Have a look, then tap Next.
+Medallas	Badges
+La ficha con el número abre todas las medallas del juego. Las que te faltan salen en silueta.	The chip with the number opens all the game's Badges. The ones you're missing show as silhouettes.
+Pulsa Select o toca la ficha de medallas.	Press Select or tap the Badge chip.
+Toca la ficha de medallas.	Tap the Badge chip.
+Entra en una partida	Open a save
+Dentro verás las cajas, el equipo y las copias guardadas de ese juego.	Inside you'll see that game's Boxes, party and backups.
+Elige Platino y pulsa A, o tócalo.	Choose Platinum and press A, or tap it.
+Toca la tarjeta de Platino.	Tap the Platinum card.
+Mueve un Pokémon	Move a Pokémon
+X coge al Pokémon y X otra vez lo suelta; si hay otro, se cambian el sitio. L y R pasan de caja. Con el dedo, mantén pulsado y arrastra.	X picks up a Pokémon and X again drops it; if another is there, they swap. L and R change Box. By touch, hold and drag.
+Coge un Pokémon con X y suéltalo en otro hueco.	Pick up a Pokémon with X and drop it in another slot.
+Mantén pulsado un Pokémon y arrástralo a otro hueco.	Hold a Pokémon and drag it to another slot.
+Mantén pulsado y arrastra; si en el hueco hay otro, se cambian el sitio. Con las flechas, o deslizando el dedo, pasas de caja.	Hold and drag; if the slot is taken, they swap places. Use the arrows or swipe to change Box.
+Crea un Pokémon	Create a Pokémon
+Puedes fabricar uno desde cero: especie, nivel, movimientos, naturaleza… SaveDex te dice si es legal.	You can build one from scratch: species, level, moves, nature… SaveDex tells you if it's legal.
+Toca el botón +, o ponte en un hueco vacío, pulsa Y y elige «Crear Pokémon aquí».	Tap the + button, or go to an empty slot, press Y and choose "Create Pokémon here".
+Toca el botón +, o toca dos veces un hueco vacío y elige «Crear Pokémon aquí».	Tap the + button, or double-tap an empty slot and choose "Create Pokémon here".
+Dale forma	Shape it
+Empieza por la especie. «Legalizar» ajusta lo que no podría existir en el juego. Al guardar aparece en la caja.	Start with the species. "Make legal" fixes whatever couldn't exist in the game. Save it and it appears in the Box.
+Elige una especie, pulsa Legalizar (X) y después Guardar (Y).	Choose a species, press Make legal (X), then Save (Y).
+Elige una especie, toca Legalizar y después Guardar.	Choose a species, tap Make legal, then Save.
+Mándalo al banco	Send it to the Bank
+El banco es de SaveDex, no de un juego: guarda Pokémon de todas tus partidas en un mismo sitio.	The Bank belongs to SaveDex, not to a game: it keeps Pokémon from all your saves in one place.
+Pulsa A sobre un Pokémon y elige «Enviar al banco».	Press A on a Pokémon and choose "Send to Bank".
+Toca dos veces un Pokémon y elige «Enviar al banco».	Double-tap a Pokémon and choose "Send to Bank".
+Abre el banco	Open the Bank
+Con B vuelves atrás en cualquier pantalla.	B takes you back on any screen.
+Vuelve a la biblioteca con B y entra en Banco.	Go back to the library with B and open Bank.
+Vuelve a la biblioteca y entra en Banco.	Go back to the library and open Bank.
+Con la flecha de arriba a la izquierda vuelves atrás en cualquier pantalla.	The top-left arrow takes you back on any screen.
+Del banco a otra partida	From Bank to another save
+Lo que está en el banco puede ir a cualquier juego que lo admita. SaveDex lo adapta al formato de cada uno.	Anything in the Bank can go to any game that accepts it. SaveDex converts it to each game's format.
+Pulsa A sobre el Pokémon, «Enviar a una partida» y elige HeartGold.	Press A on the Pokémon, "Send to a save", and choose HeartGold.
+Toca dos veces el Pokémon, «Enviar a una partida» y elige HeartGold.	Double-tap the Pokémon, "Send to a save", and choose HeartGold.
+De partida a partida	Save to save
+También puedes saltarte el banco. «Copiar a otra partida» hace lo mismo, pero dejando el original en su sitio.	You can also skip the Bank. "Copy to another save" does the same, but leaves the original where it is.
+Vuelve con B, entra en un juego y, con A sobre un Pokémon, elige «Transferir a otra partida».	Go back with B, open a game, press A on a Pokémon and choose "Transfer to another save".
+Vuelve atrás, entra en un juego, toca dos veces un Pokémon y elige «Transferir a otra partida».	Go back, open a game, double-tap a Pokémon and choose "Transfer to another save".
+Varias partidas de un juego	Several saves per game
+Un mismo juego puede tener varias partidas: la principal, un reto, la de otra persona… El emulador usa la activa.	One game can have several saves: your main one, a challenge run, someone else's… The emulator uses the active one.
+Dentro de un juego, abre la pestaña Partidas.	Inside a game, open the Saves tab.
+Copias de seguridad	Backups
+Antes de cada cambio SaveDex guarda una copia, y también lo hace solo cada cierto tiempo. En «Historial» puedes volver a cualquiera de ellas.	SaveDex makes a backup before every change, and also on its own from time to time. In "History" you can go back to any of them.
+Mira el historial si quieres y sigue.	Check the history if you like, then continue.
+A jugar	Let's play
+Desde aquí se abre el emulador directamente en tu partida.	From here the emulator opens straight into your save.
+Pulsa X en la biblioteca, o toca el botón de jugar.	Press X in the library, or tap the play button.
+En la biblioteca, toca el botón de jugar.	In the library, tap the play button.
+¿Quién juega?	Who's playing?
+Elige un perfil y SaveDex prepara esa partida antes de abrir el juego. «Nueva partida» empieza de cero sin perder ninguna de las que tienes.	Pick a profile and SaveDex readies that save before opening the game. "New Game" starts fresh without losing any of your saves.
+Ahora es solo una demostración: no se abre nada.	This is just a demo: nothing will open.
+Tu Pokédex	Your Pokédex
+Junta lo que has visto y capturado en todas tus partidas, o te enseña la de un juego concreto.	It combines what you've seen and caught across all your saves, or shows a single game's.
+Vuelve a la biblioteca y entra en Pokédex.	Go back to the library and open Pokédex.
+Ahora, las tuyas	Now, yours
+Eso es todo. Al seguir se borran las partidas de ejemplo y te enseño a añadir las de tus emuladores.	That's it. Continue to delete the demo saves, and I'll show you how to add your emulator ones.
+Pulsa Siguiente para terminar con el ejemplo.	Tap Next to finish the demo.
+Añade tus partidas	Add your saves
+Da permiso para leer los archivos (o elige solo una carpeta), marca las partidas que encuentre y pulsa Añadir. Tiene que haber al menos un guardado hecho dentro del juego. Para crear o editar Pokémon en ellas, activa el Modo avanzado en Ajustes.	Allow file access (or pick just one folder), check the saves it finds and tap Add. You need at least one save made in-game. To create or edit Pokémon in them, turn on Advanced mode in Settings.
+Da permiso, marca tus partidas y pulsa Añadir.	Allow access, check your saves and tap Add.
+{0}, tipo {1}	{0}, {1} type
+Cerrar	Close
+Volver	Back
+Tipo {0}	{0} type
+{0}: {1} de {2}	{0}: {1} of {2}
+Añadir partidas	Add saves
+Buscando partidas…	Looking for saves…
+Android no deja leer la carpeta privada de otra app (Android/data). Si tu emulador guarda ahí, cambia en sus ajustes la carpeta de partidas a una normal, como Roms, y vuelve a buscar.	Android doesn't allow reading another app's private folder (Android/data). If your emulator saves there, change its save folder in its settings to a regular one, like Roms, then search again.
+¿Dónde están tus partidas?	Where are your saves?
+Para encontrar los guardados de tus emuladores, SaveDex necesita permiso para leerlos. Elige cuánto quieres abrirle. Nada sale del dispositivo.	To find your emulator saves, SaveDex needs permission to read them. Choose how much access to give it. Nothing leaves your device.
+Permitir acceso a los archivos	Allow file access
+Elegir solo una carpeta	Pick just one folder
+No se ha encontrado ninguna partida	No saves found
+En la carpeta elegida no hay guardados reconocibles. Guarda dentro del juego, comprueba que es la carpeta del emulador o elige otra.	There are no recognizable saves in that folder. Save in-game, make sure it's the emulator's folder or pick another.
+Guarda al menos una vez dentro del juego (no solo un estado rápido del emulador) y vuelve a buscar. Si tu emulador usa otra carpeta, elígela o añade el archivo suelto.	Save at least once in-game (not just an emulator save state), then search again. If your emulator uses another folder, pick it or add the file by itself.
+Buscar otra vez	Search again
+Elegir una carpeta	Pick a folder
+O añade un archivo suelto. ¿De qué emulador es?	Or add a single file. Which emulator is it from?
+Elegir archivo	Choose file
+¿Falta alguna?	Missing one?
+Elegir otra carpeta	Pick another folder
+Añadir un archivo suelto	Add a single file
+Marca alguna partida	Select a save
+Añadir 1 partida	Add 1 save
+Añadir {0} partidas	Add {0} saves
+Añadida	Added
+Elige un Pokémon para ver su ficha.	Pick a Pokémon to see its summary.
+Hueco vacío. Tócalo otra vez para ver las opciones.	Empty slot. Tap it again to see the options.
+Nv. {0} · {1}	Lv. {0} · {1}
+Cerrar ficha	Close summary
+Cancelar	Cancel
+Enviar	Send
+Caja anterior (L)	Previous Box (L)
+Caja {0} de {1}	Box {0} of {1}
+Moviendo a {0}	Moving {0}
+{0}/{1} · {2} en total	{0}/{1} · {2} total
+Caja siguiente (R)	Next Box (R)
+El banco está vacío. Envía Pokémon desde las cajas de un juego para guardarlos aquí.	The Bank is empty. Send Pokémon from a game's Boxes to keep them here.
+{0} · Nv. {1} · llegó de {2} el {3}	{0} · Lv. {1} · came from {2} on {3}
+Elige un Pokémon para ver de dónde vino.	Pick a Pokémon to see where it came from.
+Tus partidas, siempre a salvo	Your saves, always safe
+Casilla {0}, vacía	Slot {0}, empty
+Casilla {0}, huevo	Slot {0}, Egg
+Casilla {0}, {1}, nivel {2}	Slot {0}, {1}, level {2}
+, variocolor	, shiny
+{0}Nv. {1} · {2} {3}	{0}Lv. {1} · {2} {3}
+ · Variocolor	 · Shiny
+Datos	Info
+Naturaleza	Nature
+Habilidad	Ability
+Objeto	Item
+Ninguno	None
+Movimientos	Moves
+Sin movimientos	No moves
+Estadísticas	Stats
+PK1	PK1
+PK2	PK2
+Valores individuales (IV)	Individual values (IVs)
+Puntos de esfuerzo (EV)	Base points (EVs)
+Entrenador y origen	Trainer and origin
+Entrenador	Trainer
+ID	ID
+Encontrado en	Met at
+Desconocido	Unknown
+Al nivel	Met level
+Amistad	Friendship
+No se pudo comprobar este Pokémon.	Couldn't check this Pokémon.
+Comprobando…	Checking…
+Ocultar	Hide
+1 motivo	1 reason
+{0} motivos	{0} reasons
+Cierra el emulador antes de modificar la partida	Close the emulator before changing the save
+Si el juego sigue abierto en el emulador, puede sobrescribir los cambios al guardar. SaveDex hace una copia antes de escribir, pero cierra el emulador primero.	If the game is still open in the emulator, it may overwrite the changes when it saves. SaveDex makes a backup before writing, but close the emulator first.
+Ya está cerrado	It's closed
+Nueva partida	New Game
+Nombre de la partida	Save name
+Cambiar nombre	Rename
+Renombrar caja	Rename Box
+Nombre de la caja	Box name
+¿Quitar {0}?	Remove {0}?
+SaveDex olvidará este juego, sus partidas y sus copias guardadas. El archivo del emulador no se toca.	SaveDex will forget this game, its saves and its backups. The emulator's file isn't touched.
+Quitar	Remove
+¿A qué partida?	Which save?
+{0} irá al primer hueco libre de las cajas.	{0} will go to the first free slot in the Boxes.
+Te damos la bienvenida	Welcome
+SaveDex reúne tus partidas de Pokémon: guarda copias, mueve Pokémon entre juegos y abre el emulador donde lo dejaste.\n\n¿Hacemos un recorrido de unos minutos? Usa dos partidas de ejemplo que se borran al terminar.	SaveDex brings your Pokémon saves together: it keeps backups, moves Pokémon between games and opens the emulator where you left off.\n\nWant a tour of a few minutes? It uses two demo saves that are deleted when you finish.
+Empezar el tutorial	Start tutorial
+Ahora no	Not now
+¿Borrar los iconos?	Delete the icons?
+Se volverán a descargar cuando hagan falta, si las imágenes en línea están activadas.	They'll be downloaded again when needed, if online images are on.
+Entendido	Got it
+Nombre (por ejemplo, Reto o Segunda vuelta)	Name (e.g. Challenge or Second run)
+Empezar con la partida actual	Start from the current save
+Sin copia es una partida nueva: al activarla, el juego empieza desde cero.	Without a copy it's a new game: once activated, the game starts from scratch.
+Crear	Create
+Guardar	Save
+PS	HP
+Ataque	Attack
+Defensa	Defense
+At. Esp.	Sp. Atk
+Def. Esp.	Sp. Def
+Velocidad	Speed
+Atq	Atk
+Def	Def
+AtE	SpA
+DfE	SpD
+Vel	Spe
+Sin fecha	No date
+Macho	Male
+Hembra	Female
+Sin género	Genderless
+SaveDex no pudo reconocer el formato de esta partida.	SaveDex couldn't recognize this save's format.
+La casilla de origen está vacía.	The source slot is empty.
+No se puede usar la casilla de destino. Elige un hueco libre.	The target slot can't be used. Choose a free one.
+La casilla seleccionada está fuera del rango válido de la caja.	The selected slot is outside the Box's valid range.
+No puedes sacar al último Pokémon del equipo.	You can't take out the last Pokémon in your party.
+Este Pokémon no existe en ese juego o no se puede adaptar a su formato.	This Pokémon doesn't exist in that game or can't be converted to its format.
+Esta operación aún no es compatible con esta generación de guardado.	This isn't supported for this save's generation yet.
+No se pudo leer o escribir el archivo de la partida. Comprueba los permisos de almacenamiento.	Couldn't read or write the save file. Check storage permissions.
+La verificación tras escribir falló. Se conservó una copia de seguridad automática.	The check after writing failed. An automatic backup was kept.
+Algo falló al procesar la partida. El archivo no se ha cambiado; inténtalo de nuevo.	Something went wrong while processing the save. The file wasn't changed; try again.
+No se pudo completar la operación ({0}).	Couldn't complete the operation ({0}).
+No queda espacio en el dispositivo. Libera un poco y vuelve a intentarlo.	No space left on the device. Free some up and try again.
+No hay permiso para acceder a esta carpeta o archivo.	No permission to access this folder or file.
+No se encontró el archivo de la partida. Puede que se haya movido o que falten permisos de almacenamiento.	Save file not found. It may have been moved, or storage permission is missing.
+Falta el archivo de copia de seguridad para esta versión.	The backup file for this version is missing.
+Ocurrió un error inesperado. Inténtalo de nuevo.	An unexpected error occurred. Please try again.
+Abriendo la partida…	Opening the save…
+Leyendo la partida…	Reading the save…
+No se pudo leer la partida	Couldn't read the save
+Reintentar	Retry
+Ver copias guardadas	View backups
+Esta partida no tiene cajas de almacenamiento.	This save has no storage Boxes.
+Transferir	Transfer
+Copiar	Copy
+Banco	Bank
+Editar	Edit
+Equipo de {0}	{0}'s party
+{0} de 6	{0} of 6
+El equipo está vacío.	The party is empty.
+Añadir al equipo	Add to party
+Legal	Legal
+Dudoso	Dubious
+Ilegal	Illegal
+{0} de {1} estrellas	{0} of {1} stars
+Medallas: {0} de {1}	Badges: {0} of {1}
+Añadir	Add
+Ajustes	Settings
+Abriendo tu biblioteca…	Opening your library…
+Nueva partida · guarda en el juego para empezar	New Game · save in-game to begin
+Ábrela para leer su equipo	Open it to read its party
+Jugar a {0}	Play {0}
+Medallas: {0} de {1}. 	Badges: {0} of {1}. 
+Toca para cerrar.	Tap to close.
+Toca para ver.	Tap to view.
+Tu biblioteca está vacía	Your library is empty
+Añade tus partidas de emulador para ver tus cajas, guardar versiones y llevar Pokémon al banco.	Add your emulator saves to see your Boxes, keep versions and take Pokémon to the Bank.
+Añadir mis partidas	Add my saves
+Tiempo {0}	Time {0}
+Activa	Active
+Automático: {0}	Auto: {0}
+En automático SaveDex usa el idioma de tu dispositivo.	On Auto, SaveDex uses your device's language.
+Los nombres de Pokémon, movimientos y lugares salen en inglés: los juegos no están en portugués.	Pokémon, move and place names appear in English: the games aren't in Portuguese.
+Pantallas	Screens
+Una	One
+Dos	Two
+Se detecta una sola pantalla. "Dos pantallas" se usará en cuanto haya una segunda.	Only one screen detected. "Two screens" will be used as soon as there's a second one.
+Segunda pantalla detectada: se están usando las dos.	Second screen detected: both are in use.
+Segunda pantalla detectada, ahora mismo sin usar.	Second screen detected, not in use right now.
+Intercambiar pantallas	Swap screens
+Cambia de sitio el escaparate y los controles.	Switches the showcase and the controls around.
+Sonido	Sound
+Efectos	Effects
+Música	Music
+La música calla si ya tienes otra sonando en el dispositivo.	Music stays silent if something else is already playing on your device.
+Movimiento	Motion
+Reducir movimiento	Reduce motion
+Fondo quieto, sin rebotes ni entradas animadas.	Still background, no bouncing or animated entrances.
+Imágenes	Images
+Imágenes en línea	Online images
+Pokémon, personajes, lugares y medallas. Se descargan cuando hacen falta y se guardan en el dispositivo.	Pokémon, characters, places and Badges. Downloaded when needed and kept on your device.
+Descargando: {0} de {1}	Downloading: {0} of {1}
+Cancelar descarga	Cancel download
+Descargar todos los iconos	Download all icons
+Activa "Imágenes en línea" para poder descargarlos.	Turn on "Online images" to download them.
+No se pudieron descargar {0}. Puedes volver a intentarlo más tarde.	Couldn't download {0}. You can try again later.
+Guardados en el dispositivo: {0}	Saved on the device: {0}
+Borrar iconos guardados	Delete saved icons
+Copias automáticas	Auto backups
+Nunca	Never
+Cada cierto tiempo SaveDex guarda una copia de las partidas que hayan cambiado. Se hace en el dispositivo, sin conexión y sin gastar batería cuando está baja.	From time to time SaveDex backs up saves that have changed. It happens on your device, offline, and not when the battery is low.
+Avanzado	Advanced
+Modo avanzado	Advanced mode
+Editar Pokémon, ver si son legales y corregirlos.	Edit Pokémon, check if they're legal and fix them.
+Los Pokémon creados o modificados pueden no ser admitidos en juegos en línea ni en intercambios. Hazlo sabiendo lo que haces.	Created or modified Pokémon may be rejected in online play and trades. Only do this if you know what you're doing.
+Acceso al almacenamiento	Storage access
+Concedido: SaveDex puede leer y escribir las partidas del dispositivo.	Granted: SaveDex can read and write the saves on this device.
+Limitado a la carpeta que elegiste.	Limited to the folder you picked.
+Sin acceso todavía. Puedes añadir archivos sueltos igualmente.	No access yet. You can still add single files.
+Elegir carpeta	Pick folder
+Un recorrido por todo lo que hace SaveDex, con partidas de ejemplo. Las tuyas no se tocan.	A tour of everything SaveDex does, using demo saves. Yours aren't touched.
+Ver el tutorial	View tutorial
+Acerca de	About
+SaveDex {0}. Software libre con licencia GPLv3.	SaveDex {0}. Free software under the GPLv3 license.
+Ver el código fuente	View source code
+La lectura y escritura de partidas usa PKHeX.Core, de kwsch (GPLv3).	Save reading and writing uses PKHeX.Core by kwsch (GPLv3).
+Las imágenes no vienen con la app. Se descargan de PokeAPI, los proyectos pret, Pokémon Showdown, Pokémon Database, WikiDex, PokéWiki y Serebii, y pertenecen a sus dueños.	Images aren't bundled with the app. They're downloaded from PokeAPI, the pret projects, Pokémon Showdown, Pokémon Database, WikiDex, PokéWiki and Serebii, and belong to their owners.
+La tipografía SaveDex Pixel deriva de Press Start 2P y Fusion Pixel (licencia SIL OFL 1.1). Música y sonidos propios.	The SaveDex Pixel font is derived from Press Start 2P and Fusion Pixel (SIL OFL 1.1 license). Original music and sounds.
+Herramienta no oficial. No está afiliada, respaldada ni patrocinada por Nintendo, The Pokémon Company, Game Freak ni Creatures.	Unofficial tool. Not affiliated with, endorsed or sponsored by Nintendo, The Pokémon Company, Game Freak or Creatures.
+Aquí puedes tener varias partidas de este juego. El emulador usa la activa; al pulsar Jugar en otra, pasa a ser la activa.	You can keep several saves of this game here. The emulator uses the active one; tap Play on another and it becomes active.
+Todavía no hay partidas de este juego.	There are no saves for this game yet.
+Cargando el historial…	Loading history…
+Esta partida aún no tiene copias.	This save has no backups yet.
+Copia del {0}	Backup from {0}
+Copiar ahora	Back up now
+Ocultar historial	Hide history
+Historial	History
+Renombrar	Rename
+Gen. {0} · {1}	Gen {0} · {1}
+Elige este perfil para empezar una partida desde cero en {0}.	Pick this profile to start a new game from scratch in {0}.
+"{0}": guarda en el juego para empezar.	"{0}": save in-game to begin.
+Guarda en el juego para empezar.	Save in-game to begin.
+No se pudo leer esta copia.	Couldn't read this backup.
+guardada el {0}	saved on {0}
+Tus partidas, sus copias y tus Pokémon, a salvo en tu dispositivo.	Your saves, their backups and your Pokémon, safe on your device.
+Aún no hay Pokémon guardados. Envía alguno desde una de tus partidas.	No Pokémon stored yet. Send one from one of your saves.
+1 Pokémon guardado a buen recaudo.	1 Pokémon safely stored.
+{0} Pokémon guardados a buen recaudo.	{0} Pokémon safely stored.
+Ábrela para leer los datos del entrenador y del equipo.	Open it to read the Trainer and party info.
+Tiempo	Time
+Dinero	Money
+Capturados	Caught
+Huevo	Egg
+Nv. {0}	Lv. {0}
+SaveDex busca los guardados que tus emuladores escriben en el dispositivo. Nada sale de él.	SaveDex looks for the saves your emulators write to the device. Nothing leaves it.
+Elige destino	Pick a target
+Escaparate	Showcase
+Controles	Controls
+Dos pantallas detectadas	Two screens detected
+Una pantalla detectada	One screen detected
+Cruceta para moverte · A elegir · B atrás · Y opciones · Select medallas. X juega en la biblioteca y coge o suelta en las cajas; L y R cambian de caja.	D-pad to move · A select · B back · Y options · Select Badges. X plays in the library and grabs or drops in Boxes; L and R change Box.
+¡Copiado!	Copied!
+¡Transferido!	Transferred!
+{0} ya está en {1}. El original sigue en su sitio.	{0} is now in {1}. The original is still in place.
+Elige primero un Pokémon en las cajas de un juego.	First pick a Pokémon in a game's Boxes.
+Equipo, posición {0}	Party, position {0}
+Caja {0}, casilla {1}	Box {0}, slot {1}
+Se queda en {0}	Stays in {0}
+Sale de {0}	Leaves {0}
+¿A qué juego se copia?	Copy to which game?
+¿A qué juego va?	Which game is it going to?
+No hay ninguna partida a la que copiar.	There's no save to copy to.
+No hay otra partida a la que enviar. Añade una desde el inicio.	There's no other save to send to. Add one from the home screen.
+¿En cuál de sus partidas?	Which of its saves?
+Se activará	Will activate
+Elige el juego de destino.	Choose the target game.
+, en «{0}»	, in "{0}"
+ Antes se activará esa partida.	 That save will be activated first.
+Se copiará {0} a {1}{2}. El original se queda en {3}.{4} Primero se guarda una copia de seguridad.	{0} will be copied to {1}{2}. The original stays in {3}.{4} A backup is made first.
+{0} saldrá de {1} y llegará a {2}{3}.{4} Primero se guarda una copia de las dos partidas.	{0} will leave {1} and arrive in {2}{3}.{4} Both saves are backed up first.
+No se pudo copiar: {0}	Couldn't copy: {0}
+No se pudo transferir: {0}	Couldn't transfer: {0}
+Ojo: al no pasar por HOME, en {0} saldrá como ilegal en la revisión de legalidad.	Heads up: since it skips HOME, it will show as illegal in the legality check in {0}.
+Generación {0} · Entrenador {1}	Generation {0} · Trainer {1}
+Generación {0}	Generation {0}
+Preparando el taller…	Setting up the workshop…
+No se pudieron cargar las opciones de este juego.	Couldn't load this game's options.
+Normal	Normal
+Forma {0}	Form {0}
+Especie	Species
+Elegir…	Choose…
+Forma	Form
+Apodo (opcional)	Nickname (optional)
+Nivel	Level
+Movimiento {0}	Move {0}
+Variocolor	Shiny
+Legalizar	Make legal
+Guardar cambios	Save changes
+Elige una especie para empezar.	Choose a species to begin.
+Legalizando…	Making legal…
+Valores individuales (IV, máx. {0})	Individual values (IVs, max {0})
+Puntos de esfuerzo (EV): {0} de {1}	Base points (EVs): {0} of {1}
+{0}: {1}, de {2} a {3}	{0}: {1}, from {2} to {3}
+Buscar: {0}	Search: {0}
+Buscar	Search
+No hay resultados.	No results.
+Añade una partida para ver su Pokédex.	Add a save to see its Pokédex.
+Leyendo su Pokédex…	Reading its Pokédex…
+Capturado	Caught
+Vistos {0}/{1} · Capturados {2}/{1} · {3}%	Seen {0}/{1} · Caught {2}/{1} · {3}%
+sin registrar	not registered
+Visto, aún sin capturar	Seen, not caught yet
+Aún no lo has visto en ninguna partida.	You haven't seen it in any save yet.
+Registrado en	Registered in
+Solo visto	Seen only
+en el equipo: {0}	in party: {0}
+Abriendo la Pokédex…	Opening the Pokédex…
+Esta partida aún no tiene Pokédex.	This save doesn't have a Pokédex yet.
+Ningún Pokémon cumple este filtro.	No Pokémon match this filter.
+Ficha	Entry
+Página	Page
+Filtro	Filter
+Ese hueco del banco ya está ocupado.	That Bank slot is already taken.
+El banco está lleno ({0} criaturas).	The Bank is full ({0} Pokémon).
+Caja del banco fuera de rango: {0}	Bank Box out of range: {0}
+Hueco del banco fuera de rango: {0}	Bank slot out of range: {0}
+Este juego no tiene ninguna ruta de guardado.	This game has no save path.
+No se pudo abrir el archivo de guardado.	Couldn't open the save file.
+No hay permiso para leer este guardado. Vuelve a importarlo.	No permission to read this save. Import it again.
+No se pudo abrir el guardado para escribir.	Couldn't open the save for writing.
+No hay permiso para escribir este guardado (solo se puede leer).	No permission to write to this save (it's read only).
+Este proveedor de archivos no permite escribir el guardado.	This file provider doesn't allow writing the save.
+La ruta del guardado no es un archivo.	The save path isn't a file.
+El archivo es demasiado grande para ser un guardado.	The file is too large to be a save.
+Ruta de guardado no válida.	Invalid save path.
+No se pudo acceder a la carpeta del guardado.	Couldn't access the save folder.
+No se puede conservar el acceso a este archivo. Cópialo a la memoria del dispositivo e impórtalo desde allí.	Access to this file can't be kept. Copy it to your device's storage and import it from there.
+Centro Pokémon	Pokémon Center
+Tienda	Poké Mart
+Gimnasio	Gym
+Caja {0}	Box {0}
+Partida principal	Main save
+Partida anterior	Previous save
+No se encontró el slot de guardado.	Save slot not found.
+El slot indicado no pertenece a este juego.	That slot doesn't belong to this game.
+No se encontró ningún archivo de guardado en {0}	No save file found in {0}
+El archivo de guardado está vacío (partida nueva sin guardar todavía); no se ha copiado.	The save file is empty (new game not saved yet); no backup was made.
+El archivo de guardado está vacío.	The save file is empty.
+No se encontró la partida.	Save not found.
+No puedes borrar la partida activa. Activa otra partida primero y vuelve a intentarlo.	You can't delete the active save. Activate another one first and try again.
+El juego no tiene ningún slot activo.	The game has no active slot.
+No se pudo exportar la criatura	Couldn't export the Pokémon
+No hay ninguna criatura en ese hueco.	There's no Pokémon in that slot.
+No se pudo vaciar el hueco del guardado.	Couldn't empty the slot in the save.
+No hay espacio en el banco	No space in the Bank
+No se pudo verificar la copia en el banco. No se ha modificado el guardado.	Couldn't verify the copy in the Bank. The save wasn't changed.
+{0} La criatura se mantiene a salvo en el banco.	{0} The Pokémon stays safe in the Bank.
+ Ha quedado una copia de la criatura en el banco.	 A copy of the Pokémon was left in the Bank.
+No se pudo preparar el cambio	Couldn't prepare the change
+No se puede aplicar ese cambio: el hueco está vacío o los datos no valen para este juego.	That change can't be applied: the slot is empty or the data isn't valid for this game.
+Error inesperado: {0}	Unexpected error: {0}
+No se pudo leer el archivo de guardado	Couldn't read the save file
+No se encontró el archivo de guardado.	Save file not found.
+Error al editar el guardado	Error editing the save
+No se pudo crear la copia de seguridad previa; no se ha modificado nada	Couldn't make a backup first; nothing was changed
+El nombre del slot no puede estar vacío.	The slot name can't be empty.
+No se encontró la versión de guardado.	Save version not found.
+error desconocido	unknown error
+La copia de seguridad no se pudo verificar.	The backup couldn't be verified.
+Falta el archivo de copia de seguridad de esta versión. No se ha modificado el guardado real.	This version's backup file is missing. The real save wasn't changed.
+La copia de seguridad está dañada (el hash no coincide). No se ha modificado el guardado real.	The backup is corrupted (hash mismatch). The real save wasn't changed.
+No se pudo leer el guardado antes de escribir: {0}. No se ha modificado.	Couldn't read the save before writing: {0}. It wasn't changed.
+El guardado cambió mientras se procesaba (¿está abierto el emulador?). No se ha modificado; vuelve a intentarlo.	The save changed while processing (is the emulator open?). It wasn't modified; try again.
+No se pudo escribir el archivo de guardado: {0}. 	Couldn't write the save file: {0}. 
+La verificación de integridad tras escribir falló. 	The integrity check after writing failed. 
+No había archivo previo que restaurar.	There was no previous file to restore.
+El archivo original está intacto.	The original file is intact.
+No se pudo restaurar el archivo original automáticamente, pero la copia previa está a salvo en SaveDex.	Couldn't restore the original file automatically, but the earlier backup is safe in SaveDex.
+No se encontró el juego de origen.	Source game not found.
+El juego de origen no tiene ningún slot activo.	The source game has no active slot.
+No se encontró el juego de destino.	Target game not found.
+El juego de destino no tiene ningún slot activo.	The target game has no active slot.
+El slot de destino no pertenece a ese juego.	The target slot doesn't belong to that game.
+El origen y el destino son la misma partida. Elige otro slot u otro juego.	Source and target are the same save. Choose another slot or game.
+Los dos juegos usan el mismo archivo de guardado. No se puede transferir.	Both games use the same save file. Can't transfer.
+El slot de destino no tiene ninguna versión guardada todavía.	The target slot has no saved version yet.
+No se pudo abrir el slot de destino	Couldn't open the target slot
+No se pudo vaciar el hueco de origen.	Couldn't empty the source slot.
+No se pudo leer la partida de destino	Couldn't read the target save
+No se reconoce la partida de destino.	The target save isn't recognized.
+No hay ningún hueco libre en las cajas de destino.	There are no free slots in the target Boxes.
+No se pudo colocar la criatura en el destino.	Couldn't place the Pokémon in the target.
+{0} La criatura sigue en la partida de origen.	{0} The Pokémon is still in the source save.
+No se pudo activar el slot de destino: {0}.	Couldn't activate the target slot: {0}.
+{0} La criatura está a salvo en el destino; revisa la partida de origen.	{0} The Pokémon is safe in the target; check the source save.
+la versión vaciada no quedó registrada	the emptied version wasn't recorded
+No se pudo vaciar el slot de origen: {0}.	Couldn't empty the source slot: {0}.
+{0} No se ha transferido nada.	{0} Nothing was transferred.
+{0} No se pudo deshacer el destino: la criatura puede estar en las dos partidas.	{0} Couldn't undo the target: the Pokémon may be in both saves.
+No se encontró la criatura en el banco.	Pokémon not found in the Bank.
+No se pudo colocar la criatura en el guardado.	Couldn't place the Pokémon in the save.
+ La criatura sigue en el banco: revisa la partida antes de volver a sacarla.	 The Pokémon is still in the Bank: check the save before taking it out again.
+No se pudo retirar la criatura del banco ({0}). Se ha deshecho el cambio.	Couldn't remove the Pokémon from the Bank ({0}). The change was undone.
+La criatura llegó a la partida, pero sigue también en el banco: {0}	The Pokémon reached the save, but it's also still in the Bank: {0}
+No hay forma oficial de pasar un {0} a este juego ({1}).	There's no official way to move {0} to this game ({1}).
+Error inesperado al editar el guardado.	Unexpected error while editing the save.
+El archivo no es un guardado reconocido.	The file isn't a recognized save.
+La lista de cambios está vacía.	The change list is empty.
+Lista de cambios no válida: {0}	Invalid change list: {0}
+La lista de cambios no es válida.	The change list isn't valid.
+El cambio {0} no es válido.	Change {0} isn't valid.
+El cambio {0} no indica la operación.	Change {0} doesn't specify the operation.
+No se pudo generar el guardado: {0}	Couldn't generate the save: {0}
+El guardado generado no tiene el tamaño original.	The generated save isn't the original size.
+El guardado generado no se puede volver a leer.	The generated save can't be read back.
+Hueco de origen no válido.	Invalid source slot.
+Hueco de destino no válido.	Invalid target slot.
+El equipo de este juego no se puede modificar.	This game's party can't be changed.
+El hueco de origen está vacío.	The source slot is empty.
+Ese hueco del equipo no existe todavía.	That party slot doesn't exist yet.
+El equipo no puede tener huecos vacíos.	The party can't have empty slots.
+El equipo no puede quedarse sin ningún Pokémon que no sea un huevo.	The party must keep at least one Pokémon that isn't an Egg.
+Hueco no válido.	Invalid slot.
+El hueco ya está vacío.	The slot is already empty.
+Faltan los datos de la criatura.	The Pokémon data is missing.
+Falta el formato de la criatura.	The Pokémon format is missing.
+Ese hueco del equipo está ocupado.	That party slot is taken.
+El hueco de destino está ocupado.	The target slot is taken.
+Los datos de la criatura están dañados.	The Pokémon data is corrupted.
+Los datos de la criatura no se pueden leer.	The Pokémon data can't be read.
+No se puede pasar entre una edición japonesa y una internacional.	Can't move between a Japanese and an international version.
+Un huevo no se puede pasar a un juego de otro formato.	An Egg can't be moved to a game with a different format.
+Esa especie o forma no existe en el juego de destino.	That species or form doesn't exist in the target game.
+El hueco está vacío; no hay nada que sustituir.	The slot is empty; there's nothing to replace.
+La criatura no es del formato de este guardado.	The Pokémon doesn't match this save's format.
+Esa especie o forma no existe en este juego.	That species or form doesn't exist in this game.
+Este juego no permite renombrar cajas.	This game doesn't allow renaming Boxes.
+Número de caja no válido.	Invalid Box number.
+Nombre de caja no válido.	Invalid Box name.
+La caja {0} no existe.	Box {0} doesn't exist.
+Este guardado no tiene equipo.	This save has no party.
+Ese hueco del equipo no existe.	That party slot doesn't exist.
+Este guardado no tiene cajas.	This save has no Boxes.
+Ese hueco no existe.	That slot doesn't exist.
+Ese hueco está bloqueado por el juego.	That slot is locked by the game.
+El componente de guardados no ha respondido.	The save component didn't respond.
+El emulador guarda una región de consola distinta de la del país de origen de este Pokémon. Una consola real no lo hace, pero no indica que el Pokémon esté manipulado.	The emulator stores a console region that differs from this Pokémon's country of origin. A real console doesn't do this, but it doesn't mean the Pokémon was tampered with.
+Medalla Roca	Boulder Badge
+Medalla Cascada	Cascade Badge
+Medalla Trueno	Thunder Badge
+Medalla Arcoíris	Rainbow Badge
+Medalla Alma	Soul Badge
+Medalla Pantano	Marsh Badge
+Medalla Volcán	Volcano Badge
+Medalla Tierra	Earth Badge
+Medalla Céfiro	Zephyr Badge
+Medalla Colmena	Hive Badge
+Medalla Planicie	Plain Badge
+Medalla Niebla	Fog Badge
+Medalla Tormenta	Storm Badge
+Medalla Mineral	Mineral Badge
+Medalla Glaciar	Glacier Badge
+Medalla Dragón	Rising Badge
+Medalla Piedra	Stone Badge
+Medalla Puño	Knuckle Badge
+Medalla Dinamo	Dynamo Badge
+Medalla Calor	Heat Badge
+Medalla Equilibrio	Balance Badge
+Medalla Pluma	Feather Badge
+Medalla Mente	Mind Badge
+Medalla Lluvia	Rain Badge
+Medalla Lignito	Coal Badge
+Medalla Bosque	Forest Badge
+Medalla Adoquín	Cobble Badge
+Medalla Ciénaga	Fen Badge
+Medalla Reliquia	Relic Badge
+Medalla Mina	Mine Badge
+Medalla Carámbano	Icicle Badge
+Medalla Faro	Beacon Badge
+Medalla Trío	Trio Badge
+Medalla Base	Basic Badge
+Medalla Élitro	Insect Badge
+Medalla Voltio	Bolt Badge
+Medalla Temblor	Quake Badge
+Medalla Jet	Jet Badge
+Medalla Candelizo	Freeze Badge
+Medalla Leyenda	Legend Badge
+Medalla Ponzoña	Toxic Badge
+Medalla Ola	Wave Badge
+Medalla Insecto	Bug Badge
+Medalla Muro	Cliff Badge
+Medalla Lid	Rumble Badge
+Medalla Hoja	Plant Badge
+Medalla Voltaje	Voltage Badge
+Medalla Hada	Fairy Badge
+Medalla Psique	Psychic Badge
+Medalla Iceberg	Iceberg Badge
+Medalla Planta	Grass Badge
+Medalla Agua	Water Badge
+Medalla Fuego	Fire Badge
+Medalla Lucha	Fighting Badge
+Medalla Hielo	Ice Badge
+Medalla Siniestro	Dark Badge
+Kanto	Kanto
+Johto	Johto
+Johto (HeartGold y SoulSilver)	Johto (HeartGold and SoulSilver)
+Hoenn	Hoenn
+Hoenn (Rubí Omega y Zafiro Alfa)	Hoenn (Omega Ruby and Alpha Sapphire)
+Sinnoh	Sinnoh
+Sinnoh (Platino)	Sinnoh (Platinum)
+Teselia	Unova
+Teselia (Negro 2 y Blanco 2)	Unova (Black 2 and White 2)
+Kalos Central	Central Kalos
+Kalos Costera	Coastal Kalos
+Kalos Montañosa	Mountain Kalos
+Alola	Alola
+Alola (Ultrasol y Ultraluna)	Alola (Ultra Sun and Ultra Moon)
+Kanto (Let's Go)	Kanto (Let's Go)
+Galar	Galar
+Isla de la Armadura	Isle of Armor
+Nevada Corona	Crown Tundra
+Hisui	Hisui
+Paldea	Paldea
+Kitakami	Kitakami
+Academia Arándano	Blueberry Academy
+Medalla Roca (Galar)	Rock Badge
+Medalla Dragón (Galar)	Dragon Badge
+Abierta	Open now
+{0} partidas	{0} saves
+ROM guardada	ROM saved
+Elegir la ROM	Choose the ROM
+Copiar y jugar	Copy and play
+¿Llevar la partida a {0}?	Bring this save to {0}?
+SaveDex olvidará esta partida y sus copias guardadas. El archivo del emulador no se toca.	SaveDex will forget this save and its backups. The emulator's file is not touched.
+Está en una carpeta que {0} no lee. SaveDex puede copiarla como una partida más y jugarla. La que hay ahora se guarda antes y no se pierde.	It is in a folder {0} does not read. SaveDex can copy it as one more save and play it. The one there now is backed up first, so nothing is lost.
+Ningún emulador de la consola lee la carpeta de esta partida. Copia el guardado a la carpeta de tu emulador y añádelo desde allí.	No emulator for this console reads the folder of this save. Copy the file to your emulator's folder and add it from there.
+Sellos	Stamps
+Sellos: {0} de {1}	Stamps: {0} of {1}
+Entrenador Pokémon oficial	Official Pokémon Trainer
+Prueba de Melemele superada	Melemele Trial Completion
+Prueba de Akala superada	Akala Trial Completion
+Prueba de Ula-Ula superada	Ula'ula Trial Completion
+Prueba de Poni superada	Poni Trial Completion
+Recorrido insular superado	Island Challenge Completion
+Pokédex de Melemele completada	Melemele Pokédex Completion
+Pokédex de Akala completada	Akala Pokédex Completion
+Pokédex de Ula-Ula completada	Ula'ula Pokédex Completion
+Pokédex de Poni completada	Poni Pokédex Completion
+Pokédex de Alola completada	Alola Pokédex Completion
+50 victorias seguidas en combates individuales	50 Consecutive Single Battle Wins
+50 victorias seguidas en combates dobles	50 Consecutive Double Battle Wins
+50 victorias seguidas en combates múltiples	50 Consecutive Multi Battle Wins
+Dominio del Pokévisor	Poké Finder Pro
+Este archivo no es una copia de SaveDex o está dañado.	This file is not a SaveDex backup, or it is damaged.
+Esta copia es de una versión más nueva de SaveDex. Actualiza la app para abrirla.	This backup comes from a newer version of SaveDex. Update the app to open it.
+La copia no se ha escrito bien. Vuelve a intentarlo.	The backup was not written correctly. Try again.
+Todavía no hay nada que guardar. Añade antes alguna partida.	There is nothing to back up yet. Add a save first.
+{0} no deja que otras apps guarden en él. Usa «Enviar a otra app».	{0} does not let other apps save to it. Use “Send to another app”.
+Esa nube	That cloud
+Guardando todas las partidas…	Backing up every save…
+No se pudo guardar el ZIP	The ZIP could not be saved
+ZIP guardado	ZIP saved
+Leyendo la copia…	Reading the backup…
+No se pudo abrir la copia	The backup could not be opened
+Recuperar esta copia	Recover this backup
+Es del {0} y tiene {1} partidas, {2} versiones y {3} Pokémon en el banco. Se añadirá lo que te falte. No se borra nada ni se tocan los archivos de los emuladores.	Made on {0}. Saves: {1}, versions: {2}, Pokémon in the Bank: {3}. Whatever you are missing will be added. Nothing is deleted and the emulators' files are not touched.
+Recuperar	Recover
+Recuperando la copia…	Recovering the backup…
+No se pudo recuperar la copia	The backup could not be recovered
+Copia recuperada	Backup recovered
+Conectando…	Connecting…
+No se pudo conectar	Could not connect
+No se pudo hacer la primera copia. Se intentará otra vez en cuanto se pueda.	The first backup could not be made. It will be tried again as soon as possible.
+La primera copia ya está hecha. Desde ahora se actualiza sola cuando algo cambie.	The first backup is done. From now on it updates itself when something changes.
+Todavía no hay nada que guardar. La primera copia se hará cuando añadas alguna partida.	There is nothing to back up yet. The first backup will be made when you add a save.
+Conectado: {0}	Connected: {0}
+Copiando a la nube…	Copying to the cloud…
+No se pudo copiar a la nube	Could not copy to the cloud
+Copia en la nube al día	Cloud backup up to date
+Desconectar la nube	Disconnect the cloud
+SaveDex dejará de actualizar la copia. El archivo que ya está en la nube no se borra.	SaveDex will stop updating the backup. The file already in the cloud is not deleted.
+Desconectar	Disconnect
+Están todas tus partidas, con {0} versiones, y el banco.	It holds all your saves, {0} versions in total, and the Bank.
+{0} versiones antiguas no se han podido leer y no están.	Old versions that could not be read and are not included: {0}.
+Ya lo tenías todo: no hacía falta añadir nada.	You already had everything: there was nothing to add.
+Añadido: {0} partidas, {1} versiones y {2} Pokémon del banco.	Added. Saves: {0}, versions: {1}, Bank Pokémon: {2}.
+{0} elementos estaban dañados y no se han podido recuperar.	Damaged items that could not be recovered: {0}.
+Termina antes el tutorial.	Finish the tutorial first.
+No se pudo abrir ese archivo. Comprueba la conexión y vuelve a intentarlo.	That file could not be opened. Check your connection and try again.
+{0} ya no deja escribir en ese archivo, o se ha borrado. Desconecta y vuelve a conectar.	{0} no longer allows writing to that file, or it was deleted. Disconnect and connect again.
+La última copia no se pudo hacer. Se intentará otra vez cuando haya conexión.	The last backup could not be made. It will be tried again when there is a connection.
+Todo en un ZIP	Everything in a ZIP
+Un solo archivo con todas tus partidas, sus versiones y el banco. Sirve para cambiar de dispositivo o reinstalar SaveDex sin perder nada.	A single file with all your saves, their versions and the Bank. Use it to change device or reinstall SaveDex without losing anything.
+Guardar en un ZIP	Save to a ZIP
+Enviar a otra app	Send to another app
+Recuperar de un ZIP	Recover from a ZIP
+Copia en la nube	Cloud backup
+Elige dónde crear la copia: Google Drive o cualquier otra nube que aparezca en el selector de archivos. SaveDex la pondrá al día sola, con Wi-Fi, cada vez que cambie algo.	Choose where to create the backup: Google Drive or any other cloud shown in the file picker. SaveDex will update it on its own, over Wi-Fi, whenever something changes.
+Conectar una nube	Connect a cloud
+Usar una copia que ya tengo	Use a backup I already have
+Si tu nube no aparece, como Proton Drive, que no deja escribir a otras apps, usa «Enviar a otra app» cuando quieras subir una copia.	If your cloud is not there, as with Proton Drive, which does not let other apps write to it, use “Send to another app” whenever you want to upload a backup.
+Todavía no se ha hecho ninguna copia.	No backup has been made yet.
+Última copia: {0} ({1})	Last backup: {0} ({1})
+{0} la ha recibido, pero no ha dejado comprobarla.	{0} received it, but did not let SaveDex check it.
+Este archivo está en el propio dispositivo: si lo pierdes o se estropea, la copia se va con él.	This file is on the device itself: if you lose it or it breaks, the backup goes with it.
+Van todas las versiones que guardaste tú y las {0} últimas automáticas de cada partida.	It holds every version you saved yourself and the last {0} automatic ones of each save.
+Privacidad: sin cuentas, anuncios ni estadísticas. Tus partidas no salen del dispositivo, salvo que conectes tu propia nube. Lo demás que usa internet son las imágenes, y puedes apagarlas arriba.	Privacy: no accounts, ads or analytics. Your saves never leave your device unless you connect your own cloud. The only other use of the internet is images, and you can turn them off above.

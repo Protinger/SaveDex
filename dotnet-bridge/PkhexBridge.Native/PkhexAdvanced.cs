@@ -12,7 +12,8 @@ namespace SaveDex.PkhexBridge.Native;
 /// </summary>
 public static partial class PkhexLogic
 {
-    private const string Language = "es";
+    /// <summary>Language of the legality explanations; every other name is Spanish, the app's own key for translating it.</summary>
+    private static volatile string Language = "es";
     private const long BuildBudgetMs = 1000;
     private const long LegalizeBudgetMs = 3000;
 
@@ -42,6 +43,8 @@ public static partial class PkhexLogic
             if (request.ValueKind != JsonValueKind.Object || !request.TryGetProperty("op", out var op) || op.ValueKind != JsonValueKind.String)
                 return null;
 
+            Language = request.TryGetProperty("language", out var lang) && lang.ValueKind == JsonValueKind.String
+                && GameLanguage.IsLanguageValid(lang.GetString()) ? lang.GetString()! : "es";
             ParseSettings.InitFromSaveFileData(sav);
             // The word filters are console features; DS and GBA games never had them.
             ParseSettings.Settings.WordFilter.CheckWordFilter = sav.Generation >= 6;
@@ -308,8 +311,8 @@ public static partial class PkhexLogic
             : new LegalityAnalysis(pk, source);
 
     private const string RegionExplanation =
-        "El emulador guarda una región de consola distinta de la del país de origen de esta criatura. " +
-        "Una consola real no lo hace, pero no indica que la criatura esté manipulada.";
+        "El emulador guarda una región de consola distinta de la del país de origen de este Pokémon. " +
+        "Una consola real no lo hace, pero no indica que el Pokémon esté manipulado.";
 
     // The 3DS console region and the country of origin, which emulators can pair in ways no console does.
     private static bool IsRegionResult(CheckResult result) =>

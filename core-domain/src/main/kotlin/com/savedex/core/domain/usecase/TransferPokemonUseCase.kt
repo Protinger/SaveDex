@@ -12,6 +12,7 @@ import com.savedex.core.domain.SaveRepository
 import com.savedex.core.domain.SaveSlot
 import com.savedex.core.domain.SaveSummaryStore
 import com.savedex.core.domain.SlotRef
+import com.savedex.core.domain.tr
 
 /**
  * Moves a creature from the live save of `fromGameId` to the first free box
@@ -65,69 +66,69 @@ class TransferPokemonUseCase(
         toSlotId: String?,
         keepOriginal: Boolean,
     ): EditResult {
-        val fromGame = repository.getGame(fromGameId) ?: abort("IO", "No se encontró el juego de origen.")
+        val fromGame = repository.getGame(fromGameId) ?: abort("IO", tr("No se encontró el juego de origen."))
         val fromSlot = repository.getActiveSlot(fromGameId)
-            ?: abort("INTERNAL", "El juego de origen no tiene ningún slot activo.")
-        val toGame = repository.getGame(toGameId) ?: abort("IO", "No se encontró el juego de destino.")
+            ?: abort("INTERNAL", tr("El juego de origen no tiene ningún slot activo."))
+        val toGame = repository.getGame(toGameId) ?: abort("IO", tr("No se encontró el juego de destino."))
         val toActive = repository.getActiveSlot(toGameId)
-            ?: abort("INTERNAL", "El juego de destino no tiene ningún slot activo.")
+            ?: abort("INTERNAL", tr("El juego de destino no tiene ningún slot activo."))
         val target = if (toSlotId == null) {
             toActive
         } else {
             repository.getSlot(toSlotId)?.takeIf { it.gameId == toGame.id }
-                ?: abort("INTERNAL", "El slot de destino no pertenece a ese juego.")
+                ?: abort("INTERNAL", tr("El slot de destino no pertenece a ese juego."))
         }
 
         val sameGame = fromGame.id == toGame.id
         val activate = target.id != toActive.id
         if (sameGame && !activate && !keepOriginal) {
-            abort("UNSUPPORTED", "El origen y el destino son la misma partida. Elige otro slot u otro juego.")
+            abort("UNSUPPORTED", tr("El origen y el destino son la misma partida. Elige otro slot u otro juego."))
         }
-        if (!sameGame && RealPaths.canonical(fromGame.realPath) == RealPaths.canonical(toGame.realPath)) {
-            abort("UNSUPPORTED", "Los dos juegos usan el mismo archivo de guardado. No se puede transferir.")
+        if (!sameGame && RealPaths.identity(fromGame.realPath) == RealPaths.identity(toGame.realPath)) {
+            abort("UNSUPPORTED", tr("Los dos juegos usan el mismo archivo de guardado. No se puede transferir."))
         }
 
         val originBytes = requireLiveSave(realSaveAccess, fromGame.realPath)
         val destLive = if (sameGame) originBytes else requireLiveSave(realSaveAccess, toGame.realPath)
         val baseBytes = if (activate) {
             val version = repository.latestVersion(target.id)
-                ?: abort("UNSUPPORTED", "El slot de destino no tiene ninguna versión guardada todavía.")
-            step("IO", "No se pudo abrir el slot de destino") { readVerifiedBackup(backupStore, version) }
+                ?: abort("UNSUPPORTED", tr("El slot de destino no tiene ninguna versión guardada todavía."))
+            step("IO", tr("No se pudo abrir el slot de destino")) { readVerifiedBackup(backupStore, version) }
         } else {
             destLive
         }
 
-        val exported = step("INTERNAL", "No se pudo exportar la criatura") { saveEditor.export(originBytes, from) }
-            ?: abort("EMPTY_SOURCE", "No hay ninguna criatura en ese hueco.")
+        val exported = step("INTERNAL", tr("No se pudo exportar la criatura")) { saveEditor.export(originBytes, from) }
+            ?: abort("EMPTY_SOURCE", tr("No hay ninguna criatura en ese hueco."))
         val cleared = if (keepOriginal) {
             null
         } else {
             applyEdits(saveEditor, originBytes, listOf(SaveEdit.Clear(from))).also {
-                if (it.contentEquals(originBytes)) abort("INTERNAL", "No se pudo vaciar el hueco de origen.")
+                if (it.contentEquals(originBytes)) abort("INTERNAL", tr("No se pudo vaciar el hueco de origen."))
             }
         }
-        val contents = step("INTERNAL", "No se pudo leer la partida de destino") { saveEditor.inspect(baseBytes) }
-            ?: abort("UNRECOGNISED", "No se reconoce la partida de destino.")
+        val contents = step("INTERNAL", tr("No se pudo leer la partida de destino")) { saveEditor.inspect(baseBytes) }
+            ?: abort("UNRECOGNISED", tr("No se reconoce la partida de destino."))
         val free = contents.boxes.firstNotNullOfOrNull { box ->
             val index = box.slots.indexOfFirst { it == null }
             if (index < 0) null else SlotRef(box.index, index)
-        } ?: abort("OCCUPIED", "No hay ningún hueco libre en las cajas de destino.")
+        } ?: abort("OCCUPIED", tr("No hay ningún hueco libre en las cajas de destino."))
         val filled = applyEdits(saveEditor, baseBytes, listOf(SaveEdit.Put(exported.pkm, exported.format, free)))
-        if (filled.contentEquals(baseBytes)) abort("INTERNAL", "No se pudo colocar la criatura en el destino.")
+        if (filled.contentEquals(baseBytes)) abort("INTERNAL", tr("No se pudo colocar la criatura en el destino."))
 
         if (cleared != null && !sameGame) safetyBackup(repository, backupStore, fromSlot.id, originBytes, clock)
         safetyBackup(repository, backupStore, toActive.id, destLive, clock)
 
         val written = writeAndVerify(realSaveAccess, toGame.realPath, filled, destLive)
         if (written is WriteOutcome.Failed) {
-            abort(written.code, "${written.message} La criatura sigue en la partida de origen.")
+            abort(written.code, tr("{0} La criatura sigue en la partida de origen.", written.message))
         }
         val destination = Destination(toGame, toActive, activate, destLive, filled)
         if (activate) {
             try {
                 repository.setActiveSlot(toGame.id, target.id)
             } catch (e: Exception) {
-                abortAndRevert(destination, "IO", "No se pudo activar el slot de destino: ${e.reason()}.")
+                abortAndRevert(destination, "IO", tr("No se pudo activar el slot de destino: {0}.", e.reason()))
             }
         }
 
@@ -141,7 +142,7 @@ class TransferPokemonUseCase(
                 if (outcome.originalRestored) abortAndRevert(destination, outcome.code, outcome.message)
                 abort(
                     outcome.code,
-                    "${outcome.message} La criatura está a salvo en el destino; revisa la partida de origen.",
+                    tr("{0} La criatura está a salvo en el destino; revisa la partida de origen.", outcome.message),
                 )
             }
             refreshSummary(summaries, saveEditor, fromGame.id, cleared)
@@ -157,10 +158,10 @@ class TransferPokemonUseCase(
             val latest = repository.latestVersion(origin.id)
             if (latest?.id != version.id || latest.hash != Hashing.sha256(cleared)) {
                 repository.deleteVersion(version.id)
-                error("la versión vaciada no quedó registrada")
+                error(tr("la versión vaciada no quedó registrada"))
             }
         } catch (e: Exception) {
-            abortAndRevert(destination, "IO", "No se pudo vaciar el slot de origen: ${e.reason()}.")
+            abortAndRevert(destination, "IO", tr("No se pudo vaciar el slot de origen: {0}.", e.reason()))
         }
     }
 
@@ -170,8 +171,8 @@ class TransferPokemonUseCase(
             if (destination.activated) {
                 runCatching { repository.setActiveSlot(destination.game.id, destination.previousActive.id) }
             }
-            abort(code, "$message No se ha transferido nada.")
+            abort(code, tr("{0} No se ha transferido nada.", message))
         }
-        abort(code, "$message No se pudo deshacer el destino: la criatura puede estar en las dos partidas.")
+        abort(code, tr("{0} No se pudo deshacer el destino: la criatura puede estar en las dos partidas.", message))
     }
 }

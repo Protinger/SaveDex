@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.savedex.app.audio.Sfx
+import com.savedex.app.tutorial.TutorialEvent
 import com.savedex.app.ui.screens.friendlyEditError
 import com.savedex.core.domain.EditResult
 import com.savedex.core.domain.Game
@@ -21,6 +22,7 @@ import kotlinx.coroutines.withContext
 
 private const val PREFS_NAME = "savedex_app_prefs"
 private const val KEY_WRITE_WARNING_SHOWN = "write_warning_shown"
+private const val KEY_PREFERRED = "preferred_saves"
 private const val TOAST_MILLIS = 2_600L
 private val DETAILED_CODES = setOf("IO", "VERIFY_FAILED", "BOXES_FULL")
 
@@ -40,13 +42,32 @@ abstract class AppViewModelBase(
     private var sparkleSeq = 0L
     protected var lastSparkledKey: String? = null
 
+    /** The saves the user last chose, one per title at most: each leads its title in the library. */
+    protected val preferredSaves = MutableStateFlow(prefs.getStringSet(KEY_PREFERRED, null).orEmpty().toSet())
+
+    /** Makes [gameId] the save its title shows and plays from now on. */
+    protected fun prefer(gameId: String) {
+        val family = current.familyOf(gameId) ?: return
+        if (inTutorial || family.members.size < 2) return
+        val chosen = preferredSaves.value - family.members.map { it.id }.toSet() + gameId
+        if (chosen == preferredSaves.value) return
+        preferredSaves.value = chosen
+        prefs.edit().putStringSet(KEY_PREFERRED, chosen).apply()
+    }
+
     abstract fun navigateTo(route: AppRoute)
     abstract fun navigateBack(): Boolean
     abstract fun openDetailSheet()
     abstract fun startTransfer()
     abstract fun startCopy()
-    abstract fun openCreate(gameId: String)
+    abstract fun openCreate(gameId: String, into: SlotRef? = null)
     abstract fun openEdit(gameId: String, slot: SlotRef)
+
+    /** Hook for the guided tour: something a step may be waiting for has just happened. */
+    protected abstract fun onTutorialEvent(event: TutorialEvent)
+
+    /** The library holds the tour's example games: nothing may leave the app or reach an emulator. */
+    protected abstract val inTutorial: Boolean
 
     fun dismissDialog() {
         mutableState.update { it.copy(dialog = null) }
@@ -93,7 +114,7 @@ abstract class AppViewModelBase(
 
     /** Asks once, ever, to close the emulator before the first write. */
     protected fun withWriteWarning(action: () -> Unit) {
-        if (prefs.getBoolean(KEY_WRITE_WARNING_SHOWN, false)) {
+        if (inTutorial || prefs.getBoolean(KEY_WRITE_WARNING_SHOWN, false)) {
             action()
             return
         }

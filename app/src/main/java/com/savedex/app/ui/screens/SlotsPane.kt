@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import com.savedex.app.AppUiState
 import com.savedex.app.AppViewModel
 import com.savedex.app.slotContents
+import com.savedex.app.whereLabel
 import com.savedex.app.ui.components.SdButton
 import com.savedex.app.ui.components.SdButtonStyle
 import com.savedex.app.ui.components.SdIcon
@@ -31,6 +32,8 @@ import com.savedex.app.ui.components.SdPanel
 import com.savedex.app.ui.components.glassCell
 import com.savedex.app.ui.theme.SaveDexColors
 import com.savedex.core.domain.SaveSlot
+import com.savedex.core.domain.slotLabel
+import com.savedex.core.domain.tr
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -47,12 +50,12 @@ internal fun SlotsPane(state: AppUiState, vm: AppViewModel, modifier: Modifier =
         item(key = "header") {
             SdPanel(Modifier.fillMaxWidth()) {
                 Text(
-                    text = "Cada slot es una partida aparte de este juego. La activa es la que usa el emulador. Con Jugar se activa y se abre el emulador.",
+                    text = tr("Aquí puedes tener varias partidas de este juego. El emulador usa la activa; al pulsar Jugar en otra, pasa a ser la activa."),
                     style = MaterialTheme.typography.bodyMedium,
                     color = SaveDexColors.Ink,
                 )
                 SdButton(
-                    text = "Nuevo slot",
+                    text = tr("Nueva partida"),
                     onClick = { vm.openCreateSlotDialog() },
                     enabled = enabled,
                     icon = SdIcon.Add,
@@ -64,7 +67,7 @@ internal fun SlotsPane(state: AppUiState, vm: AppViewModel, modifier: Modifier =
             item(key = "empty") {
                 SdPanel(Modifier.fillMaxWidth()) {
                     Text(
-                        text = "Todavía no hay slots para este juego.",
+                        text = tr("Todavía no hay partidas de este juego."),
                         style = MaterialTheme.typography.bodyLarge,
                         color = SaveDexColors.Ink,
                     )
@@ -81,7 +84,7 @@ internal fun SlotsPane(state: AppUiState, vm: AppViewModel, modifier: Modifier =
                 if (versions.isNullOrEmpty()) {
                     item(key = "no-versions-${slot.id}") {
                         Text(
-                            text = if (versions == null) "Cargando el historial…" else "Este slot aún no tiene copias.",
+                            text = if (versions == null) tr("Cargando el historial…") else tr("Esta partida aún no tiene copias."),
                             style = MaterialTheme.typography.bodyMedium,
                             color = SaveDexColors.Ink,
                             modifier = Modifier
@@ -105,14 +108,14 @@ internal fun SlotsPane(state: AppUiState, vm: AppViewModel, modifier: Modifier =
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
                             Text(
-                                text = "Copia del $date",
+                                text = tr("Copia del {0}", date),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = SaveDexColors.Ink,
                                 modifier = Modifier.weight(1f),
                             )
                             SdButton(
-                                text = "Restaurar",
-                                onClick = { vm.requestRestoreVersion(slot.id, version.id, date) },
+                                text = tr("Restaurar"),
+                                onClick = { vm.requestRestoreVersion(slot, version.id, date) },
                                 style = SdButtonStyle.Secondary,
                                 enabled = enabled,
                                 icon = SdIcon.History,
@@ -129,22 +132,25 @@ internal fun SlotsPane(state: AppUiState, vm: AppViewModel, modifier: Modifier =
 @Composable
 private fun SlotCard(slot: SaveSlot, state: AppUiState, expanded: Boolean, enabled: Boolean, vm: AppViewModel) {
     val preview = state.slotPreviews[slot.id]
+    val several = (state.familyOf(slot.gameId)?.members?.size ?: 1) > 1
+    val where = state.games.firstOrNull { several && it.id == slot.gameId }?.whereLabel()
+    val elsewhere = slot.gameId != state.gameScreen.gameId
     SdPanel(Modifier.fillMaxWidth().onFocusChanged { if (it.hasFocus) vm.focusSlot(slot.id) }) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
-                text = slot.name,
+                text = slotLabel(slot.name),
                 style = MaterialTheme.typography.titleLarge,
                 color = SaveDexColors.Ink,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
             )
-            if (slot.isActive) {
+            if (slot.isActive && !elsewhere) {
                 Text(
-                    text = "Activa",
+                    text = if (several) tr("Abierta") else tr("Activa"),
                     style = MaterialTheme.typography.labelMedium,
                     color = SaveDexColors.InkOnBright,
                     modifier = Modifier
@@ -154,9 +160,18 @@ private fun SlotCard(slot: SaveSlot, state: AppUiState, expanded: Boolean, enabl
                 )
             }
         }
+        if (where != null) {
+            Text(
+                text = where,
+                style = MaterialTheme.typography.titleSmall,
+                color = SaveDexColors.Ink,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
         val summary = when {
             preview == null -> null
-            preview.isNewGame -> "Nueva partida · guarda en el juego para empezar"
+            preview.isNewGame -> tr("Nueva partida · guarda en el juego para empezar")
             else -> state.slotContents(slot)?.let { c ->
                 listOf(c.trainerName, c.playTime, preview.savedAtMillis?.let(::formatDateTime))
                     .filter { !it.isNullOrBlank() }.joinToString(" · ")
@@ -180,41 +195,49 @@ private fun SlotCard(slot: SaveSlot, state: AppUiState, expanded: Boolean, enabl
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             SdButton(
-                text = "Jugar",
+                text = tr("Jugar"),
                 onClick = { vm.playSlot(slot.gameId, slot.id) },
                 enabled = enabled,
                 icon = SdIcon.Play,
             )
+            if (slot.isActive && elsewhere) {
+                SdButton(
+                    text = tr("Abrir"),
+                    onClick = { vm.openSibling(slot.gameId) },
+                    enabled = enabled,
+                    icon = SdIcon.Box,
+                )
+            }
             if (slot.isActive) {
                 SdButton(
-                    text = "Copiar ahora",
-                    onClick = { vm.backupActiveSlot() },
+                    text = tr("Copiar ahora"),
+                    onClick = { vm.backupActiveSlot(slot) },
                     enabled = enabled,
                     icon = SdIcon.Save,
                 )
             } else {
                 SdButton(
-                    text = "Activar",
+                    text = tr("Activar"),
                     onClick = { vm.requestActivateSlot(slot) },
                     enabled = enabled,
                     icon = SdIcon.Swap,
                 )
             }
             SdButton(
-                text = if (expanded) "Ocultar historial" else "Historial",
+                text = if (expanded) tr("Ocultar historial") else tr("Historial"),
                 onClick = { vm.toggleSlotHistory(slot.id) },
                 style = SdButtonStyle.Secondary,
                 icon = SdIcon.History,
             )
             SdButton(
-                text = "Renombrar",
+                text = tr("Renombrar"),
                 onClick = { vm.openRenameSlotDialog(slot) },
                 style = SdButtonStyle.Ghost,
                 enabled = enabled,
                 icon = SdIcon.Edit,
             )
             SdButton(
-                text = "Borrar",
+                text = tr("Borrar"),
                 onClick = { vm.requestDeleteSlot(slot) },
                 style = SdButtonStyle.Danger,
                 enabled = enabled,

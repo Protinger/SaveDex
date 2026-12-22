@@ -10,6 +10,7 @@ import com.savedex.core.domain.SaveEditor
 import com.savedex.core.domain.SaveRepository
 import com.savedex.core.domain.SaveSummaryStore
 import com.savedex.core.domain.SlotRef
+import com.savedex.core.domain.tr
 
 /**
  * Changes the creature at `slot` of the live save of `gameId` to match `draft`, keeping everything the draft
@@ -32,12 +33,12 @@ class EditPokemonUseCase(
         writeLock.withLock { editOperation { edit(gameId, slot, draft) } }
 
     private suspend fun edit(gameId: String, slot: SlotRef, draft: PokemonDraft): EditResult {
-        val game = repository.getGame(gameId) ?: abort("IO", "No se encontró el juego.")
+        val game = repository.getGame(gameId) ?: abort("IO", tr("No se encontró el juego."))
         val activeSlot = repository.getActiveSlot(gameId)
-            ?: abort("INTERNAL", "El juego no tiene ningún slot activo.")
+            ?: abort("INTERNAL", tr("El juego no tiene ningún slot activo."))
         val fresh = requireLiveSave(realSaveAccess, game.realPath)
-        val modified = step("INTERNAL", "No se pudo preparar el cambio") { advancedTools.modify(fresh, slot, draft) }
-            ?: abort("INCOMPATIBLE", "No se puede aplicar ese cambio: el hueco está vacío o los datos no valen para este juego.")
+        val modified = step("INTERNAL", tr("No se pudo preparar el cambio")) { advancedTools.modify(fresh, slot, draft) }
+            ?: abort("INCOMPATIBLE", tr("No se puede aplicar ese cambio: el hueco está vacío o los datos no valen para este juego."))
         val edited = applyEdits(
             saveEditor,
             fresh,

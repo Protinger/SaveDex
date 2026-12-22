@@ -29,8 +29,6 @@ import androidx.compose.ui.unit.IntSize
 import com.savedex.app.ui.theme.LocalReduceMotion
 import com.savedex.app.ui.theme.rememberAmbientSeconds
 import com.savedex.core.domain.PokemonInfo
-import kotlin.math.floor
-import kotlin.math.min
 import kotlin.math.roundToInt
 import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CoroutineScope
@@ -51,6 +49,8 @@ internal class BattleImage(
     val frames: List<ImageBitmap>,
     val delaysMs: IntArray,
     val smooth: Boolean = false,
+    /** Side of the canvas the game drew this picture on; says how big the creature is next to others. */
+    val canvasSide: Int = maxOf(width, height),
 ) {
     val animated: Boolean get() = frames.size > 1
     val totalMs: Int = delaysMs.sum()
@@ -143,6 +143,8 @@ internal object BattleImages {
                 first.height,
                 frames.map { Bitmap.createBitmap(it.pixels, it.width, it.height, Bitmap.Config.ARGB_8888).asImageBitmap() },
                 gif.delaysMs,
+                // The GIFs come cropped to each creature, so the size of the original canvas is a constant.
+                canvasSide = GEN5_CANVAS,
             )
         }
         val options = BitmapFactory.Options().apply {
@@ -161,17 +163,12 @@ internal object BattleImages {
         BattlePixels.clearEdgeBackdrop(pixels, width, height)
         val picture = trim(listOf(BoxIconPixels.Picture(width, height, pixels))).first()
         val clean = Bitmap.createBitmap(picture.pixels, picture.width, picture.height, Bitmap.Config.ARGB_8888)
-        return BattleImage(picture.width, picture.height, listOf(clean.asImageBitmap()), intArrayOf(0), BattleSprites.isSmooth(url))
+        return BattleImage(picture.width, picture.height, listOf(clean.asImageBitmap()), intArrayOf(0), BattleSprites.isSmooth(url), maxOf(width, height))
     }
 
-    /**
-     * Drops the empty frame around the creature so it fills its slot, but never below 60 % of the original side:
-     * small creatures stay smaller than big ones, as in the game.
-     */
-    private fun trim(frames: List<BoxIconPixels.Picture>): List<BoxIconPixels.Picture> {
-        val first = frames.firstOrNull() ?: return frames
-        return BoxIconPixels.trimToContent(frames, minSide = (maxOf(first.width, first.height) * 0.6f).toInt())
-    }
+    /** Drops the empty frame around the creature: [BattlePixels.scaleFor] decides its size from what is left. */
+    private fun trim(frames: List<BoxIconPixels.Picture>): List<BoxIconPixels.Picture> =
+        BoxIconPixels.trimToContent(frames, minSide = 1)
 }
 
 /** Battle picture candidates for [info] in game [gameCode]: eggs use the game's egg, others the species sprite. */
@@ -195,7 +192,11 @@ internal fun PrefetchBattleSprites(gameCode: String?, creatures: List<PokemonInf
     }
 }
 
-private const val NOMINAL_SIDE = 96
+/** An egg is small next to a grown creature, and its picture fills the canvas. */
+internal const val EGG_SHARE = 0.68f
+
+/** Side of the canvas Gen 5 draws its battle sprites on. */
+private const val GEN5_CANVAS = 96
 
 /**
  * The battle front sprite a Gen 1-5 game shows for [info], taken from the game [gameCode] it lives in. Gen 1-4 are
@@ -244,21 +245,19 @@ internal fun BattleCreatureSprite(
     }
     val running = shown.animated && !LocalReduceMotion.current
     val seconds = rememberAmbientSeconds(running)
-    val gif = shown.animated
     val smooth = shown.smooth
     Box(described, contentAlignment = Alignment.Center) {
         Canvas(Modifier.fillMaxSize()) {
             // The clock is read here, so a new frame only redraws this canvas.
             val frame = if (running) shown.frameAt((seconds.floatValue * 1000f).toLong()) else 0
-            val ownFit = min(size.width / shown.width, size.height / shown.height)
-            // Gen 5 GIFs are cropped to each creature, so scale them by the usual 96 px canvas to keep sizes true.
-            val fit = if (gif) min(ownFit, min(size.width, size.height) / NOMINAL_SIDE) else ownFit
-            if (fit <= 0f) return@Canvas
-            val scale = if (fit >= 1f && !smooth) floor(fit) else fit
+            val scale = BattlePixels.scaleFor(shown.width, shown.height, shown.canvasSide, size.width, size.height) *
+                if (info.egg) EGG_SHARE else 1f
+            if (scale <= 0f) return@Canvas
             val drawW = (shown.width * scale).roundToInt()
             val drawH = (shown.height * scale).roundToInt()
             val left = ((size.width - drawW) / 2f).roundToInt()
-            val top = if (gif) (size.height * 0.9f - drawH).roundToInt().coerceAtLeast(0) else ((size.height - drawH) / 2f).roundToInt()
+            // Every game's creatures stand on the same line.
+            val top = (size.height * 0.97f - drawH).roundToInt().coerceAtLeast(0)
             drawImage(
                 image = shown.frames[frame],
                 srcOffset = IntOffset.Zero,

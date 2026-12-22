@@ -10,6 +10,8 @@ import com.savedex.core.domain.SaveContents
 import com.savedex.core.domain.SaveRepository
 import com.savedex.core.domain.SaveSlot
 import com.savedex.core.domain.SaveSummaryStore
+import com.savedex.core.domain.msg
+import com.savedex.core.domain.tr
 import java.util.UUID
 import kotlinx.coroutines.flow.first
 
@@ -34,12 +36,13 @@ class CreateGameUseCase(
         generation: Int,
         sourceEmulator: Emulator,
         realPath: String,
-        initialSlotName: String = "Partida principal",
+        initialSlotName: String = msg("Partida principal"),
         contents: SaveContents? = null,
     ): Game = writeLock.withLock {
-        val path = RealPaths.canonical(realPath)
+        val path = RealPaths.identity(realPath)
         val registered = repository.observeGames().first()
-            .firstOrNull { RealPaths.canonical(it.realPath) == path }
+            .firstOrNull { RealPaths.identity(it.realPath) == path }
+            ?.let { reachThrough(it, realPath) }
         val game = registered
             ?: register(title, generation, sourceEmulator, realPath, initialSlotName)
         if (contents != null) {
@@ -56,9 +59,9 @@ class CreateGameUseCase(
         initialSlotName: String,
     ): Game {
         val bytes = checkNotNull(realSaveAccess.read(realPath)) {
-            "No se encontró ningún archivo de guardado en $realPath"
+            tr("No se encontró ningún archivo de guardado en {0}", realPath)
         }
-        check(bytes.isNotEmpty()) { "El archivo de guardado está vacío." }
+        check(bytes.isNotEmpty()) { tr("El archivo de guardado está vacío.") }
         val hash = Hashing.sha256(bytes)
 
         val sameContent = repository.getGame(hash)
@@ -91,6 +94,12 @@ class CreateGameUseCase(
             throw e
         }
         return game
+    }
+
+    /** The same file found by another way: keep the way that has just worked. */
+    private suspend fun reachThrough(game: Game, realPath: String): Game {
+        if (RealPaths.canonical(game.realPath) == RealPaths.canonical(realPath)) return game
+        return game.copy(realPath = realPath).also { repository.upsertGame(it) }
     }
 
     private suspend fun isGone(path: String): Boolean =

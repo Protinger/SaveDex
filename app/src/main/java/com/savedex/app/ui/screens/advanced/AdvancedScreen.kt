@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -64,6 +65,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.savedex.app.AppRoute
 import com.savedex.app.AppUiState
 import com.savedex.app.AppViewModel
+import com.savedex.app.CreatorShortcuts
 import com.savedex.app.advanced.AdvancedViewModel
 import com.savedex.app.advanced.CreatorState
 import com.savedex.app.sprites.BoxIcon
@@ -80,6 +82,7 @@ import com.savedex.app.ui.components.SdToggle
 import com.savedex.app.ui.components.SdTopBar
 import com.savedex.app.ui.components.glass
 import com.savedex.app.ui.components.glassCell
+import com.savedex.app.ui.components.keyboardOpen
 import com.savedex.app.ui.components.sdClickable
 import com.savedex.app.ui.screens.gameCodeOf
 import com.savedex.app.ui.screens.LegalityBadge
@@ -90,6 +93,9 @@ import com.savedex.core.domain.DraftOptions
 import com.savedex.core.domain.NamedId
 import com.savedex.core.domain.PokemonDraft
 import com.savedex.core.domain.PokemonInfo
+import com.savedex.core.domain.Term
+import com.savedex.core.domain.shownName
+import com.savedex.core.domain.tr
 import java.text.Normalizer
 import java.util.Locale
 
@@ -148,7 +154,7 @@ fun AdvancedScreen(state: AppUiState, vm: AppViewModel, modifier: Modifier = Mod
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 SdTopBar(
-                    title = if (editSlot != null) "Editar Pokémon" else "Crear criatura",
+                    title = if (editSlot != null) tr("Editar Pokémon") else tr("Crear Pokémon"),
                     onBack = { vm.navigateBack() },
                 )
                 val error = creator.error
@@ -157,16 +163,16 @@ fun AdvancedScreen(state: AppUiState, vm: AppViewModel, modifier: Modifier = Mod
                         Modifier.fillMaxWidth().weight(1f),
                         contentAlignment = Alignment.Center,
                     ) {
-                        SdLoading(text = "Preparando el taller…")
+                        SdLoading(text = tr("Preparando el taller…"))
                     }
                     error != null || options == null -> SdPanel(Modifier.fillMaxWidth()) {
                         Text(
-                            text = error ?: "No se pudieron cargar las opciones de este juego.",
+                            text = error ?: tr("No se pudieron cargar las opciones de este juego."),
                             style = MaterialTheme.typography.bodyLarge,
                             color = SaveDexColors.Ink,
                         )
                         SdButton(
-                            text = "Reintentar",
+                            text = tr("Reintentar"),
                             onClick = {
                                 if (editSlot != null) advanced.openEditor(gameId, editSlot) else advanced.openCreator(gameId)
                             },
@@ -176,6 +182,7 @@ fun AdvancedScreen(state: AppUiState, vm: AppViewModel, modifier: Modifier = Mod
                     }
                     else -> CreatorForm(
                         state = state,
+                        vm = vm,
                         creator = creator,
                         options = options,
                         advanced = advanced,
@@ -201,7 +208,7 @@ fun AdvancedScreen(state: AppUiState, vm: AppViewModel, modifier: Modifier = Mod
     }
 }
 
-private fun PokemonInfo.shortLabel(): String = if (egg) "Huevo" else nickname.ifBlank { speciesName }
+private fun PokemonInfo.shortLabel(): String = shownName
 
 private fun applyChoice(advanced: AdvancedViewModel, field: Field, id: Int) {
     when (field) {
@@ -218,16 +225,27 @@ private fun applyChoice(advanced: AdvancedViewModel, field: Field, id: Int) {
     }
 }
 
-private fun List<NamedId>.nameOf(id: Int, fallback: String): String =
-    firstOrNull { it.id == id }?.name?.takeIf { it.isNotBlank() } ?: fallback
+private fun List<NamedId>.nameOf(id: Int, term: Term, fallback: String): String =
+    firstOrNull { it.id == id }?.name?.takeIf { it.isNotBlank() }?.let(term::of) ?: fallback
+
+/** The names as shown, for a list that is also searched by them. */
+private fun List<NamedId>.shownAs(term: Term): List<NamedId> = map { it.copy(name = term.of(it.name)) }
+
+private val NumberedForm = Regex("Forma (\\d+)")
+
+private fun formLabel(name: String): String = when {
+    name.isBlank() || name == "Normal" -> tr("Normal")
+    else -> NumberedForm.matchEntire(name)?.let { tr("Forma {0}", it.groupValues[1]) } ?: Term.FORM.of(name)
+}
 
 private fun List<NamedId>.withNone(): List<NamedId> =
-    if (any { it.id == 0 }) this else listOf(NamedId(0, "Ninguno")) + this
+    if (any { it.id == 0 }) this else listOf(NamedId(0, tr("Ninguno"))) + this
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun CreatorForm(
     state: AppUiState,
+    vm: AppViewModel,
     creator: CreatorState,
     options: DraftOptions,
     advanced: AdvancedViewModel,
@@ -257,8 +275,8 @@ private fun CreatorForm(
         @Composable
         fun Fields() {
             PickField(
-                label = "Especie",
-                value = if (species > 0) options.species.nameOf(species, "Elegir…") else "Elegir…",
+                label = tr("Especie"),
+                value = if (species > 0) options.species.nameOf(species, Term.SPECIES, tr("Elegir…")) else tr("Elegir…"),
                 onClick = { onOpenPicker(Field.Species) },
                 modifier = fieldModifier(Field.Species),
             )
@@ -267,8 +285,8 @@ private fun CreatorForm(
             val forms = speciesOptions?.forms.orEmpty()
             if (forms.size > 1) {
                 PickField(
-                    label = "Forma",
-                    value = forms.getOrNull(draft.form)?.ifBlank { "Normal" } ?: "Normal",
+                    label = tr("Forma"),
+                    value = formLabel(forms.getOrNull(draft.form).orEmpty()),
                     onClick = { onOpenPicker(Field.Form) },
                     modifier = fieldModifier(Field.Form),
                 )
@@ -276,13 +294,14 @@ private fun CreatorForm(
             SdTextField(
                 value = draft.nickname,
                 onValueChange = { text -> advanced.edit { it.copy(nickname = text.take(MAX_NICKNAME)) } },
-                label = "Apodo (opcional)",
+                label = tr("Apodo (opcional)"),
+                modifier = Modifier.glassCell(cornerRadius = 20.dp).padding(10.dp),
             )
-            NumberStepper("Nivel", draft.level, 1, MAX_LEVEL, 1) { level -> advanced.edit { it.copy(level = level) } }
+            NumberStepper(tr("Nivel"), draft.level, 1, MAX_LEVEL, 1) { level -> advanced.edit { it.copy(level = level) } }
             if (options.natures.isNotEmpty()) {
                 PickField(
-                    label = "Naturaleza",
-                    value = options.natures.nameOf(draft.nature, "Elegir…"),
+                    label = tr("Naturaleza"),
+                    value = options.natures.nameOf(draft.nature, Term.NATURE, tr("Elegir…")),
                     onClick = { onOpenPicker(Field.Nature) },
                     modifier = fieldModifier(Field.Nature),
                 )
@@ -290,16 +309,16 @@ private fun CreatorForm(
             val abilities = speciesOptions?.abilities.orEmpty()
             if (abilities.isNotEmpty()) {
                 PickField(
-                    label = "Habilidad",
-                    value = abilities.nameOf(draft.ability, "Elegir…"),
+                    label = tr("Habilidad"),
+                    value = abilities.nameOf(draft.ability, Term.ABILITY, tr("Elegir…")),
                     onClick = { onOpenPicker(Field.Ability) },
                     modifier = fieldModifier(Field.Ability),
                 )
             }
             if (options.items.isNotEmpty()) {
                 PickField(
-                    label = "Objeto",
-                    value = if (draft.heldItem == 0) "Ninguno" else options.items.nameOf(draft.heldItem, "Ninguno"),
+                    label = tr("Objeto"),
+                    value = if (draft.heldItem == 0) tr("Ninguno") else options.items.nameOf(draft.heldItem, Term.ITEM, tr("Ninguno")),
                     onClick = { onOpenPicker(Field.Item) },
                     modifier = fieldModifier(Field.Item),
                 )
@@ -307,8 +326,8 @@ private fun CreatorForm(
             for (index in 0 until MOVE_SLOTS) {
                 val move = draft.moves.getOrElse(index) { 0 }
                 PickField(
-                    label = "Movimiento ${index + 1}",
-                    value = if (move == 0) "Ninguno" else options.moves.nameOf(move, "Ninguno"),
+                    label = tr("Movimiento {0}", index + 1),
+                    value = if (move == 0) tr("Ninguno") else options.moves.nameOf(move, Term.MOVE, tr("Ninguno")),
                     onClick = { onOpenPicker(Field.Move(index)) },
                     modifier = fieldModifier(Field.Move(index)),
                 )
@@ -316,7 +335,7 @@ private fun CreatorForm(
             SdToggle(
                 checked = draft.shiny,
                 onCheckedChange = { shiny -> advanced.edit { it.copy(shiny = shiny) } },
-                label = "Variocolor",
+                label = tr("Variocolor"),
                 modifier = Modifier.glassCell(cornerRadius = 20.dp),
             )
             GeneSection(draft, options, advanced)
@@ -368,23 +387,33 @@ private fun CreatorForm(
             val canLegalize = species > 0 && !creator.legalizing
             val canSave = creator.preview != null && !creator.checking && !creator.legalizing && !state.creating
 
+            val legalizeNow by rememberUpdatedState { if (canLegalize) advanced.legalize() }
+            val saveNow by rememberUpdatedState { if (canSave) onSave() }
+            DisposableEffect(vm) {
+                val mine = CreatorShortcuts(legalize = { legalizeNow() }, save = { saveNow() })
+                vm.creatorShortcuts = mine
+                onDispose { if (vm.creatorShortcuts === mine) vm.creatorShortcuts = null }
+            }
+
             FlowRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 SdButton(
-                    text = "Legalizar",
+                    text = tr("Legalizar"),
                     onClick = { advanced.legalize() },
                     style = SdButtonStyle.Secondary,
                     enabled = canLegalize,
                     icon = SdIcon.Check,
+                    shortcut = "X",
                 )
                 SdButton(
-                    text = if (creator.editing) "Guardar cambios" else "Guardar",
+                    text = if (creator.editing) tr("Guardar cambios") else tr("Guardar"),
                     onClick = onSave,
                     enabled = canSave,
                     icon = SdIcon.Save,
+                    shortcut = "Y",
                 )
             }
         }
@@ -398,7 +427,7 @@ private fun PreviewCard(creator: CreatorState, options: DraftOptions, gameCode: 
     SdPanel(Modifier.fillMaxWidth()) {
         if (draft.species <= 0) {
             Text(
-                text = "Elige una especie para empezar.",
+                text = tr("Elige una especie para empezar."),
                 style = MaterialTheme.typography.bodyLarge,
                 color = SaveDexColors.Ink,
             )
@@ -418,7 +447,7 @@ private fun PreviewCard(creator: CreatorState, options: DraftOptions, gameCode: 
                 .size(96.dp),
         )
         Text(
-            text = draft.nickname.ifBlank { options.species.nameOf(draft.species, "") },
+            text = draft.nickname.ifBlank { options.species.nameOf(draft.species, Term.SPECIES, "") },
             style = MaterialTheme.typography.titleLarge,
             color = SaveDexColors.Ink,
             textAlign = TextAlign.Center,
@@ -427,7 +456,7 @@ private fun PreviewCard(creator: CreatorState, options: DraftOptions, gameCode: 
             modifier = Modifier.fillMaxWidth(),
         )
         Text(
-            text = "Nv. ${draft.level}",
+            text = tr("Nv. {0}", draft.level),
             style = MaterialTheme.typography.bodyMedium,
             color = SaveDexColors.Ink,
             textAlign = TextAlign.Center,
@@ -448,8 +477,8 @@ private fun PreviewCard(creator: CreatorState, options: DraftOptions, gameCode: 
             )
         }
         when {
-            creator.legalizing -> SdLoading(Modifier.align(Alignment.CenterHorizontally), text = "Legalizando…")
-            creator.checking -> SdLoading(Modifier.align(Alignment.CenterHorizontally), text = "Comprobando…")
+            creator.legalizing -> SdLoading(Modifier.align(Alignment.CenterHorizontally), text = tr("Legalizando…"))
+            creator.checking -> SdLoading(Modifier.align(Alignment.CenterHorizontally), text = tr("Comprobando…"))
             preview != null -> LegalityBadge(preview.report)
         }
     }
@@ -457,7 +486,7 @@ private fun PreviewCard(creator: CreatorState, options: DraftOptions, gameCode: 
 
 @Composable
 private fun GeneSection(draft: PokemonDraft, options: DraftOptions, advanced: AdvancedViewModel) {
-    SectionLabel("Valores individuales (IV, máx. ${options.maxIv})")
+    SectionLabel(tr("Valores individuales (IV, máx. {0})", options.maxIv))
     StatShortLabels.forEachIndexed { index, label ->
         NumberStepper(label, draft.ivs.getOrElse(index) { 0 }, 0, options.maxIv, 1, StatLabels[index]) { value ->
             advanced.edit { current ->
@@ -466,7 +495,7 @@ private fun GeneSection(draft: PokemonDraft, options: DraftOptions, advanced: Ad
         }
     }
 
-    SectionLabel("Puntos de esfuerzo (EV): ${draft.evs.sum()} de ${options.maxEvTotal}")
+    SectionLabel(tr("Puntos de esfuerzo (EV): {0} de {1}", draft.evs.sum(), options.maxEvTotal))
     val step = when {
         options.maxEv > 255 -> 1024
         options.maxEv >= 252 -> 4
@@ -553,7 +582,7 @@ private fun NumberStepper(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(48.dp)
+            .height(56.dp)
             .onFocusChanged { focused = it.isFocused }
             .onKeyEvent { event ->
                 val isConfirm = event.key == Key.DirectionCenter || event.key == Key.Enter
@@ -574,7 +603,7 @@ private fun NumberStepper(
                 }
             }
             .focusable()
-            .semantics { contentDescription = "${description ?: label}: $value, de $min a $max" }
+            .semantics { contentDescription = tr("{0}: {1}, de {2} a {3}", description ?: label, value, min, max) }
             .glassCell(cornerRadius = 20.dp, selected = focused)
             .padding(horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -592,7 +621,7 @@ private fun NumberStepper(
         Box(
             modifier = Modifier
                 .weight(1f)
-                .height(40.dp)
+                .height(48.dp)
                 .pointerInput(min, max) {
                     detectTapGestures { offset ->
                         set(min + ((max - min) * (offset.x / size.width).coerceIn(0f, 1f) + 0.5f).toInt())
@@ -635,8 +664,8 @@ private fun StepEnd(symbol: String, onStep: () -> Unit) {
     val currentOnStep by rememberUpdatedState(onStep)
     Box(
         modifier = Modifier
-            .size(36.dp)
-            .glassCell(cornerRadius = 12.dp)
+            .size(width = 44.dp, height = 48.dp)
+            .glassCell(cornerRadius = 14.dp)
             .pointerInput(Unit) { detectTapGestures { currentOnStep() } },
         contentAlignment = Alignment.Center,
     ) {
@@ -664,40 +693,41 @@ private fun FieldPicker(
     val selected: Int
     when (field) {
         Field.Species -> {
-            title = "Especie"
-            choices = options.species
+            title = tr("Especie")
+            choices = remember(options) { options.species.shownAs(Term.SPECIES) }
             selected = draft.species
         }
         Field.Form -> {
-            title = "Forma"
+            title = tr("Forma")
             choices = creator.speciesOptions?.forms.orEmpty()
-                .mapIndexed { index, name -> NamedId(index, name.ifBlank { "Normal" }) }
+                .mapIndexed { index, name -> NamedId(index, formLabel(name)) }
             selected = draft.form
         }
         Field.Nature -> {
-            title = "Naturaleza"
-            choices = options.natures
+            title = tr("Naturaleza")
+            choices = remember(options) { options.natures.shownAs(Term.NATURE) }
             selected = draft.nature
         }
         Field.Ability -> {
-            title = "Habilidad"
-            choices = creator.speciesOptions?.abilities.orEmpty()
+            title = tr("Habilidad")
+            choices = creator.speciesOptions?.abilities.orEmpty().shownAs(Term.ABILITY)
             selected = draft.ability
         }
         Field.Item -> {
-            title = "Objeto"
-            choices = options.items.withNone()
+            title = tr("Objeto")
+            choices = remember(options) { options.items.shownAs(Term.ITEM).withNone() }
             selected = draft.heldItem
         }
         is Field.Move -> {
-            title = "Movimiento ${field.index + 1}"
-            choices = options.moves.withNone()
+            title = tr("Movimiento {0}", field.index + 1)
+            choices = remember(options) { options.moves.shownAs(Term.MOVE).withNone() }
             selected = draft.moves.getOrElse(field.index) { 0 }
         }
     }
 
     var query by remember { mutableStateOf("") }
     val searchable = choices.size > 8
+    val typing = searchable && keyboardOpen()
     val keys = remember(choices) { choices.map { searchKey(it.name) } }
     val shown = remember(choices, query) {
         val wanted = searchKey(query.trim())
@@ -725,25 +755,27 @@ private fun FieldPicker(
                 isBack
             },
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.headlineSmall,
-                color = SaveDexColors.Ink,
-                modifier = Modifier.weight(1f),
-            )
-            SdIconButton(SdIcon.Close, "Cerrar", onDismiss)
+        if (!typing) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = SaveDexColors.Ink,
+                    modifier = Modifier.weight(1f),
+                )
+                SdIconButton(SdIcon.Close, tr("Cerrar"), onDismiss)
+            }
         }
         if (searchable) {
-            SdTextField(value = query, onValueChange = { query = it }, label = "Buscar")
+            SdTextField(value = query, onValueChange = { query = it }, label = if (typing) tr("Buscar: {0}", title) else tr("Buscar"))
         }
         if (shown.isEmpty()) {
             Text(
-                text = "No hay resultados.",
+                text = tr("No hay resultados."),
                 style = MaterialTheme.typography.bodyLarge,
                 color = SaveDexColors.Ink,
                 modifier = Modifier.padding(top = 12.dp),
@@ -754,8 +786,10 @@ private fun FieldPicker(
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f)
-                .padding(top = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+                .padding(top = 4.dp),
+            // Room for the focus ring, which the list would clip.
+            contentPadding = PaddingValues(5.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             itemsIndexed(shown) { index, choice ->
                 val chosen = choice.id == selected

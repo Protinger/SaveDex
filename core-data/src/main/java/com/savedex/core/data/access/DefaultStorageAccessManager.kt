@@ -8,6 +8,7 @@ import android.os.Environment
 import android.provider.Settings
 import androidx.core.net.toUri
 import dagger.hilt.android.qualifiers.ApplicationContext
+import java.io.File
 import javax.inject.Inject
 
 class DefaultStorageAccessManager @Inject constructor(
@@ -18,12 +19,19 @@ class DefaultStorageAccessManager @Inject constructor(
 
     override fun currentAccess(): StorageAccess {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && Environment.isExternalStorageManager()) {
-            return StorageAccess.Full(Environment.getExternalStorageDirectory())
+            return StorageAccess.Full(Environment.getExternalStorageDirectory(), otherVolumes())
         }
         val treeUri = persistedTreeUri()
         if (treeUri != null) return StorageAccess.Scoped(treeUri)
         return StorageAccess.Unavailable
     }
+
+    /** SD cards and USB drives. */
+    private fun otherVolumes(): List<File> =
+        context.getExternalFilesDirs(null).filterNotNull().drop(1).mapNotNull { own ->
+            val root = own.path.substringBefore("/Android/data/", missingDelimiterValue = "")
+            root.takeIf { it.isNotEmpty() }?.let(::File)
+        }
 
     override fun createManageAllFilesIntent(): Intent =
         Intent(

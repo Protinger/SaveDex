@@ -31,6 +31,14 @@ data class PokemonInfo(
     val metLevel: Int,
 )
 
+/** The name to show: the nickname, or the species in the language in use when it has none. */
+val PokemonInfo.shownName: String
+    get() = when {
+        egg -> tr("Huevo")
+        nickname.isBlank() || nickname.equals(speciesName, ignoreCase = true) -> Term.SPECIES.of(speciesName)
+        else -> nickname
+    }
+
 /** [slots] always has the box's full capacity; null marks an empty slot. */
 data class PokemonBox(val index: Int, val name: String, val slots: List<PokemonInfo?>)
 

@@ -225,7 +225,6 @@ internal object BoxIconPixels {
         }
     }
 
-    /** Whole-pixel scale that fits [width]x[height] in the box; below 1 the picture is shrunk by the nearest fraction. */
     /**
      * Crops every frame to the union of their opaque bounds, so the creature fills its slot instead of floating in the
      * empty margin of the original sheet. The box never shrinks below [minSide] (kept centred), so a tiny creature is
@@ -272,12 +271,13 @@ internal object BoxIconPixels {
         }
     }
 
+    /** Scale that fits [width]x[height] in the box, by whole pixels when that costs little size. */
     fun fitScale(width: Int, height: Int, boxWidth: Float, boxHeight: Float): Float {
         if (width <= 0 || height <= 0 || boxWidth <= 0f || boxHeight <= 0f) return 0f
         val fit = minOf(boxWidth / width, boxHeight / height)
         // Whole-pixel scaling keeps pixel art crisp, but only when it costs little size: in a small slot rounding
         // 1.9x down to 1x would leave one generation's icons at half the size of another's.
         val whole = kotlin.math.floor(fit)
-        return if (whole >= 1f && whole / fit >= 0.85f) whole else fit
+        return if (whole >= 1f && whole / fit >= 0.9f) whole else fit
     }
 }

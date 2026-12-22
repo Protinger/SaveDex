@@ -3,7 +3,6 @@ package com.savedex.app.ui.screens
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -47,6 +46,7 @@ import com.savedex.app.AppDialog
 import com.savedex.app.AppRoute
 import com.savedex.app.AppUiState
 import com.savedex.app.AppViewModel
+import com.savedex.app.whereLabel
 import com.savedex.app.TransferUiState
 import com.savedex.app.audio.Sfx
 import com.savedex.app.ui.components.SdButton
@@ -60,12 +60,15 @@ import com.savedex.app.ui.components.SdTopBar
 import com.savedex.app.ui.components.TypeChip
 import com.savedex.app.ui.components.glass
 import com.savedex.app.ui.components.glassCell
+import com.savedex.app.ui.components.scrim
 import com.savedex.app.ui.components.sdClickable
 import com.savedex.app.ui.components.usingGamepad
 import com.savedex.app.ui.theme.SaveDexColors
 import com.savedex.core.domain.Game
 import com.savedex.core.domain.PokemonInfo
 import com.savedex.core.domain.SlotRef
+import com.savedex.core.domain.slotLabel
+import com.savedex.core.domain.tr
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -121,7 +124,7 @@ private fun SuccessOverlay(done: TransferCelebration.Done, reduceMotion: Boolean
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(SaveDexColors.ShadowTint.copy(alpha = 0.5f))
+            .scrim(SaveDexColors.ShadowTint.copy(alpha = 0.5f))
             .pointerInput(done) { detectTapGestures { onDone() } },
         contentAlignment = Alignment.Center,
     ) {
@@ -175,7 +178,7 @@ private fun SuccessOverlay(done: TransferCelebration.Done, reduceMotion: Boolean
                 )
             }
             Text(
-                text = if (done.copy) "¡Copiado!" else "¡Transferido!",
+                text = if (done.copy) tr("¡Copiado!") else tr("¡Transferido!"),
                 style = MaterialTheme.typography.displaySmall,
                 color = SaveDexColors.Ink,
                 textAlign = TextAlign.Center,
@@ -183,9 +186,9 @@ private fun SuccessOverlay(done: TransferCelebration.Done, reduceMotion: Boolean
             )
             Text(
                 text = if (done.copy) {
-                    "${done.info.displayName()} ya está en ${done.destination}. El original sigue en su sitio."
+                    tr("{0} ya está en {1}. El original sigue en su sitio.", done.info.displayName(), done.destination)
                 } else {
-                    "${done.info.displayName()} ya está en ${done.destination}"
+                    tr("{0} ya está en {1}", done.info.displayName(), done.destination)
                 },
                 style = MaterialTheme.typography.bodyLarge,
                 color = SaveDexColors.Ink,
@@ -202,10 +205,10 @@ fun TransferScreen(state: AppUiState, vm: AppViewModel, modifier: Modifier = Mod
     Box(modifier = modifier.fillMaxSize().padding(8.dp)) {
         if (transfer == null) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                SdTopBar(title = "Transferir", onBack = { vm.navigateBack() })
+                SdTopBar(title = tr("Transferir"), onBack = { vm.navigateBack() })
                 SdPanel(Modifier.fillMaxWidth()) {
                     Text(
-                        text = "Elige primero una criatura en las cajas de un juego.",
+                        text = tr("Elige primero un Pokémon en las cajas de un juego."),
                         style = MaterialTheme.typography.bodyLarge,
                         color = SaveDexColors.Ink,
                     )
@@ -264,12 +267,12 @@ private fun TransferForm(state: AppUiState, vm: AppViewModel, transfer: Transfer
         fun CreatureCard(cardModifier: Modifier) {
             SdPanel(cardModifier) {
                 val where = if (transfer.from.box == SlotRef.PARTY) {
-                    "Equipo, posición ${transfer.from.slot + 1}"
+                    tr("Equipo, posición {0}", transfer.from.slot + 1)
                 } else {
-                    "Caja ${transfer.from.box + 1}, casilla ${transfer.from.slot + 1}"
+                    tr("Caja {0}, casilla {1}", transfer.from.box + 1, transfer.from.slot + 1)
                 }
                 Text(
-                    text = if (copy) "Se queda en ${origin?.title.orEmpty()}" else "Sale de ${origin?.title.orEmpty()}",
+                    text = if (copy) tr("Se queda en {0}", origin?.title.orEmpty()) else tr("Sale de {0}", origin?.title.orEmpty()),
                     style = MaterialTheme.typography.titleMedium,
                     color = SaveDexColors.Ink,
                     textAlign = TextAlign.Center,
@@ -308,7 +311,7 @@ private fun TransferForm(state: AppUiState, vm: AppViewModel, transfer: Transfer
                     if (info.shiny) ShinyMark(Modifier.size(14.dp))
                 }
                 Text(
-                    text = "Nv. ${info.level} · ${genderSymbol(info.gender)}",
+                    text = tr("Nv. {0} · {1}", info.level, genderSymbol(info.gender)),
                     style = MaterialTheme.typography.bodyMedium,
                     color = SaveDexColors.Ink,
                     textAlign = TextAlign.Center,
@@ -326,7 +329,7 @@ private fun TransferForm(state: AppUiState, vm: AppViewModel, transfer: Transfer
 
         @Composable
         fun Choices() {
-            SectionTitle(if (copy) "¿A qué juego se copia?" else "¿A qué juego va?")
+            SectionTitle(if (copy) tr("¿A qué juego se copia?") else tr("¿A qué juego va?"))
             destinations.forEachIndexed { index, game ->
                 val chosen = game.id == transfer.toGameId
                 val focusHere = chosen || (transfer.toGameId == null && index == 0)
@@ -341,10 +344,11 @@ private fun TransferForm(state: AppUiState, vm: AppViewModel, transfer: Transfer
                 )
             }
             if (destinations.isEmpty()) {
-                SectionTitle(if (copy) "No hay ninguna partida a la que copiar." else "No hay otra partida a la que enviar. Añade una desde el inicio.")
+                SectionTitle(if (copy) tr("No hay ninguna partida a la que copiar.") else tr("No hay otra partida a la que enviar. Añade una desde el inicio."))
             }
-            if (destination != null && transfer.slots.isNotEmpty()) {
-                SectionTitle("¿En qué slot?")
+            // With a single one there is nothing to choose.
+            if (destination != null && transfer.slots.size > 1) {
+                SectionTitle(tr("¿En cuál de sus partidas?"))
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -352,7 +356,7 @@ private fun TransferForm(state: AppUiState, vm: AppViewModel, transfer: Transfer
                     transfer.slots.forEach { candidate ->
                         ChoiceCard(
                             title = candidate.name,
-                            subtitle = if (candidate.isActive) "Activa" else "Se activará",
+                            subtitle = if (candidate.isActive) tr("Activa") else tr("Se activará"),
                             chosen = candidate.id == transfer.toSlotId,
                             onClick = { if (!transfer.busy) vm.chooseTransferSlot(candidate.id) },
                             modifier = Modifier.width(160.dp),
@@ -363,17 +367,17 @@ private fun TransferForm(state: AppUiState, vm: AppViewModel, transfer: Transfer
         }
 
         val summary = if (destination == null) {
-            "Elige el juego de destino."
+            tr("Elige el juego de destino.")
         } else if (copy) {
-            val into = if (slot != null) ", en el slot «${slot.name}»" else ""
-            val activation = if (needsActivation) " Antes se activará ese slot." else ""
-            "Se copiará ${info.displayName()} a ${destination.title}$into. El original se queda en " +
-                "${origin?.title.orEmpty()}.$activation Primero se guarda una copia de seguridad."
+            val into = if (slot != null && transfer.slots.size > 1) tr(", en «{0}»", slotLabel(slot.name)) else ""
+            val activation = if (needsActivation) tr(" Antes se activará esa partida.") else ""
+            tr("Se copiará {0} a {1}{2}. El original se queda en " +
+                "{3}.{4} Primero se guarda una copia de seguridad.", info.displayName(), destination.title, into, origin?.title.orEmpty(), activation)
         } else {
-            val into = if (slot != null) ", en el slot «${slot.name}»" else ""
-            val activation = if (needsActivation) " Antes se activará ese slot." else ""
-            "${info.displayName()} saldrá de ${origin?.title.orEmpty()} y llegará a ${destination.title}$into." +
-                "$activation Primero se guarda una copia de las dos partidas."
+            val into = if (slot != null && transfer.slots.size > 1) tr(", en «{0}»", slotLabel(slot.name)) else ""
+            val activation = if (needsActivation) tr(" Antes se activará esa partida.") else ""
+            tr("{0} saldrá de {1} y llegará a {2}{3}." +
+                "{4} Primero se guarda una copia de las dos partidas.", info.displayName(), origin?.title.orEmpty(), destination.title, into, activation)
         }
         // From generation 8 on, real games expect the tracking number only HOME can issue.
         val lacksHomeTracker = destination != null && origin != null &&
@@ -383,7 +387,7 @@ private fun TransferForm(state: AppUiState, vm: AppViewModel, transfer: Transfer
             modifier = Modifier.fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            SdTopBar(title = if (copy) "Copiar" else "Transferir", onBack = { vm.navigateBack() })
+            SdTopBar(title = if (copy) tr("Copiar") else tr("Transferir"), onBack = { vm.navigateBack() })
 
             if (roomy) {
                 Row(
@@ -440,7 +444,7 @@ private fun TransferForm(state: AppUiState, vm: AppViewModel, transfer: Transfer
             ) {
                 failure?.let {
                     Text(
-                        text = if (copy) "No se pudo copiar: $it" else "No se pudo transferir: $it",
+                        text = if (copy) tr("No se pudo copiar: {0}", it) else tr("No se pudo transferir: {0}", it),
                         style = MaterialTheme.typography.bodySmall,
                         color = SaveDexColors.DangerDeep,
                         maxLines = 3,
@@ -454,8 +458,8 @@ private fun TransferForm(state: AppUiState, vm: AppViewModel, transfer: Transfer
                 )
                 if (lacksHomeTracker) {
                     Text(
-                        text = "Ojo: al no pasar por HOME, en ${destination?.title.orEmpty()} saldrá como ilegal " +
-                            "en la revisión de legalidad.",
+                        text = tr("Ojo: al no pasar por HOME, en {0} saldrá como ilegal " +
+                            "en la revisión de legalidad.", destination?.title.orEmpty()),
                         style = MaterialTheme.typography.bodySmall,
                         color = SaveDexColors.DangerDeep,
                     )
@@ -466,17 +470,17 @@ private fun TransferForm(state: AppUiState, vm: AppViewModel, transfer: Transfer
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     SdButton(
-                        text = "Cancelar",
+                        text = tr("Cancelar"),
                         onClick = { vm.navigateBack() },
                         style = SdButtonStyle.Secondary,
                         enabled = !transfer.busy,
                     )
                     SdButton(
                         text = when {
-                            copy && needsActivation -> "Activar y copiar"
-                            copy -> "Copiar"
-                            needsActivation -> "Activar y transferir"
-                            else -> "Transferir"
+                            copy && needsActivation -> tr("Activar y copiar")
+                            copy -> tr("Copiar")
+                            needsActivation -> tr("Activar y transferir")
+                            else -> tr("Transferir")
                         },
                         onClick = { vm.confirmTransfer() },
                         enabled = destination != null && !transfer.busy,
@@ -490,10 +494,12 @@ private fun TransferForm(state: AppUiState, vm: AppViewModel, transfer: Transfer
 
 private fun destinationSubtitle(state: AppUiState, game: Game): String {
     val contents = state.gameSummaries[game.id]?.contents
-    return if (contents != null) {
-        "Generación ${contents.generation} · Entrenador ${contents.trainerName}"
+    return if (contents != null && (state.familyOf(game.id)?.members?.size ?: 1) > 1) {
+        listOf(contents.trainerName, contents.playTime, game.whereLabel()).filter { it.isNotBlank() }.joinToString(" · ")
+    } else if (contents != null) {
+        tr("Generación {0} · Entrenador {1}", contents.generation, contents.trainerName)
     } else {
-        "Generación ${game.generation}"
+        tr("Generación {0}", game.generation)
     }
 }
 

@@ -3,6 +3,7 @@ B2W2|@gimnasio:Ciudad Loza|Interior_del_gimnasio_de_Ciudad_Loza_NB.png
 B2W2|@gimnasio:Ciudad Marga|Interior_del_gimnasio_de_Ciudad_Marga_N2B2.png
 B2W2|@gimnasio:Ciudad Mayólica|Gimnasio_de_Ciudad_Mayólica_N2B2.png
 B2W2|@gimnasio:Ciudad Porcelana|Interior_del_Gimnasio_Porcelana_NB.png
+B2W2|@region|Ciudad_Engobe.png
 B2W2|Acuatúnel|serebii:pokearth/maps/unova/88.png
 B2W2|Alm. Frigoríficos|serebii:pokearth/maps/unova/34.png
 B2W2|Arboleda Promesa|Arboleda_Promesa.png
@@ -98,6 +99,7 @@ B2W2|Túnel Yakón|serebii:pokearth/maps/unova/83.png
 B2W2|Villa Horroris|serebii:pokearth/maps/unova/87.png
 B2W2|Zona Desierto|serebii:pokearth/maps/unova/29.png
 B2W2|Zona Nexo|Zona_Nexo_BN.png
+BDSP|@region|Ruta_201_DBPR.jpg
 BDSP|@tienda|Interior_Tienda_Pokémon_DBPR.png
 BDSP|Base Galaxia|Base_Galaxia_DBPR.jpg
 BDSP|Bosque Vetusto|Bosque_Vetusto_DBPR.jpg
@@ -172,6 +174,7 @@ BW|@gimnasio:Ciudad Fayenza|Entrada_al_interior_del_gimnasio_Fayenza_NB.png
 BW|@gimnasio:Ciudad Loza|Interior_del_gimnasio_de_Ciudad_Loza_NB.png
 BW|@gimnasio:Ciudad Porcelana|Interior_del_Gimnasio_Porcelana_NB.png
 BW|@gimnasio:Ciudad Teja|Interior_del_gimnasio_de_Ciudad_Teja_NB.png
+BW|@region|Pueblo_Arcilla.png
 BW|Alm. Frigoríficos|serebii:pokearth/maps/unova/34.png
 BW|Bahía Arenisca|Bahía_Arenisca_NB.png
 BW|Boquete Gigante|Boquete_Gigante_Centro_NB.png
@@ -255,6 +258,7 @@ C|@gimnasio:Ciudad Verde|Gimnasio_Ciudad_Verde_Interior_OPC.png
 C|@gimnasio:Isla Canela|Gimnasio_Isla_Canela_Interior_OPC.png
 C|@gimnasio:Pueblo Azalea|Gimnasio_Pueblo_Azalea_Interior_OPC.png
 C|@gimnasio:Pueblo Caoba|Gimnasio_Pueblo_Caoba_Interior_OPC.png
+C|@region|Pueblo_Primavera_OPC.png
 C|@tienda|Tienda_Pokémon_en_OPC.png
 C|Calle Victoria|Calle_Victoria_P1_OPC.png
 C|Cataratas Tohjo|Cataratas_Tohjo_OPC.png
@@ -346,6 +350,7 @@ C|Torre Quemada|Torre_Quemada_PB_HGSS.png
 C|Torre Radio|Torre_Radio_de_Ciudad_Trigal_OPC.png
 C|Túnel Roca|Túnel_Roca_Planta_Baja.png
 DP|@centro|P-1_Centro_Pokémon_DP.png
+DP|@region|Pueblo_Hojaverde_Pt.png
 DP|@tienda|Interior_Tienda_Pokémon_DPPt.png
 DP|Auditorio|Auditorio_de_concurso.png
 DP|Base Galaxia|Base_Galaxia_P4_DPPt.png
@@ -450,6 +455,7 @@ E|@centro|Centro_Pokémon_de_Pueblo_Escaso_(interior)_RZE.png
 E|@gimnasio:Ciudad Arborada|Gimnasio_Arborada_ROZA.png
 E|@gimnasio:Ciudad Férrica|Gimnasio_de_Ciudad_Férrica_ROZA.png
 E|@gimnasio:Pueblo Lavacalda|Gimnasio_Lavacalda_ROZA.png
+E|@region|Villa_Raíz_RZE.png
 E|@tienda|Interior_Tienda_Pokémon_RZE.png
 E|Arrecípolis|Arrecípolis_E.png
 E|Base Secreta|Base_secreta_en_RZ.png
@@ -542,6 +548,7 @@ FRLG|@gimnasio:Ciudad Fucsia|Gimnasio_Ciudad_Fucsia_Interior_RFVH.png
 FRLG|@gimnasio:Ciudad Plateada|Gimnasio_Ciudad_Plateada_Interior_RfVh.png
 FRLG|@gimnasio:Ciudad Verde|Gimnasio_Ciudad_Verde_Interior_RFVH.png
 FRLG|@gimnasio:Isla Canela|Gimnasio_Isla_Canela_Interior_RFVH.png
+FRLG|@region|Pueblo_Paleta_RfVh.png
 FRLG|@tienda|Interior_Tienda_Pokémon_RFVH.png
 FRLG|Almacén Rocket|Almacén_Rocket_RFVH.png
 FRLG|Aquarinto|Aquarinto.png
@@ -637,6 +644,7 @@ G1|@gimnasio:Ciudad Fucsia|Gimnasio_Ciudad_Fucsia_Interior_RAAm.png
 G1|@gimnasio:Ciudad Plateada|Gimnasio_Ciudad_Plateada_Interior_RAAm.png
 G1|@gimnasio:Ciudad Verde|Gimnasio_de_Ciudad_Verde_RAA.png
 G1|@gimnasio:Isla Canela|Gimnasio_Isla_Canela_Interior_RAAm.png
+G1|@region|Pueblo_Paleta_RAA.png
 G1|@tienda|Tienda_Pokémon_en_RFVH.png
 G1|Bosque Verde|Bosque_verde_amarillo.png
 G1|Calle Victoria|Calle_Victoria_P1_RAAm.png
@@ -704,6 +712,7 @@ HGSS|@gimnasio:Ciudad Verde|Gimnasio_Ciudad_Verde_Interior_HGSS.png
 HGSS|@gimnasio:Isla Canela|Gimnasio_Isla_Canela_Interior_HGSS.png
 HGSS|@gimnasio:Pueblo Azalea|Gimnasio_Pueblo_Azalea_Interior_HGSS.png
 HGSS|@gimnasio:Pueblo Caoba|Gimnasio_Pueblo_Caoba_Interior_HGSS.png
+HGSS|@region|Pueblo_Primavera_HGSS.png
 HGSS|@tienda|Interior_Tienda_Pokémon_HGSS.png
 HGSS|Acceso al Frente|Acceso_al_Frente.png
 HGSS|Bosque Verde|Bosque_Verde_HGSS.png
@@ -808,6 +817,7 @@ HGSS|Torre Radio|Torre_Radio_de_Ciudad_Trigal_HGSS.png
 HGSS|Túnel Roca|Túnel_Roca_PB_HGSS.png
 HGSS|Túnel Trigal|Túnel_Trigal_HGSS.png
 HGSS|Zona Safari|Zona_Safari_Peña_HGSS.png
+LGPE|@region|Pueblo_Paleta_LGPE.jpg
 LGPE|@tienda|Interior_Tienda_Pokémon_LGPE.png
 LGPE|Bosque Verde|Bosque_Verde_LGPE.png
 LGPE|Calle Victoria|Calle_Victoria_LGPE.png
@@ -858,6 +868,7 @@ LGPE|S. S. Anne|S.S._Anne_LGPE.png
 LGPE|Silph S. A.|serebii:pokearth/maps/kanto-lgpe/50.jpg
 LGPE|Torre Pokémon|Torre_Pokémon_LGPE.jpeg
 LGPE|Túnel Roca|Túnel_Roca_LGPE.png
+ORAS|@region|Ruta_101_ROZA.png
 ORAS|@tienda|Interior_Tienda_Pokémon_ROZA.png
 ORAS|Arrecípolis|Arrecípolis_ROZA.png
 ORAS|Bahía Azul|Bahía_Azul.png
@@ -958,6 +969,7 @@ ORAS|Tumba Antigua|Tumba_Antigua_ROZA.png
 ORAS|Túnel Fervergal|Túnel_Fervergal_ROZA.png
 ORAS|Villa Raíz|Villa_Raíz_ROZA.jpg
 ORAS|Zona Safari|Zona_Safari_(Hoenn)_ROZA.png
+PLA|@region|Pradera_Obsidiana_LPA.png
 PLA|Alacena del Bosque|Alacena_del_Bosque_LPA.jpg
 PLA|Albuferas Chapuzón|Albuferas_Chapuzón_LPA.jpg
 PLA|Altar Domo Lava|Altar_Domo_Lava_LPA.jpg
@@ -1086,6 +1098,7 @@ PLA|base del pantanal|Base_del_pantanal_LPA.jpg
 PLA|base del páramo|Base_del_páramo_LPA.jpg
 PLA|Ágora de la Plegaria|Ágora_de_la_Plegaria_LPA.jpg
 PT|@centro|Centro_Pokémon_de_Pueblo_Arena_(interior)_Pt.png
+PT|@region|Pueblo_Hojaverde_Pt.png
 PT|@tienda|Interior_Tienda_Pokémon_DPPt.png
 PT|Auditorio|Auditorio_de_concurso.png
 PT|Base Galaxia|Base_Galaxia_Hall_Pt.png
@@ -1199,6 +1212,7 @@ RS|@centro|Centro_Pokémon_de_Pueblo_Escaso_(interior)_RZE.png
 RS|@gimnasio:Ciudad Arborada|Gimnasio_Arborada_ROZA.png
 RS|@gimnasio:Ciudad Férrica|Gimnasio_de_Ciudad_Férrica_ROZA.png
 RS|@gimnasio:Pueblo Lavacalda|Gimnasio_Lavacalda_ROZA.png
+RS|@region|Villa_Raíz_RZE.png
 RS|@tienda|Interior_Tienda_Pokémon_RZE.png
 RS|Arrecípolis|Arrecípolis_E.png
 RS|Base Secreta|Base_secreta_en_RZ.png
@@ -1273,6 +1287,7 @@ RS|Túnel Fervergal|Túnel_Fervergal_RZ.png
 RS|Villa Raíz|Villa_Raíz_RZE.png
 RS|Zona Safari|Zona_Safari_(Hoenn)_RZ.png
 SM|@centro|Interior_centro_Pokémon_SL.png
+SM|@region|Ruta_1_SL.png
 SM|@tienda|Tienda_Pokémon_SL.png
 SM|Afueras de Akala|serebii:pokearth/maps/alola/20.jpg
 SM|Akala|Akala.png
@@ -1382,6 +1397,7 @@ SM|Valle de los Pikachu|Valle_de_los_Pikachu_USUL.png
 SM|Árbol de Combate|Árbol_de_Combate_Pokémon_SL.png
 SM|Área Volcánica Wela|serebii:pokearth/maps/alola/77.jpg
 SM|Área Volcánica Wela (Sala del Dominante)|serebii:pokearth/maps/alola/77.jpg
+SV|@region|Pueblo_Mestura_vista_aérea_EP.png
 SV|Academia Naranja|serebii:pokearth/maps/paldea/25.jpg
 SV|Academia Uva|serebii:pokearth/maps/paldea/50.jpg
 SV|Alameda Socarrada|serebii:pokearth/maps/paldea/41.jpg
@@ -1440,6 +1456,7 @@ SV|Área 5 (Sur)|serebii:pokearth/maps/paldea/47.jpg
 SV|Área 6 (Sur)|serebii:pokearth/maps/paldea/48.jpg
 SV|Área Cero|serebii:pokearth/maps/paldea/4.jpg
 SWSH|@centro|Centro_Pokémon_en_EpEc.png
+SWSH|@region|Pueblo_Par_EpEc.png
 SWSH|@tienda|Tienda_Pokémon_del_Centro_Pokémon_EpEc.jpg
 SWSH|Afueras de Pistón|serebii:pokearth/maps/galar/32.jpg
 SWSH|Antigua Atalaya (Área Silvestre)|serebii:pokearth/maps/galar/45.jpg
@@ -1542,6 +1559,7 @@ SWSH|Valle Entrepuentes (Área Silvestre)|Valle_Entrepuentes_EpEc.jpg
 SWSH|Viejo Cementerio (Nieves de la Corona)|Viejo_Cementerio_EpEc.jpg
 SWSH|Villa Helada (Nieves de la Corona)|Villa_Helada_EpEc.png
 USUM|@centro|Interior_centro_Pokémon_SL.png
+USUM|@region|Ruta_1_USUL.png
 USUM|@tienda|Tienda_Pokémon_SL.png
 USUM|Afueras de Akala|serebii:pokearth/maps/alola/20.jpg
 USUM|Akala|Akala.png
@@ -1652,6 +1670,7 @@ USUM|Árbol de Combate|serebii:pokearth/maps/alola/24.jpg
 USUM|Área Volcánica Wela|serebii:pokearth/maps/alola/77.jpg
 USUM|Área Volcánica Wela (Sala del Dominante)|serebii:pokearth/maps/alola/77.jpg
 XY|@centro|Centro_Pokémon_(interior)_XY.png
+XY|@region|Ciudad_Luminalia.png
 XY|@tienda|Tienda_Pokémon_XY.png
 XY|Bahía Azul|serebii:pokearth/maps/kalos/56.jpg
 XY|Bastión Batalla|Bastión_Batalla_XY.png

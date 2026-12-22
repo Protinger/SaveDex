@@ -50,6 +50,7 @@ import com.savedex.app.GameSummary
 import com.savedex.core.domain.DexFlags
 import com.savedex.core.domain.DexState
 import com.savedex.core.domain.Game
+import com.savedex.core.domain.tr
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -88,7 +89,7 @@ internal fun SpeciesSprite(species: Int, state: DexState, modifier: Modifier = M
 /** A small Poké Ball, the mark for a caught species. */
 @Composable
 internal fun PokeBallMark(modifier: Modifier = Modifier) {
-    Canvas(modifier.semantics { contentDescription = "Capturado" }) {
+    Canvas(modifier.semantics { contentDescription = tr("Capturado") }) {
         val radius = size.minDimension / 2f
         val center = Offset(size.width / 2f, size.height / 2f)
         val stroke = (radius * 0.16f).coerceAtLeast(1f)
@@ -125,7 +126,7 @@ internal fun DexBar(progress: DexProgress, modifier: Modifier = Modifier, height
 }
 
 internal fun progressText(progress: DexProgress): String =
-    "Vistos ${progress.seen}/${progress.total} · Capturados ${progress.caught}/${progress.total} · ${progress.caughtPercent}%"
+    tr("Vistos {0}/{1} · Capturados {2}/{1} · {3}%", progress.seen, progress.total, progress.caught, progress.caughtPercent)
 
 /** One species of a grid. Cheap on purpose: a few boxes and two lines of text. */
 @Composable
@@ -143,7 +144,7 @@ internal fun DexCellView(
                 contentDescription = "${dexNumberLabel(number)} $label, " + when (state) {
                     DexState.CAUGHT -> "capturado"
                     DexState.SEEN -> "visto"
-                    DexState.UNKNOWN -> "sin registrar"
+                    DexState.UNKNOWN -> tr("sin registrar")
                 }
             },
     ) {
@@ -215,9 +216,9 @@ internal fun SpeciesDetail(
             }
             Text(
                 text = when (state) {
-                    DexState.CAUGHT -> "Capturado"
-                    DexState.SEEN -> "Visto, aún sin capturar"
-                    DexState.UNKNOWN -> "Aún no lo has visto en ninguna partida."
+                    DexState.CAUGHT -> tr("Capturado")
+                    DexState.SEEN -> tr("Visto, aún sin capturar")
+                    DexState.UNKNOWN -> tr("Aún no lo has visto en ninguna partida.")
                 },
                 style = MaterialTheme.typography.bodyMedium,
                 color = SaveDexColors.Ink,
@@ -225,7 +226,7 @@ internal fun SpeciesDetail(
             )
             if (registrations.isNotEmpty()) {
                 Text(
-                    text = "Registrado en",
+                    text = tr("Registrado en"),
                     style = MaterialTheme.typography.titleSmall,
                     color = SaveDexColors.Ink,
                     modifier = Modifier.fillMaxWidth(),
@@ -259,8 +260,8 @@ private fun RegistrationRow(registration: DexRegistration) {
             Text(
                 text = listOfNotNull(
                     registration.trainer.takeIf { it.isNotBlank() },
-                    if (registration.state == DexState.CAUGHT) "Capturado" else "Solo visto",
-                    registration.partyCount.takeIf { it > 0 }?.let { "en el equipo: $it" },
+                    if (registration.state == DexState.CAUGHT) tr("Capturado") else tr("Solo visto"),
+                    registration.partyCount.takeIf { it > 0 }?.let { tr("en el equipo: {0}", it) },
                 ).joinToString(" · "),
                 style = MaterialTheme.typography.bodySmall,
                 color = SaveDexColors.Ink,

@@ -6,7 +6,6 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
-import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -40,7 +39,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -54,6 +52,7 @@ import com.savedex.app.audio.LocalSoundPlayer
 import com.savedex.app.audio.Sfx
 import com.savedex.app.ui.theme.LocalReduceMotion
 import com.savedex.app.ui.theme.SaveDexColors
+import com.savedex.core.domain.tr
 
 private val DialogMaxWidth = 480.dp
 private val DialogPadding = 24.dp
@@ -73,6 +72,8 @@ private val DialogEnterSpring = spring<Float>(
 fun SdDialog(
     title: String,
     onDismiss: () -> Unit,
+    /** False when only the buttons inside may close it, so a stray tap or B does nothing. */
+    dismissible: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val soundPlayer = LocalSoundPlayer.current
@@ -122,14 +123,7 @@ fun SdDialog(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        listOf(
-                            SaveDexColors.Abyss.copy(alpha = 0.50f * fade),
-                            SaveDexColors.ShadowTint.copy(alpha = 0.68f * fade),
-                        ),
-                    ),
-                )
+                .scrim(SaveDexColors.ShadowTint.copy(alpha = 0.62f * fade))
                 .pointerInput(onDismiss) {
                     detectTapGestures(onTap = { onDismiss() })
                 },
@@ -178,11 +172,13 @@ fun SdDialog(
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f),
                     )
-                    SdIconButton(
-                        icon = SdIcon.Close,
-                        contentDescription = "Cerrar",
-                        onClick = onDismiss,
-                    )
+                    if (dismissible) {
+                        SdIconButton(
+                            icon = SdIcon.Close,
+                            contentDescription = tr("Cerrar"),
+                            onClick = onDismiss,
+                        )
+                    }
                 }
                 Spacer(modifier = Modifier.height(14.dp))
                 Column(

@@ -5,6 +5,7 @@ import com.savedex.app.GameSummary
 import com.savedex.core.domain.DexFlags
 import com.savedex.core.domain.DexState
 import com.savedex.core.domain.Game
+import com.savedex.core.domain.Term
 
 /** One cell of a Pokédex grid: what the game calls it ([number]) and which species it is. */
 data class DexCell(val number: Int, val species: Int)
@@ -81,11 +82,11 @@ fun registrationsOf(species: Int, games: List<Game>, summaries: Map<String, Game
             state = state,
             partyCount = contents.party.count { !it.egg && it.species == species },
         )
-    }.sortedByDescending { it.state }
+    }.sortedByDescending { it.state }.distinctBy { it.game.generation to it.game.title }
 
 /** What a species looks like on screen: three tiers, as in Pokémon HOME. */
 fun displayName(entry: SpeciesEntry?, state: DexState): String =
-    if (state == DexState.UNKNOWN || entry == null) "???" else entry.name
+    if (state == DexState.UNKNOWN || entry == null) "???" else Term.SPECIES.of(entry.name)
 
 /** Wraps [index] stepping by [delta] pages of [pageSize] cells, clamped to the list. */
 fun pagedIndex(index: Int, delta: Int, pageSize: Int, count: Int): Int =

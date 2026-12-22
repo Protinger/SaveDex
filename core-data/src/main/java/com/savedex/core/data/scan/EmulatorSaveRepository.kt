@@ -28,22 +28,24 @@ class EmulatorSaveRepository @Inject constructor(
     /** Paths are relative to the access root; see [resolveRealPath]. */
     fun scan(): List<SaveFile> =
         when (val access = storageAccessManager.currentAccess()) {
-            is StorageAccess.Full -> EmulatorScanner(DeviceFileSystem(access.root)).scan()
+            is StorageAccess.Full -> scanVolume(access.root)
             is StorageAccess.Scoped -> scopedFileSystem(access.treeUri)
-                ?.let { EmulatorScanner(it, treeRoot = treeRootOf(access.treeUri)).scan() }
+                ?.let { scanTree(it, access.treeUri) }
                 .orEmpty()
             StorageAccess.Unavailable -> emptyList()
         }
 
     override fun candidates(): List<SaveCandidate> =
         when (val access = storageAccessManager.currentAccess()) {
-            is StorageAccess.Full -> scan().map { file -> file.toCandidate(plainPath(access.root, file.path)) }
+            is StorageAccess.Full -> (listOf(access.root) + access.otherVolumes).flatMap { volume ->
+                scanVolume(volume).map { file -> file.toCandidate(plainPath(volume, file.path)) }
+            }
             is StorageAccess.Scoped -> {
                 val fileSystem = scopedFileSystem(access.treeUri)
                 if (fileSystem == null) {
                     emptyList()
                 } else {
-                    EmulatorScanner(fileSystem, treeRoot = treeRootOf(access.treeUri)).scan().mapNotNull { file ->
+                    scanTree(fileSystem, access.treeUri).mapNotNull { file ->
                         fileSystem.documentUri(SavePath.parse(file.path))?.let { file.toCandidate(it) }
                     }
                 }
@@ -69,6 +71,13 @@ class EmulatorSaveRepository @Inject constructor(
             is StorageAccess.Scoped -> scopedFileSystem(access.treeUri)?.documentUri(SavePath.parse(saveFile.path))
             StorageAccess.Unavailable -> null
         }
+
+    private fun scanVolume(root: File): List<SaveFile> =
+        EmulatorScanner(DeviceFileSystem(root), looseDirectories = LooseSaves.COMMON_DIRECTORIES).scan()
+
+    /** The user chose this folder, so all of it is searched. */
+    private fun scanTree(fileSystem: SafFileSystem, treeUri: Uri): List<SaveFile> =
+        EmulatorScanner(fileSystem, treeRoot = treeRootOf(treeUri), looseDirectories = listOf("")).scan()
 
     private fun plainPath(root: File, relative: String): String =
         SavePath.parse(relative).segments.fold(root, ::File).path

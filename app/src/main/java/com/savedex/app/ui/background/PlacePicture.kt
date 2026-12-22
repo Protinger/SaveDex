@@ -41,6 +41,7 @@ import com.savedex.app.ui.theme.pingPong
 import com.savedex.app.ui.theme.rememberAmbientSeconds
 import com.savedex.core.domain.SavePlace
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import kotlin.math.max
 import kotlin.math.roundToInt
@@ -49,6 +50,8 @@ private const val TABLE = "places/wikidex.tsv"
 private const val CACHE_ENTRIES = 8
 private const val MAX_SIDE_PX = 1536
 private const val FADE_MS = 360
+private const val FIRST_RETRY_MS = 3_000L
+private const val LAST_RETRY_MS = 100_000L
 /** One direction of the slow pan: the picture drifts from one edge to the other in this many seconds. */
 private const val PAN_HALF_PERIOD_SECONDS = 60f
 
@@ -63,6 +66,8 @@ object PlaceNames {
     const val CENTRE = "@centro"
     const val SHOP = "@tienda"
     const val GYM_PREFIX = "@gimnasio:"
+    /** A view of the region, for a place with no picture or one the save does not name. */
+    const val REGION = "@region"
 
     private const val CENTRE_NAME = "Centro Pokémon ·"
     private const val SHOP_NAME = "Tienda ·"
@@ -124,7 +129,7 @@ object PlacePictures {
 
     /** The WikiDex file name for a group and a place name, or null when no picture is known. */
     fun fileFor(group: String, place: String, table: Map<String, String>): String? =
-        PlaceNames.candidates(place).firstNotNullOfOrNull { table[PlaceNames.key(group, it)] }
+        (PlaceNames.candidates(place) + PlaceNames.REGION).firstNotNullOfOrNull { table[PlaceNames.key(group, it)] }
 
     internal suspend fun load(context: Context, group: String, place: String, online: Boolean): LoadedPlace? =
         withContext(Dispatchers.IO) {
@@ -221,7 +226,15 @@ fun PlaceBackdrop(
     val placeName = place?.name
     val picture by produceState<LoadedPlace?>(null, group, placeName, online) {
         value = null
-        if (group != null && placeName != null) value = PlacePictures.load(context, group, placeName, online)
+        if (group == null) return@produceState
+        value = PlacePictures.load(context, group, placeName.orEmpty(), online)
+        // A download can fail with the connection asleep or busy: without this the card stayed bare until reopened.
+        var wait = FIRST_RETRY_MS
+        while (online && value == null && wait <= LAST_RETRY_MS) {
+            delay(wait)
+            value = PlacePictures.load(context, group, placeName.orEmpty(), online)
+            wait *= 2
+        }
     }
     val shown = picture
     // The crop depends on the aspect of the area, which differs between the save card, the header and the stage.

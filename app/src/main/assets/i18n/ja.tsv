@@ -1,0 +1,816 @@
+Cajas	ボックス
+Equipo	手持ち
+Partidas	セーブ
+Todos	すべて
+Tengo	所持
+Vistos	発見
+Faltan	未入手
+General	全体
+Por juego	ゲーム別
+Confirmar	決定
+Copiando…	コピー中…
+Transfiriendo…	転送中…
+Guardando el Pokémon…	ポケモンを保存中…
+Trabajando…	処理中…
+Añadiendo partidas…	セーブを追加中…
+Preparando la partida…	セーブを準備中…
+Preparando el ejemplo…	サンプルを準備中…
+Recogiendo el ejemplo…	サンプルを片付け中…
+Automático	自動
+Idioma	言語
+Al terminar el tutorial te enseño a añadir las tuyas.	チュートリアルの後で、自分のセーブの追加方法を案内します。
+¿Descartar los cambios?	変更を破棄しますか？
+Has modificado este Pokémon y todavía no has guardado. Si sales, los cambios se pierden.	このポケモンの変更はまだ保存されていません。終了すると変更は失われます。
+Descartar	破棄
+Jugar	プレイ
+Abrir	開く
+Partidas y copias	セーブと控え
+Crear Pokémon	ポケモン作成
+Quitar de SaveDex	SaveDexから削除
+Las partidas de ejemplo se borran solas al terminar.	サンプルのセーブは終了時に自動で消えます。
+Quitado de SaveDex. El archivo del emulador sigue en su sitio.	SaveDexから削除しました。エミュレータのファイルは残っています。
+No se pudo quitar el juego	ゲームを削除できません
+Carpeta añadida	フォルダを追加しました
+Error de permisos	権限エラー
+Buscando partidas de tus emuladores…	エミュレータのセーブを検索中…
+Error al buscar	検索エラー
+1 partida añadida	セーブを1件追加しました
+{0} partidas añadidas	セーブを{0}件追加しました
+No se pudieron añadir todas	一部を追加できませんでした
+No se pudo abrir el archivo elegido.	選んだファイルを開けませんでした。
+SaveDex no reconoce este archivo como una partida.	このファイルはセーブとして認識できません。
+Partida ya añadida	追加済みのセーブ
+Ese archivo ya está en tu biblioteca.	そのファイルはすでにライブラリにあります。
+{0} añadida	{0}を追加しました
+Solo lectura	読み取り専用
+Este origen no deja escribir en el archivo: podrás ver la partida y copiarla, pero no modificarla. Para editarla, cópiala a la memoria del dispositivo y añádela desde allí.	この保存元はファイルに書き込めません。閲覧とコピーはできますが、変更はできません。編集するには、端末の内部ストレージにコピーしてから追加してください。
+No se pudo añadir el archivo	ファイルを追加できません
+Iconos borrados	アイコンを削除しました
+No se encontró el juego.	ゲームが見つかりません。
+SaveDex no reconoció este archivo como una partida válida.	このファイルは正しいセーブとして認識できませんでした。
+Equipo · Posición {0}	手持ち · {0}番目
+Moviendo Pokémon…	ポケモンを移動中…
+No se pudo mover	移動できません
+Movimiento guardado	移動を保存しました
+Copiando al banco…	バンクにコピー中…
+No se pudo copiar al banco	バンクにコピーできません
+{0} copiado al banco	{0}をバンクにコピーしました
+Enviando al banco…	バンクに送り中…
+No se pudo enviar al banco	バンクに送れません
+{0} enviado al banco	{0}をバンクに送りました
+Renombrando caja…	ボックス名を変更中…
+No se pudo renombrar	名前を変更できません
+Caja renombrada	ボックス名を変更しました
+Partida creada	セーブを作成しました
+No se pudo crear la partida	セーブを作成できません
+Nombre cambiado	名前を変更しました
+No se pudo cambiar el nombre	名前を変更できません
+Activar "{0}"	「{0}」を使用
+Esta partida está vacía: el juego empezará desde cero (Nueva partida). Antes de cambiar, el estado actual del emulador se guarda en la partida activa.	このセーブは空です。ゲームは最初から始まります（はじめから）。切り替える前に、エミュレータの今の状態を使用中のセーブに保存します。
+Antes de cambiar, el estado actual del emulador se guarda en la partida activa.	切り替える前に、エミュレータの今の状態を使用中のセーブに保存します。
+Activar	使用
+Activando partida…	セーブを切替中…
+Partida activada	セーブを切り替えました
+No se pudo activar la partida	セーブを切り替えできません
+Creando copia…	バックアップ作成中…
+Copia de seguridad al día	バックアップは最新です
+No se pudo hacer la copia	バックアップできません
+Restaurar versión	バージョンを復元
+Se restaurará la copia del {0}. El estado actual se guarda antes de sobrescribirlo.	{0}のバックアップを復元します。上書きの前に今の状態を保存します。
+Restaurar	復元
+Restaurando versión…	バージョンを復元中…
+Versión restaurada en el emulador	エミュレータに復元しました
+No se pudo restaurar	復元できません
+Ver detalles	くわしく見る
+Mover	移動
+Transferir a otra partida	別のセーブに転送
+Copiar a otra partida	別のセーブにコピー
+Enviar al banco	バンクに送る
+Copiar al banco	バンクにコピー
+Editar Pokémon	ポケモンを編集
+Crear Pokémon aquí	ここでポケモン作成
+Recargar partida	セーブを再読込
+Ir al banco	バンクへ
+No se puede borrar la partida activa	使用中のセーブは削除不可
+"{0}" es la partida que usa el emulador ahora. Activa otra partida primero y después podrás borrarla.	「{0}」はエミュレータが使用中のセーブです。先に別のセーブに切り替えると削除できます。
+¿Borrar "{0}"?	「{0}」を削除しますか？
+Se borran la partida y todas sus copias guardadas en SaveDex. No se puede deshacer. El archivo del emulador no se toca.	SaveDex内のこのセーブとすべてのバックアップを削除します。元に戻せません。エミュレータのファイルは変更しません。
+Borrar	削除
+Partida borrada	セーブを削除しました
+No se pudo borrar la partida	セーブを削除できません
+Partida {0}	セーブ{0}
+Con tus partidas, aquí se abriría el juego.	自分のセーブなら、ここでゲームが起動します。
+No se puede abrir el juego	ゲームを起動できません
+No se pudo abrir el emulador	エミュレータを起動できません
+La partida está lista, pero el emulador no respondió. Comprueba que sigue instalado o ábrelo a mano.	セーブの準備はできましたが、エミュレータが応答しません。インストールを確認するか、手動で起動してください。
+No encuentro la ROM de {0}. Elígela una vez y SaveDex la recordará.	{0}のROMが見つかりません。一度選ぶと、SaveDexが記憶します。
+Banco · Caja {0} · {1}	バンク · ボックス{0} · {1}
+Ese hueco está ocupado. Prueba con otro.	そのマスは使用中です。別のマスを選んでください。
+Error en el banco	バンクのエラー
+Sin partidas	セーブなし
+Añade primero una partida para enviar Pokémon desde el banco.	バンクからポケモンを送るには、先にセーブを追加してください。
+No se pudo leer	読み込めません
+SaveDex no pudo leer la partida {0}.	セーブ{0}を読み込めませんでした。
+Cajas llenas	ボックスが満杯
+No quedan huecos libres en las cajas de {0}.	{0}のボックスに空きがありません。
+Buscando hueco libre…	空きマスを検索中…
+Enviando a {0}…	{0}に送り中…
+{0} enviado a {1}	{0}を{1}に送りました
+No se pudo enviar	送れませんでした
+Enviar a una partida	セーブに送る
+Liberar	にがす
+Caja anterior	前のボックス
+Caja siguiente	次のボックス
+Banco SaveDex	SaveDexバンク
+¿Liberar a {0}?	{0}をにがしますか？
+Se borrará del banco para siempre. No hay forma de recuperarlo.	バンクから完全に削除します。元に戻すことはできません。
+Adiós, {0}	バイバイ、{0}
+No se pudo liberar	にがせませんでした
+Falta otra partida	別のセーブが必要
+Añade una segunda partida para transferir entre juegos. Mientras tanto puedes usar el banco.	ゲーム間の転送には、2つ目のセーブを追加してください。それまではバンクを使えます。
+Activar y copiar	切替してコピー
+Activar y transferir	切替して転送
+"{0}" no es la partida activa de {1}. SaveDex guardará la activa, activará "{0}" y colocará allí una copia de {2}.	「{0}」は{1}の使用中セーブではありません。SaveDexは使用中のセーブを保存し、「{0}」に切り替えて、そこに{2}のコピーを置きます。
+"{0}" no es la partida activa de {1}. SaveDex guardará la activa, activará "{0}" y colocará allí a {2}.	「{0}」は{1}の使用中セーブではありません。SaveDexは使用中のセーブを保存し、「{0}」に切り替えて、そこに{2}を置きます。
+{0} copiado a {1}. El original sigue en {2}.	{0}を{1}にコピーしました。元は{2}に残っています。
+{0} ya está en {1}	{0}は{1}に届きました
+No se pudo copiar	コピーできません
+No se pudo transferir	転送できません
+{0} guardado con los cambios	{0}の変更を保存しました
+No se pudo guardar	保存できません
+ (caja {0})	 （ボックス{0}）
+{0} ya está en {1}{2}	{0}は{1}に届きました{2}
+Cuando quieras, lo tienes en Ajustes.	いつでも設定から見られます。
+No se pudo preparar el tutorial	チュートリアルを準備できません
+Puedes volver a intentarlo desde Ajustes.	設定からもう一度試せます。
+Seguir con el tutorial	チュートリアルを続ける
+Saltar este paso	この手順を飛ばす
+Terminar el tutorial	チュートリアル終了
+Tutorial	チュートリアル
+¿Salir de SaveDex?	SaveDexを終了しますか？
+Cierra la aplicación. Tus partidas y copias guardadas no se modifican.	アプリを閉じます。セーブとバックアップは変更されません。
+Salir	終了
+No se pudo leer la partida. Comprueba que el archivo sigue en su sitio.	セーブを読み込めません。ファイルが元の場所にあるか確認してください。
+Este juego todavía no permite crear Pokémon.	このゲームはまだポケモン作成に対応していません。
+No se puede editar este Pokémon.	このポケモンは編集できません。
+Ajustado para que sea legal. Revisa los cambios antes de guardar.	正規になるように調整しました。保存前に変更を確認してください。
+No hay ninguna forma legal de conseguir este Pokémon en este juego.	このゲームでは、このポケモンを正規に入手する方法がありません。
+Esa combinación no se puede crear en este juego.	このゲームではその組み合わせは作れません。
+No hay ningún emulador de {0} instalado ({1}).	{0}のエミュレータがインストールされていません（{1}）。
+{0} necesita la ruta del archivo de la ROM y la que hay es de otro tipo. Coloca la ROM junto al guardado o elígela de nuevo.	{0}にはROMのファイルパスが必要ですが、今のものは形式が違います。ROMをセーブと同じ場所に置くか、選び直してください。
+Terminar	終了
+Opciones	メニュー
+Siguiente	次へ
+Platino (ejemplo)	プラチナ（サンプル）
+HeartGold (ejemplo)	ハートゴールド（サンプル）
+Tu biblioteca	あなたのライブラリ
+Cada tarjeta es un juego: dónde guardaste, tu personaje, tus medallas y tu equipo. Estas dos son de ejemplo, así que toca lo que quieras.	カード1枚がゲーム1本です。セーブした場所、主人公、ジムバッジ、手持ちがわかります。この2枚はサンプルなので、自由に触ってください。
+Muévete entre las dos tarjetas.	2枚のカードを行き来してください。
+Echa un vistazo y toca Siguiente.	ながめたら「次へ」をタップしてください。
+Medallas	バッジ
+La ficha con el número abre todas las medallas del juego. Las que te faltan salen en silueta.	数字の札を開くと、ゲームの全ジムバッジが見られます。未入手はシルエットです。
+Pulsa Select o toca la ficha de medallas.	Selectを押すか、バッジの札をタップしてください。
+Toca la ficha de medallas.	バッジの札をタップしてください。
+Entra en una partida	セーブを開こう
+Dentro verás las cajas, el equipo y las copias guardadas de ese juego.	中ではボックス、手持ち、バックアップが見られます。
+Elige Platino y pulsa A, o tócalo.	プラチナを選んでAを押すか、タップしてください。
+Toca la tarjeta de Platino.	プラチナのカードをタップしてください。
+Mueve un Pokémon	ポケモンを移動しよう
+X coge al Pokémon y X otra vez lo suelta; si hay otro, se cambian el sitio. L y R pasan de caja. Con el dedo, mantén pulsado y arrastra.	Xでポケモンをつかみ、もう一度Xで置きます。別のポケモンがいれば入れ替わります。LとRでボックスを切り替えます。指なら長押ししてドラッグします。
+Coge un Pokémon con X y suéltalo en otro hueco.	Xでポケモンをつかみ、別のマスに置いてください。
+Mantén pulsado un Pokémon y arrástralo a otro hueco.	ポケモンを長押しして、別のマスへドラッグしてください。
+Mantén pulsado y arrastra; si en el hueco hay otro, se cambian el sitio. Con las flechas, o deslizando el dedo, pasas de caja.	長押ししてドラッグします。マスに別のポケモンがいれば入れ替わります。矢印かスワイプでボックスを切り替えます。
+Crea un Pokémon	ポケモンを作ろう
+Puedes fabricar uno desde cero: especie, nivel, movimientos, naturaleza… SaveDex te dice si es legal.	種類、レベル、わざ、せいかくなどを決めて、一から作れます。正規かどうかはSaveDexが教えます。
+Toca el botón +, o ponte en un hueco vacío, pulsa Y y elige «Crear Pokémon aquí».	+ボタンをタップするか、空きマスでYを押して「ここでポケモン作成」を選んでください。
+Toca el botón +, o toca dos veces un hueco vacío y elige «Crear Pokémon aquí».	+ボタンをタップするか、空きマスを2回タップして「ここでポケモン作成」を選んでください。
+Dale forma	仕上げよう
+Empieza por la especie. «Legalizar» ajusta lo que no podría existir en el juego. Al guardar aparece en la caja.	まず種類を選びます。「正規化」はゲームにありえない部分を直します。保存するとボックスに現れます。
+Elige una especie, pulsa Legalizar (X) y después Guardar (Y).	種類を選び、正規化（X）、次に保存（Y）を押してください。
+Elige una especie, toca Legalizar y después Guardar.	種類を選び、「正規化」、次に「保存」をタップしてください。
+Mándalo al banco	バンクに送ろう
+El banco es de SaveDex, no de un juego: guarda Pokémon de todas tus partidas en un mismo sitio.	バンクはゲームではなくSaveDexのものです。すべてのセーブのポケモンを一か所に預けられます。
+Pulsa A sobre un Pokémon y elige «Enviar al banco».	ポケモンの上でAを押して、「バンクに送る」を選んでください。
+Toca dos veces un Pokémon y elige «Enviar al banco».	ポケモンを2回タップして、「バンクに送る」を選んでください。
+Abre el banco	バンクを開こう
+Con B vuelves atrás en cualquier pantalla.	どの画面でもBで戻れます。
+Vuelve a la biblioteca con B y entra en Banco.	Bでライブラリに戻り、「バンク」を開いてください。
+Vuelve a la biblioteca y entra en Banco.	ライブラリに戻り、「バンク」を開いてください。
+Con la flecha de arriba a la izquierda vuelves atrás en cualquier pantalla.	どの画面でも左上の矢印で戻れます。
+Del banco a otra partida	バンクから別のセーブへ
+Lo que está en el banco puede ir a cualquier juego que lo admita. SaveDex lo adapta al formato de cada uno.	バンクのポケモンは、対応するどのゲームにも送れます。SaveDexが各ゲームの形式に合わせます。
+Pulsa A sobre el Pokémon, «Enviar a una partida» y elige HeartGold.	ポケモンの上でAを押し、「セーブに送る」からハートゴールドを選んでください。
+Toca dos veces el Pokémon, «Enviar a una partida» y elige HeartGold.	ポケモンを2回タップし、「セーブに送る」からハートゴールドを選んでください。
+De partida a partida	セーブからセーブへ
+También puedes saltarte el banco. «Copiar a otra partida» hace lo mismo, pero dejando el original en su sitio.	バンクを通さなくても送れます。「別のセーブにコピー」は、元を残したまま同じことをします。
+Vuelve con B, entra en un juego y, con A sobre un Pokémon, elige «Transferir a otra partida».	Bで戻ってゲームを開き、ポケモンの上でAを押して「別のセーブに転送」を選んでください。
+Vuelve atrás, entra en un juego, toca dos veces un Pokémon y elige «Transferir a otra partida».	戻ってゲームを開き、ポケモンを2回タップして「別のセーブに転送」を選んでください。
+Varias partidas de un juego	1本に複数のセーブ
+Un mismo juego puede tener varias partidas: la principal, un reto, la de otra persona… El emulador usa la activa.	1本のゲームに、メイン、縛りプレイ、家族用など複数のセーブを持てます。エミュレータは使用中のセーブを使います。
+Dentro de un juego, abre la pestaña Partidas.	ゲームを開き、「セーブ」タブを開いてください。
+Copias de seguridad	バックアップ
+Antes de cada cambio SaveDex guarda una copia, y también lo hace solo cada cierto tiempo. En «Historial» puedes volver a cualquiera de ellas.	SaveDexは変更の前と一定時間ごとにバックアップを作ります。「履歴」からいつでも戻せます。
+Mira el historial si quieres y sigue.	よければ履歴を見て、次へ進んでください。
+A jugar	遊ぼう
+Desde aquí se abre el emulador directamente en tu partida.	ここから自分のセーブでエミュレータを直接起動できます。
+Pulsa X en la biblioteca, o toca el botón de jugar.	ライブラリでXを押すか、プレイボタンをタップしてください。
+En la biblioteca, toca el botón de jugar.	ライブラリでプレイボタンをタップしてください。
+¿Quién juega?	だれが遊ぶ？
+Elige un perfil y SaveDex prepara esa partida antes de abrir el juego. «Nueva partida» empieza de cero sin perder ninguna de las que tienes.	プロフィールを選ぶと、SaveDexがそのセーブを準備してゲームを起動します。「新しいセーブ」なら、今のセーブを残したまま最初から始められます。
+Ahora es solo una demostración: no se abre nada.	今はデモなので、何も起動しません。
+Tu Pokédex	あなたのポケモン図鑑
+Junta lo que has visto y capturado en todas tus partidas, o te enseña la de un juego concreto.	全セーブで見つけた、捕まえたポケモンをまとめます。ゲームごとの表示もできます。
+Vuelve a la biblioteca y entra en Pokédex.	ライブラリに戻り、「図鑑」を開いてください。
+Ahora, las tuyas	次はあなたのセーブ
+Eso es todo. Al seguir se borran las partidas de ejemplo y te enseño a añadir las de tus emuladores.	以上です。次へ進むとサンプルが消え、エミュレータのセーブの追加方法を案内します。
+Pulsa Siguiente para terminar con el ejemplo.	「次へ」を押してサンプルを終了してください。
+Añade tus partidas	セーブを追加しよう
+Da permiso para leer los archivos (o elige solo una carpeta), marca las partidas que encuentre y pulsa Añadir. Tiene que haber al menos un guardado hecho dentro del juego. Para crear o editar Pokémon en ellas, activa el Modo avanzado en Ajustes.	ファイルの読み取りを許可し（またはフォルダだけを選び）、見つかったセーブにチェックを付けて「追加」を押してください。ゲーム内で一度以上レポートを書いている必要があります。ポケモンの作成や編集には、設定で上級者モードをオンにしてください。
+Da permiso, marca tus partidas y pulsa Añadir.	許可して、セーブを選び、「追加」を押してください。
+{0}, tipo {1}	{0}、{1}タイプ
+Cerrar	閉じる
+Volver	戻る
+Tipo {0}	{0}タイプ
+{0}: {1} de {2}	{0}：{1}/{2}
+Añadir partidas	セーブを追加
+Buscando partidas…	セーブを検索中…
+Android no deja leer la carpeta privada de otra app (Android/data). Si tu emulador guarda ahí, cambia en sus ajustes la carpeta de partidas a una normal, como Roms, y vuelve a buscar.	Androidでは他のアプリの専用フォルダ（Android/data）を読めません。エミュレータがそこに保存する場合は、設定で保存先をRomsなどの通常のフォルダに変えて、もう一度検索してください。
+¿Dónde están tus partidas?	セーブはどこにありますか？
+Para encontrar los guardados de tus emuladores, SaveDex necesita permiso para leerlos. Elige cuánto quieres abrirle. Nada sale del dispositivo.	エミュレータのセーブを探すには、読み取りの許可が必要です。許可する範囲を選んでください。データは端末の外に出ません。
+Permitir acceso a los archivos	ファイルへのアクセスを許可
+Elegir solo una carpeta	フォルダだけを選択
+No se ha encontrado ninguna partida	セーブが見つかりません
+En la carpeta elegida no hay guardados reconocibles. Guarda dentro del juego, comprueba que es la carpeta del emulador o elige otra.	選んだフォルダに認識できるセーブがありません。ゲーム内でレポートを書き、エミュレータのフォルダか確認するか、別のフォルダを選んでください。
+Guarda al menos una vez dentro del juego (no solo un estado rápido del emulador) y vuelve a buscar. Si tu emulador usa otra carpeta, elígela o añade el archivo suelto.	ゲーム内で一度以上レポートを書いてから（どこでもセーブだけでは不可）、もう一度検索してください。エミュレータが別のフォルダを使う場合は、そのフォルダを選ぶか、ファイルを直接追加してください。
+Buscar otra vez	もう一度検索
+Elegir una carpeta	フォルダを選択
+O añade un archivo suelto. ¿De qué emulador es?	またはファイルを直接追加できます。どのエミュレータのファイルですか？
+Elegir archivo	ファイルを選択
+¿Falta alguna?	足りないセーブは？
+Elegir otra carpeta	別のフォルダを選択
+Añadir un archivo suelto	ファイルを直接追加
+Marca alguna partida	セーブを選択
+Añadir 1 partida	1件を追加
+Añadir {0} partidas	{0}件を追加
+Añadida	追加済み
+Elige un Pokémon para ver su ficha.	ポケモンを選ぶと、くわしい情報が出ます。
+Hueco vacío. Tócalo otra vez para ver las opciones.	空きマスです。もう一度タップするとメニューが出ます。
+Nv. {0} · {1}	Lv.{0} · {1}
+Cerrar ficha	閉じる
+Cancelar	中止
+Enviar	送る
+Caja anterior (L)	前のボックス (L)
+Caja {0} de {1}	ボックス {0}/{1}
+Moviendo a {0}	{0}を移動中
+{0}/{1} · {2} en total	{0}/{1} · 合計{2}
+Caja siguiente (R)	次のボックス (R)
+El banco está vacío. Envía Pokémon desde las cajas de un juego para guardarlos aquí.	バンクは空です。ゲームのボックスからポケモンを送ると、ここに預けられます。
+{0} · Nv. {1} · llegó de {2} el {3}	{0} · Lv.{1} · {3}に{2}から到着
+Elige un Pokémon para ver de dónde vino.	ポケモンを選ぶと、出身がわかります。
+Tus partidas, siempre a salvo	あなたのセーブを、いつも安全に
+Casilla {0}, vacía	{0}番のマス、空き
+Casilla {0}, huevo	{0}番のマス、タマゴ
+Casilla {0}, {1}, nivel {2}	{0}番のマス、{1}、レベル{2}
+, variocolor	、色違い
+{0}Nv. {1} · {2} {3}	{0}Lv.{1} · {2} {3}
+ · Variocolor	 · 色違い
+Datos	データ
+Naturaleza	せいかく
+Habilidad	特性
+Objeto	もちもの
+Ninguno	なし
+Movimientos	わざ
+Sin movimientos	わざなし
+Estadísticas	能力
+PK1	PK1
+PK2	PK2
+Valores individuales (IV)	個体値(IV)
+Puntos de esfuerzo (EV)	きそポイント(EV)
+Entrenador y origen	トレーナーと出身
+Entrenador	トレーナー
+ID	ID
+Encontrado en	出会った場所
+Desconocido	不明
+Al nivel	出会ったLv.
+Amistad	なつき度
+No se pudo comprobar este Pokémon.	このポケモンを確認できませんでした。
+Comprobando…	確認中…
+Ocultar	隠す
+1 motivo	理由1件
+{0} motivos	理由{0}件
+Cierra el emulador antes de modificar la partida	変更の前にエミュレータを終了してください
+Si el juego sigue abierto en el emulador, puede sobrescribir los cambios al guardar. SaveDex hace una copia antes de escribir, pero cierra el emulador primero.	エミュレータでゲームが起動中だと、セーブ時に変更が上書きされることがあります。SaveDexは書き込み前にバックアップしますが、先にエミュレータを終了してください。
+Ya está cerrado	終了しました
+Nueva partida	新しいセーブ
+Nombre de la partida	セーブ名
+Cambiar nombre	名前を変更
+Renombrar caja	ボックス名を変更
+Nombre de la caja	ボックス名
+¿Quitar {0}?	{0}を削除しますか？
+SaveDex olvidará este juego, sus partidas y sus copias guardadas. El archivo del emulador no se toca.	SaveDexからこのゲーム、セーブ、バックアップを削除します。エミュレータのファイルは変更しません。
+Quitar	削除
+¿A qué partida?	どのセーブに？
+{0} irá al primer hueco libre de las cajas.	{0}はボックスの最初の空きマスに入ります。
+Te damos la bienvenida	ようこそ
+SaveDex reúne tus partidas de Pokémon: guarda copias, mueve Pokémon entre juegos y abre el emulador donde lo dejaste.\n\n¿Hacemos un recorrido de unos minutos? Usa dos partidas de ejemplo que se borran al terminar.	SaveDexはポケモンのセーブをまとめて管理します。バックアップを作り、ゲーム間でポケモンを移動し、続きからエミュレータを起動できます。\n\n数分の案内を見ますか？ サンプルのセーブ2つを使い、終了時に削除します。
+Empezar el tutorial	チュートリアル開始
+Ahora no	あとで
+¿Borrar los iconos?	アイコンを削除しますか？
+Se volverán a descargar cuando hagan falta, si las imágenes en línea están activadas.	オンライン画像がオンなら、必要なときに再ダウンロードします。
+Entendido	OK
+Nombre (por ejemplo, Reto o Segunda vuelta)	名前（例：縛りプレイ、2周目）
+Empezar con la partida actual	今のセーブから始める
+Sin copia es una partida nueva: al activarla, el juego empieza desde cero.	コピーしない場合は新しいセーブです。使用するとゲームは最初から始まります。
+Crear	作成
+Guardar	保存
+PS	HP
+Ataque	こうげき
+Defensa	ぼうぎょ
+At. Esp.	とくこう
+Def. Esp.	とくぼう
+Velocidad	すばやさ
+Atq	攻撃
+Def	防御
+AtE	特攻
+DfE	特防
+Vel	素早
+Sin fecha	日付なし
+Macho	オス
+Hembra	メス
+Sin género	性別なし
+SaveDex no pudo reconocer el formato de esta partida.	このセーブの形式を認識できませんでした。
+La casilla de origen está vacía.	移動元のマスが空です。
+No se puede usar la casilla de destino. Elige un hueco libre.	移動先のマスは使えません。空きマスを選んでください。
+La casilla seleccionada está fuera del rango válido de la caja.	選んだマスはボックスの範囲外です。
+No puedes sacar al último Pokémon del equipo.	手持ちの最後のポケモンは出せません。
+Este Pokémon no existe en ese juego o no se puede adaptar a su formato.	このポケモンはそのゲームに存在しないか、形式を合わせられません。
+Esta operación aún no es compatible con esta generación de guardado.	この操作はまだこの世代のセーブに対応していません。
+No se pudo leer o escribir el archivo de la partida. Comprueba los permisos de almacenamiento.	セーブファイルを読み書きできません。ストレージの権限を確認してください。
+La verificación tras escribir falló. Se conservó una copia de seguridad automática.	書き込み後の確認に失敗しました。自動バックアップは残っています。
+Algo falló al procesar la partida. El archivo no se ha cambiado; inténtalo de nuevo.	セーブの処理に失敗しました。ファイルは変更していません。もう一度お試しください。
+No se pudo completar la operación ({0}).	操作を完了できませんでした（{0}）。
+No queda espacio en el dispositivo. Libera un poco y vuelve a intentarlo.	端末の空き容量がありません。空きを作ってもう一度お試しください。
+No hay permiso para acceder a esta carpeta o archivo.	このフォルダまたはファイルへのアクセス権限がありません。
+No se encontró el archivo de la partida. Puede que se haya movido o que falten permisos de almacenamiento.	セーブファイルが見つかりません。移動されたか、ストレージの権限がない可能性があります。
+Falta el archivo de copia de seguridad para esta versión.	このバージョンのバックアップファイルがありません。
+Ocurrió un error inesperado. Inténtalo de nuevo.	予期しないエラーが起きました。もう一度お試しください。
+Abriendo la partida…	セーブを開いています…
+Leyendo la partida…	セーブを読み込み中…
+No se pudo leer la partida	セーブを読み込めません
+Reintentar	再試行
+Ver copias guardadas	バックアップを見る
+Esta partida no tiene cajas de almacenamiento.	このセーブにはボックスがありません。
+Transferir	転送
+Copiar	コピー
+Banco	バンク
+Editar	編集
+Equipo de {0}	{0}の手持ち
+{0} de 6	{0}/6
+El equipo está vacío.	手持ちは空です。
+Añadir al equipo	手持ちに追加
+Legal	正規
+Dudoso	疑わしい
+Ilegal	不正
+{0} de {1} estrellas	星{0}/{1}
+Medallas: {0} de {1}	バッジ：{0}/{1}
+Añadir	追加
+Ajustes	設定
+Abriendo tu biblioteca…	ライブラリを開いています…
+Nueva partida · guarda en el juego para empezar	新しいセーブ · ゲーム内で保存して開始
+Ábrela para leer su equipo	開くと手持ちを読み込みます
+Jugar a {0}	{0}をプレイ
+Medallas: {0} de {1}. 	ジムバッジ：{0}/{1}。
+Toca para cerrar.	タップで閉じます。
+Toca para ver.	タップで表示します。
+Tu biblioteca está vacía	ライブラリは空です
+Añade tus partidas de emulador para ver tus cajas, guardar versiones y llevar Pokémon al banco.	エミュレータのセーブを追加すると、ボックスの閲覧、バージョン保存、バンクへの預け入れができます。
+Añadir mis partidas	セーブを追加
+Tiempo {0}	時間 {0}
+Activa	使用中
+Automático: {0}	自動：{0}
+En automático SaveDex usa el idioma de tu dispositivo.	自動では端末の言語を使います。
+Los nombres de Pokémon, movimientos y lugares salen en inglés: los juegos no están en portugués.	ゲームにポルトガル語版がないため、ポケモン、わざ、場所の名前は英語で表示します。
+Pantallas	画面
+Una	1画面
+Dos	2画面
+Se detecta una sola pantalla. "Dos pantallas" se usará en cuanto haya una segunda.	画面は1つです。2つ目が接続されると「2画面」を使います。
+Segunda pantalla detectada: se están usando las dos.	2つ目の画面を検出し、両方を使用中です。
+Segunda pantalla detectada, ahora mismo sin usar.	2つ目の画面を検出しましたが、未使用です。
+Intercambiar pantallas	画面を入れ替え
+Cambia de sitio el escaparate y los controles.	表示画面と操作画面を入れ替えます。
+Sonido	サウンド
+Efectos	効果音
+Música	音楽
+La música calla si ya tienes otra sonando en el dispositivo.	端末で他の音楽が再生中のときは鳴りません。
+Movimiento	アニメーション
+Reducir movimiento	動きを減らす
+Fondo quieto, sin rebotes ni entradas animadas.	背景を静止し、はずみや登場の演出をなくします。
+Imágenes	画像
+Imágenes en línea	オンライン画像
+Pokémon, personajes, lugares y medallas. Se descargan cuando hacen falta y se guardan en el dispositivo.	ポケモン、人物、場所、バッジの画像です。必要なときにダウンロードし、端末に保存します。
+Descargando: {0} de {1}	ダウンロード中：{0}/{1}
+Cancelar descarga	ダウンロード中止
+Descargar todos los iconos	全アイコンを保存
+Activa "Imágenes en línea" para poder descargarlos.	ダウンロードするには「オンライン画像」をオンにしてください。
+No se pudieron descargar {0}. Puedes volver a intentarlo más tarde.	{0}件をダウンロードできませんでした。後でもう一度お試しください。
+Guardados en el dispositivo: {0}	端末に保存済み：{0}
+Borrar iconos guardados	保存アイコンを削除
+Copias automáticas	自動バックアップ
+Nunca	なし
+Cada cierto tiempo SaveDex guarda una copia de las partidas que hayan cambiado. Se hace en el dispositivo, sin conexión y sin gastar batería cuando está baja.	一定時間ごとに、変更されたセーブをバックアップします。端末内でオフラインで行い、電池残量が少ないときは行いません。
+Avanzado	上級者向け
+Modo avanzado	上級者モード
+Editar Pokémon, ver si son legales y corregirlos.	ポケモンの編集、正規チェック、修正ができます。
+Los Pokémon creados o modificados pueden no ser admitidos en juegos en línea ni en intercambios. Hazlo sabiendo lo que haces.	作成や改変したポケモンは、通信対戦や交換で使えない場合があります。理解した上でご利用ください。
+Acceso al almacenamiento	ストレージへのアクセス
+Concedido: SaveDex puede leer y escribir las partidas del dispositivo.	許可済み：端末のセーブを読み書きできます。
+Limitado a la carpeta que elegiste.	選んだフォルダのみに制限されています。
+Sin acceso todavía. Puedes añadir archivos sueltos igualmente.	まだアクセスできません。ファイルの直接追加はできます。
+Elegir carpeta	フォルダを選択
+Un recorrido por todo lo que hace SaveDex, con partidas de ejemplo. Las tuyas no se tocan.	サンプルのセーブでSaveDexの全機能を案内します。あなたのセーブは変更しません。
+Ver el tutorial	チュートリアルを見る
+Acerca de	アプリ情報
+SaveDex {0}. Software libre con licencia GPLv3.	SaveDex {0}。GPLv3ライセンスの自由ソフトウェアです。
+Ver el código fuente	ソースコードを見る
+La lectura y escritura de partidas usa PKHeX.Core, de kwsch (GPLv3).	セーブの読み書きには、kwsch氏のPKHeX.Core（GPLv3）を使っています。
+Las imágenes no vienen con la app. Se descargan de PokeAPI, los proyectos pret, Pokémon Showdown, Pokémon Database, WikiDex, PokéWiki y Serebii, y pertenecen a sus dueños.	画像はアプリに含まれません。PokeAPI、pretの各プロジェクト、Pokémon Showdown、Pokémon Database、WikiDex、PokéWiki、Serebiiからダウンロードし、権利は各所有者にあります。
+La tipografía SaveDex Pixel deriva de Press Start 2P y Fusion Pixel (licencia SIL OFL 1.1). Música y sonidos propios.	フォントSaveDex PixelはPress Start 2PとFusion Pixel（SIL OFL 1.1）が元です。音楽と効果音はオリジナルです。
+Herramienta no oficial. No está afiliada, respaldada ni patrocinada por Nintendo, The Pokémon Company, Game Freak ni Creatures.	非公式ツールです。任天堂、株式会社ポケモン、ゲームフリーク、クリーチャーズとの提携、承認、支援はありません。
+Aquí puedes tener varias partidas de este juego. El emulador usa la activa; al pulsar Jugar en otra, pasa a ser la activa.	このゲームのセーブを複数持てます。エミュレータは使用中のセーブを使います。別のセーブで「プレイ」を押すと、それが使用中になります。
+Todavía no hay partidas de este juego.	このゲームのセーブはまだありません。
+Cargando el historial…	履歴を読み込み中…
+Esta partida aún no tiene copias.	このセーブのバックアップはまだありません。
+Copia del {0}	{0}の控え
+Copiar ahora	今すぐ保存
+Ocultar historial	履歴を隠す
+Historial	履歴
+Renombrar	名前変更
+Gen. {0} · {1}	第{0}世代 · {1}
+Elige este perfil para empezar una partida desde cero en {0}.	このプロフィールを選ぶと、{0}を最初から始めます。
+"{0}": guarda en el juego para empezar.	「{0}」：ゲーム内で保存して開始します。
+Guarda en el juego para empezar.	ゲーム内で保存して開始します。
+No se pudo leer esta copia.	このバックアップを読み込めません。
+guardada el {0}	{0}に保存
+Tus partidas, sus copias y tus Pokémon, a salvo en tu dispositivo.	セーブ、バックアップ、ポケモンを端末で安全に守ります。
+Aún no hay Pokémon guardados. Envía alguno desde una de tus partidas.	預けたポケモンはまだいません。セーブから送ってください。
+1 Pokémon guardado a buen recaudo.	1匹のポケモンを大切に預かっています。
+{0} Pokémon guardados a buen recaudo.	{0}匹のポケモンを大切に預かっています。
+Ábrela para leer los datos del entrenador y del equipo.	開くとトレーナーと手持ちの情報を読み込みます。
+Tiempo	時間
+Dinero	おこづかい
+Capturados	捕獲
+Huevo	タマゴ
+Nv. {0}	Lv.{0}
+SaveDex busca los guardados que tus emuladores escriben en el dispositivo. Nada sale de él.	エミュレータが端末に書いたセーブを探します。データは外に出ません。
+Elige destino	送り先を選択
+Escaparate	表示画面
+Controles	操作画面
+Dos pantallas detectadas	2画面を検出
+Una pantalla detectada	1画面を検出
+Cruceta para moverte · A elegir · B atrás · Y opciones · Select medallas. X juega en la biblioteca y coge o suelta en las cajas; L y R cambian de caja.	十字キーで移動 · Aで決定 · Bで戻る · Yでメニュー · Selectでバッジ。Xはライブラリでプレイ、ボックスではつかむ/置くです。LとRでボックスを切り替えます。
+¡Copiado!	コピー完了！
+¡Transferido!	転送完了！
+{0} ya está en {1}. El original sigue en su sitio.	{0}は{1}に届きました。元はそのまま残っています。
+Elige primero un Pokémon en las cajas de un juego.	先にゲームのボックスでポケモンを選んでください。
+Equipo, posición {0}	手持ち、{0}番目
+Caja {0}, casilla {1}	ボックス{0}、{1}番のマス
+Se queda en {0}	{0}に残ります
+Sale de {0}	{0}から出ます
+¿A qué juego se copia?	どのゲームにコピー？
+¿A qué juego va?	どのゲームに送る？
+No hay ninguna partida a la que copiar.	コピー先のセーブがありません。
+No hay otra partida a la que enviar. Añade una desde el inicio.	送り先のセーブがありません。ホームから追加してください。
+¿En cuál de sus partidas?	どのセーブに？
+Se activará	切替予定
+Elige el juego de destino.	送り先のゲームを選んでください。
+, en «{0}»	の「{0}」
+ Antes se activará esa partida.	 先にそのセーブに切り替えます。
+Se copiará {0} a {1}{2}. El original se queda en {3}.{4} Primero se guarda una copia de seguridad.	{0}を{1}{2}にコピーします。元は{3}に残ります。{4}先にバックアップを作ります。
+{0} saldrá de {1} y llegará a {2}{3}.{4} Primero se guarda una copia de las dos partidas.	{0}は{1}から{2}{3}に移ります。{4}先に両方のセーブをバックアップします。
+No se pudo copiar: {0}	コピーできません：{0}
+No se pudo transferir: {0}	転送できません：{0}
+Ojo: al no pasar por HOME, en {0} saldrá como ilegal en la revisión de legalidad.	注意：HOMEを経由しないため、{0}の正規チェックでは不正と判定されます。
+Generación {0} · Entrenador {1}	第{0}世代 · トレーナー {1}
+Generación {0}	第{0}世代
+Preparando el taller…	作業場を準備中…
+No se pudieron cargar las opciones de este juego.	このゲームの選択肢を読み込めませんでした。
+Normal	通常
+Forma {0}	フォルム{0}
+Especie	種類
+Elegir…	選ぶ…
+Forma	フォルム
+Apodo (opcional)	ニックネーム（任意）
+Nivel	レベル
+Movimiento {0}	わざ{0}
+Variocolor	色違い
+Legalizar	正規化
+Guardar cambios	変更を保存
+Elige una especie para empezar.	まず種類を選んでください。
+Legalizando…	正規化中…
+Valores individuales (IV, máx. {0})	個体値(IV、最大{0})
+Puntos de esfuerzo (EV): {0} de {1}	きそポイント(EV)：{0}/{1}
+{0}: {1}, de {2} a {3}	{0}：{1}（{2}～{3}）
+Buscar: {0}	検索：{0}
+Buscar	検索
+No hay resultados.	見つかりません。
+Añade una partida para ver su Pokédex.	図鑑を見るにはセーブを追加してください。
+Leyendo su Pokédex…	図鑑を読み込み中…
+Capturado	捕獲
+Vistos {0}/{1} · Capturados {2}/{1} · {3}%	発見{0}/{1} · 捕獲{2}/{1} · {3}%
+sin registrar	未登録
+Visto, aún sin capturar	発見済み、未捕獲
+Aún no lo has visto en ninguna partida.	まだどのセーブでも見つけていません。
+Registrado en	登録先
+Solo visto	発見のみ
+en el equipo: {0}	手持ち：{0}
+Abriendo la Pokédex…	図鑑を開いています…
+Esta partida aún no tiene Pokédex.	このセーブにはまだ図鑑がありません。
+Ningún Pokémon cumple este filtro.	条件に合うポケモンがいません。
+Ficha	詳細
+Página	ページ
+Filtro	絞込
+Ese hueco del banco ya está ocupado.	バンクのそのマスは使用中です。
+El banco está lleno ({0} criaturas).	バンクが満杯です（{0}匹）。
+Caja del banco fuera de rango: {0}	バンクのボックスが範囲外です：{0}
+Hueco del banco fuera de rango: {0}	バンクのマスが範囲外です：{0}
+Este juego no tiene ninguna ruta de guardado.	このゲームにはセーブの場所がありません。
+No se pudo abrir el archivo de guardado.	セーブファイルを開けません。
+No hay permiso para leer este guardado. Vuelve a importarlo.	このセーブの読み取り権限がありません。もう一度追加してください。
+No se pudo abrir el guardado para escribir.	書き込み用にセーブを開けません。
+No hay permiso para escribir este guardado (solo se puede leer).	このセーブの書き込み権限がありません（読み取り専用）。
+Este proveedor de archivos no permite escribir el guardado.	このファイル提供元はセーブの書き込みに対応していません。
+La ruta del guardado no es un archivo.	セーブの場所がファイルではありません。
+El archivo es demasiado grande para ser un guardado.	セーブにしてはファイルが大きすぎます。
+Ruta de guardado no válida.	セーブの場所が正しくありません。
+No se pudo acceder a la carpeta del guardado.	セーブのフォルダにアクセスできません。
+No se puede conservar el acceso a este archivo. Cópialo a la memoria del dispositivo e impórtalo desde allí.	このファイルへのアクセスを維持できません。端末の内部ストレージにコピーしてから追加してください。
+Centro Pokémon	ポケモンセンター
+Tienda	フレンドリィショップ
+Gimnasio	ジム
+Caja {0}	ボックス{0}
+Partida principal	メインセーブ
+Partida anterior	前のセーブ
+No se encontró el slot de guardado.	セーブ枠が見つかりません。
+El slot indicado no pertenece a este juego.	指定のセーブ枠はこのゲームのものではありません。
+No se encontró ningún archivo de guardado en {0}	{0}にセーブファイルがありません
+El archivo de guardado está vacío (partida nueva sin guardar todavía); no se ha copiado.	セーブファイルが空のため（未保存の新しいセーブ）、コピーしていません。
+El archivo de guardado está vacío.	セーブファイルが空です。
+No se encontró la partida.	セーブが見つかりません。
+No puedes borrar la partida activa. Activa otra partida primero y vuelve a intentarlo.	使用中のセーブは削除できません。先に別のセーブに切り替えてください。
+El juego no tiene ningún slot activo.	このゲームには使用中のセーブ枠がありません。
+No se pudo exportar la criatura	ポケモンを書き出せません
+No hay ninguna criatura en ese hueco.	そのマスにポケモンはいません。
+No se pudo vaciar el hueco del guardado.	セーブのマスを空にできませんでした。
+No hay espacio en el banco	バンクに空きがありません
+No se pudo verificar la copia en el banco. No se ha modificado el guardado.	バンクのコピーを確認できません。セーブは変更していません。
+{0} La criatura se mantiene a salvo en el banco.	{0}ポケモンはバンクに安全に残っています。
+ Ha quedado una copia de la criatura en el banco.	 バンクにポケモンのコピーが残っています。
+No se pudo preparar el cambio	変更を準備できません
+No se puede aplicar ese cambio: el hueco está vacío o los datos no valen para este juego.	この変更は適用できません。マスが空か、データがこのゲームに合いません。
+Error inesperado: {0}	予期しないエラー：{0}
+No se pudo leer el archivo de guardado	セーブファイルを読み込めません
+No se encontró el archivo de guardado.	セーブファイルが見つかりません。
+Error al editar el guardado	セーブの編集エラー
+No se pudo crear la copia de seguridad previa; no se ha modificado nada	事前のバックアップを作れないため、何も変更していません
+El nombre del slot no puede estar vacío.	セーブ枠の名前を入力してください。
+No se encontró la versión de guardado.	セーブのバージョンが見つかりません。
+error desconocido	不明なエラー
+La copia de seguridad no se pudo verificar.	バックアップを確認できませんでした。
+Falta el archivo de copia de seguridad de esta versión. No se ha modificado el guardado real.	このバージョンのバックアップファイルがありません。実際のセーブは変更していません。
+La copia de seguridad está dañada (el hash no coincide). No se ha modificado el guardado real.	バックアップが壊れています（ハッシュ不一致）。実際のセーブは変更していません。
+No se pudo leer el guardado antes de escribir: {0}. No se ha modificado.	書き込み前にセーブを読み込めません：{0}。変更していません。
+El guardado cambió mientras se procesaba (¿está abierto el emulador?). No se ha modificado; vuelve a intentarlo.	処理中にセーブが変化しました（エミュレータが起動中？）。変更していません。もう一度お試しください。
+No se pudo escribir el archivo de guardado: {0}. 	セーブファイルに書き込めません：{0}。
+La verificación de integridad tras escribir falló. 	書き込み後の整合性チェックに失敗しました。
+No había archivo previo que restaurar.	復元する以前のファイルはありません。
+El archivo original está intacto.	元のファイルは無事です。
+No se pudo restaurar el archivo original automáticamente, pero la copia previa está a salvo en SaveDex.	元のファイルを自動復元できませんでしたが、事前のバックアップはSaveDexに残っています。
+No se encontró el juego de origen.	移動元のゲームが見つかりません。
+El juego de origen no tiene ningún slot activo.	移動元のゲームに使用中のセーブ枠がありません。
+No se encontró el juego de destino.	送り先のゲームが見つかりません。
+El juego de destino no tiene ningún slot activo.	送り先のゲームに使用中のセーブ枠がありません。
+El slot de destino no pertenece a ese juego.	送り先のセーブ枠はそのゲームのものではありません。
+El origen y el destino son la misma partida. Elige otro slot u otro juego.	移動元と送り先が同じセーブです。別のセーブ枠かゲームを選んでください。
+Los dos juegos usan el mismo archivo de guardado. No se puede transferir.	2つのゲームが同じセーブファイルを使っているため、転送できません。
+El slot de destino no tiene ninguna versión guardada todavía.	送り先のセーブ枠にはまだ保存されたバージョンがありません。
+No se pudo abrir el slot de destino	送り先のセーブ枠を開けません
+No se pudo vaciar el hueco de origen.	移動元のマスを空にできません。
+No se pudo leer la partida de destino	送り先のセーブを読み込めません
+No se reconoce la partida de destino.	送り先のセーブを認識できません。
+No hay ningún hueco libre en las cajas de destino.	送り先のボックスに空きがありません。
+No se pudo colocar la criatura en el destino.	送り先にポケモンを置けません。
+{0} La criatura sigue en la partida de origen.	{0}ポケモンは移動元のセーブに残っています。
+No se pudo activar el slot de destino: {0}.	送り先のセーブ枠に切り替えできません：{0}。
+{0} La criatura está a salvo en el destino; revisa la partida de origen.	{0}ポケモンは送り先で無事です。移動元のセーブを確認してください。
+la versión vaciada no quedó registrada	空にしたバージョンが記録されませんでした
+No se pudo vaciar el slot de origen: {0}.	移動元のセーブ枠を空にできません：{0}。
+{0} No se ha transferido nada.	{0}何も転送していません。
+{0} No se pudo deshacer el destino: la criatura puede estar en las dos partidas.	{0}送り先を元に戻せません。ポケモンが両方のセーブにいる可能性があります。
+No se encontró la criatura en el banco.	バンクにポケモンが見つかりません。
+No se pudo colocar la criatura en el guardado.	セーブにポケモンを置けません。
+ La criatura sigue en el banco: revisa la partida antes de volver a sacarla.	 ポケモンはバンクに残っています。もう一度引き出す前にセーブを確認してください。
+No se pudo retirar la criatura del banco ({0}). Se ha deshecho el cambio.	バンクからポケモンを取り出せません（{0}）。変更を取り消しました。
+La criatura llegó a la partida, pero sigue también en el banco: {0}	ポケモンはセーブに届きましたが、バンクにも残っています：{0}
+No hay forma oficial de pasar un {0} a este juego ({1}).	{0}をこのゲームに送る公式な方法はありません（{1}）。
+Error inesperado al editar el guardado.	セーブの編集中に予期しないエラーが起きました。
+El archivo no es un guardado reconocido.	認識できるセーブファイルではありません。
+La lista de cambios está vacía.	変更リストが空です。
+Lista de cambios no válida: {0}	変更リストが無効です：{0}
+La lista de cambios no es válida.	変更リストが無効です。
+El cambio {0} no es válido.	変更{0}は無効です。
+El cambio {0} no indica la operación.	変更{0}に操作の指定がありません。
+No se pudo generar el guardado: {0}	セーブを生成できません：{0}
+El guardado generado no tiene el tamaño original.	生成したセーブのサイズが元と違います。
+El guardado generado no se puede volver a leer.	生成したセーブを読み直せません。
+Hueco de origen no válido.	移動元のマスが無効です。
+Hueco de destino no válido.	移動先のマスが無効です。
+El equipo de este juego no se puede modificar.	このゲームの手持ちは変更できません。
+El hueco de origen está vacío.	移動元のマスが空です。
+Ese hueco del equipo no existe todavía.	手持ちのその枠はまだありません。
+El equipo no puede tener huecos vacíos.	手持ちに空きを挟むことはできません。
+El equipo no puede quedarse sin ningún Pokémon que no sea un huevo.	手持ちにはタマゴ以外のポケモンが必要です。
+Hueco no válido.	マスが無効です。
+El hueco ya está vacío.	そのマスはすでに空です。
+Faltan los datos de la criatura.	ポケモンのデータがありません。
+Falta el formato de la criatura.	ポケモンの形式がありません。
+Ese hueco del equipo está ocupado.	手持ちのその枠は使用中です。
+El hueco de destino está ocupado.	移動先のマスは使用中です。
+Los datos de la criatura están dañados.	ポケモンのデータが壊れています。
+Los datos de la criatura no se pueden leer.	ポケモンのデータを読み込めません。
+No se puede pasar entre una edición japonesa y una internacional.	日本版と海外版の間では移せません。
+Un huevo no se puede pasar a un juego de otro formato.	タマゴは形式の違うゲームに送れません。
+Esa especie o forma no existe en el juego de destino.	その種類やフォルムは送り先のゲームに存在しません。
+El hueco está vacío; no hay nada que sustituir.	マスが空のため、置き換えるものがありません。
+La criatura no es del formato de este guardado.	ポケモンの形式がこのセーブと違います。
+Esa especie o forma no existe en este juego.	その種類やフォルムはこのゲームに存在しません。
+Este juego no permite renombrar cajas.	このゲームはボックス名を変更できません。
+Número de caja no válido.	ボックス番号が無効です。
+Nombre de caja no válido.	ボックス名が無効です。
+La caja {0} no existe.	ボックス{0}はありません。
+Este guardado no tiene equipo.	このセーブには手持ちがありません。
+Ese hueco del equipo no existe.	手持ちのその枠はありません。
+Este guardado no tiene cajas.	このセーブにはボックスがありません。
+Ese hueco no existe.	そのマスはありません。
+Ese hueco está bloqueado por el juego.	そのマスはゲームでロックされています。
+El componente de guardados no ha respondido.	セーブ機能が応答しません。
+El emulador guarda una región de consola distinta de la del país de origen de este Pokémon. Una consola real no lo hace, pero no indica que el Pokémon esté manipulado.	エミュレータは、このポケモンの出身国と異なる本体地域を記録しています。実機では起きませんが、ポケモンが改造されたことを示すものではありません。
+Medalla Roca	グレーバッジ
+Medalla Cascada	ブルーバッジ
+Medalla Trueno	オレンジバッジ
+Medalla Arcoíris	レインボーバッジ
+Medalla Alma	ピンクバッジ
+Medalla Pantano	ゴールドバッジ
+Medalla Volcán	クリムゾンバッジ
+Medalla Tierra	グリーンバッジ
+Medalla Céfiro	ウイングバッジ
+Medalla Colmena	インセクトバッジ
+Medalla Planicie	レギュラーバッジ
+Medalla Niebla	ファントムバッジ
+Medalla Tormenta	ショックバッジ
+Medalla Mineral	スチールバッジ
+Medalla Glaciar	アイスバッジ
+Medalla Dragón	ライジングバッジ
+Medalla Piedra	ストーンバッジ
+Medalla Puño	ナックルバッジ
+Medalla Dinamo	ダイナモバッジ
+Medalla Calor	ヒートバッジ
+Medalla Equilibrio	バランスバッジ
+Medalla Pluma	フェザーバッジ
+Medalla Mente	マインドバッジ
+Medalla Lluvia	レインバッジ
+Medalla Lignito	コールバッジ
+Medalla Bosque	フォレストバッジ
+Medalla Adoquín	コボルバッジ
+Medalla Ciénaga	フェンバッジ
+Medalla Reliquia	レリックバッジ
+Medalla Mina	マインバッジ
+Medalla Carámbano	グレイシャバッジ
+Medalla Faro	ビーコンバッジ
+Medalla Trío	トライバッジ
+Medalla Base	ベーシックバッジ
+Medalla Élitro	ビートルバッジ
+Medalla Voltio	ボルトバッジ
+Medalla Temblor	クエイクバッジ
+Medalla Jet	ジェットバッジ
+Medalla Candelizo	アイシクルバッジ
+Medalla Leyenda	レジェンドバッジ
+Medalla Ponzoña	トキシックバッジ
+Medalla Ola	ウェーブバッジ
+Medalla Insecto	バグバッジ
+Medalla Muro	ウォールバッジ
+Medalla Lid	ファイトバッジ
+Medalla Hoja	プラントバッジ
+Medalla Voltaje	ボルテージバッジ
+Medalla Hada	フェアリーバッジ
+Medalla Psique	サイキックバッジ
+Medalla Iceberg	アイスバーグバッジ
+Medalla Planta	くさバッジ
+Medalla Agua	みずバッジ
+Medalla Fuego	ほのおバッジ
+Medalla Lucha	かくとうバッジ
+Medalla Hielo	こおりバッジ
+Medalla Siniestro	あくバッジ
+Kanto	カントー
+Johto	ジョウト
+Johto (HeartGold y SoulSilver)	ジョウト（HGSS）
+Hoenn	ホウエン
+Hoenn (Rubí Omega y Zafiro Alfa)	ホウエン（ORAS）
+Sinnoh	シンオウ
+Sinnoh (Platino)	シンオウ（プラチナ）
+Teselia	イッシュ
+Teselia (Negro 2 y Blanco 2)	イッシュ（BW2）
+Kalos Central	セントラルカロス
+Kalos Costera	コーストカロス
+Kalos Montañosa	マウンテンカロス
+Alola	アローラ
+Alola (Ultrasol y Ultraluna)	アローラ（USUM）
+Kanto (Let's Go)	カントー（ピカ・ブイ）
+Galar	ガラル
+Isla de la Armadura	ヨロイじま
+Nevada Corona	カンムリせつげん
+Hisui	ヒスイ
+Paldea	パルデア
+Kitakami	キタカミ
+Academia Arándano	ブルーベリー学園
+Medalla Roca (Galar)	いわバッジ
+Medalla Dragón (Galar)	ドラゴンバッジ
+Abierta	表示中
+{0} partidas	セーブデータ {0}件
+ROM guardada	ROMを記憶しました
+Elegir la ROM	ROMを選ぶ
+Copiar y jugar	コピーして遊ぶ
+¿Llevar la partida a {0}?	このデータを{0}に移しますか？
+SaveDex olvidará esta partida y sus copias guardadas. El archivo del emulador no se toca.	SaveDexはこのセーブデータとバックアップを忘れます。エミュレーターのファイルは変更しません。
+Está en una carpeta que {0} no lee. SaveDex puede copiarla como una partida más y jugarla. La que hay ahora se guarda antes y no se pierde.	{0}が読み込まないフォルダにあります。別のセーブデータとしてコピーして遊べます。今あるデータは先に保存されるので、失われません。
+Ningún emulador de la consola lee la carpeta de esta partida. Copia el guardado a la carpeta de tu emulador y añádelo desde allí.	このゲーム機のエミュレーターは、このデータのフォルダを読み込みません。エミュレーターのフォルダにファイルをコピーして、そこから追加してください。
+Sellos	スタンプ
+Sellos: {0} de {1}	スタンプ: {1}個中{0}個
+Entrenador Pokémon oficial	トレーナーのあかし
+Prueba de Melemele superada	メレメレの試練達成のあかし
+Prueba de Akala superada	アーカラの試練達成のあかし
+Prueba de Ula-Ula superada	ウラウラの試練達成のあかし
+Prueba de Poni superada	ポニの試練達成のあかし
+Recorrido insular superado	島巡り達成のあかし
+Pokédex de Melemele completada	メレメレ図鑑コンプリート
+Pokédex de Akala completada	アーカラ図鑑コンプリート
+Pokédex de Ula-Ula completada	ウラウラ図鑑コンプリート
+Pokédex de Poni completada	ポニ図鑑コンプリート
+Pokédex de Alola completada	アローラ図鑑コンプリート
+50 victorias seguidas en combates individuales	50連勝シングル達成
+50 victorias seguidas en combates dobles	50連勝ダブル達成
+50 victorias seguidas en combates múltiples	50連勝マルチ達成
+Dominio del Pokévisor	ポケファインダーマスター認定
+Este archivo no es una copia de SaveDex o está dañado.	このファイルはSaveDexのバックアップではないか、壊れています。
+Esta copia es de una versión más nueva de SaveDex. Actualiza la app para abrirla.	このバックアップは新しいバージョンのSaveDexで作られています。アプリを更新してください。
+La copia no se ha escrito bien. Vuelve a intentarlo.	バックアップを正しく書き込めませんでした。もう一度お試しください。
+Todavía no hay nada que guardar. Añade antes alguna partida.	まだ保存するものがありません。先にセーブを追加してください。
+{0} no deja que otras apps guarden en él. Usa «Enviar a otra app».	{0}は他のアプリからの保存に対応していません。「他のアプリに送る」を使ってください。
+Esa nube	そのクラウド
+Guardando todas las partidas…	すべてのセーブを保存中…
+No se pudo guardar el ZIP	ZIPを保存できませんでした
+ZIP guardado	ZIPを保存しました
+Leyendo la copia…	バックアップを読み込み中…
+No se pudo abrir la copia	バックアップを開けませんでした
+Recuperar esta copia	このバックアップを復元
+Es del {0} y tiene {1} partidas, {2} versiones y {3} Pokémon en el banco. Se añadirá lo que te falte. No se borra nada ni se tocan los archivos de los emuladores.	{0}のバックアップです。セーブ：{1}、バージョン：{2}、バンクのポケモン：{3}。足りないものだけを追加します。何も削除せず、エミュレータのファイルにも触れません。
+Recuperar	復元する
+Recuperando la copia…	バックアップを復元中…
+No se pudo recuperar la copia	バックアップを復元できませんでした
+Copia recuperada	バックアップを復元しました
+Conectando…	接続中…
+No se pudo conectar	接続できませんでした
+No se pudo hacer la primera copia. Se intentará otra vez en cuanto se pueda.	最初のバックアップができませんでした。できるだけ早くもう一度試します。
+La primera copia ya está hecha. Desde ahora se actualiza sola cuando algo cambie.	最初のバックアップが完了しました。これからは変更があると自動で更新されます。
+Todavía no hay nada que guardar. La primera copia se hará cuando añadas alguna partida.	まだ保存するものがありません。セーブを追加すると最初のバックアップを行います。
+Conectado: {0}	接続済み：{0}
+Copiando a la nube…	クラウドにコピー中…
+No se pudo copiar a la nube	クラウドにコピーできませんでした
+Copia en la nube al día	クラウドのバックアップは最新です
+Desconectar la nube	クラウドの接続を解除
+SaveDex dejará de actualizar la copia. El archivo que ya está en la nube no se borra.	SaveDexはバックアップの更新を止めます。クラウドにあるファイルは削除されません。
+Desconectar	接続を解除
+Están todas tus partidas, con {0} versiones, y el banco.	すべてのセーブ（全{0}バージョン）とバンクが入っています。
+{0} versiones antiguas no se han podido leer y no están.	読み込めず、含まれていない古いバージョン：{0}。
+Ya lo tenías todo: no hacía falta añadir nada.	すでにすべてそろっています。追加するものはありませんでした。
+Añadido: {0} partidas, {1} versiones y {2} Pokémon del banco.	追加しました。セーブ：{0}、バージョン：{1}、バンクのポケモン：{2}。
+{0} elementos estaban dañados y no se han podido recuperar.	壊れていて復元できなかった項目：{0}。
+Termina antes el tutorial.	先にチュートリアルを終えてください。
+No se pudo abrir ese archivo. Comprueba la conexión y vuelve a intentarlo.	ファイルを開けませんでした。接続を確認して、もう一度お試しください。
+{0} ya no deja escribir en ese archivo, o se ha borrado. Desconecta y vuelve a conectar.	{0}のファイルに書き込めなくなったか、削除されています。接続を解除して、もう一度接続してください。
+La última copia no se pudo hacer. Se intentará otra vez cuando haya conexión.	前回のバックアップに失敗しました。接続できるようになったらもう一度試します。
+Todo en un ZIP	まとめてZIPに
+Un solo archivo con todas tus partidas, sus versiones y el banco. Sirve para cambiar de dispositivo o reinstalar SaveDex sin perder nada.	すべてのセーブとバージョン、バンクを1つのファイルにまとめます。機種変更やSaveDexの再インストールでも何も失いません。
+Guardar en un ZIP	ZIPに保存
+Enviar a otra app	他のアプリに送る
+Recuperar de un ZIP	ZIPから復元
+Copia en la nube	クラウドバックアップ
+Elige dónde crear la copia: Google Drive o cualquier otra nube que aparezca en el selector de archivos. SaveDex la pondrá al día sola, con Wi-Fi, cada vez que cambie algo.	バックアップの保存先を選びます。Googleドライブなど、ファイル選択画面に出るクラウドが使えます。変更があるたびに、Wi-Fi接続時に自動で更新します。
+Conectar una nube	クラウドに接続
+Usar una copia que ya tengo	すでにあるバックアップを使う
+Si tu nube no aparece, como Proton Drive, que no deja escribir a otras apps, usa «Enviar a otra app» cuando quieras subir una copia.	Proton Driveのように他のアプリの書き込みに対応しないクラウドは表示されません。その場合は「他のアプリに送る」でアップロードしてください。
+Todavía no se ha hecho ninguna copia.	まだバックアップしていません。
+Última copia: {0} ({1})	前回のバックアップ：{0}（{1}）
+{0} la ha recibido, pero no ha dejado comprobarla.	{0}は受け取りましたが、内容を確認できませんでした。
+Este archivo está en el propio dispositivo: si lo pierdes o se estropea, la copia se va con él.	このファイルは端末の中にあります。端末をなくしたり壊れたりすると、バックアップも失われます。
+Van todas las versiones que guardaste tú y las {0} últimas automáticas de cada partida.	自分で保存したすべてのバージョンと、各セーブの自動バックアップの最新{0}件が入ります。
+Privacidad: sin cuentas, anuncios ni estadísticas. Tus partidas no salen del dispositivo, salvo que conectes tu propia nube. Lo demás que usa internet son las imágenes, y puedes apagarlas arriba.	プライバシー：アカウント、広告、統計はありません。自分のクラウドに接続しない限り、セーブは端末の外に出ません。ほかにインターネットを使うのは画像だけで、上でオフにできます。

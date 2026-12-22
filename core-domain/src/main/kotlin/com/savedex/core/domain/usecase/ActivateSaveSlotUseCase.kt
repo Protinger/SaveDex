@@ -5,6 +5,8 @@ import com.savedex.core.domain.RealSaveAccess
 import com.savedex.core.domain.SaveBackupStore
 import com.savedex.core.domain.SaveRepository
 import com.savedex.core.domain.SaveSlot
+import com.savedex.core.domain.msg
+import com.savedex.core.domain.tr
 import java.util.UUID
 
 /**
@@ -31,9 +33,9 @@ class ActivateSaveSlotUseCase(
     suspend operator fun invoke(gameId: String, targetSlotId: String, realPath: String) {
         writeLock.withLock {
             val targetSlot = checkNotNull(repository.getSlot(targetSlotId)) {
-                "No se encontró el slot de guardado."
+                tr("No se encontró el slot de guardado.")
             }
-            require(targetSlot.gameId == gameId) { "El slot indicado no pertenece a este juego." }
+            require(targetSlot.gameId == gameId) { tr("El slot indicado no pertenece a este juego.") }
 
             val targetVersion = repository.latestVersion(targetSlotId)
             val originalBytes = realSaveAccess.read(realPath)
@@ -81,7 +83,7 @@ class ActivateSaveSlotUseCase(
             val keeper = previousActive ?: SaveSlot(
                 id = UUID.randomUUID().toString(),
                 gameId = gameId,
-                name = "Partida anterior",
+                name = msg("Partida anterior"),
                 isActive = false,
             ).also { repository.upsertSlot(it) }
             backupBytesIfChanged(repository, backupStore, keeper.id, originalBytes, clock)

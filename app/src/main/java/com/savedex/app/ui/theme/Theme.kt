@@ -46,11 +46,11 @@ private val SaveDexLightColorScheme = lightColorScheme(
 )
 
 @Composable
-fun SaveDexTheme(content: @Composable () -> Unit) {
+fun SaveDexTheme(language: String, content: @Composable () -> Unit) {
     val density = LocalDensity.current
     MaterialTheme(
         colorScheme = SaveDexLightColorScheme,
-        typography = remember(density) { saveDexTypography(density) },
+        typography = remember(density, language) { saveDexTypography(density, language) },
         shapes = SaveDexShapes,
         content = content,
     )

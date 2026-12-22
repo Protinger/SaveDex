@@ -26,13 +26,27 @@ class BadgePicturesTest {
     }
 
     @Test
+    fun stampsComeFromPokeWiki() {
+        assertEquals(
+            "https://www.pokewiki.de/images/9/99/SoMo_Stempel_%28Akala-Pr%C3%BCfungen_bestanden%29.png",
+            BadgeNames.urlFor("pokewiki:SoMo_Stempel_(Akala-Prüfungen_bestanden).png"),
+        )
+        assertEquals(WikiDex.url("Medalla_Roca_RA.png"), BadgeNames.urlFor("Medalla_Roca_RA.png"))
+    }
+
+    @Test
     fun bundledBadgeTableHasOneRowPerSlot() {
         val text = File("src/main/assets/badges/wikidex.tsv").readText(Charsets.UTF_8)
         val table = BadgeNames.parse(text)
-        assertEquals(136, table.size)
+        assertEquals(168, table.size)
         assertEquals(16, table.keys.count { it.startsWith("C|") })
         assertEquals(16, table.keys.count { it.startsWith("HGSS|") })
-        assertNull(table[BadgeNames.key("SM", 0)])
+        listOf("SM", "USUM").forEach { group -> assertEquals(15, table.keys.count { it.startsWith("$group|") }) }
+        assertEquals("pokewiki:So_Stempel_(Alola-Pokédex).png", BadgeNames.find(table, "SN", 10)?.file)
+        assertEquals("pokewiki:Mo_Stempel_(Alola-Pokédex).png", BadgeNames.find(table, "MN", 10)?.file)
+        assertEquals("pokewiki:UM_Stempel_(Alola-Pokédex).png", BadgeNames.find(table, "UM", 10)?.file)
+        assertEquals(BadgeNames.find(table, "SN", 1), BadgeNames.find(table, "UM", 1))
+        assertNull(BadgeNames.find(table, "SL", 0))
         assertEquals(8, table.keys.count { it.startsWith("BDSP|") })
     }
 }

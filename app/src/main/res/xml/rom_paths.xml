@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <external-path name="device" path="." />
+    <!-- SD cards and USB drives. -->
+    <root-path name="volumes" path="storage/" />
+    <!-- The ZIP with the whole library, while it is being shared. -->
+    <cache-path name="exports" path="exports/" />
+</paths>

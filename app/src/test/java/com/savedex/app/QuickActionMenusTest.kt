@@ -42,7 +42,7 @@ class QuickActionMenusTest {
     fun creatureMenuInAdvancedModeEndsWithEdit() {
         val labels = creatureMenu(advancedMode = true, canMove = true, handlers = handlers()).map { it.label }
         assertEquals(standard + "Editar Pokémon", labels)
-        listOf("Renombrar caja", "Recargar partida", "Ir al banco", "Crear criatura").forEach {
+        listOf("Renombrar caja", "Recargar partida", "Ir al banco", "Crear Pokémon aquí").forEach {
             assertFalse(it in labels)
         }
     }
@@ -68,6 +68,8 @@ class QuickActionMenusTest {
         val advanced = emptySlotMenu(advancedMode = true, canReload = true, handlers = handlers())
         assertEquals("Crear Pokémon aquí", advanced.first().label)
         assertTrue(advanced.last().destructive)
+        val elsewhere = emptySlotMenu(advancedMode = true, canReload = true, handlers = handlers(), onEmptySlot = false)
+        assertEquals("Crear Pokémon", elsewhere.first().label)
         val onSlotsTab = emptySlotMenu(advancedMode = false, canReload = false, handlers = handlers())
         assertEquals(listOf("Ir al banco", "Quitar de SaveDex"), onSlotsTab.map { it.label })
     }

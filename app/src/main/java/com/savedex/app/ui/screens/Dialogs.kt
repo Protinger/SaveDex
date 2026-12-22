@@ -2,6 +2,7 @@ package com.savedex.app.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -20,13 +21,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.savedex.app.AppDialog
 import com.savedex.app.AppUiState
 import com.savedex.app.QuickActionItem
 import com.savedex.app.AppViewModel
-import com.savedex.app.R
 import com.savedex.app.ui.components.SdButton
 import com.savedex.app.ui.components.SdButtonStyle
 import com.savedex.app.ui.components.SdDialog
@@ -36,6 +35,8 @@ import com.savedex.app.ui.components.SdToggle
 import com.savedex.app.ui.components.glassCell
 import com.savedex.app.ui.components.sdClickable
 import com.savedex.app.ui.theme.SaveDexColors
+import com.savedex.core.domain.slotLabel
+import com.savedex.core.domain.tr
 
 private const val MAX_NAME_LENGTH = 40
 
@@ -58,51 +59,51 @@ internal fun AppDialogs(state: AppUiState, vm: AppViewModel) {
                 )
             }
             is AppDialog.EmulatorCloseWarning -> SdDialog(
-                stringResource(R.string.emulator_close_warning),
+                tr("Cierra el emulador antes de modificar la partida"),
                 vm::dismissDialog,
             ) {
                 Body(
-                    "Si el juego sigue abierto en el emulador, puede sobrescribir los cambios al guardar. " +
-                        "SaveDex hace una copia antes de escribir, pero cierra el emulador primero.",
+                    tr("Si el juego sigue abierto en el emulador, puede sobrescribir los cambios al guardar. " +
+                        "SaveDex hace una copia antes de escribir, pero cierra el emulador primero."),
                 )
                 Buttons(
-                    confirm = "Ya está cerrado",
+                    confirm = tr("Ya está cerrado"),
                     onCancel = vm::dismissDialog,
                     onConfirm = dialog.onContinue,
                 )
             }
             is AppDialog.CreateSlot -> CreateSlotDialog(dialog.gameId, vm)
             is AppDialog.NewPlaySlot -> RenameDialog(
-                "Nueva partida",
-                "Nombre de la partida",
+                tr("Nueva partida"),
+                tr("Nombre de la partida"),
                 dialog.suggestedName,
                 vm,
-                confirmLabel = "Jugar",
+                confirmLabel = tr("Jugar"),
             ) { vm.confirmNewPlaySlot(dialog.gameId, it) }
-            is AppDialog.RenameSlot -> RenameDialog("Cambiar nombre", "Nombre de la partida", dialog.slot.name, vm) {
+            is AppDialog.RenameSlot -> RenameDialog(tr("Cambiar nombre"), tr("Nombre de la partida"), slotLabel(dialog.slot.name), vm) {
                 vm.confirmRenameSlot(dialog.slot, it)
             }
-            is AppDialog.RenameBox -> RenameDialog("Renombrar caja", "Nombre de la caja", dialog.currentName, vm) {
+            is AppDialog.RenameBox -> RenameDialog(tr("Renombrar caja"), tr("Nombre de la caja"), dialog.currentName, vm) {
                 vm.confirmRenameBox(dialog.gameId, dialog.boxIndex, it)
             }
-            is AppDialog.DeleteGame -> SdDialog("¿Quitar ${dialog.game.title}?", vm::dismissDialog) {
+            is AppDialog.DeleteGame -> SdDialog(tr("¿Quitar {0}?", dialog.game.title), vm::dismissDialog) {
                 Body(
-                    "SaveDex olvidará este juego, sus partidas y sus copias guardadas. " +
-                        "El archivo del emulador no se toca.",
+                    tr("SaveDex olvidará este juego, sus partidas y sus copias guardadas. " +
+                        "El archivo del emulador no se toca."),
                 )
                 Buttons(
-                    confirm = "Quitar",
+                    confirm = tr("Quitar"),
                     style = SdButtonStyle.Danger,
                     onCancel = vm::dismissDialog,
                     onConfirm = { vm.confirmDeleteGame(dialog.game) },
                 )
             }
-            is AppDialog.WithdrawToGame -> SdDialog("¿A qué partida?", vm::dismissDialog) {
-                Body("${dialog.entry.info.displayName()} irá al primer hueco libre de las cajas.")
+            is AppDialog.WithdrawToGame -> SdDialog(tr("¿A qué partida?"), vm::dismissDialog) {
+                Body(tr("{0} irá al primer hueco libre de las cajas.", dialog.entry.info.displayName()))
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     state.games.forEach { game ->
                         SdButton(
-                            text = game.title,
+                            text = state.nameOf(game),
                             onClick = { vm.withdrawToFirstFree(dialog.entry, game) },
                             modifier = Modifier.fillMaxWidth(),
                             style = SdButtonStyle.Secondary,
@@ -114,10 +115,21 @@ internal fun AppDialogs(state: AppUiState, vm: AppViewModel) {
             is AppDialog.QuickActions -> SdDialog(dialog.title, vm::dismissDialog) {
                 QuickActionList(dialog.actions)
             }
-            AppDialog.ClearCacheConfirm -> SdDialog("¿Borrar los iconos?", vm::dismissDialog) {
-                Body("Se volverán a descargar cuando hagan falta, si los iconos en línea están activados.")
+            AppDialog.TutorialWelcome -> SdDialog(tr("Te damos la bienvenida"), onDismiss = {}, dismissible = false) {
+                Body(
+                    tr("SaveDex reúne tus partidas de Pokémon: guarda copias, mueve Pokémon entre juegos y abre el " +
+                        "emulador donde lo dejaste.\n\n¿Hacemos un recorrido de unos minutos? Usa dos partidas de " +
+                        "ejemplo que se borran al terminar."),
+                )
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    SdButton(tr("Empezar el tutorial"), vm::startTutorial, Modifier.fillMaxWidth(), icon = SdIcon.Play)
+                    SdButton(tr("Ahora no"), vm::declineTutorial, Modifier.fillMaxWidth(), style = SdButtonStyle.Secondary)
+                }
+            }
+            AppDialog.ClearCacheConfirm -> SdDialog(tr("¿Borrar los iconos?"), vm::dismissDialog) {
+                Body(tr("Se volverán a descargar cuando hagan falta, si las imágenes en línea están activadas."))
                 Buttons(
-                    confirm = "Borrar",
+                    confirm = tr("Borrar"),
                     style = SdButtonStyle.Danger,
                     onCancel = vm::dismissDialog,
                     onConfirm = vm::confirmClearSpriteCache,
@@ -127,29 +139,33 @@ internal fun AppDialogs(state: AppUiState, vm: AppViewModel) {
     }
 }
 
-/** Short lists stay in one column; longer ones take two so all of them fit in the window's height. */
+/** Short lists stay in one column; longer ones take two, if there is width for them, to fit in the window's height. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun QuickActionList(actions: List<QuickActionItem>) {
-    val columns = if (actions.size > 4) 2 else 1
-    FlowRow(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-        maxItemsInEachRow = columns,
-    ) {
-        actions.forEach { action ->
-            ActionRow(
-                label = action.label,
-                destructive = action.destructive,
-                onClick = action.onSelect,
-                modifier = Modifier.weight(1f),
-            )
+    BoxWithConstraints {
+        val columns = if (actions.size > 4 && maxWidth >= TwoColumnsWidth) 2 else 1
+        FlowRow(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            maxItemsInEachRow = columns,
+        ) {
+            actions.forEach { action ->
+                ActionRow(
+                    label = action.label,
+                    destructive = action.destructive,
+                    onClick = action.onSelect,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+            // An odd count leaves the last row with one item that would stretch across; keep its width equal.
+            if (columns == 2 && actions.size % 2 == 1) Box(Modifier.weight(1f))
         }
-        // An odd count leaves the last row with one item that would stretch across; keep its width equal.
-        if (columns == 2 && actions.size % 2 == 1) Box(Modifier.weight(1f))
     }
 }
+
+private val TwoColumnsWidth = 360.dp
 
 /** A glass row whose label wraps to two lines instead of being cut. */
 @Composable
@@ -176,7 +192,7 @@ private fun ActionRow(label: String, destructive: Boolean, onClick: () -> Unit, 
 private fun MessageDialog(title: String, message: String, vm: AppViewModel) {
     SdDialog(title, vm::dismissDialog) {
         Body(message)
-        SdButton(text = "Entendido", onClick = vm::dismissDialog, modifier = Modifier.fillMaxWidth())
+        SdButton(text = tr("Entendido"), onClick = vm::dismissDialog, modifier = Modifier.fillMaxWidth())
     }
 }
 
@@ -200,7 +216,7 @@ private fun Buttons(
 ) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         SdButton(
-            text = "Cancelar",
+            text = tr("Cancelar"),
             onClick = onCancel,
             modifier = Modifier.weight(1f),
             style = SdButtonStyle.Secondary,
@@ -219,21 +235,21 @@ private fun Buttons(
 private fun CreateSlotDialog(gameId: String, vm: AppViewModel) {
     var name by rememberSaveable { mutableStateOf("") }
     var copyCurrent by rememberSaveable { mutableStateOf(true) }
-    SdDialog("Nueva partida", vm::dismissDialog) {
+    SdDialog(tr("Nueva partida"), vm::dismissDialog) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             SdTextField(
                 value = name,
                 onValueChange = { name = it.take(MAX_NAME_LENGTH) },
-                label = "Nombre (por ejemplo, Reto o Segunda vuelta)",
+                label = tr("Nombre (por ejemplo, Reto o Segunda vuelta)"),
             )
             SdToggle(
                 checked = copyCurrent,
                 onCheckedChange = { copyCurrent = it },
-                label = "Empezar con la partida actual",
-                description = "Sin copia es una partida nueva: al activarla, el juego empieza desde cero.",
+                label = tr("Empezar con la partida actual"),
+                description = tr("Sin copia es una partida nueva: al activarla, el juego empieza desde cero."),
             )
             Buttons(
-                confirm = "Crear",
+                confirm = tr("Crear"),
                 enabled = name.isNotBlank(),
                 onCancel = vm::dismissDialog,
                 onConfirm = { vm.confirmCreateSlot(gameId, name, copyCurrent) },
@@ -248,7 +264,7 @@ private fun RenameDialog(
     label: String,
     current: String,
     vm: AppViewModel,
-    confirmLabel: String = "Guardar",
+    confirmLabel: String = tr("Guardar"),
     onSave: (String) -> Unit,
 ) {
     var name by rememberSaveable { mutableStateOf(current) }

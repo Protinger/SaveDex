@@ -2,6 +2,7 @@ package com.savedex.core.domain.usecase
 
 import com.savedex.core.domain.Hashing
 import com.savedex.core.domain.RealSaveAccess
+import com.savedex.core.domain.tr
 import java.io.IOException
 
 internal sealed interface WriteOutcome {
@@ -43,7 +44,7 @@ internal suspend fun writeAndVerify(
     } catch (e: Exception) {
         return WriteOutcome.Failed(
             code = "IO",
-            message = "No se pudo leer el guardado antes de escribir: ${e.reason()}. No se ha modificado.",
+            message = tr("No se pudo leer el guardado antes de escribir: {0}. No se ha modificado.", e.reason()),
             originalRestored = true,
             cause = e,
         )
@@ -51,8 +52,8 @@ internal suspend fun writeAndVerify(
     if (!current.contentEquals(originalBytes)) {
         return WriteOutcome.Failed(
             code = "IO",
-            message = "El guardado cambió mientras se procesaba (¿está abierto el emulador?). " +
-                "No se ha modificado; vuelve a intentarlo.",
+            message = tr("El guardado cambió mientras se procesaba (¿está abierto el emulador?). " +
+                "No se ha modificado; vuelve a intentarlo."),
             originalRestored = true,
         )
     }
@@ -63,7 +64,7 @@ internal suspend fun writeAndVerify(
         val restored = restoreOriginal(realSaveAccess, realPath, originalBytes)
         return WriteOutcome.Failed(
             code = "IO",
-            message = "No se pudo escribir el archivo de guardado: ${e.reason()}. " +
+            message = tr("No se pudo escribir el archivo de guardado: {0}. ", e.reason()) +
                 rollbackMessage(originalBytes != null, restored),
             originalRestored = restored,
             cause = e,
@@ -80,7 +81,7 @@ internal suspend fun writeAndVerify(
         val restored = restoreOriginal(realSaveAccess, realPath, originalBytes)
         return WriteOutcome.Failed(
             code = "VERIFY_FAILED",
-            message = "La verificación de integridad tras escribir falló. " +
+            message = tr("La verificación de integridad tras escribir falló. ") +
                 rollbackMessage(originalBytes != null, restored),
             originalRestored = restored,
         )
@@ -103,7 +104,7 @@ internal suspend fun restoreOriginal(
 }
 
 private fun rollbackMessage(hadOriginal: Boolean, restored: Boolean): String = when {
-    !hadOriginal -> "No había archivo previo que restaurar."
-    restored -> "El archivo original está intacto."
-    else -> "No se pudo restaurar el archivo original automáticamente, pero la copia previa está a salvo en SaveDex."
+    !hadOriginal -> tr("No había archivo previo que restaurar.")
+    restored -> tr("El archivo original está intacto.")
+    else -> tr("No se pudo restaurar el archivo original automáticamente, pero la copia previa está a salvo en SaveDex.")
 }

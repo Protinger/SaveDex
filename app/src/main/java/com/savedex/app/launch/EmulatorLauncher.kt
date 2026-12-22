@@ -11,6 +11,7 @@ import android.net.Uri
 import com.savedex.core.domain.Emulator
 import com.savedex.core.domain.Game
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.delay
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -35,10 +36,13 @@ class EmulatorLauncher @Inject constructor(
     }
 
     /** Resolves ROM and emulator without changing anything, so errors surface before a save is swapped. */
-    fun prepare(game: Game): PreparedLaunch {
+    fun prepare(game: Game, gameCode: String?): PreparedLaunch {
         val system = RomSystem.forGeneration(game.generation)
-        val rom = roms.find(game) ?: return PreparedLaunch.NeedsRom(system)
-        return when (val plan = LaunchPlanner.plan(system, game.sourceEmulator, rom, installedEmulators())) {
+        val found = roms.find(game, gameCode) ?: return PreparedLaunch.NeedsRom(system)
+        val installed = installedEmulators()
+        val target = LaunchPlanner.candidates(system, game.sourceEmulator).firstNotNullOfOrNull { installed[it] }
+        val rom = found.path?.takeIf { found.documentUri == null }?.let { found.copy(documentUri = roms.uriFor(it, target)) } ?: found
+        return when (val plan = LaunchPlanner.plan(system, game.sourceEmulator, rom, installed)) {
             is LaunchPlan.Failed -> PreparedLaunch.Failed(plan.message)
             is LaunchPlan.Generic -> PreparedLaunch.Ready(plan, null)
             is LaunchPlan.Ready -> PreparedLaunch.Ready(plan, plan.spec.packageName)
@@ -57,9 +61,12 @@ class EmulatorLauncher @Inject constructor(
         packages.forEach { runCatching { manager.killBackgroundProcesses(it) } }
     }
 
-    fun launch(plan: LaunchPlan): Result<Unit> = runCatching {
+    suspend fun launch(plan: LaunchPlan): Result<Unit> = runCatching {
         when (plan) {
-            is LaunchPlan.Ready -> startSpec(plan.spec)
+            is LaunchPlan.Ready -> {
+                if (plan.spec.opensMainFirst) openMain(plan.spec.packageName)
+                startSpec(plan.spec)
+            }
             is LaunchPlan.Generic -> {
                 val view = viewIntent(plan.dataUri)
                 val chooser = Intent.createChooser(view, "Abrir ROM con…").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -67,6 +74,13 @@ class EmulatorLauncher @Inject constructor(
             }
             is LaunchPlan.Failed -> error(plan.message)
         }
+    }
+
+    private suspend fun openMain(packageName: String) {
+        val main = context.packageManager.getLaunchIntentForPackage(packageName) ?: return
+        context.startActivity(main.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+        context.startActivity(Intent(context, HoldActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        delay(MAIN_WINDOW_MS)
     }
 
     private fun startSpec(spec: LaunchSpec) {
@@ -77,14 +91,15 @@ class EmulatorLauncher @Inject constructor(
             // The activity name may differ between builds of the emulator: try the package alone.
             context.startActivity(buildIntent(spec, withComponent = false))
         } catch (e: SecurityException) {
-            context.startActivity(buildIntent(spec, withComponent = false))
+            // SaveDex cannot lend access to that file. The emulator usually has its own, to the folder of its games.
+            context.startActivity(buildIntent(spec, withComponent = true, lendAccess = false))
         }
     }
 
-    private fun buildIntent(spec: LaunchSpec, withComponent: Boolean): Intent {
+    private fun buildIntent(spec: LaunchSpec, withComponent: Boolean, lendAccess: Boolean = true): Intent {
         val intent = Intent()
         if (withComponent) {
-            intent.component = ComponentName(spec.packageName, spec.className)
+            intent.component = ComponentName(spec.packageName, activityOf(spec))
         } else {
             intent.setPackage(spec.packageName)
         }
@@ -97,11 +112,22 @@ class EmulatorLauncher @Inject constructor(
         spec.dataUri?.let { data ->
             val uri = Uri.parse(data)
             intent.data = uri
-            intent.clipData = ClipData.newRawUri("rom", uri)
-            flags = flags or Intent.FLAG_GRANT_READ_URI_PERMISSION
+            if (lendAccess) {
+                intent.clipData = ClipData.newRawUri("rom", uri)
+                flags = flags or Intent.FLAG_GRANT_READ_URI_PERMISSION
+            }
         }
         intent.addFlags(flags)
         return intent
+    }
+
+    /** The activity of [spec] as the installed build names it: versions of one emulator move it between packages. */
+    private fun activityOf(spec: LaunchSpec): String {
+        val names = runCatching {
+            context.packageManager.getPackageInfo(spec.packageName, PackageManager.GET_ACTIVITIES)
+                .activities.orEmpty().filter { it.exported }.map { it.name }
+        }.getOrDefault(emptyList())
+        return LaunchPlanner.matchActivity(spec.className, names)
     }
 
     private fun viewIntent(dataUri: String): Intent {
@@ -114,4 +140,8 @@ class EmulatorLauncher @Inject constructor(
 
     private fun isInstalled(pm: PackageManager, packageName: String): Boolean =
         runCatching { pm.getPackageInfo(packageName, 0) }.isSuccess
+
+    private companion object {
+        const val MAIN_WINDOW_MS = 1_000L
+    }
 }

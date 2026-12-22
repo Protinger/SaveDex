@@ -10,6 +10,8 @@ import kotlinx.coroutines.flow.Flow
 interface SaveRepository {
     fun observeGames(): Flow<List<Game>>
     fun observeSlots(gameId: String): Flow<List<SaveSlot>>
+    /** How many slots each game has, by game id. */
+    fun observeSlotCounts(): Flow<Map<String, Int>>
     fun observeVersions(slotId: String): Flow<List<SaveVersion>>
 
     suspend fun getGame(gameId: String): Game?

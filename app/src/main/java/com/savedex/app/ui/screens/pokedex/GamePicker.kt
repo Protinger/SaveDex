@@ -35,16 +35,17 @@ import com.savedex.app.ui.components.usingGamepad
 import com.savedex.app.ui.theme.SaveDexColors
 import com.savedex.core.domain.DexFlags
 import com.savedex.core.domain.Game
+import com.savedex.core.domain.tr
 
 private val CardMinWidth = 260.dp
 
 /** One card per save in the library; choosing one opens that game's Pokédex. */
 @Composable
 internal fun GamePicker(state: AppUiState, vm: AppViewModel, catalog: PokedexCatalog, modifier: Modifier) {
-    if (state.games.isEmpty()) {
+    if (state.library.isEmpty()) {
         Box(modifier, contentAlignment = Alignment.Center) {
             Text(
-                text = "Añade una partida para ver su Pokédex.",
+                text = tr("Añade una partida para ver su Pokédex."),
                 style = MaterialTheme.typography.bodyMedium,
                 color = SaveDexColors.Ink,
                 modifier = Modifier.glass(cornerRadius = GlassDefaults.CardCorner, tint = GlassTint.Regular).padding(18.dp),
@@ -66,13 +67,13 @@ internal fun GamePicker(state: AppUiState, vm: AppViewModel, catalog: PokedexCat
         verticalArrangement = Arrangement.spacedBy(10.dp),
         modifier = modifier,
     ) {
-        items(state.games, key = { it.id }) { game ->
+        items(state.library, key = { it.id }) { game ->
             GameDexCard(
                 game = game,
                 summary = state.gameSummaries[game.id],
                 catalog = catalog,
                 onOpen = { vm.openGameDex(game.id) },
-                modifier = if (game.id == state.games.first().id) Modifier.focusRequester(first) else Modifier,
+                modifier = if (game.id == state.library.first().id) Modifier.focusRequester(first) else Modifier,
             )
         }
     }
@@ -131,7 +132,7 @@ private fun GameDexCard(
             DexBar(progress)
         } else {
             Text(
-                text = "Leyendo su Pokédex…",
+                text = tr("Leyendo su Pokédex…"),
                 style = MaterialTheme.typography.labelMedium,
                 color = SaveDexColors.Ink,
             )

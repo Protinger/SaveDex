@@ -1,0 +1,816 @@
+Cajas	박스
+Equipo	지닌 포켓몬
+Partidas	세이브
+Todos	전체
+Tengo	보유
+Vistos	발견
+Faltan	미보유
+General	통합
+Por juego	게임별
+Confirmar	확인
+Copiando…	복사 중…
+Transfiriendo…	옮기는 중…
+Guardando el Pokémon…	포켓몬 저장 중…
+Trabajando…	작업 중…
+Añadiendo partidas…	세이브 추가 중…
+Preparando la partida…	세이브 준비 중…
+Preparando el ejemplo…	예시 준비 중…
+Recogiendo el ejemplo…	예시 정리 중…
+Automático	자동
+Idioma	언어
+Al terminar el tutorial te enseño a añadir las tuyas.	튜토리얼이 끝나면 내 세이브를 추가하는 법을 알려 드릴게요.
+¿Descartar los cambios?	변경을 버릴까요?
+Has modificado este Pokémon y todavía no has guardado. Si sales, los cambios se pierden.	이 포켓몬을 수정했지만 아직 저장하지 않았어요. 나가면 변경 내용이 사라져요.
+Descartar	버리기
+Jugar	플레이
+Abrir	열기
+Partidas y copias	세이브와 백업
+Crear Pokémon	포켓몬 만들기
+Quitar de SaveDex	SaveDex에서 제거
+Las partidas de ejemplo se borran solas al terminar.	예시 세이브는 끝나면 자동으로 삭제돼요.
+Quitado de SaveDex. El archivo del emulador sigue en su sitio.	SaveDex에서 제거했어요. 에뮬레이터의 파일은 그대로 있어요.
+No se pudo quitar el juego	게임을 제거하지 못했어요
+Carpeta añadida	폴더를 추가했어요
+Error de permisos	권한 오류
+Buscando partidas de tus emuladores…	에뮬레이터의 세이브를 찾는 중…
+Error al buscar	검색 오류
+1 partida añadida	세이브 1개를 추가했어요
+{0} partidas añadidas	세이브 {0}개를 추가했어요
+No se pudieron añadir todas	일부를 추가하지 못했어요
+No se pudo abrir el archivo elegido.	선택한 파일을 열 수 없었어요.
+SaveDex no reconoce este archivo como una partida.	SaveDex가 이 파일을 세이브로 인식하지 못해요.
+Partida ya añadida	이미 추가한 세이브
+Ese archivo ya está en tu biblioteca.	이 파일은 이미 라이브러리에 있어요.
+{0} añadida	{0}을(를) 추가했어요
+Solo lectura	읽기 전용
+Este origen no deja escribir en el archivo: podrás ver la partida y copiarla, pero no modificarla. Para editarla, cópiala a la memoria del dispositivo y añádela desde allí.	이 위치에서는 파일에 쓸 수 없어요. 세이브를 보고 복사할 수는 있지만 수정할 수는 없어요. 편집하려면 기기 저장공간으로 복사한 뒤 거기서 추가하세요.
+No se pudo añadir el archivo	파일을 추가하지 못했어요
+Iconos borrados	아이콘을 삭제했어요
+No se encontró el juego.	게임을 찾지 못했어요.
+SaveDex no reconoció este archivo como una partida válida.	SaveDex가 이 파일을 올바른 세이브로 인식하지 못했어요.
+Equipo · Posición {0}	지닌 포켓몬 · {0}번째
+Moviendo Pokémon…	포켓몬 옮기는 중…
+No se pudo mover	옮기지 못했어요
+Movimiento guardado	이동을 저장했어요
+Copiando al banco…	뱅크에 복사 중…
+No se pudo copiar al banco	뱅크에 복사하지 못했어요
+{0} copiado al banco	{0}을(를) 뱅크에 복사했어요
+Enviando al banco…	뱅크로 보내는 중…
+No se pudo enviar al banco	뱅크로 보내지 못했어요
+{0} enviado al banco	{0}을(를) 뱅크로 보냈어요
+Renombrando caja…	박스 이름 바꾸는 중…
+No se pudo renombrar	이름을 바꾸지 못했어요
+Caja renombrada	박스 이름을 바꿨어요
+Partida creada	세이브를 만들었어요
+No se pudo crear la partida	세이브를 만들지 못했어요
+Nombre cambiado	이름을 바꿨어요
+No se pudo cambiar el nombre	이름을 바꾸지 못했어요
+Activar "{0}"	"{0}" 활성화
+Esta partida está vacía: el juego empezará desde cero (Nueva partida). Antes de cambiar, el estado actual del emulador se guarda en la partida activa.	이 세이브는 비어 있어서 게임이 처음부터(새 게임) 시작돼요. 바꾸기 전에 에뮬레이터의 현재 상태를 활성 세이브에 저장해요.
+Antes de cambiar, el estado actual del emulador se guarda en la partida activa.	바꾸기 전에 에뮬레이터의 현재 상태를 활성 세이브에 저장해요.
+Activar	활성화
+Activando partida…	세이브 활성화 중…
+Partida activada	세이브를 활성화했어요
+No se pudo activar la partida	세이브를 활성화하지 못했어요
+Creando copia…	백업 만드는 중…
+Copia de seguridad al día	백업이 최신 상태예요
+No se pudo hacer la copia	백업하지 못했어요
+Restaurar versión	버전 복원
+Se restaurará la copia del {0}. El estado actual se guarda antes de sobrescribirlo.	{0}의 백업을 복원해요. 덮어쓰기 전에 현재 상태를 저장해요.
+Restaurar	복원
+Restaurando versión…	버전 복원 중…
+Versión restaurada en el emulador	에뮬레이터에 버전을 복원했어요
+No se pudo restaurar	복원하지 못했어요
+Ver detalles	상세 보기
+Mover	이동
+Transferir a otra partida	다른 세이브로 옮기기
+Copiar a otra partida	다른 세이브에 복사
+Enviar al banco	뱅크로 보내기
+Copiar al banco	뱅크에 복사
+Editar Pokémon	포켓몬 편집
+Crear Pokémon aquí	여기에 포켓몬 만들기
+Recargar partida	세이브 새로고침
+Ir al banco	뱅크로 가기
+No se puede borrar la partida activa	활성 세이브는 삭제할 수 없어요
+"{0}" es la partida que usa el emulador ahora. Activa otra partida primero y después podrás borrarla.	"{0}"은(는) 지금 에뮬레이터가 쓰는 세이브예요. 먼저 다른 세이브를 활성화하면 삭제할 수 있어요.
+¿Borrar "{0}"?	"{0}"을(를) 삭제할까요?
+Se borran la partida y todas sus copias guardadas en SaveDex. No se puede deshacer. El archivo del emulador no se toca.	세이브와 SaveDex에 저장된 모든 백업이 삭제돼요. 되돌릴 수 없어요. 에뮬레이터의 파일은 건드리지 않아요.
+Borrar	삭제
+Partida borrada	세이브를 삭제했어요
+No se pudo borrar la partida	세이브를 삭제하지 못했어요
+Partida {0}	세이브 {0}
+Con tus partidas, aquí se abriría el juego.	내 세이브라면 여기서 게임이 열려요.
+No se puede abrir el juego	게임을 열 수 없어요
+No se pudo abrir el emulador	에뮬레이터를 열지 못했어요
+La partida está lista, pero el emulador no respondió. Comprueba que sigue instalado o ábrelo a mano.	세이브는 준비됐지만 에뮬레이터가 응답하지 않았어요. 설치되어 있는지 확인하거나 직접 열어 주세요.
+No encuentro la ROM de {0}. Elígela una vez y SaveDex la recordará.	{0}의 ROM을 찾을 수 없어요. 한 번만 선택하면 SaveDex가 기억해요.
+Banco · Caja {0} · {1}	뱅크 · 박스 {0} · {1}
+Ese hueco está ocupado. Prueba con otro.	그 칸은 차 있어요. 다른 칸에 해 보세요.
+Error en el banco	뱅크 오류
+Sin partidas	세이브 없음
+Añade primero una partida para enviar Pokémon desde el banco.	뱅크에서 포켓몬을 보내려면 먼저 세이브를 추가하세요.
+No se pudo leer	읽지 못했어요
+SaveDex no pudo leer la partida {0}.	SaveDex가 {0} 세이브를 읽지 못했어요.
+Cajas llenas	박스가 가득 참
+No quedan huecos libres en las cajas de {0}.	{0}의 박스에 빈칸이 없어요.
+Buscando hueco libre…	빈칸 찾는 중…
+Enviando a {0}…	{0}(으)로 보내는 중…
+{0} enviado a {1}	{0}을(를) {1}(으)로 보냈어요
+No se pudo enviar	보내지 못했어요
+Enviar a una partida	세이브로 보내기
+Liberar	놓아주기
+Caja anterior	이전 박스
+Caja siguiente	다음 박스
+Banco SaveDex	SaveDex 뱅크
+¿Liberar a {0}?	{0}을(를) 놓아줄까요?
+Se borrará del banco para siempre. No hay forma de recuperarlo.	뱅크에서 영원히 삭제돼요. 되찾을 방법이 없어요.
+Adiós, {0}	잘 가, {0}
+No se pudo liberar	놓아주지 못했어요
+Falta otra partida	다른 세이브가 필요해요
+Añade una segunda partida para transferir entre juegos. Mientras tanto puedes usar el banco.	게임끼리 옮기려면 두 번째 세이브를 추가하세요. 그동안은 뱅크를 쓸 수 있어요.
+Activar y copiar	활성화 후 복사
+Activar y transferir	활성화 후 옮기기
+"{0}" no es la partida activa de {1}. SaveDex guardará la activa, activará "{0}" y colocará allí una copia de {2}.	"{0}"은(는) {1}의 활성 세이브가 아니에요. SaveDex가 활성 세이브를 저장하고 "{0}"을(를) 활성화한 뒤 {2}의 복사본을 넣어요.
+"{0}" no es la partida activa de {1}. SaveDex guardará la activa, activará "{0}" y colocará allí a {2}.	"{0}"은(는) {1}의 활성 세이브가 아니에요. SaveDex가 활성 세이브를 저장하고 "{0}"을(를) 활성화한 뒤 {2}을(를) 넣어요.
+{0} copiado a {1}. El original sigue en {2}.	{0}을(를) {1}에 복사했어요. 원본은 {2}에 남아 있어요.
+{0} ya está en {1}	{0}은(는) 이제 {1}에 있어요
+No se pudo copiar	복사하지 못했어요
+No se pudo transferir	옮기지 못했어요
+{0} guardado con los cambios	{0}의 변경 내용을 저장했어요
+No se pudo guardar	저장하지 못했어요
+ (caja {0})	 (박스 {0})
+{0} ya está en {1}{2}	{0}은(는) 이제 {1}{2}에 있어요
+Cuando quieras, lo tienes en Ajustes.	원할 때 설정에서 볼 수 있어요.
+No se pudo preparar el tutorial	튜토리얼을 준비하지 못했어요
+Puedes volver a intentarlo desde Ajustes.	설정에서 다시 시도할 수 있어요.
+Seguir con el tutorial	튜토리얼 계속하기
+Saltar este paso	이 단계 건너뛰기
+Terminar el tutorial	튜토리얼 끝내기
+Tutorial	튜토리얼
+¿Salir de SaveDex?	SaveDex를 종료할까요?
+Cierra la aplicación. Tus partidas y copias guardadas no se modifican.	앱을 닫아요. 세이브와 백업은 바뀌지 않아요.
+Salir	종료
+No se pudo leer la partida. Comprueba que el archivo sigue en su sitio.	세이브를 읽지 못했어요. 파일이 제자리에 있는지 확인하세요.
+Este juego todavía no permite crear Pokémon.	이 게임에서는 아직 포켓몬을 만들 수 없어요.
+No se puede editar este Pokémon.	이 포켓몬은 편집할 수 없어요.
+Ajustado para que sea legal. Revisa los cambios antes de guardar.	합법적으로 맞췄어요. 저장하기 전에 변경 내용을 확인하세요.
+No hay ninguna forma legal de conseguir este Pokémon en este juego.	이 게임에서 이 포켓몬을 합법적으로 얻을 방법이 없어요.
+Esa combinación no se puede crear en este juego.	이 게임에서는 그 조합을 만들 수 없어요.
+No hay ningún emulador de {0} instalado ({1}).	설치된 {0} 에뮬레이터가 없어요({1}).
+{0} necesita la ruta del archivo de la ROM y la que hay es de otro tipo. Coloca la ROM junto al guardado o elígela de nuevo.	{0}에는 ROM 파일 경로가 필요한데 지금 경로는 다른 형식이에요. ROM을 세이브 옆에 두거나 다시 선택하세요.
+Terminar	끝내기
+Opciones	옵션
+Siguiente	다음
+Platino (ejemplo)	Pt 기라티나 (예시)
+HeartGold (ejemplo)	하트골드 (예시)
+Tu biblioteca	내 라이브러리
+Cada tarjeta es un juego: dónde guardaste, tu personaje, tus medallas y tu equipo. Estas dos son de ejemplo, así que toca lo que quieras.	카드 하나가 게임 하나예요. 저장한 장소, 주인공, 배지, 지닌 포켓몬이 보여요. 이 둘은 예시니까 마음껏 눌러 보세요.
+Muévete entre las dos tarjetas.	두 카드 사이를 이동해 보세요.
+Echa un vistazo y toca Siguiente.	둘러본 뒤 다음을 누르세요.
+Medallas	배지
+La ficha con el número abre todas las medallas del juego. Las que te faltan salen en silueta.	숫자가 있는 카드를 열면 게임의 모든 배지가 보여요. 아직 없는 배지는 실루엣으로 나와요.
+Pulsa Select o toca la ficha de medallas.	Select를 누르거나 배지 카드를 터치하세요.
+Toca la ficha de medallas.	배지 카드를 터치하세요.
+Entra en una partida	세이브에 들어가기
+Dentro verás las cajas, el equipo y las copias guardadas de ese juego.	안에는 그 게임의 박스, 지닌 포켓몬, 저장된 백업이 있어요.
+Elige Platino y pulsa A, o tócalo.	Pt 기라티나를 고르고 A를 누르거나 터치하세요.
+Toca la tarjeta de Platino.	Pt 기라티나 카드를 터치하세요.
+Mueve un Pokémon	포켓몬 옮기기
+X coge al Pokémon y X otra vez lo suelta; si hay otro, se cambian el sitio. L y R pasan de caja. Con el dedo, mantén pulsado y arrastra.	X로 포켓몬을 집고 X를 다시 눌러 놓아요. 다른 포켓몬이 있으면 자리를 바꿔요. L과 R로 박스를 넘겨요. 손가락으로는 길게 눌러 끌어요.
+Coge un Pokémon con X y suéltalo en otro hueco.	X로 포켓몬을 집어 다른 칸에 놓으세요.
+Mantén pulsado un Pokémon y arrástralo a otro hueco.	포켓몬을 길게 눌러 다른 칸으로 끌어 놓으세요.
+Mantén pulsado y arrastra; si en el hueco hay otro, se cambian el sitio. Con las flechas, o deslizando el dedo, pasas de caja.	길게 눌러 끌어요. 칸에 다른 포켓몬이 있으면 자리를 바꿔요. 화살표나 손가락으로 밀어 박스를 넘겨요.
+Crea un Pokémon	포켓몬 만들기
+Puedes fabricar uno desde cero: especie, nivel, movimientos, naturaleza… SaveDex te dice si es legal.	종, 레벨, 기술, 성격 등을 정해 처음부터 만들 수 있어요. SaveDex가 합법인지 알려 줘요.
+Toca el botón +, o ponte en un hueco vacío, pulsa Y y elige «Crear Pokémon aquí».	+ 버튼을 누르거나 빈칸에서 Y를 누르고 "여기에 포켓몬 만들기"를 고르세요.
+Toca el botón +, o toca dos veces un hueco vacío y elige «Crear Pokémon aquí».	+ 버튼을 누르거나 빈칸을 두 번 터치하고 "여기에 포켓몬 만들기"를 고르세요.
+Dale forma	모습 정하기
+Empieza por la especie. «Legalizar» ajusta lo que no podría existir en el juego. Al guardar aparece en la caja.	종부터 고르세요. "합법화"는 게임에 있을 수 없는 부분을 고쳐 줘요. 저장하면 박스에 나타나요.
+Elige una especie, pulsa Legalizar (X) y después Guardar (Y).	종을 고르고 합법화(X)를 누른 뒤 저장(Y)하세요.
+Elige una especie, toca Legalizar y después Guardar.	종을 고르고 합법화를 터치한 뒤 저장하세요.
+Mándalo al banco	뱅크로 보내기
+El banco es de SaveDex, no de un juego: guarda Pokémon de todas tus partidas en un mismo sitio.	뱅크는 게임이 아닌 SaveDex의 것이에요. 모든 세이브의 포켓몬을 한곳에 보관해요.
+Pulsa A sobre un Pokémon y elige «Enviar al banco».	포켓몬에서 A를 누르고 "뱅크로 보내기"를 고르세요.
+Toca dos veces un Pokémon y elige «Enviar al banco».	포켓몬을 두 번 터치하고 "뱅크로 보내기"를 고르세요.
+Abre el banco	뱅크 열기
+Con B vuelves atrás en cualquier pantalla.	B를 누르면 어느 화면에서나 뒤로 가요.
+Vuelve a la biblioteca con B y entra en Banco.	B로 라이브러리에 돌아가서 뱅크에 들어가세요.
+Vuelve a la biblioteca y entra en Banco.	라이브러리에 돌아가서 뱅크에 들어가세요.
+Con la flecha de arriba a la izquierda vuelves atrás en cualquier pantalla.	왼쪽 위 화살표를 누르면 어느 화면에서나 뒤로 가요.
+Del banco a otra partida	뱅크에서 다른 세이브로
+Lo que está en el banco puede ir a cualquier juego que lo admita. SaveDex lo adapta al formato de cada uno.	뱅크에 있는 포켓몬은 받을 수 있는 게임이면 어디든 갈 수 있어요. SaveDex가 게임의 형식에 맞춰 줘요.
+Pulsa A sobre el Pokémon, «Enviar a una partida» y elige HeartGold.	포켓몬에서 A를 누르고 "세이브로 보내기"에서 하트골드를 고르세요.
+Toca dos veces el Pokémon, «Enviar a una partida» y elige HeartGold.	포켓몬을 두 번 터치하고 "세이브로 보내기"에서 하트골드를 고르세요.
+De partida a partida	세이브에서 세이브로
+También puedes saltarte el banco. «Copiar a otra partida» hace lo mismo, pero dejando el original en su sitio.	뱅크를 거치지 않아도 돼요. "다른 세이브에 복사"는 똑같지만 원본을 그대로 둬요.
+Vuelve con B, entra en un juego y, con A sobre un Pokémon, elige «Transferir a otra partida».	B로 돌아가 게임에 들어가서 포켓몬에서 A를 누르고 "다른 세이브로 옮기기"를 고르세요.
+Vuelve atrás, entra en un juego, toca dos veces un Pokémon y elige «Transferir a otra partida».	뒤로 가서 게임에 들어가 포켓몬을 두 번 터치하고 "다른 세이브로 옮기기"를 고르세요.
+Varias partidas de un juego	한 게임에 여러 세이브
+Un mismo juego puede tener varias partidas: la principal, un reto, la de otra persona… El emulador usa la activa.	한 게임에 세이브를 여러 개 둘 수 있어요. 메인, 도전용, 다른 사람용… 에뮬레이터는 활성 세이브를 써요.
+Dentro de un juego, abre la pestaña Partidas.	게임 안에서 세이브 탭을 여세요.
+Copias de seguridad	백업
+Antes de cada cambio SaveDex guarda una copia, y también lo hace solo cada cierto tiempo. En «Historial» puedes volver a cualquiera de ellas.	SaveDex는 변경할 때마다, 그리고 일정 시간마다 자동으로 백업해요. "기록"에서 어느 백업으로든 돌아갈 수 있어요.
+Mira el historial si quieres y sigue.	원하면 기록을 보고 계속하세요.
+A jugar	플레이하기
+Desde aquí se abre el emulador directamente en tu partida.	여기서 에뮬레이터를 내 세이브로 바로 열어요.
+Pulsa X en la biblioteca, o toca el botón de jugar.	라이브러리에서 X를 누르거나 플레이 버튼을 터치하세요.
+En la biblioteca, toca el botón de jugar.	라이브러리에서 플레이 버튼을 터치하세요.
+¿Quién juega?	누가 플레이하나요?
+Elige un perfil y SaveDex prepara esa partida antes de abrir el juego. «Nueva partida» empieza de cero sin perder ninguna de las que tienes.	프로필을 고르면 SaveDex가 게임을 열기 전에 그 세이브를 준비해요. "새 게임"은 기존 세이브를 잃지 않고 처음부터 시작해요.
+Ahora es solo una demostración: no se abre nada.	지금은 시연이라 아무것도 열리지 않아요.
+Tu Pokédex	내 도감
+Junta lo que has visto y capturado en todas tus partidas, o te enseña la de un juego concreto.	모든 세이브에서 보고 잡은 포켓몬을 모아 보거나 게임별 도감을 보여 줘요.
+Vuelve a la biblioteca y entra en Pokédex.	라이브러리에 돌아가서 도감에 들어가세요.
+Ahora, las tuyas	이제 내 차례
+Eso es todo. Al seguir se borran las partidas de ejemplo y te enseño a añadir las de tus emuladores.	이게 전부예요. 계속하면 예시 세이브를 삭제하고 에뮬레이터의 세이브를 추가하는 법을 알려 드려요.
+Pulsa Siguiente para terminar con el ejemplo.	다음을 눌러 예시를 끝내세요.
+Añade tus partidas	내 세이브 추가하기
+Da permiso para leer los archivos (o elige solo una carpeta), marca las partidas que encuentre y pulsa Añadir. Tiene que haber al menos un guardado hecho dentro del juego. Para crear o editar Pokémon en ellas, activa el Modo avanzado en Ajustes.	파일 읽기 권한을 주고(또는 폴더만 선택) 찾은 세이브를 고른 뒤 추가를 누르세요. 게임 안에서 저장한 세이브가 하나는 있어야 해요. 포켓몬을 만들거나 편집하려면 설정에서 고급 모드를 켜세요.
+Da permiso, marca tus partidas y pulsa Añadir.	권한을 주고 세이브를 고른 뒤 추가를 누르세요.
+{0}, tipo {1}	{0}, {1} 타입
+Cerrar	닫기
+Volver	뒤로
+Tipo {0}	{0} 타입
+{0}: {1} de {2}	{0}: {2} 중 {1}
+Añadir partidas	세이브 추가
+Buscando partidas…	세이브 찾는 중…
+Android no deja leer la carpeta privada de otra app (Android/data). Si tu emulador guarda ahí, cambia en sus ajustes la carpeta de partidas a una normal, como Roms, y vuelve a buscar.	Android는 다른 앱의 비공개 폴더(Android/data)를 읽지 못하게 해요. 에뮬레이터가 거기에 저장한다면 설정에서 세이브 폴더를 Roms 같은 일반 폴더로 바꾸고 다시 검색하세요.
+¿Dónde están tus partidas?	세이브는 어디에 있나요?
+Para encontrar los guardados de tus emuladores, SaveDex necesita permiso para leerlos. Elige cuánto quieres abrirle. Nada sale del dispositivo.	에뮬레이터의 세이브를 찾으려면 SaveDex에 읽기 권한이 필요해요. 어디까지 허용할지 고르세요. 아무것도 기기 밖으로 나가지 않아요.
+Permitir acceso a los archivos	파일 접근 허용
+Elegir solo una carpeta	폴더만 선택
+No se ha encontrado ninguna partida	세이브를 찾지 못했어요
+En la carpeta elegida no hay guardados reconocibles. Guarda dentro del juego, comprueba que es la carpeta del emulador o elige otra.	선택한 폴더에 알아볼 수 있는 세이브가 없어요. 게임 안에서 저장하고 에뮬레이터의 폴더가 맞는지 확인하거나 다른 폴더를 고르세요.
+Guarda al menos una vez dentro del juego (no solo un estado rápido del emulador) y vuelve a buscar. Si tu emulador usa otra carpeta, elígela o añade el archivo suelto.	게임 안에서 한 번 이상 저장한 뒤(에뮬레이터의 상태 저장만으로는 안 돼요) 다시 검색하세요. 다른 폴더를 쓴다면 그 폴더를 고르거나 파일을 직접 추가하세요.
+Buscar otra vez	다시 검색
+Elegir una carpeta	폴더 선택
+O añade un archivo suelto. ¿De qué emulador es?	또는 파일 하나를 직접 추가하세요. 어느 에뮬레이터의 파일인가요?
+Elegir archivo	파일 선택
+¿Falta alguna?	빠진 게 있나요?
+Elegir otra carpeta	다른 폴더 선택
+Añadir un archivo suelto	파일 직접 추가
+Marca alguna partida	세이브를 고르세요
+Añadir 1 partida	세이브 1개 추가
+Añadir {0} partidas	세이브 {0}개 추가
+Añadida	추가됨
+Elige un Pokémon para ver su ficha.	포켓몬을 고르면 정보가 보여요.
+Hueco vacío. Tócalo otra vez para ver las opciones.	빈칸이에요. 다시 터치하면 옵션이 보여요.
+Nv. {0} · {1}	Lv. {0} · {1}
+Cerrar ficha	정보 닫기
+Cancelar	취소
+Enviar	보내기
+Caja anterior (L)	이전 박스 (L)
+Caja {0} de {1}	박스 {0}/{1}
+Moviendo a {0}	{0} 옮기는 중
+{0}/{1} · {2} en total	{0}/{1} · 총 {2}마리
+Caja siguiente (R)	다음 박스 (R)
+El banco está vacío. Envía Pokémon desde las cajas de un juego para guardarlos aquí.	뱅크가 비어 있어요. 게임의 박스에서 포켓몬을 보내 여기에 보관하세요.
+{0} · Nv. {1} · llegó de {2} el {3}	{0} · Lv. {1} · {3}에 {2}에서 옴
+Elige un Pokémon para ver de dónde vino.	포켓몬을 고르면 어디서 왔는지 보여요.
+Tus partidas, siempre a salvo	내 세이브를 언제나 안전하게
+Casilla {0}, vacía	{0}번 칸, 비어 있음
+Casilla {0}, huevo	{0}번 칸, 알
+Casilla {0}, {1}, nivel {2}	{0}번 칸, {1}, 레벨 {2}
+, variocolor	, 색이 다른
+{0}Nv. {1} · {2} {3}	{0}Lv. {1} · {2} {3}
+ · Variocolor	 · 색이 다른
+Datos	정보
+Naturaleza	성격
+Habilidad	특성
+Objeto	지닌 물건
+Ninguno	없음
+Movimientos	기술
+Sin movimientos	기술 없음
+Estadísticas	능력치
+PK1	PK1
+PK2	PK2
+Valores individuales (IV)	개체값(IV)
+Puntos de esfuerzo (EV)	기초 포인트(EV)
+Entrenador y origen	트레이너와 출신
+Entrenador	트레이너
+ID	ID
+Encontrado en	만난 장소
+Desconocido	알 수 없음
+Al nivel	만난 레벨
+Amistad	친밀도
+No se pudo comprobar este Pokémon.	이 포켓몬을 확인하지 못했어요.
+Comprobando…	확인 중…
+Ocultar	숨기기
+1 motivo	이유 1개
+{0} motivos	이유 {0}개
+Cierra el emulador antes de modificar la partida	세이브를 수정하기 전에 에뮬레이터를 닫으세요
+Si el juego sigue abierto en el emulador, puede sobrescribir los cambios al guardar. SaveDex hace una copia antes de escribir, pero cierra el emulador primero.	에뮬레이터에 게임이 켜져 있으면 저장할 때 변경 내용을 덮어쓸 수 있어요. SaveDex가 쓰기 전에 백업하지만 먼저 에뮬레이터를 닫으세요.
+Ya está cerrado	이미 닫았어요
+Nueva partida	새 게임
+Nombre de la partida	세이브 이름
+Cambiar nombre	이름 바꾸기
+Renombrar caja	박스 이름 바꾸기
+Nombre de la caja	박스 이름
+¿Quitar {0}?	{0}을(를) 제거할까요?
+SaveDex olvidará este juego, sus partidas y sus copias guardadas. El archivo del emulador no se toca.	SaveDex에서 이 게임과 세이브, 백업이 지워져요. 에뮬레이터의 파일은 건드리지 않아요.
+Quitar	제거
+¿A qué partida?	어느 세이브로?
+{0} irá al primer hueco libre de las cajas.	{0}은(는) 박스의 첫 빈칸에 들어가요.
+Te damos la bienvenida	어서 오세요
+SaveDex reúne tus partidas de Pokémon: guarda copias, mueve Pokémon entre juegos y abre el emulador donde lo dejaste.\n\n¿Hacemos un recorrido de unos minutos? Usa dos partidas de ejemplo que se borran al terminar.	SaveDex는 포켓몬 세이브를 한데 모아 백업하고, 게임 사이에 포켓몬을 옮기고, 하던 곳에서 에뮬레이터를 열어 줘요.\n\n몇 분만 둘러볼까요? 예시 세이브 두 개를 쓰고 끝나면 삭제해요.
+Empezar el tutorial	튜토리얼 시작
+Ahora no	나중에
+¿Borrar los iconos?	아이콘을 삭제할까요?
+Se volverán a descargar cuando hagan falta, si las imágenes en línea están activadas.	온라인 이미지가 켜져 있으면 필요할 때 다시 내려받아요.
+Entendido	알겠어요
+Nombre (por ejemplo, Reto o Segunda vuelta)	이름(예: 도전, 2회차)
+Empezar con la partida actual	현재 세이브로 시작
+Sin copia es una partida nueva: al activarla, el juego empieza desde cero.	백업이 없으면 새 게임이에요. 활성화하면 게임이 처음부터 시작돼요.
+Crear	만들기
+Guardar	저장
+PS	HP
+Ataque	공격
+Defensa	방어
+At. Esp.	특수공격
+Def. Esp.	특수방어
+Velocidad	스피드
+Atq	공격
+Def	방어
+AtE	특공
+DfE	특방
+Vel	스피드
+Sin fecha	날짜 없음
+Macho	수컷
+Hembra	암컷
+Sin género	성별 없음
+SaveDex no pudo reconocer el formato de esta partida.	SaveDex가 이 세이브의 형식을 인식하지 못했어요.
+La casilla de origen está vacía.	원래 칸이 비어 있어요.
+No se puede usar la casilla de destino. Elige un hueco libre.	대상 칸을 쓸 수 없어요. 빈칸을 고르세요.
+La casilla seleccionada está fuera del rango válido de la caja.	선택한 칸이 박스의 범위를 벗어났어요.
+No puedes sacar al último Pokémon del equipo.	지닌 포켓몬의 마지막 한 마리는 뺄 수 없어요.
+Este Pokémon no existe en ese juego o no se puede adaptar a su formato.	이 포켓몬은 그 게임에 없거나 형식에 맞출 수 없어요.
+Esta operación aún no es compatible con esta generación de guardado.	이 작업은 아직 이 세대의 세이브를 지원하지 않아요.
+No se pudo leer o escribir el archivo de la partida. Comprueba los permisos de almacenamiento.	세이브 파일을 읽거나 쓰지 못했어요. 저장공간 권한을 확인하세요.
+La verificación tras escribir falló. Se conservó una copia de seguridad automática.	쓴 뒤 검증에 실패했어요. 자동 백업은 보관해 두었어요.
+Algo falló al procesar la partida. El archivo no se ha cambiado; inténtalo de nuevo.	세이브를 처리하다 문제가 생겼어요. 파일은 바뀌지 않았으니 다시 시도하세요.
+No se pudo completar la operación ({0}).	작업을 완료하지 못했어요({0}).
+No queda espacio en el dispositivo. Libera un poco y vuelve a intentarlo.	기기에 공간이 없어요. 공간을 비우고 다시 시도하세요.
+No hay permiso para acceder a esta carpeta o archivo.	이 폴더나 파일에 접근할 권한이 없어요.
+No se encontró el archivo de la partida. Puede que se haya movido o que falten permisos de almacenamiento.	세이브 파일을 찾지 못했어요. 옮겨졌거나 저장공간 권한이 없을 수 있어요.
+Falta el archivo de copia de seguridad para esta versión.	이 버전의 백업 파일이 없어요.
+Ocurrió un error inesperado. Inténtalo de nuevo.	예상치 못한 오류가 났어요. 다시 시도하세요.
+Abriendo la partida…	세이브 여는 중…
+Leyendo la partida…	세이브 읽는 중…
+No se pudo leer la partida	세이브를 읽지 못했어요
+Reintentar	다시 시도
+Ver copias guardadas	백업 보기
+Esta partida no tiene cajas de almacenamiento.	이 세이브에는 보관 박스가 없어요.
+Transferir	옮기기
+Copiar	복사
+Banco	뱅크
+Editar	편집
+Equipo de {0}	{0}의 지닌 포켓몬
+{0} de 6	6마리 중 {0}마리
+El equipo está vacío.	지닌 포켓몬이 없어요.
+Añadir al equipo	지닌 포켓몬에 추가
+Legal	합법
+Dudoso	의심
+Ilegal	불법
+{0} de {1} estrellas	별 {1}개 중 {0}개
+Medallas: {0} de {1}	배지: {1}개 중 {0}개
+Añadir	추가
+Ajustes	설정
+Abriendo tu biblioteca…	라이브러리 여는 중…
+Nueva partida · guarda en el juego para empezar	새 게임 · 게임에서 저장하면 시작
+Ábrela para leer su equipo	열어서 지닌 포켓몬 확인
+Jugar a {0}	{0} 플레이
+Medallas: {0} de {1}. 	배지: {1}개 중 {0}개. 
+Toca para cerrar.	터치하면 닫아요.
+Toca para ver.	터치하면 보여요.
+Tu biblioteca está vacía	라이브러리가 비어 있어요
+Añade tus partidas de emulador para ver tus cajas, guardar versiones y llevar Pokémon al banco.	에뮬레이터 세이브를 추가하면 박스를 보고, 버전을 저장하고, 포켓몬을 뱅크에 맡길 수 있어요.
+Añadir mis partidas	내 세이브 추가
+Tiempo {0}	플레이 시간 {0}
+Activa	활성
+Automático: {0}	자동: {0}
+En automático SaveDex usa el idioma de tu dispositivo.	자동이면 SaveDex가 기기 언어를 써요.
+Los nombres de Pokémon, movimientos y lugares salen en inglés: los juegos no están en portugués.	게임에 포르투갈어가 없어서 포켓몬, 기술, 장소 이름은 영어로 나와요.
+Pantallas	화면
+Una	하나
+Dos	둘
+Se detecta una sola pantalla. "Dos pantallas" se usará en cuanto haya una segunda.	화면이 하나만 감지돼요. 두 번째 화면이 생기면 "두 화면"이 적용돼요.
+Segunda pantalla detectada: se están usando las dos.	두 번째 화면 감지: 둘 다 쓰고 있어요.
+Segunda pantalla detectada, ahora mismo sin usar.	두 번째 화면이 감지됐지만 지금은 쓰지 않아요.
+Intercambiar pantallas	화면 바꾸기
+Cambia de sitio el escaparate y los controles.	진열 화면과 조작 화면의 위치를 바꿔요.
+Sonido	소리
+Efectos	효과음
+Música	음악
+La música calla si ya tienes otra sonando en el dispositivo.	기기에서 다른 음악이 나오면 게임 음악은 꺼져요.
+Movimiento	움직임
+Reducir movimiento	움직임 줄이기
+Fondo quieto, sin rebotes ni entradas animadas.	배경을 멈추고 튕김과 등장 효과를 꺼요.
+Imágenes	이미지
+Imágenes en línea	온라인 이미지
+Pokémon, personajes, lugares y medallas. Se descargan cuando hacen falta y se guardan en el dispositivo.	포켓몬, 인물, 장소, 배지 이미지예요. 필요할 때 내려받아 기기에 저장해요.
+Descargando: {0} de {1}	내려받는 중: {1}개 중 {0}개
+Cancelar descarga	내려받기 취소
+Descargar todos los iconos	아이콘 모두 받기
+Activa "Imágenes en línea" para poder descargarlos.	내려받으려면 "온라인 이미지"를 켜세요.
+No se pudieron descargar {0}. Puedes volver a intentarlo más tarde.	{0}개를 내려받지 못했어요. 나중에 다시 시도할 수 있어요.
+Guardados en el dispositivo: {0}	기기에 저장됨: {0}
+Borrar iconos guardados	저장한 아이콘 삭제
+Copias automáticas	자동 백업
+Nunca	안 함
+Cada cierto tiempo SaveDex guarda una copia de las partidas que hayan cambiado. Se hace en el dispositivo, sin conexión y sin gastar batería cuando está baja.	SaveDex가 일정 시간마다 바뀐 세이브를 백업해요. 기기 안에서 인터넷 없이 하며, 배터리가 부족할 때는 쓰지 않아요.
+Avanzado	고급
+Modo avanzado	고급 모드
+Editar Pokémon, ver si son legales y corregirlos.	포켓몬을 편집하고 합법인지 확인해 고쳐요.
+Los Pokémon creados o modificados pueden no ser admitidos en juegos en línea ni en intercambios. Hazlo sabiendo lo que haces.	만들거나 수정한 포켓몬은 온라인 게임이나 교환에서 거부될 수 있어요. 알고서 사용하세요.
+Acceso al almacenamiento	저장공간 접근
+Concedido: SaveDex puede leer y escribir las partidas del dispositivo.	허용됨: SaveDex가 기기의 세이브를 읽고 쓸 수 있어요.
+Limitado a la carpeta que elegiste.	선택한 폴더만 접근해요.
+Sin acceso todavía. Puedes añadir archivos sueltos igualmente.	아직 접근 권한이 없어요. 그래도 파일은 직접 추가할 수 있어요.
+Elegir carpeta	폴더 선택
+Un recorrido por todo lo que hace SaveDex, con partidas de ejemplo. Las tuyas no se tocan.	예시 세이브로 SaveDex의 모든 기능을 둘러봐요. 내 세이브는 건드리지 않아요.
+Ver el tutorial	튜토리얼 보기
+Acerca de	정보
+SaveDex {0}. Software libre con licencia GPLv3.	SaveDex {0}. GPLv3 라이선스의 자유 소프트웨어예요.
+Ver el código fuente	소스 코드 보기
+La lectura y escritura de partidas usa PKHeX.Core, de kwsch (GPLv3).	세이브 읽기와 쓰기에는 kwsch의 PKHeX.Core(GPLv3)를 써요.
+Las imágenes no vienen con la app. Se descargan de PokeAPI, los proyectos pret, Pokémon Showdown, Pokémon Database, WikiDex, PokéWiki y Serebii, y pertenecen a sus dueños.	이미지는 앱에 들어 있지 않아요. PokeAPI, pret 프로젝트, Pokémon Showdown, Pokémon Database, WikiDex, PokéWiki, Serebii에서 내려받으며 각 소유자의 것이에요.
+La tipografía SaveDex Pixel deriva de Press Start 2P y Fusion Pixel (licencia SIL OFL 1.1). Música y sonidos propios.	SaveDex Pixel 글꼴은 Press Start 2P, Fusion Pixel(SIL OFL 1.1 라이선스)를 바탕으로 했어요. 음악과 효과음은 자체 제작이에요.
+Herramienta no oficial. No está afiliada, respaldada ni patrocinada por Nintendo, The Pokémon Company, Game Freak ni Creatures.	비공식 도구예요. Nintendo, The Pokémon Company, Game Freak, Creatures와 제휴하거나 승인·후원받지 않았어요.
+Aquí puedes tener varias partidas de este juego. El emulador usa la activa; al pulsar Jugar en otra, pasa a ser la activa.	여기에 이 게임의 세이브를 여러 개 둘 수 있어요. 에뮬레이터는 활성 세이브를 쓰며, 다른 세이브에서 플레이를 누르면 그 세이브가 활성화돼요.
+Todavía no hay partidas de este juego.	아직 이 게임의 세이브가 없어요.
+Cargando el historial…	기록 불러오는 중…
+Esta partida aún no tiene copias.	이 세이브에는 아직 백업이 없어요.
+Copia del {0}	{0} 백업
+Copiar ahora	지금 백업
+Ocultar historial	기록 숨기기
+Historial	기록
+Renombrar	이름 변경
+Gen. {0} · {1}	{0}세대 · {1}
+Elige este perfil para empezar una partida desde cero en {0}.	이 프로필을 고르면 {0}을(를) 처음부터 시작해요.
+"{0}": guarda en el juego para empezar.	"{0}": 게임에서 저장하면 시작돼요.
+Guarda en el juego para empezar.	게임에서 저장하면 시작돼요.
+No se pudo leer esta copia.	이 백업을 읽지 못했어요.
+guardada el {0}	{0}에 저장
+Tus partidas, sus copias y tus Pokémon, a salvo en tu dispositivo.	세이브와 백업, 포켓몬을 내 기기에 안전하게.
+Aún no hay Pokémon guardados. Envía alguno desde una de tus partidas.	아직 맡긴 포켓몬이 없어요. 세이브에서 보내 보세요.
+1 Pokémon guardado a buen recaudo.	포켓몬 1마리를 안전하게 보관 중이에요.
+{0} Pokémon guardados a buen recaudo.	포켓몬 {0}마리를 안전하게 보관 중이에요.
+Ábrela para leer los datos del entrenador y del equipo.	열어서 트레이너와 지닌 포켓몬을 확인하세요.
+Tiempo	플레이 시간
+Dinero	소지금
+Capturados	잡은 수
+Huevo	알
+Nv. {0}	Lv. {0}
+SaveDex busca los guardados que tus emuladores escriben en el dispositivo. Nada sale de él.	SaveDex는 에뮬레이터가 기기에 기록한 세이브를 찾아요. 아무것도 기기 밖으로 나가지 않아요.
+Elige destino	대상 선택
+Escaparate	진열 화면
+Controles	조작 화면
+Dos pantallas detectadas	화면 두 개 감지
+Una pantalla detectada	화면 하나 감지
+Cruceta para moverte · A elegir · B atrás · Y opciones · Select medallas. X juega en la biblioteca y coge o suelta en las cajas; L y R cambian de caja.	십자키 이동 · A 선택 · B 뒤로 · Y 옵션 · Select 배지. X는 라이브러리에서 플레이, 박스에서 집기와 놓기예요. L과 R로 박스를 넘겨요.
+¡Copiado!	복사 완료!
+¡Transferido!	옮기기 완료!
+{0} ya está en {1}. El original sigue en su sitio.	{0}은(는) 이제 {1}에 있어요. 원본은 그대로예요.
+Elige primero un Pokémon en las cajas de un juego.	먼저 게임의 박스에서 포켓몬을 고르세요.
+Equipo, posición {0}	지닌 포켓몬 {0}번째
+Caja {0}, casilla {1}	박스 {0}, {1}번 칸
+Se queda en {0}	{0}에 남아요
+Sale de {0}	{0}에서 나가요
+¿A qué juego se copia?	어느 게임에 복사할까요?
+¿A qué juego va?	어느 게임으로 보낼까요?
+No hay ninguna partida a la que copiar.	복사할 수 있는 세이브가 없어요.
+No hay otra partida a la que enviar. Añade una desde el inicio.	보낼 수 있는 다른 세이브가 없어요. 첫 화면에서 추가하세요.
+¿En cuál de sus partidas?	어느 세이브로 보낼까요?
+Se activará	활성화 예정
+Elige el juego de destino.	대상 게임을 고르세요.
+, en «{0}»	, "{0}"에
+ Antes se activará esa partida.	 먼저 그 세이브를 활성화해요.
+Se copiará {0} a {1}{2}. El original se queda en {3}.{4} Primero se guarda una copia de seguridad.	{0}을(를) {1}{2}에 복사해요. 원본은 {3}에 남아요.{4} 먼저 백업을 저장해요.
+{0} saldrá de {1} y llegará a {2}{3}.{4} Primero se guarda una copia de las dos partidas.	{0}이(가) {1}에서 나가 {2}{3}에 도착해요.{4} 먼저 두 세이브를 백업해요.
+No se pudo copiar: {0}	복사하지 못했어요: {0}
+No se pudo transferir: {0}	옮기지 못했어요: {0}
+Ojo: al no pasar por HOME, en {0} saldrá como ilegal en la revisión de legalidad.	주의: HOME을 거치지 않아서 {0}의 합법성 검사에서 불법으로 나와요.
+Generación {0} · Entrenador {1}	{0}세대 · 트레이너 {1}
+Generación {0}	{0}세대
+Preparando el taller…	공방 준비 중…
+No se pudieron cargar las opciones de este juego.	이 게임의 옵션을 불러오지 못했어요.
+Normal	보통
+Forma {0}	폼 {0}
+Especie	종
+Elegir…	선택…
+Forma	폼
+Apodo (opcional)	닉네임(선택)
+Nivel	레벨
+Movimiento {0}	기술 {0}
+Variocolor	색이 다른
+Legalizar	합법화
+Guardar cambios	변경 저장
+Elige una especie para empezar.	종을 고르면 시작해요.
+Legalizando…	합법화 중…
+Valores individuales (IV, máx. {0})	개체값(IV, 최대 {0})
+Puntos de esfuerzo (EV): {0} de {1}	기초 포인트(EV): {0}/{1}
+{0}: {1}, de {2} a {3}	{0}: {1}, {2}~{3}
+Buscar: {0}	{0} 검색
+Buscar	검색
+No hay resultados.	결과가 없어요.
+Añade una partida para ver su Pokédex.	세이브를 추가하면 도감이 보여요.
+Leyendo su Pokédex…	도감 읽는 중…
+Capturado	포획
+Vistos {0}/{1} · Capturados {2}/{1} · {3}%	발견 {0}/{1} · 포획 {2}/{1} · {3}%
+sin registrar	미등록
+Visto, aún sin capturar	발견, 아직 못 잡음
+Aún no lo has visto en ninguna partida.	아직 어느 세이브에서도 발견하지 못했어요.
+Registrado en	등록된 곳
+Solo visto	발견만
+en el equipo: {0}	지닌 포켓몬: {0}
+Abriendo la Pokédex…	도감 여는 중…
+Esta partida aún no tiene Pokédex.	이 세이브에는 아직 도감이 없어요.
+Ningún Pokémon cumple este filtro.	이 필터에 맞는 포켓몬이 없어요.
+Ficha	정보
+Página	페이지
+Filtro	필터
+Ese hueco del banco ya está ocupado.	뱅크의 그 칸은 이미 차 있어요.
+El banco está lleno ({0} criaturas).	뱅크가 가득 찼어요({0}마리).
+Caja del banco fuera de rango: {0}	뱅크 박스 범위를 벗어남: {0}
+Hueco del banco fuera de rango: {0}	뱅크 칸 범위를 벗어남: {0}
+Este juego no tiene ninguna ruta de guardado.	이 게임에는 세이브 경로가 없어요.
+No se pudo abrir el archivo de guardado.	세이브 파일을 열지 못했어요.
+No hay permiso para leer este guardado. Vuelve a importarlo.	이 세이브를 읽을 권한이 없어요. 다시 가져오세요.
+No se pudo abrir el guardado para escribir.	세이브를 쓰기용으로 열지 못했어요.
+No hay permiso para escribir este guardado (solo se puede leer).	이 세이브에 쓸 권한이 없어요(읽기만 가능).
+Este proveedor de archivos no permite escribir el guardado.	이 파일 제공자는 세이브 쓰기를 허용하지 않아요.
+La ruta del guardado no es un archivo.	세이브 경로가 파일이 아니에요.
+El archivo es demasiado grande para ser un guardado.	세이브라고 하기에는 파일이 너무 커요.
+Ruta de guardado no válida.	세이브 경로가 올바르지 않아요.
+No se pudo acceder a la carpeta del guardado.	세이브 폴더에 접근하지 못했어요.
+No se puede conservar el acceso a este archivo. Cópialo a la memoria del dispositivo e impórtalo desde allí.	이 파일은 접근 권한을 유지할 수 없어요. 기기 저장공간에 복사한 뒤 거기서 가져오세요.
+Centro Pokémon	포켓몬센터
+Tienda	프렌들리숍
+Gimnasio	체육관
+Caja {0}	박스 {0}
+Partida principal	메인 세이브
+Partida anterior	이전 세이브
+No se encontró el slot de guardado.	세이브 슬롯을 찾지 못했어요.
+El slot indicado no pertenece a este juego.	지정한 슬롯은 이 게임의 것이 아니에요.
+No se encontró ningún archivo de guardado en {0}	{0}에서 세이브 파일을 찾지 못했어요
+El archivo de guardado está vacío (partida nueva sin guardar todavía); no se ha copiado.	세이브 파일이 비어 있어(아직 저장하지 않은 새 게임) 복사하지 않았어요.
+El archivo de guardado está vacío.	세이브 파일이 비어 있어요.
+No se encontró la partida.	세이브를 찾지 못했어요.
+No puedes borrar la partida activa. Activa otra partida primero y vuelve a intentarlo.	활성 세이브는 삭제할 수 없어요. 먼저 다른 세이브를 활성화하고 다시 시도하세요.
+El juego no tiene ningún slot activo.	게임에 활성 슬롯이 없어요.
+No se pudo exportar la criatura	포켓몬을 내보내지 못했어요
+No hay ninguna criatura en ese hueco.	그 칸에는 포켓몬이 없어요.
+No se pudo vaciar el hueco del guardado.	세이브의 칸을 비우지 못했어요.
+No hay espacio en el banco	뱅크에 공간이 없어요
+No se pudo verificar la copia en el banco. No se ha modificado el guardado.	뱅크의 복사본을 확인하지 못했어요. 세이브는 바꾸지 않았어요.
+{0} La criatura se mantiene a salvo en el banco.	{0} 포켓몬은 뱅크에 안전하게 있어요.
+ Ha quedado una copia de la criatura en el banco.	 뱅크에 포켓몬의 복사본이 남았어요.
+No se pudo preparar el cambio	변경을 준비하지 못했어요
+No se puede aplicar ese cambio: el hueco está vacío o los datos no valen para este juego.	변경을 적용할 수 없어요. 칸이 비었거나 이 게임에 맞지 않는 데이터예요.
+Error inesperado: {0}	예상치 못한 오류: {0}
+No se pudo leer el archivo de guardado	세이브 파일을 읽지 못했어요
+No se encontró el archivo de guardado.	세이브 파일을 찾지 못했어요.
+Error al editar el guardado	세이브 편집 오류
+No se pudo crear la copia de seguridad previa; no se ha modificado nada	사전 백업을 만들지 못해 아무것도 바꾸지 않았어요
+El nombre del slot no puede estar vacío.	슬롯 이름은 비워 둘 수 없어요.
+No se encontró la versión de guardado.	세이브 버전을 찾지 못했어요.
+error desconocido	알 수 없는 오류
+La copia de seguridad no se pudo verificar.	백업을 확인하지 못했어요.
+Falta el archivo de copia de seguridad de esta versión. No se ha modificado el guardado real.	이 버전의 백업 파일이 없어요. 실제 세이브는 바꾸지 않았어요.
+La copia de seguridad está dañada (el hash no coincide). No se ha modificado el guardado real.	백업이 손상됐어요(해시 불일치). 실제 세이브는 바꾸지 않았어요.
+No se pudo leer el guardado antes de escribir: {0}. No se ha modificado.	쓰기 전에 세이브를 읽지 못했어요: {0}. 바꾸지 않았어요.
+El guardado cambió mientras se procesaba (¿está abierto el emulador?). No se ha modificado; vuelve a intentarlo.	처리 중에 세이브가 바뀌었어요(에뮬레이터가 켜져 있나요?). 바꾸지 않았으니 다시 시도하세요.
+No se pudo escribir el archivo de guardado: {0}. 	세이브 파일을 쓰지 못했어요: {0}. 
+La verificación de integridad tras escribir falló. 	쓴 뒤 무결성 검증에 실패했어요. 
+No había archivo previo que restaurar.	복원할 이전 파일이 없었어요.
+El archivo original está intacto.	원본 파일은 그대로예요.
+No se pudo restaurar el archivo original automáticamente, pero la copia previa está a salvo en SaveDex.	원본 파일을 자동으로 복원하지 못했지만 이전 백업은 SaveDex에 안전하게 있어요.
+No se encontró el juego de origen.	원래 게임을 찾지 못했어요.
+El juego de origen no tiene ningún slot activo.	원래 게임에 활성 슬롯이 없어요.
+No se encontró el juego de destino.	대상 게임을 찾지 못했어요.
+El juego de destino no tiene ningún slot activo.	대상 게임에 활성 슬롯이 없어요.
+El slot de destino no pertenece a ese juego.	대상 슬롯이 그 게임의 것이 아니에요.
+El origen y el destino son la misma partida. Elige otro slot u otro juego.	원래와 대상이 같은 세이브예요. 다른 슬롯이나 게임을 고르세요.
+Los dos juegos usan el mismo archivo de guardado. No se puede transferir.	두 게임이 같은 세이브 파일을 써서 옮길 수 없어요.
+El slot de destino no tiene ninguna versión guardada todavía.	대상 슬롯에 아직 저장된 버전이 없어요.
+No se pudo abrir el slot de destino	대상 슬롯을 열지 못했어요
+No se pudo vaciar el hueco de origen.	원래 칸을 비우지 못했어요.
+No se pudo leer la partida de destino	대상 세이브를 읽지 못했어요
+No se reconoce la partida de destino.	대상 세이브를 인식하지 못해요.
+No hay ningún hueco libre en las cajas de destino.	대상 박스에 빈칸이 없어요.
+No se pudo colocar la criatura en el destino.	대상에 포켓몬을 넣지 못했어요.
+{0} La criatura sigue en la partida de origen.	{0} 포켓몬은 원래 세이브에 남아 있어요.
+No se pudo activar el slot de destino: {0}.	대상 슬롯을 활성화하지 못했어요: {0}.
+{0} La criatura está a salvo en el destino; revisa la partida de origen.	{0} 포켓몬은 대상에 안전하게 있어요. 원래 세이브를 확인하세요.
+la versión vaciada no quedó registrada	비운 버전이 기록되지 않았어요
+No se pudo vaciar el slot de origen: {0}.	원래 슬롯을 비우지 못했어요: {0}.
+{0} No se ha transferido nada.	{0} 아무것도 옮기지 않았어요.
+{0} No se pudo deshacer el destino: la criatura puede estar en las dos partidas.	{0} 대상을 되돌리지 못했어요. 포켓몬이 두 세이브에 다 있을 수 있어요.
+No se encontró la criatura en el banco.	뱅크에서 포켓몬을 찾지 못했어요.
+No se pudo colocar la criatura en el guardado.	세이브에 포켓몬을 넣지 못했어요.
+ La criatura sigue en el banco: revisa la partida antes de volver a sacarla.	 포켓몬은 뱅크에 남아 있어요. 다시 꺼내기 전에 세이브를 확인하세요.
+No se pudo retirar la criatura del banco ({0}). Se ha deshecho el cambio.	뱅크에서 포켓몬을 빼지 못했어요({0}). 변경을 되돌렸어요.
+La criatura llegó a la partida, pero sigue también en el banco: {0}	포켓몬이 세이브에 도착했지만 뱅크에도 남아 있어요: {0}
+No hay forma oficial de pasar un {0} a este juego ({1}).	{0}을(를) 이 게임({1})으로 보내는 공식 방법이 없어요.
+Error inesperado al editar el guardado.	세이브를 편집하다 예상치 못한 오류가 났어요.
+El archivo no es un guardado reconocido.	알아볼 수 있는 세이브 파일이 아니에요.
+La lista de cambios está vacía.	변경 목록이 비어 있어요.
+Lista de cambios no válida: {0}	잘못된 변경 목록: {0}
+La lista de cambios no es válida.	변경 목록이 올바르지 않아요.
+El cambio {0} no es válido.	변경 {0}이(가) 올바르지 않아요.
+El cambio {0} no indica la operación.	변경 {0}에 작업이 지정되지 않았어요.
+No se pudo generar el guardado: {0}	세이브를 만들지 못했어요: {0}
+El guardado generado no tiene el tamaño original.	만든 세이브의 크기가 원본과 달라요.
+El guardado generado no se puede volver a leer.	만든 세이브를 다시 읽을 수 없어요.
+Hueco de origen no válido.	원래 칸이 올바르지 않아요.
+Hueco de destino no válido.	대상 칸이 올바르지 않아요.
+El equipo de este juego no se puede modificar.	이 게임의 지닌 포켓몬은 수정할 수 없어요.
+El hueco de origen está vacío.	원래 칸이 비어 있어요.
+Ese hueco del equipo no existe todavía.	지닌 포켓몬의 그 자리는 아직 없어요.
+El equipo no puede tener huecos vacíos.	지닌 포켓몬에는 빈자리를 둘 수 없어요.
+El equipo no puede quedarse sin ningún Pokémon que no sea un huevo.	알이 아닌 포켓몬이 한 마리는 있어야 해요.
+Hueco no válido.	올바르지 않은 칸이에요.
+El hueco ya está vacío.	이미 빈칸이에요.
+Faltan los datos de la criatura.	포켓몬 데이터가 없어요.
+Falta el formato de la criatura.	포켓몬 형식이 없어요.
+Ese hueco del equipo está ocupado.	지닌 포켓몬의 그 자리는 차 있어요.
+El hueco de destino está ocupado.	대상 칸이 차 있어요.
+Los datos de la criatura están dañados.	포켓몬 데이터가 손상됐어요.
+Los datos de la criatura no se pueden leer.	포켓몬 데이터를 읽을 수 없어요.
+No se puede pasar entre una edición japonesa y una internacional.	일본판과 해외판 사이에는 옮길 수 없어요.
+Un huevo no se puede pasar a un juego de otro formato.	알은 형식이 다른 게임으로 보낼 수 없어요.
+Esa especie o forma no existe en el juego de destino.	대상 게임에 그 종이나 폼이 없어요.
+El hueco está vacío; no hay nada que sustituir.	칸이 비어 있어 바꿀 것이 없어요.
+La criatura no es del formato de este guardado.	이 세이브의 형식에 맞는 포켓몬이 아니에요.
+Esa especie o forma no existe en este juego.	이 게임에 그 종이나 폼이 없어요.
+Este juego no permite renombrar cajas.	이 게임은 박스 이름을 바꿀 수 없어요.
+Número de caja no válido.	올바르지 않은 박스 번호예요.
+Nombre de caja no válido.	올바르지 않은 박스 이름이에요.
+La caja {0} no existe.	{0}번 박스가 없어요.
+Este guardado no tiene equipo.	이 세이브에는 지닌 포켓몬이 없어요.
+Ese hueco del equipo no existe.	지닌 포켓몬에 그 자리는 없어요.
+Este guardado no tiene cajas.	이 세이브에는 박스가 없어요.
+Ese hueco no existe.	그 칸은 없어요.
+Ese hueco está bloqueado por el juego.	게임이 그 칸을 잠갔어요.
+El componente de guardados no ha respondido.	세이브 구성 요소가 응답하지 않았어요.
+El emulador guarda una región de consola distinta de la del país de origen de este Pokémon. Una consola real no lo hace, pero no indica que el Pokémon esté manipulado.	에뮬레이터에 저장된 콘솔 지역이 이 포켓몬의 출신 국가와 달라요. 실제 콘솔에서는 없는 일이지만 포켓몬이 조작됐다는 뜻은 아니에요.
+Medalla Roca	회색배지
+Medalla Cascada	블루배지
+Medalla Trueno	오렌지배지
+Medalla Arcoíris	무지개배지
+Medalla Alma	핑크배지
+Medalla Pantano	골드배지
+Medalla Volcán	진홍색배지
+Medalla Tierra	그린배지
+Medalla Céfiro	윙배지
+Medalla Colmena	인섹트배지
+Medalla Planicie	레귤러배지
+Medalla Niebla	팬텀배지
+Medalla Tormenta	쇼크배지
+Medalla Mineral	스틸배지
+Medalla Glaciar	아이스배지
+Medalla Dragón	라이징배지
+Medalla Piedra	스톤배지
+Medalla Puño	너클배지
+Medalla Dinamo	다이나모배지
+Medalla Calor	히트배지
+Medalla Equilibrio	밸런스배지
+Medalla Pluma	페더배지
+Medalla Mente	마인드배지
+Medalla Lluvia	레인배지
+Medalla Lignito	콜배지
+Medalla Bosque	포레스트배지
+Medalla Adoquín	코블배지
+Medalla Ciénaga	펜배지
+Medalla Reliquia	렐릭배지
+Medalla Mina	마인배지
+Medalla Carámbano	글레이셔배지
+Medalla Faro	비컨배지
+Medalla Trío	트라이배지
+Medalla Base	베이직배지
+Medalla Élitro	비틀배지
+Medalla Voltio	볼트배지
+Medalla Temblor	퀘이크배지
+Medalla Jet	제트배지
+Medalla Candelizo	아이시클배지
+Medalla Leyenda	레전드배지
+Medalla Ponzoña	톡식배지
+Medalla Ola	웨이브배지
+Medalla Insecto	버그배지
+Medalla Muro	월배지
+Medalla Lid	파이트배지
+Medalla Hoja	플랜트배지
+Medalla Voltaje	볼티지배지
+Medalla Hada	페어리배지
+Medalla Psique	사이킥배지
+Medalla Iceberg	아이스버그배지
+Medalla Planta	풀배지
+Medalla Agua	물배지
+Medalla Fuego	불꽃배지
+Medalla Lucha	격투배지
+Medalla Hielo	얼음배지
+Medalla Siniestro	악배지
+Kanto	관동
+Johto	성도
+Johto (HeartGold y SoulSilver)	성도 (하트골드·소울실버)
+Hoenn	호연
+Hoenn (Rubí Omega y Zafiro Alfa)	호연 (오메가루비·알파사파이어)
+Sinnoh	신오
+Sinnoh (Platino)	신오 (Pt 기라티나)
+Teselia	하나
+Teselia (Negro 2 y Blanco 2)	하나 (블랙2·화이트2)
+Kalos Central	센트럴칼로스
+Kalos Costera	코스트칼로스
+Kalos Montañosa	마운틴칼로스
+Alola	알로라
+Alola (Ultrasol y Ultraluna)	알로라 (울트라썬·울트라문)
+Kanto (Let's Go)	관동 (레츠고)
+Galar	가라르
+Isla de la Armadura	갑옷섬
+Nevada Corona	왕관설원
+Hisui	히스이
+Paldea	팔데아
+Kitakami	북신
+Academia Arándano	블루베리 아카데미
+Medalla Roca (Galar)	바위배지
+Medalla Dragón (Galar)	드래곤배지
+Abierta	열려 있음
+{0} partidas	세이브 {0}개
+ROM guardada	ROM을 저장했습니다
+Elegir la ROM	ROM 선택
+Copiar y jugar	복사하고 플레이
+¿Llevar la partida a {0}?	이 세이브를 {0}(으)로 가져올까요?
+SaveDex olvidará esta partida y sus copias guardadas. El archivo del emulador no se toca.	SaveDex가 이 세이브와 백업을 잊습니다. 에뮬레이터 파일은 건드리지 않습니다.
+Está en una carpeta que {0} no lee. SaveDex puede copiarla como una partida más y jugarla. La que hay ahora se guarda antes y no se pierde.	{0}이(가) 읽지 않는 폴더에 있습니다. SaveDex가 새 세이브로 복사해 플레이할 수 있습니다. 지금 있는 세이브는 먼저 백업되어 사라지지 않습니다.
+Ningún emulador de la consola lee la carpeta de esta partida. Copia el guardado a la carpeta de tu emulador y añádelo desde allí.	이 게임기의 에뮬레이터는 이 세이브의 폴더를 읽지 않습니다. 에뮬레이터 폴더로 파일을 복사한 뒤 그곳에서 추가하세요.
+Sellos	스탬프
+Sellos: {0} de {1}	스탬프: {1}개 중 {0}개
+Entrenador Pokémon oficial	트레이너의 증표
+Prueba de Melemele superada	멜레멜레의 시련 클리어 증표
+Prueba de Akala superada	아칼라의 시련 클리어 증표
+Prueba de Ula-Ula superada	울라울라의 시련 클리어 증표
+Prueba de Poni superada	포니의 시련 클리어 증표
+Recorrido insular superado	섬 순례 클리어 증표
+Pokédex de Melemele completada	멜레멜레도감 컴플리트
+Pokédex de Akala completada	아칼라도감 컴플리트
+Pokédex de Ula-Ula completada	울라울라도감 컴플리트
+Pokédex de Poni completada	포니도감 컴플리트
+Pokédex de Alola completada	알로라도감 컴플리트
+50 victorias seguidas en combates individuales	50연승 싱글 달성
+50 victorias seguidas en combates dobles	50연승 더블 달성
+50 victorias seguidas en combates múltiples	50연승 멀티 달성
+Dominio del Pokévisor	포켓파인더 마스터 인정
+Este archivo no es una copia de SaveDex o está dañado.	이 파일은 SaveDex 백업이 아니거나 손상됐어요.
+Esta copia es de una versión más nueva de SaveDex. Actualiza la app para abrirla.	더 새로운 버전의 SaveDex에서 만든 백업이에요. 앱을 업데이트해 주세요.
+La copia no se ha escrito bien. Vuelve a intentarlo.	백업이 제대로 저장되지 않았어요. 다시 시도해 주세요.
+Todavía no hay nada que guardar. Añade antes alguna partida.	아직 백업할 것이 없어요. 먼저 세이브를 추가해 주세요.
+{0} no deja que otras apps guarden en él. Usa «Enviar a otra app».	{0}은(는) 다른 앱의 저장을 허용하지 않아요. ‘다른 앱으로 보내기’를 사용하세요.
+Esa nube	해당 클라우드
+Guardando todas las partidas…	모든 세이브 저장 중…
+No se pudo guardar el ZIP	ZIP을 저장하지 못했어요
+ZIP guardado	ZIP 저장 완료
+Leyendo la copia…	백업 읽는 중…
+No se pudo abrir la copia	백업을 열지 못했어요
+Recuperar esta copia	이 백업 복구
+Es del {0} y tiene {1} partidas, {2} versiones y {3} Pokémon en el banco. Se añadirá lo que te falte. No se borra nada ni se tocan los archivos de los emuladores.	{0}에 만든 백업이에요. 세이브: {1}, 버전: {2}, 뱅크의 포켓몬: {3}. 없는 것만 추가해요. 아무것도 지우지 않고 에뮬레이터 파일도 건드리지 않아요.
+Recuperar	복구
+Recuperando la copia…	백업 복구 중…
+No se pudo recuperar la copia	백업을 복구하지 못했어요
+Copia recuperada	백업 복구 완료
+Conectando…	연결 중…
+No se pudo conectar	연결하지 못했어요
+No se pudo hacer la primera copia. Se intentará otra vez en cuanto se pueda.	첫 백업을 만들지 못했어요. 가능해지면 다시 시도할게요.
+La primera copia ya está hecha. Desde ahora se actualiza sola cuando algo cambie.	첫 백업을 마쳤어요. 이제 바뀐 것이 있으면 알아서 업데이트돼요.
+Todavía no hay nada que guardar. La primera copia se hará cuando añadas alguna partida.	아직 백업할 것이 없어요. 세이브를 추가하면 첫 백업을 만들게요.
+Conectado: {0}	연결됨: {0}
+Copiando a la nube…	클라우드에 복사 중…
+No se pudo copiar a la nube	클라우드에 복사하지 못했어요
+Copia en la nube al día	클라우드 백업이 최신이에요
+Desconectar la nube	클라우드 연결 해제
+SaveDex dejará de actualizar la copia. El archivo que ya está en la nube no se borra.	SaveDex가 백업을 더 이상 업데이트하지 않아요. 클라우드에 있는 파일은 지워지지 않아요.
+Desconectar	연결 해제
+Están todas tus partidas, con {0} versiones, y el banco.	모든 세이브(총 {0}개 버전)와 뱅크가 들어 있어요.
+{0} versiones antiguas no se han podido leer y no están.	읽지 못해 포함되지 않은 이전 버전: {0}개.
+Ya lo tenías todo: no hacía falta añadir nada.	이미 모두 있어서 추가할 것이 없었어요.
+Añadido: {0} partidas, {1} versiones y {2} Pokémon del banco.	추가했어요. 세이브: {0}, 버전: {1}, 뱅크 포켓몬: {2}.
+{0} elementos estaban dañados y no se han podido recuperar.	손상되어 복구하지 못한 항목: {0}개.
+Termina antes el tutorial.	먼저 튜토리얼을 끝내 주세요.
+No se pudo abrir ese archivo. Comprueba la conexión y vuelve a intentarlo.	파일을 열지 못했어요. 연결을 확인하고 다시 시도해 주세요.
+{0} ya no deja escribir en ese archivo, o se ha borrado. Desconecta y vuelve a conectar.	{0}에서 그 파일에 더 이상 쓸 수 없거나 파일이 삭제됐어요. 연결을 해제한 뒤 다시 연결해 주세요.
+La última copia no se pudo hacer. Se intentará otra vez cuando haya conexión.	마지막 백업에 실패했어요. 연결되면 다시 시도할게요.
+Todo en un ZIP	ZIP 하나로 백업
+Un solo archivo con todas tus partidas, sus versiones y el banco. Sirve para cambiar de dispositivo o reinstalar SaveDex sin perder nada.	모든 세이브와 버전, 뱅크를 파일 하나에 담아요. 기기를 바꾸거나 SaveDex를 다시 설치해도 아무것도 잃지 않아요.
+Guardar en un ZIP	ZIP으로 저장
+Enviar a otra app	다른 앱으로 보내기
+Recuperar de un ZIP	ZIP에서 복구
+Copia en la nube	클라우드 백업
+Elige dónde crear la copia: Google Drive o cualquier otra nube que aparezca en el selector de archivos. SaveDex la pondrá al día sola, con Wi-Fi, cada vez que cambie algo.	백업을 만들 곳을 고르세요. Google 드라이브나 파일 선택기에 나오는 다른 클라우드를 쓸 수 있어요. 바뀐 것이 있으면 Wi-Fi에서 자동으로 업데이트해요.
+Conectar una nube	클라우드 연결
+Usar una copia que ya tengo	이미 있는 백업 사용
+Si tu nube no aparece, como Proton Drive, que no deja escribir a otras apps, usa «Enviar a otra app» cuando quieras subir una copia.	Proton Drive처럼 다른 앱의 쓰기를 허용하지 않는 클라우드는 나오지 않아요. 그럴 때는 ‘다른 앱으로 보내기’로 백업을 올리세요.
+Todavía no se ha hecho ninguna copia.	아직 백업한 적이 없어요.
+Última copia: {0} ({1})	마지막 백업: {0} ({1})
+{0} la ha recibido, pero no ha dejado comprobarla.	{0}이(가) 받았지만 내용을 확인하지는 못했어요.
+Este archivo está en el propio dispositivo: si lo pierdes o se estropea, la copia se va con él.	이 파일은 기기 안에 있어요. 기기를 잃어버리거나 고장 나면 백업도 함께 사라져요.
+Van todas las versiones que guardaste tú y las {0} últimas automáticas de cada partida.	직접 저장한 모든 버전과 세이브마다 최근 자동 백업 {0}개가 들어가요.
+Privacidad: sin cuentas, anuncios ni estadísticas. Tus partidas no salen del dispositivo, salvo que conectes tu propia nube. Lo demás que usa internet son las imágenes, y puedes apagarlas arriba.	개인정보: 계정, 광고, 통계가 없어요. 직접 클라우드를 연결하지 않는 한 세이브는 기기를 벗어나지 않아요. 그 밖에 인터넷은 이미지에만 쓰며, 위에서 끌 수 있어요.
